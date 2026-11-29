@@ -1,6 +1,6 @@
 {
   "version": "3.0",
-  "at": "2026-11-29T03:53:16.716Z",
+  "at": "2026-11-29T19:28:46.033Z",
   "mode": "live",
   "status": "ok",
   "activeConnectors": 1,
@@ -12,11 +12,11 @@
       "sourceId": "idm-actividades",
       "name": "IDM · Agenda oficial de actividades",
       "status": "revisión",
-      "found": 3,
+      "found": 2,
       "new": 0,
       "modified": 0,
       "duplicates": 1,
-      "held": 2,
+      "held": 1,
       "error": null
     },
     {
@@ -45,12 +45,6 @@
       "candidateId": "onda-cf45c0f63f917dcf",
       "existingId": "idm-festival-guitarra-maldonado-20261126",
       "reason": "titulo-fecha-ciudad"
-    },
-    {
-      "type": "pending-review",
-      "sourceId": "idm-actividades",
-      "id": "onda-15dd5b74cef1e128",
-      "why": "publicación no autorizada"
     }
   ],
   "changes": [],
