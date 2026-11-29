@@ -30,6 +30,14 @@ function attr(tag,key){
  const m=tag.match(reg);return m?m[1]??m[2]??m[3]:'';
 }
 function decode(s){return String(s??'').replace(/&amp;/gi,'&').replace(/&quot;/gi,'"').replace(/&#39;/g,"'").replace(/&lt;/gi,'<').replace(/&gt;/gi,'>')}
+// El crédito nombra de dónde sale la imagen. Si la página es de otro dominio que la fuente del dato,
+// no se hereda su nombre (ni su licencia, p. ej. CC BY 4.0 de events.uy).
+export function imageCreditFor(event,pageUrl){
+ const host=s=>safeUrl(s)?.hostname.replace(/^www\./,'')||null;
+ const page=host(pageUrl);
+ if(page&&page!==host(event.sourceUrl))return page;
+ return event.sourceName||'Fuente del evento';
+}
 export function extractMeta(html,baseUrl){
  const found={};
  for(const m of html.matchAll(/<meta\b[^>]*>/gi)){
@@ -58,7 +66,7 @@ async function inspect(event,url){
   if(!meta.imageUrl||!matchesEvent(event,meta.title))return null;
   const imageType=/^https:\/\/entradas\.macamuseo\.org\/evento\/[^?#]+\/og(?:[?#]|$)/i.test(meta.imageUrl)?'poster':'photo';
   return {imageUrl:meta.imageUrl,imageType,imageAlt:'Imagen publicada para '+event.title,
-   imageCredit:event.sourceName||'Fuente del evento',imageSourceUrl:res.url};
+   imageCredit:imageCreditFor(event,res.url),imageSourceUrl:res.url};
  }catch{return null}finally{clearTimeout(timeout)}
 }
 async function main(){
