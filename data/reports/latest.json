@@ -1,6 +1,6 @@
 {
   "version": "3.0",
-  "at": "2026-11-28T19:03:45.738Z",
+  "at": "2026-11-29T03:53:16.716Z",
   "mode": "live",
   "status": "ok",
   "activeConnectors": 1,
@@ -23,7 +23,7 @@
       "sourceId": "events-uy-deportes",
       "name": "events.uy contributors · Deportes (CC BY 4.0)",
       "status": "ok",
-      "found": 16,
+      "found": 15,
       "new": 0,
       "modified": 0,
       "duplicates": 0,
