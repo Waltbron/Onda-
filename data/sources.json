@@ -54,5 +54,24 @@
     "publicationPolicy": "automatic",
     "expectedHost": "github.com",
     "notes": "Datos de eventos deportivos abiertos CC BY 4.0; atribución visible al origen; solo ciudades del corredor Maldonado/Rocha; sin fechas tentativas ni imprecisas. GitHub API pública, no scraping. No habilita ninguna ticketera."
+  },
+  {
+    "id": "redtickets-uy",
+    "name": "RedTickets Uruguay · feed de socio",
+    "url": "https://feed.redtickets.uy/onda/agenda.json",
+    "city": "Maldonado",
+    "adapter": "partner-ticket-feed-json",
+    "partnerName": "RedTickets",
+    "allowedEventHosts": [
+      "www.redtickets.uy"
+    ],
+    "minItems": 1,
+    "enabled": false,
+    "permission": "pending",
+    "authorizationType": "direct-partner-feed",
+    "permissionEvidence": null,
+    "publicationPolicy": "review",
+    "expectedHost": "feed.redtickets.uy",
+    "notes": "APAGADA. La URL del feed es un MARCADOR: no existe feed publico conocido. Verificado 2026-11-30: robots.txt de redtickets.uy dice 'Disallow: /' y sus terminos (tyc_compra, clausula tercera) prohiben descargar o alterar contenidos y limitan el uso del sitio a fines personales. Por eso NO se hace scraping. Se activa solo con feed o acuerdo escrito de RedTickets (mail de autorizacion enviado por Javier, sin respuesta). Al llegar: poner URL real, expectedHost, permission=approved y permissionEvidence."
   }
 ]
