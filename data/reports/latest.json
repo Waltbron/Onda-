@@ -1,6 +1,6 @@
 {
   "version": "3.0",
-  "at": "2026-11-30T04:26:01.466Z",
+  "at": "2026-12-01T00:14:33.813Z",
   "mode": "live",
   "status": "ok",
   "activeConnectors": 1,
@@ -12,11 +12,11 @@
       "sourceId": "idm-actividades",
       "name": "IDM · Agenda oficial de actividades",
       "status": "revisión",
-      "found": 1,
+      "found": 3,
       "new": 0,
       "modified": 0,
       "duplicates": 0,
-      "held": 1,
+      "held": 3,
       "error": null
     },
     {
@@ -36,6 +36,18 @@
       "type": "pending-review",
       "sourceId": "idm-actividades",
       "id": "onda-dea9c648ca766ab5",
+      "why": "publicación no autorizada"
+    },
+    {
+      "type": "pending-review",
+      "sourceId": "idm-actividades",
+      "id": "onda-51a586705a3485b5",
+      "why": "publicación no autorizada"
+    },
+    {
+      "type": "pending-review",
+      "sourceId": "idm-actividades",
+      "id": "onda-8389bf9dd63c35bb",
       "why": "publicación no autorizada"
     }
   ],

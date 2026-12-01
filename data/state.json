@@ -2,23 +2,23 @@
   "schema": 1,
   "sources": {
     "events-uy-deportes": {
-      "successes": 26,
+      "successes": 27,
       "failures": 0,
-      "lastAttemptAt": "2026-11-30T04:26:01.466Z",
-      "lastSuccessAt": "2026-11-30T04:26:01.466Z",
+      "lastAttemptAt": "2026-12-01T00:14:33.813Z",
+      "lastSuccessAt": "2026-12-01T00:14:33.813Z",
       "status": "ok",
       "lastError": null,
       "lastFound": 15
     },
     "idm-actividades": {
-      "successes": 16,
+      "successes": 17,
       "failures": 0,
-      "lastAttemptAt": "2026-11-30T04:26:01.466Z",
-      "lastSuccessAt": "2026-11-30T04:26:01.466Z",
+      "lastAttemptAt": "2026-12-01T00:14:33.813Z",
+      "lastSuccessAt": "2026-12-01T00:14:33.813Z",
       "status": "revisión",
       "lastError": null,
-      "lastFound": 1
+      "lastFound": 3
     }
   },
-  "lastSuccessfulRunAt": "2026-11-30T04:26:01.466Z"
+  "lastSuccessfulRunAt": "2026-12-01T00:14:33.813Z"
 }
