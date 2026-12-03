@@ -1,30 +1,30 @@
 {
   "version": "3.0",
-  "at": "2026-12-02T09:18:15.499Z",
+  "at": "2026-12-03T13:41:58.947Z",
   "mode": "live",
   "status": "ok",
   "activeConnectors": 1,
   "automaticUpdatesEnabled": true,
-  "publishedChanges": 0,
-  "publicItems": 90,
+  "publishedChanges": 1,
+  "publicItems": 91,
   "sources": [
     {
       "sourceId": "idm-actividades",
       "name": "IDM · Agenda oficial de actividades",
       "status": "revisión",
-      "found": 5,
+      "found": 7,
       "new": 0,
       "modified": 0,
       "duplicates": 0,
-      "held": 5,
+      "held": 7,
       "error": null
     },
     {
       "sourceId": "events-uy-deportes",
       "name": "events.uy contributors · Deportes (CC BY 4.0)",
       "status": "ok",
-      "found": 15,
-      "new": 0,
+      "found": 16,
+      "new": 1,
       "modified": 0,
       "duplicates": 0,
       "held": 0,
@@ -41,7 +41,19 @@
     {
       "type": "pending-review",
       "sourceId": "idm-actividades",
+      "id": "onda-fa222adcd6ec61cd",
+      "why": "publicación no autorizada"
+    },
+    {
+      "type": "pending-review",
+      "sourceId": "idm-actividades",
       "id": "onda-2c85e78cced65afc",
+      "why": "publicación no autorizada"
+    },
+    {
+      "type": "pending-review",
+      "sourceId": "idm-actividades",
+      "id": "onda-e4c01a5145ff3796",
       "why": "publicación no autorizada"
     },
     {
@@ -63,6 +75,12 @@
       "why": "publicación no autorizada"
     }
   ],
-  "changes": [],
+  "changes": [
+    {
+      "type": "new",
+      "id": "onda-d358a66f6ead7d83",
+      "sourceId": "events-uy-deportes"
+    }
+  ],
   "notSeenIsNotCancellation": true
 }
