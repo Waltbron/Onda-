@@ -1,0 +1,82 @@
+{
+  "schemaVersion": "1.0",
+  "project": "ONDA",
+  "generatedAt": "2026-12-09T09:43:27-03:00",
+  "generatedFrom": "radar-onda",
+  "ingestionStatus": "review-only",
+  "published": false,
+  "candidates": [
+    {
+      "key": "encendido-navidad-garzon-2026-12-10",
+      "title": "Encendido del árbol de Navidad en Garzón",
+      "date": "2026-12-10",
+      "venue": "Plaza del Municipio de Garzón",
+      "city": "Garzón",
+      "category": "Familiar",
+      "sourceUrl": "https://maldonado.gub.uy/actividades",
+      "verificationStatus": "descubierto",
+      "publicationAllowed": false,
+      "notes": "Consulta 2026-12-09 09:43 UYT; organizador: Intendencia de Maldonado."
+    },
+    {
+      "key": "encendido-navidad-aigua-2026-12-11",
+      "title": "Encendido del árbol de Navidad en Aiguá",
+      "date": "2026-12-11",
+      "venue": "Municipio de Aiguá",
+      "city": "Aiguá",
+      "category": "Familiar",
+      "sourceUrl": "https://maldonado.gub.uy/actividades",
+      "verificationStatus": "descubierto",
+      "publicationAllowed": false,
+      "notes": "Consulta 2026-12-09 09:43 UYT; organizador: Intendencia de Maldonado."
+    },
+    {
+      "key": "encendido-navidad-san-carlos-artigas-2026-12-12",
+      "title": "Encendido del árbol de Navidad en San Carlos",
+      "date": "2026-12-12",
+      "venue": "Plaza Artigas",
+      "city": "San Carlos",
+      "category": "Familiar",
+      "sourceUrl": "https://maldonado.gub.uy/actividades",
+      "verificationStatus": "descubierto",
+      "publicationAllowed": false,
+      "notes": "Consulta 2026-12-09 09:43 UYT; organizador: Intendencia de Maldonado."
+    },
+    {
+      "key": "encendido-navidad-san-carlos-19-abril-2026-12-13",
+      "title": "Encendido del árbol de Navidad en San Carlos",
+      "date": "2026-12-13",
+      "venue": "Plaza 19 de Abril",
+      "city": "San Carlos",
+      "category": "Familiar",
+      "sourceUrl": "https://maldonado.gub.uy/actividades",
+      "verificationStatus": "descubierto",
+      "publicationAllowed": false,
+      "notes": "Consulta 2026-12-09 09:43 UYT; organizador: Intendencia de Maldonado."
+    },
+    {
+      "key": "playa-accesible-solis-2026-12-12",
+      "title": "Inauguración de Playa accesible en Solís Grande",
+      "date": "2026-12-12",
+      "venue": "Playa accesible Solís Grande",
+      "city": "Solís Grande",
+      "category": "Comunidad",
+      "sourceUrl": "https://maldonado.gub.uy/actividades",
+      "verificationStatus": "descubierto",
+      "publicationAllowed": false,
+      "notes": "Consulta 2026-12-09 09:43 UYT; organizador: Intendencia de Maldonado."
+    },
+    {
+      "key": "oversize-xxl-2027-01-09",
+      "title": "OVERSIZE XXL - 09.01",
+      "date": "2027-01-09",
+      "venue": "Centro de Convenciones de Punta del Este",
+      "city": "Punta del Este",
+      "category": "Electrónica",
+      "sourceUrl": "https://www.odiseaoficial.com/",
+      "verificationStatus": "descubierto",
+      "publicationAllowed": false,
+      "notes": "Consulta 2026-12-09 09:43 UYT; organizador: ODÍSEA; precio anunciado desde USD 25, compra no verificada."
+    }
+  ]
+}
