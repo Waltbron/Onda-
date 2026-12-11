@@ -1,1 +1,6 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><rect width="64" height="64" rx="14" fill="#131b2c"/><circle cx="30" cy="31" r="15" fill="none" stroke="#faf7ef" stroke-width="8"/><circle cx="50" cy="48" r="5" fill="#f76457"/></svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <defs><clipPath id="onda-inner"><circle cx="32" cy="32" r="21"/></clipPath></defs>
+  <circle cx="32" cy="32" r="30" fill="#131B2C"/>
+  <circle cx="32" cy="32" r="21" fill="#FAF7EF"/>
+  <path clip-path="url(#onda-inner)" fill="#2559D9" d="M9 33c10-10 18-9 29-2 7 5 14 5 19-2v9c-6 6-14 7-24 1-8-5-15-7-24 1z"/>
+</svg>
