@@ -1,0 +1,133 @@
+/* Prototype of the approved visual direction. Only the masthead and hero are styled here. */
+.site-header {
+  height: 76px;
+  gap: 26px;
+}
+.site-header .wordmark {
+  display: inline-flex;
+  align-items: center;
+  gap: 1px;
+  flex: 0 0 auto;
+  font: 400 42px/.85 var(--serif);
+  letter-spacing: -.085em;
+  padding-right: .085em;
+}
+.site-header .wordmark img {
+  display: block;
+  width: .89em;
+  height: .89em;
+}
+.site-header .location-pulse { background: var(--cobalt); }
+.site-header .nav-link {
+  padding: 8px 13px;
+  border-radius: 999px;
+}
+.site-header .nav-link:first-child {
+  color: #1743b8;
+  background: #e3ecff;
+}
+.site-header .nav-link:hover { color: #1743b8; }
+.site-header .mobile-nav {
+  width: 44px;
+  height: 44px;
+  place-items: center;
+  border-radius: 50%;
+}
+.hero {
+  display: grid;
+  grid-template-columns: 1fr;
+  align-items: center;
+  min-height: 540px;
+  isolation: isolate;
+  border: 0;
+}
+.hero-copy {
+  grid-area: 1 / 1;
+  width: min(55%, 720px);
+  padding: clamp(45px, 6vw, 90px) 16px clamp(85px, 8vw, 120px) clamp(25px, 5vw, 78px);
+}
+.hero h1 {
+  font-size: clamp(60px, 7.2vw, 119px);
+  font-style: italic;
+  line-height: .91;
+  letter-spacing: -.055em;
+  margin: 0;
+}
+.hero-accent {
+  display: block;
+  width: min(35%, 150px);
+  height: auto;
+  margin: 10px 0 0 21%;
+  color: var(--accent);
+}
+.hero-lead {
+  max-width: 395px;
+  font-size: clamp(17px, 1.5vw, 21px);
+  margin: 20px 0 25px;
+}
+.hero-actions .button-primary {
+  background: var(--cobalt);
+  color: var(--white);
+  border-color: var(--cobalt);
+}
+.hero-actions .button-secondary {
+  background: var(--paper);
+  border-color: #b8b8b4;
+}
+.hero-visual {
+  position: absolute;
+  inset: 0;
+  min-height: 0;
+  margin: 0;
+  z-index: 0;
+  background: #a0c2d6 url('./assets/editorial/onda-faro-jose-ignacio.webp') right 48% / cover no-repeat;
+}
+.hero-visual::after {
+  z-index: 1;
+  background: linear-gradient(90deg,#faf7ef 1%,#faf7eff2 22%,#faf7efd9 39%,#faf7ef00 71%);
+}
+.hero-tide {
+  position: absolute;
+  inset: auto 0 -1px;
+  z-index: 3;
+  width: 100%;
+  height: clamp(37px, 6vw, 97px);
+  pointer-events: none;
+}
+@media (max-width: 960px) {
+  .site-header { gap: 14px; }
+  .site-header .header-nav { gap: 4px; }
+  .hero-copy { width: 66%; }
+}
+@media (max-width: 720px) {
+  .site-header { height: 64px; }
+  .site-header .wordmark { font-size: 36px; }
+  .site-header .mobile-nav { display: grid; }
+  .hero {
+    min-height: clamp(430px, 118vw, 585px);
+    margin-inline: -16px;
+    align-items: start;
+  }
+  .hero-copy {
+    width: 100%;
+    padding: 37px 20px 130px;
+  }
+  .hero h1 {
+    font-size: clamp(47px, 12.5vw, 78px);
+    letter-spacing: -.055em;
+  }
+  .hero-accent { width: 100px; max-width: 33%; margin-left: 13%; }
+  .hero-lead { max-width: 21ch; margin: 14px 0 17px; }
+  .hero-actions { flex-direction: row; align-items: center; gap: 7px; }
+  .hero-actions .button-primary, .hero-actions .button-secondary {
+    min-height: 44px;
+    width: auto;
+    gap: 8px;
+    padding: 9px 12px;
+  }
+  .hero-visual { background-position: 77% bottom; }
+  .hero-visual::after {
+    background: linear-gradient(180deg,#faf7eff2 2%,#faf7efcf 32%,#faf7ef52 61%,#faf7ef00 79%),
+      linear-gradient(90deg,#faf7efc4 3%,#faf7ef6b 37%,#faf7ef00 76%);
+  }
+}
