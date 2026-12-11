@@ -105,11 +105,13 @@ test('ONDA Lab v5: formatos y lugares realmente compatibles',()=>{
 });
 test('ONDA Lab v5: menos fallback en agenda vigente y sin repetición de vecinos',()=>{
  const future=events.filter(e=>(e.endDate||e.date)>='2026-11-22'&&!['cancelado','finalizado','retirado'].includes(e.status)).sort((a,b)=>a.date.localeCompare(b.date)||String(a.time||'').localeCompare(String(b.time||'')));
- assert.equal(future.length,40);
+ // El catálogo cambia con cada captura: no fijar la cantidad exacta (antes 40 rompía el motor al sumar eventos).
+ assert.ok(future.length>=10,'agenda vigente con al menos 10 eventos: '+future.length);
  for(const columns of [1,2,3]){
   const selected=V.allocate(future,{columns});
   const count=[...selected.values()].filter(v=>v.scope==='identidad').length;
-  assert.ok(count<=14,'fallbacks restantes en '+columns+' columnas: '+count);
+  // Proporcional al tamaño de la agenda (antes un tope fijo de 14 sobre 40 fichas).
+  assert.ok(count<=Math.ceil(future.length*0.35),'fallbacks restantes en '+columns+' columnas: '+count+' de '+future.length);
   for(let i=0;i<future.length;i++){
    const image=selected.get(future[i].id),blocked=new Set();
    if(i%columns!==0)blocked.add(selected.get(future[i-1].id).id);

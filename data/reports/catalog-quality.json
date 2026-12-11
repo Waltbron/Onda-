@@ -1,19 +1,19 @@
 {
   "schema": "onda.catalog-health.v1",
-  "generatedAt": "2026-11-23T21:01:20.256Z",
-  "today": "2026-11-23",
+  "generatedAt": "2026-12-11T13:57:22.079Z",
+  "today": "2026-12-11",
   "analysis": "static-file-audit",
   "note": "Son señales de calidad de los archivos. La presencia de URL no confirma disponibilidad en vivo ni existencia de entradas.",
   "totals": {
-    "events": 82,
-    "remainingByDate": 28,
-    "freshWithinSevenDays": 23,
-    "stale": 5,
-    "withEventTicket": 10,
-    "withSeriesRegistration": 1,
-    "withPortalOnly": 2,
-    "withoutTicket": 15,
-    "withStartTime": 16,
+    "events": 133,
+    "remainingByDate": 64,
+    "freshWithinSevenDays": 42,
+    "stale": 22,
+    "withEventTicket": 5,
+    "withSeriesRegistration": 0,
+    "withPortalOnly": 1,
+    "withoutTicket": 58,
+    "withStartTime": 32,
     "withoutSource": 0,
     "enabledAuthorizedConnectors": 1
   },
@@ -23,79 +23,408 @@
       "title": "Zeballos · Amor Fiado",
       "date": "2026-12-11",
       "checkedAt": "2026-10-08",
-      "daysSinceCheck": 46
+      "daysSinceCheck": 64
     },
     {
-      "id": "idm-exposicion-la-luz-guillermo-molina-2026",
-      "title": "«La luz» · Guillermo Molina",
-      "date": "2026-11-07",
-      "checkedAt": "2026-11-08",
-      "daysSinceCheck": 15
+      "id": "solomun-open-park-2026-12-29",
+      "title": "Solomun en Open Park",
+      "date": "2026-12-29",
+      "checkedAt": "2026-11-23",
+      "daysSinceCheck": 18
     },
     {
-      "id": "maca-cine-un-dia-los-hijos-20261125",
-      "title": "Cine MACA · Un día para soñar + Los hijos de la montaña",
-      "date": "2026-11-25",
-      "checkedAt": "2026-11-08",
-      "daysSinceCheck": 15
+      "id": "music-on-open-park-2027-01-02",
+      "title": "Music On Punta del Este con Marco Carola",
+      "date": "2027-01-02",
+      "checkedAt": "2026-11-23",
+      "daysSinceCheck": 18
     },
     {
-      "id": "cordera-caravana-magica-maldonado-20261128",
-      "title": "Cordera y La Caravana Mágica",
-      "date": "2026-11-28",
-      "checkedAt": "2026-11-08",
-      "daysSinceCheck": 15
+      "id": "miss-monique-open-park-2027-01-04",
+      "title": "Miss Monique con Juan Hansen y JP Posada",
+      "date": "2027-01-04",
+      "checkedAt": "2026-11-23",
+      "daysSinceCheck": 18
     },
     {
-      "id": "maca-teatro-embutidos-20261126",
-      "title": "Teatro MACA · Embutidos Ibargoyen Varela",
-      "date": "2026-11-26",
-      "checkedAt": "2026-11-11",
-      "daysSinceCheck": 12
-    }
-  ],
-  "genericTicketLinks": [
+      "id": "colyn-roll-and-rock-2026-12-27",
+      "title": "Colyn en Roll and Rock Beach House",
+      "date": "2026-12-27",
+      "checkedAt": "2026-11-23",
+      "daysSinceCheck": 18
+    },
     {
-      "id": "maca-teatro-embutidos-20261126",
-      "title": "Teatro MACA · Embutidos Ibargoyen Varela",
-      "checkedAt": "2026-11-11"
+      "id": "my-tribe-narbona-2026-12-27",
+      "title": "My Tribe con Nick Warren y Sébastien Léger",
+      "date": "2026-12-27",
+      "checkedAt": "2026-11-23",
+      "daysSinceCheck": 18
+    },
+    {
+      "id": "anotr-cipriani-2026-12-28",
+      "title": "ANOTR en Cipriani",
+      "date": "2026-12-28",
+      "checkedAt": "2026-11-23",
+      "daysSinceCheck": 18
+    },
+    {
+      "id": "mart-punta-del-este-2027-01-07",
+      "title": "MART Punta del Este, feria internacional de arte",
+      "date": "2027-01-07",
+      "checkedAt": "2026-11-23",
+      "daysSinceCheck": 18
+    },
+    {
+      "id": "dex-design-experience-2027-01-21",
+      "title": "DEX Design Experience",
+      "date": "2027-01-21",
+      "checkedAt": "2026-11-23",
+      "daysSinceCheck": 18
+    },
+    {
+      "id": "onda-bbe3311eda18b646",
+      "title": "Brevets y Randos Punta del Este",
+      "date": "2027-01-09",
+      "checkedAt": "2026-12-03",
+      "daysSinceCheck": 8
     },
     {
       "id": "onda-79d5821e92f23bd3",
       "title": "Gran Fondo Punta del Este",
-      "checkedAt": "2026-11-23"
+      "date": "2027-01-10",
+      "checkedAt": "2026-12-03",
+      "daysSinceCheck": 8
+    },
+    {
+      "id": "onda-ca4ceb9d731bce49",
+      "title": "101k San Carlos",
+      "date": "2027-01-24",
+      "checkedAt": "2026-12-03",
+      "daysSinceCheck": 8
+    },
+    {
+      "id": "onda-8e4ce3fed1ceab93",
+      "title": "Tour de San Carlos",
+      "date": "2027-01-29",
+      "checkedAt": "2026-12-03",
+      "daysSinceCheck": 8
+    },
+    {
+      "id": "onda-04d1e57587a6c2a7",
+      "title": "Rocha Corre, etapa La Paloma",
+      "date": "2027-02-06",
+      "checkedAt": "2026-12-03",
+      "daysSinceCheck": 8
+    },
+    {
+      "id": "onda-10df1fdc7203c9ab",
+      "title": "Campeonato Nacional de Triatlón, fecha Piriápolis",
+      "date": "2027-02-28",
+      "checkedAt": "2026-12-03",
+      "daysSinceCheck": 8
+    },
+    {
+      "id": "onda-8dc5567306f788a9",
+      "title": "IRONMAN 70.3 Punta del Este",
+      "date": "2027-03-07",
+      "checkedAt": "2026-12-03",
+      "daysSinceCheck": 8
+    },
+    {
+      "id": "onda-2b3828f8767fc75a",
+      "title": "GFNY Punta del Este",
+      "date": "2027-03-14",
+      "checkedAt": "2026-12-03",
+      "daysSinceCheck": 8
+    },
+    {
+      "id": "onda-1696ef81c9099ed9",
+      "title": "Media Maratón de Piriápolis",
+      "date": "2027-04-11",
+      "checkedAt": "2026-12-03",
+      "daysSinceCheck": 8
+    },
+    {
+      "id": "onda-e21cf01c28645218",
+      "title": "Brevets 200, 300, 400 y 600 km Punta del Este",
+      "date": "2027-05-01",
+      "checkedAt": "2026-12-03",
+      "daysSinceCheck": 8
+    },
+    {
+      "id": "onda-e72aa28a719596dd",
+      "title": "Travesías Uruguay, Playa Solanas",
+      "date": "2026-12-19",
+      "checkedAt": "2026-12-03",
+      "daysSinceCheck": 8
+    },
+    {
+      "id": "onda-cda7024816bea191",
+      "title": "Travesías Uruguay, Puente de La Barra",
+      "date": "2027-02-20",
+      "checkedAt": "2026-12-03",
+      "daysSinceCheck": 8
+    },
+    {
+      "id": "onda-d358a66f6ead7d83",
+      "title": "La Ruta de José Ignacio",
+      "date": "2027-02-07",
+      "checkedAt": "2026-12-03",
+      "daysSinceCheck": 8
+    }
+  ],
+  "genericTicketLinks": [
+    {
+      "id": "onda-79d5821e92f23bd3",
+      "title": "Gran Fondo Punta del Este",
+      "checkedAt": "2026-12-03"
     }
   ],
   "missingTicketLinks": [
     {
-      "id": "idm-exposicion-la-luz-guillermo-molina-2026",
-      "title": "«La luz» · Guillermo Molina",
-      "date": "2026-11-07"
+      "id": "solomun-open-park-2026-12-29",
+      "title": "Solomun en Open Park",
+      "date": "2026-12-29"
     },
     {
-      "id": "maca-cine-un-dia-los-hijos-20261125",
-      "title": "Cine MACA · Un día para soñar + Los hijos de la montaña",
-      "date": "2026-11-25"
+      "id": "miss-monique-open-park-2027-01-04",
+      "title": "Miss Monique con Juan Hansen y JP Posada",
+      "date": "2027-01-04"
     },
     {
-      "id": "maca-cortos-infancias-20261129",
-      "title": "Cine MACA · Cortos para infancias",
-      "date": "2026-11-29"
+      "id": "colyn-roll-and-rock-2026-12-27",
+      "title": "Colyn en Roll and Rock Beach House",
+      "date": "2026-12-27"
     },
     {
-      "id": "idm-festival-guitarra-maldonado-20261126",
-      "title": "Festival Internacional de Guitarra de Maldonado",
-      "date": "2026-11-26"
+      "id": "my-tribe-narbona-2026-12-27",
+      "title": "My Tribe con Nick Warren y Sébastien Léger",
+      "date": "2026-12-27"
     },
     {
-      "id": "idm-feria-turismo-rural-natural-20261124",
-      "title": "Feria de Turismo Rural y Natural · Pueblo Gaucho",
-      "date": "2026-11-24"
+      "id": "anotr-cipriani-2026-12-28",
+      "title": "ANOTR en Cipriani",
+      "date": "2026-12-28"
     },
     {
-      "id": "idm-inauguracion-monumento-paella-20261128",
-      "title": "Inauguración del monumento a Piriápolis, Capital Nacional de la Paella",
-      "date": "2026-11-28"
+      "id": "mart-punta-del-este-2027-01-07",
+      "title": "MART Punta del Este, feria internacional de arte",
+      "date": "2027-01-07"
+    },
+    {
+      "id": "dex-design-experience-2027-01-21",
+      "title": "DEX Design Experience",
+      "date": "2027-01-21"
+    },
+    {
+      "id": "ruckenwind-invitational-polo-2026-12-10",
+      "title": "Rückenwind Invitational (polo)",
+      "date": "2026-12-10"
+    },
+    {
+      "id": "museos-en-la-noche-museo-ralli-con-coro-naranja-2026-12-11",
+      "title": "Museos en la Noche: Museo Ralli con Coro Naranja",
+      "date": "2026-12-11"
+    },
+    {
+      "id": "lo-que-vivi-en-la-azotea-carlos-perciavalle-2026-12-11",
+      "title": "Lo que viví en la Azotea · Carlos Perciavalle",
+      "date": "2026-12-11"
+    },
+    {
+      "id": "bartolome-muestra-de-teatro-universitario-2026-12-14",
+      "title": "Bartolomé · muestra de teatro universitario",
+      "date": "2026-12-14"
+    },
+    {
+      "id": "la-invencion-del-verano-alexander-dementyev-2026-12-15",
+      "title": "La invención del verano · Alexander Dementyev",
+      "date": "2026-12-15"
+    },
+    {
+      "id": "christmas-cup-polo-2026-12-17",
+      "title": "Christmas Cup (polo)",
+      "date": "2026-12-17"
+    },
+    {
+      "id": "tocame-con-amor-ballet-nacional-del-sodre-2026-12-22",
+      "title": "Tócame, con amor · Ballet Nacional del Sodre",
+      "date": "2026-12-22"
+    },
+    {
+      "id": "adam-ten-b2b-mita-gami-2026-12-26",
+      "title": "Adam Ten b2b Mita Gami",
+      "date": "2026-12-26"
+    },
+    {
+      "id": "74-abierto-uruguayo-de-polo-2026-12-26",
+      "title": "74.º Abierto Uruguayo de Polo",
+      "date": "2026-12-26"
+    },
+    {
+      "id": "atardecer-sinfonico-orquesta-juvenil-del-sodre-2026-12-28",
+      "title": "Atardecer sinfónico · Orquesta Juvenil del Sodre",
+      "date": "2026-12-28"
+    },
+    {
+      "id": "my-tribe-pasan-cosas-2026-12-29",
+      "title": "My Tribe: Pasan Cosas",
+      "date": "2026-12-29"
+    },
+    {
+      "id": "punta-verano-hedkandi-y-albarino-y-mar-2026-12-30",
+      "title": "Punta Verano: Hedkandi y Albariño y Mar",
+      "date": "2026-12-30"
+    },
+    {
+      "id": "cipriani-nye-black-coffee-2026-12-31",
+      "title": "Cipriani NYE: Black Coffee",
+      "date": "2026-12-31"
+    },
+    {
+      "id": "hot-since-82-nye-2026-12-31",
+      "title": "Hot Since 82 · NYE",
+      "date": "2026-12-31"
+    },
+    {
+      "id": "reveillon-unique-punta-verano-2026-12-31",
+      "title": "Réveillon Unique · Punta Verano",
+      "date": "2026-12-31"
+    },
+    {
+      "id": "michael-bibi-en-narbona-2027-01-02",
+      "title": "Michael Bibi en Narbona",
+      "date": "2027-01-02"
+    },
+    {
+      "id": "arcana-experience-adriatique-2027-01-03",
+      "title": "Arcana Experience: Adriatique",
+      "date": "2027-01-03"
+    },
+    {
+      "id": "endless-sound-artbat-mind-against-y-mariano-mellino-2027-01-03",
+      "title": "Endless Sound: ARTBAT, Mind Against y Mariano Mellino",
+      "date": "2027-01-03"
+    },
+    {
+      "id": "franky-rizardo-pm-presenta-listen-to-flow-2027-01-03",
+      "title": "Franky Rizardo · PM presenta Listen to Flow",
+      "date": "2027-01-03"
+    },
+    {
+      "id": "festival-internacional-de-jazz-de-punta-del-este-2027-01-04",
+      "title": "Festival Internacional de Jazz de Punta del Este",
+      "date": "2027-01-04"
+    },
+    {
+      "id": "este-arte-13-edicion-2027-01-05",
+      "title": "ESTE ARTE · 13.ª edición",
+      "date": "2027-01-05"
+    },
+    {
+      "id": "100-anos-mario-arroyo-2027-01-07",
+      "title": "100 años Mario Arroyo",
+      "date": "2027-01-07"
+    },
+    {
+      "id": "my-tribe-closing-2027-01-08",
+      "title": "My Tribe Closing",
+      "date": "2027-01-08"
+    },
+    {
+      "id": "buscando-a-shakespeare-proyeccion-con-charla-2027-01-08",
+      "title": "Buscando a Shakespeare · proyección con charla",
+      "date": "2027-01-08"
+    },
+    {
+      "id": "candlelight-vivaldi-ed-sheeran-y-coldplay-2027-01-09",
+      "title": "Candlelight: Vivaldi, Ed Sheeran y Coldplay",
+      "date": "2027-01-09"
+    },
+    {
+      "id": "jorge-drexler-presenta-taraca-2027-01-10",
+      "title": "Jorge Drexler presenta «Taracá»",
+      "date": "2027-01-10"
+    },
+    {
+      "id": "los-poetas-voces-del-mar-2027-01-10",
+      "title": "Los poetas, voces del mar",
+      "date": "2027-01-10"
+    },
+    {
+      "id": "punta-tech-meetup-27-2027-01-11",
+      "title": "Punta Tech Meetup '27",
+      "date": "2027-01-11"
+    },
+    {
+      "id": "el-marido-de-la-senora-hinojosa-hernan-fontanet-2027-01-13",
+      "title": "El marido de la señora Hinojosa · Hernán Fontanet",
+      "date": "2027-01-13"
+    },
+    {
+      "id": "homenaje-a-jorge-luis-borges-2027-01-14",
+      "title": "Homenaje a Jorge Luis Borges",
+      "date": "2027-01-14"
+    },
+    {
+      "id": "candlelight-hans-zimmer-serrat-y-charly-garcia-2027-01-23",
+      "title": "Candlelight: Hans Zimmer, Serrat y Charly García",
+      "date": "2027-01-23"
+    },
+    {
+      "id": "rolex-circuito-atlantico-sur-2027-2027-01-23",
+      "title": "Rolex Circuito Atlántico Sur 2027",
+      "date": "2027-01-23"
+    },
+    {
+      "id": "jose-ignacio-international-film-festival-2027-01-23",
+      "title": "José Ignacio International Film Festival",
+      "date": "2027-01-23"
+    },
+    {
+      "id": "agro-en-punta-foro-de-agronegocios-2027-02-03",
+      "title": "Agro en Punta · foro de agronegocios",
+      "date": "2027-02-03"
+    },
+    {
+      "id": "musica-en-el-faro-escalandrum-2027-02-04",
+      "title": "Música en el Faro: Escalandrum",
+      "date": "2027-02-04"
+    },
+    {
+      "id": "candlelight-queen-vs-abba-2027-02-06",
+      "title": "Candlelight: Queen vs. ABBA",
+      "date": "2027-02-06"
+    },
+    {
+      "id": "musica-en-el-faro-camerata-bariloche-2027-02-11",
+      "title": "Música en el Faro: Camerata Bariloche",
+      "date": "2027-02-11"
+    },
+    {
+      "id": "musica-en-el-faro-karin-lechner-2027-02-18",
+      "title": "Música en el Faro: Karin Lechner",
+      "date": "2027-02-18"
+    },
+    {
+      "id": "expo-moto-show-punta-del-este-2027-2027-02-19",
+      "title": "Expo Moto Show Punta del Este 2027",
+      "date": "2027-02-19"
+    },
+    {
+      "id": "29-festival-internacional-de-cine-de-punta-del-este-2027-02-20",
+      "title": "29.º Festival Internacional de Cine de Punta del Este",
+      "date": "2027-02-20"
+    },
+    {
+      "id": "candlelight-vivaldi-de-musica-ligera-y-adele-2027-02-20",
+      "title": "Candlelight: Vivaldi, De Música Ligera y Adele",
+      "date": "2027-02-20"
+    },
+    {
+      "id": "candlelight-serrat-y-taylor-swift-2027-03-06",
+      "title": "Candlelight: Serrat y Taylor Swift",
+      "date": "2027-03-06"
     },
     {
       "id": "onda-bbe3311eda18b646",
