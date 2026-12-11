@@ -5,12 +5,12 @@
     if(!/^[a-zA-Z0-9][a-zA-Z0-9_-]{1,159}$/.test(String(id||'')))throw Error('ID de plan inválido');
     const u=new URL(pageUrl);
     if(!['https:','http:'].includes(u.protocol))throw Error('URL base inválida');
-    u.search='';u.hash='';
-    u.searchParams.set('plan',id);
-    return u.href;
+    // Cada plan tiene su propia página /e/<id>/ con vista previa (imagen y texto) para WhatsApp y redes.
+    return new URL('/e/'+id+'/',u.origin).href;
   }
   function directions(e){
-    const place=[e.address||e.place||'',e.address?'':(e.city||''),'Uruguay'].filter(Boolean).join(', ');
+    const base=[e.address||e.place||'',e.address?'':(e.city||'')].filter(Boolean).join(', ');
+    const place=/uruguay\s*$/i.test(base)?base:[base,'Uruguay'].filter(Boolean).join(', ');
     return 'https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(place);
   }
   function message(e,pageUrl){
@@ -25,8 +25,9 @@
       '📅 '+day+'/'+month+'/'+year+time,
       '📍 '+place,
       e.cost?'🎟️ '+String(e.cost).trim():'',
+      // El enlace a ONDA va primero: WhatsApp arma la vista previa con el primer enlace del mensaje.
+      '🔗 '+permalink(pageUrl,e.id),
       '🗺️ Cómo llegar: '+directions(e),
-      '🔗 Ficha del plan en ONDA: '+permalink(pageUrl,e.id),
       'Confirmá horarios, entradas y cambios con el organizador.'
     ].filter(Boolean).join('\n');
   }
