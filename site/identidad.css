@@ -155,3 +155,17 @@
   .site-footer-notes { grid-column: 1 / -1; grid-row: 2; }
   .site-footer-top { grid-column: 2; grid-row: 1; }
 }
+
+/* Planes compartidos: selección estable, sin cuenta. */
+.shared-plans:not([hidden]) { margin: 28px 0; padding: clamp(18px,4vw,36px); background: var(--paper2); border: 1px solid var(--line); border-radius: 20px; scroll-margin-top: 14px; }
+.shared-plans h2 { margin: 5px 0 10px; font: 400 clamp(36px,5vw,55px)/1.08 var(--serif); }
+.shared-plan-items { display: grid; gap: 12px; padding-left: 27px; margin: 22px 0; }
+.shared-plan-items li { padding-left: 3px; overflow-wrap: anywhere; }
+.shared-plan-items li::marker { color: var(--cobalt); font-weight: 800; }
+.shared-plan-items li span { display: block; color: var(--quiet); }
+.shared-plan-items li a { display: inline-block; margin-top: 3px; font-weight: 700; }
+.share-recommendations:not([hidden]) { display: flex; align-items: center; justify-content: space-between; padding: 13px 16px; margin-top: 18px; gap: 12px; flex-wrap: wrap; border: 1px solid var(--line); border-radius: 14px; background: var(--paper2); }
+.share-recommendations p { margin: 0; }
+.share-recommendations .wa-cta { background: var(--cobalt); color: white; }
+
+.share-recommendations-actions { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }

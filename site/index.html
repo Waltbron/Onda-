@@ -67,6 +67,13 @@
       <svg class="hero-tide" viewBox="0 0 1440 106" preserveAspectRatio="none" aria-hidden="true"><path fill="var(--cobalt)" d="M0 4C165 -3 206 80 465 75C671 71 742 65 909 88C1098 115 1255 94 1312 49C1365 9 1405 5 1440 8V106H0Z"/><path fill="var(--paper)" d="M0 55C263 121 407 92 677 98C915 103 1078 107 1196 79C1307 52 1345 18 1440 39V106H0Z"/></svg>
     </section>
 
+    <section class="shared-plans" id="plan-del-grupo" aria-labelledby="shared-plans-title" hidden>
+      <div class="overline">PARA DECIDIR EN GRUPO</div>
+      <h2 id="shared-plans-title">¿Cuál hacemos?</h2>
+      <p id="shared-plans-hint">Elegí una opción y respondé con su número en el chat.</p>
+      <ol id="shared-plan-items" class="shared-plan-items"></ol>
+      <a href="#descubrir" class="card-action">Buscá otras ideas en ONDA →</a>
+    </section>
     <section class="decision" id="descubrir" aria-labelledby="decision-title">
       <div class="section-intro"><div><div class="overline">MENOS SCROLL, MÁS SALIR</div><h2 id="decision-title">¿Qué onda <em>para hoy?</em></h2></div><p>Dos o tres pistas. Y nosotros hacemos el resto.</p></div>
       <div class="decision-panel">
@@ -82,6 +89,13 @@
     <section class="recs" id="recomendaciones" aria-labelledby="recs-title">
       <div class="section-intro recs-head"><div><div class="overline">ENCONTRÁ TU PRÓXIMO PLAN</div><h2 id="recs-title">Tres para <em>vos.</em></h2></div><p id="recs-summary" aria-live="polite">Basado en cuándo y qué te pinta. Siempre con fuentes.</p></div>
       <div id="recommendations" class="recs-grid" aria-live="polite"><div class="loading">Buscando buenas ideas…</div></div>
+      <div class="share-recommendations" id="share-recommendations" hidden>
+        <p>¿Salen en grupo? Compartí estas opciones para decidir.</p>
+        <div class="share-recommendations-actions">
+          <button class="card-action" type="button" id="another-recommendations" hidden>Ver otras ideas ↻</button>
+          <a class="card-action wa-cta" id="share-group-whatsapp" target="_blank" rel="noopener noreferrer">Mandá tres al grupo ↗</a>
+        </div>
+      </div>
       <div class="recs-footer"><span>Confirmá horarios y entradas en el enlace de cada plan.</span><a href="#agenda">Prefiero explorar todo <span aria-hidden="true">→</span></a></div>
     </section>
 

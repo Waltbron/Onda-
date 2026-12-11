@@ -32,3 +32,21 @@ test('no duplica Uruguay cuando la dirección ya lo incluye',()=>{
  const url=decodeURIComponent(share.directions({...e,address:'Narbona, La Barra, Maldonado, Uruguay'}));
  assert.equal((url.match(/Uruguay/g)||[]).length,1);
 });
+test('la terna conserva hasta tres IDs en orden sin llevar filtros, publicidad ni parámetros sueltos',()=>{
+ const target=share.shortlistUrl('https://enonda.app/?utm_source=abc&private=xyz#agenda',['plan-b','plan-a','plan-b','plan-c','plan-d']);
+ const url=new URL(target);
+ assert.equal(url.hash,'#plan-del-grupo');
+ assert.deepEqual([...share.shortlistFromUrl(target)],['plan-b','plan-a','plan-c']);
+ assert.deepEqual([...url.searchParams.keys()],['planes']);
+ assert.deepEqual([...share.shortlistFromUrl('https://enonda.app/?planes=xx%2C%3Cscript%3E%2Cxx%2Cvalid')],['xx','valid']);
+ assert.throws(()=>share.shortlistUrl('https://enonda.app/', ['<tag>']));
+});
+test('WhatsApp lleva la misma terna en un enlace y pide votar solo con las opciones que existen',()=>{
+ const rows=[{id:'uno',title:'Música',when:'Viernes · 20 h',where:'Maldonado'},{id:'dos',title:'Feria',when:'Sábado',where:'Punta del Este'}];
+ const u=new URL(share.shortlistWhatsApp('https://enonda.app/?utm=x',rows)), body=u.searchParams.get('text');
+ assert.equal(u.hostname,'wa.me'); assert.match(body,/1\. Música · Viernes · 20 h · Maldonado/);
+ assert.match(body,/2\. Feria/); assert.match(body,/Respondan 1 o 2/);
+ assert.equal((body.match(/https:\/\//g)||[]).length,1);
+ assert.deepEqual([...share.shortlistFromUrl(body.split('\n')[1])],['uno','dos']);
+ assert.match(new URL(share.shortlistWhatsApp('https://enonda.app/', rows.slice(0,1))).searchParams.get('text'),/¿Te prendés\?/);
+});

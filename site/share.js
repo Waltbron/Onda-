@@ -34,5 +34,33 @@
   function whatsapp(e,pageUrl){
     return 'https://wa.me/?text='+encodeURIComponent(message(e,pageUrl));
   }
-  root.ONDAShare=Object.freeze({permalink,directions,message,whatsapp});
+  const PLAN_ID=/^[a-zA-Z0-9][a-zA-Z0-9_-]{1,159}$/;
+  function shortlistIds(values){
+    return [...new Set(values.filter(v=>PLAN_ID.test(v)))].slice(0,3);
+  }
+  function shortlistFromUrl(pageUrl){
+    return shortlistIds((new URL(pageUrl).searchParams.get('planes')||'').slice(0,483).split(','));
+  }
+  function shortlistUrl(pageUrl,ids){
+    const base=new URL(pageUrl);
+    if(!['https:','http:'].includes(base.protocol))throw Error('URL base inválida');
+    const plans=shortlistIds(ids);
+    if(!plans.length)throw Error('La selección necesita al menos un plan');
+    const u=new URL('/',base.origin);
+    u.searchParams.set('planes',plans.join(','));
+    u.hash='plan-del-grupo';
+    return u.href;
+  }
+  function shortlistWhatsApp(pageUrl,rows){
+    const ids=shortlistIds(rows.map(row=>row.id));
+    const safeLine=x=>String(x??'').replace(/\s+/g,' ').trim();
+    const lines=ids.map((id,i)=>{
+      const row=rows.find(e=>e.id===id);
+      return (i+1)+'. '+[row.title,row.when,row.where,row.price].map(safeLine).filter(Boolean).join(' · ');
+    });
+    const title=ids.length===1?'¿Hacemos este plan?':'¿Cuál hacemos?';
+    const finish=ids.length===1?'¿Te prendés?':'Respondan '+ids.map((_,i)=>i+1).join(' o ')+' en el grupo.';
+    return 'https://wa.me/?text='+encodeURIComponent([title,shortlistUrl(pageUrl,ids),'',...lines,'',finish].join('\n'));
+  }
+  root.ONDAShare=Object.freeze({permalink,directions,message,whatsapp,shortlistFromUrl,shortlistUrl,shortlistWhatsApp});
 })(globalThis);

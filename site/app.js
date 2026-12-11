@@ -53,14 +53,37 @@ function reason(e){
   const p={Cultura:'Una pausa cultural para salir de lo de siempre.',Música:'Para salir a escuchar algo, en vez de seguir buscando qué hacer.',Gastronomía:'Si el plan empieza por algo rico, mirá esta propuesta.',Fiestas:'Para cuando te pinta una salida con más movimiento.',Deporte:'Si preferís una actividad para moverte y hacer algo distinto.',Bienestar:'Una alternativa para cambiar de ritmo.',Encuentros:'Una buena excusa para encontrarte con algo nuevo.','Aire libre':'Si querés cambiar pantallas por aire libre.'};
   return `${p[e.category]||'Una idea distinta para salir.'} ${e.city} · ${dateLabel(e)}.`;
 }
-function selectRecs(){
- const list=relevant();const seen=new Set();const timeNow=uyToday();
+function rankedRecs(){
+ const list=relevant();const timeNow=uyToday();
  const scored=list.map(e=>({e,score:(e.kind==='exposicion'?0:5)+(e.date<=timeNow?4:0)+(e.ticketUrl?2:0)+(e.confidence==='A'?2:0)+Math.max(0,14-Math.max(0,(new Date(e.date+'T12:00:00Z')-new Date(timeNow+'T12:00:00Z'))/86400000))}));
  scored.sort((a,b)=>b.score-a.score||a.e.date.localeCompare(b.e.date)||a.e.title.localeCompare(b.e.title));
- const out=[];
+ return scored;
+}
+function diverseRecs(scored){
+ const seen=new Set(),out=[];
  for(const item of scored){if(!seen.has(item.e.category)){out.push(item.e);seen.add(item.e.category);if(out.length===3)break}}
  if(out.length<3)for(const item of scored){if(!out.some(e=>e.id===item.e.id)){out.push(item.e);if(out.length===3)break}}
  return out;
+}
+let variedRecs=null;
+const recFilterKey=()=>JSON.stringify([state.when,state.mood,state.zone]);
+function selectRecs(){
+ const ranked=rankedRecs();
+ if(variedRecs?.key===recFilterKey()){
+  const selected=variedRecs.ids.map(id=>ranked.find(x=>x.e.id===id)?.e);
+  if(selected.length===Math.min(3,ranked.length)&&selected.every(Boolean))return selected;
+ }
+ return diverseRecs(ranked);
+}
+function anotherGroup(){
+ const ranked=rankedRecs(),previous=new Set(selectRecs().map(e=>e.id));
+ if(ranked.length<=previous.size)return;
+ const candidates=ranked.filter(x=>!previous.has(x.e.id)).slice(0,12);
+ for(let i=candidates.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[candidates[i],candidates[j]]=[candidates[j],candidates[i]]}
+ const fresh=diverseRecs(candidates);
+ const fill=ranked.filter(x=>previous.has(x.e.id)).map(x=>x.e);
+ variedRecs={key:recFilterKey(),ids:[...fresh,...fill].slice(0,3).map(e=>e.id)};
+ renderRecs();
 }
 function activeVisualPlan(section){
  const mobile=window.innerWidth<=720;
@@ -110,7 +133,50 @@ function recCard(e,i,visualOverride){const title=escapeHtml(e.title);const index
   <div class="editor-note"><strong>LA MIRADA DE ONDA</strong>${escapeHtml(reason(e))}</div>
   <div class="rec-buttons">${ticketAction(e)}<button class="card-action detail-btn" data-id="${escapeHtml(e.id)}" type="button">Ver el plan →</button><a class="card-action wa-cta" target="_blank" rel="noopener noreferrer" href="${safeUrl(ONDAShare.whatsapp(e,window.location.href))}" aria-label="Compartir ${title} por WhatsApp">WhatsApp ↗</a><a class="card-action link" target="_blank" rel="noopener noreferrer" href="${safeUrl(e.sourceUrl)}">Fuente ↗</a></div></div>
   </article>`}
+function groupWhen(e){
+ const time=/^([01]\d|2[0-3]):[0-5]\d$/.test(e.time||'')?' · '+e.time+' h':'';
+ return dateLabel(e)+time;
+}
+function groupPrice(e){
+ return e.priceTier==='gratis' && e.checkedAt===uyToday() ? 'Gratis · confirmá si requiere reserva' : '';
+}
+function groupShareRows(items){
+ return items.map(e=>({id:e.id,title:e.title,where:whereLabel(e),when:groupWhen(e),price:groupPrice(e)}));
+}
+function updateGroupLink(items){
+ const panel=$('share-recommendations'),a=$('share-group-whatsapp'),other=$('another-recommendations');
+ if(other)other.hidden=relevant().length<=items.length;
+ if(!panel||!a)return;
+ panel.hidden=items.length===0;
+ if(!items.length){a.removeAttribute('href');return}
+ a.href=ONDAShare.shortlistWhatsApp(window.location.href,groupShareRows(items));
+ a.textContent=items.length===3?'Mandá tres al grupo ↗':'Mandá al grupo ↗';
+}
+function renderSharedPlans(){
+ const section=$('plan-del-grupo'),list=$('shared-plan-items');
+ if(!section||!list)return;
+ const ids=ONDAShare.shortlistFromUrl(window.location.href);
+ const hint=$('shared-plans-hint');if(hint)hint.textContent=ids.length>1?'Elegí una opción y respondé con su número en el chat.':'Podés responder en el chat si te prendés.';
+ section.hidden=!ids.length;
+ if(!ids.length)return;
+ list.replaceChildren(...ids.map(id=>{
+  const li=document.createElement('li'),name=document.createElement('strong'),meta=document.createElement('span');
+  const e=findEvent(id),available=e&&current(e);
+  name.textContent=e?.title||'Plan no disponible';
+  meta.textContent=available?[groupWhen(e),whereLabel(e),groupPrice(e)].filter(Boolean).join(' · '):
+   'Este plan ya no está disponible en la agenda.';
+  li.append(name,meta);
+  if(available){
+   const a=document.createElement('a');
+   a.href=ONDAShare.permalink(window.location.href,id);
+   a.textContent='Ver el plan →';
+   li.append(a);
+  }
+  return li;
+ }));
+}
 function renderRecs(){const x=selectRecs();const area=$('recommendations');if(!area)return;
+ updateGroupLink(x);
  $('recs-summary').textContent=x.length?`${x.length} ${x.length===1?'idea':'ideas'} reales para tu búsqueda. Elegidas por fecha, zona y categoría.`:'No encontramos propuestas confirmadas con estos filtros.';
  const assigned=activeVisualPlan('recommendations');
  area.innerHTML=x.length?x.map((e,i)=>recCard(e,i,assigned.get(e.id))).join(''):`<div class="loading"><strong>No encontramos una opción adecuada ahora.</strong><p>Probá «Próximos días» o «Sorprendeme». Nunca inventamos eventos para completar las tres recomendaciones.</p></div>`;
@@ -136,7 +202,9 @@ function openDetail(id){const e=findEvent(id);if(!e)return;focusBefore=document.
 }
 function closeDetail(){if(state.modal===null)return;state.modal=null;$('overlay').classList.add('hidden');$('overlay').setAttribute('aria-hidden','true');document.body.style.overflow='';if(focusBefore?.focus)focusBefore.focus()}
 function initChoices(wrapper,attr,key,callback){$(wrapper).addEventListener('click',ev=>{const b=ev.target.closest(`[${attr}]`);if(!b)return;state[key]=b.dataset[attr==='data-time'?'time':'mood'];$(wrapper).querySelectorAll(`[${attr}]`).forEach(el=>{const a=el===b;el.classList.toggle('active',a);el.setAttribute('aria-pressed',String(a))});callback()})}
-function init(){initChoices('whenChoices','data-time','when',renderRecs);initChoices('moodChoices','data-mood','mood',renderRecs);
+function init(){
+ $('another-recommendations')?.addEventListener('click',anotherGroup);
+ initChoices('whenChoices','data-time','when',renderRecs);initChoices('moodChoices','data-mood','mood',renderRecs);
  $('zoneSelect').addEventListener('change',ev=>{state.zone=ev.target.value;renderRecs()});$('categorySelect').addEventListener('change',ev=>{state.category=ev.target.value;state.shown=9;renderAgenda()});$('freeOnly').addEventListener('change',ev=>{state.free=ev.target.checked;state.shown=9;renderAgenda()});$('searchInput').addEventListener('input',ev=>{state.query=ev.target.value.trim();state.shown=9;renderAgenda()});$('loadMore').addEventListener('click',()=>{state.shown+=9;renderAgenda()});$('recommendBtn').addEventListener('click',()=>{$('recomendaciones').scrollIntoView({behavior:'smooth',block:'start'});renderRecs()});$('resetFilters').addEventListener('click',()=>{state.category='todos';state.free=false;state.query='';state.shown=9;$('categorySelect').value='todos';$('freeOnly').checked=false;$('searchInput').value='';renderAgenda()});
  document.addEventListener('click',ev=>{const btn=ev.target.closest('.detail-btn');if(btn)openDetail(btn.dataset.id)});$('closeModal').addEventListener('click',closeDetail);$('overlay').addEventListener('click',e=>{if(e.target===$('overlay'))closeDetail()});document.addEventListener('keydown',e=>{if(e.key==='Escape')closeDetail()});lastLayout=layoutKey();window.addEventListener('resize',refreshLayout)}
 let lastLayout='';
@@ -148,7 +216,7 @@ function refreshTimeSensitiveUI(){
  const signature=uyToday()+'|'+state.events.filter(current).map(e=>e.id).join('|');
  if (signature===lastClockSignature) return;
  lastClockSignature=signature;
- renderRecs();renderAgenda();
+ renderRecs();renderAgenda();renderSharedPlans();
  if (state.modal && !current(findEvent(state.modal))) closeDetail();
 }
 function showDataStatus(meta) {
@@ -194,7 +262,7 @@ async function start(){
    if(media&&typeof media==='object'&&!Array.isArray(media))state.imageIndex=media;
   }
  }catch(error){console.warn('ONDA: sin catálogo extra de fotos, se usa biblioteca visual',error)}
- try{const embedded=document.getElementById('embedded-events');let data;if(embedded){data=JSON.parse(embedded.textContent)}else{const res=await fetch('./data/events.json',{cache:'no-store'});if(!res.ok)throw Error('HTTP '+res.status);data=await res.json()};if(!Array.isArray(data))throw Error('Formato inesperado');state.events=attachImages(data);const cities=[...new Set(data.map(e=>e.city).filter(Boolean))].sort((a,b)=>a.localeCompare(b,'es'));for(const city of cities){const o=document.createElement('option');o.value=city;o.textContent=city;$('zoneSelect').append(o)}const cats=[...new Set(data.map(e=>e.category).filter(Boolean))].sort((a,b)=>a.localeCompare(b,'es'));for(const cat of cats){const o=document.createElement('option');o.value=cat;o.textContent=cat;$('categorySelect').append(o)}refreshTimeSensitiveUI();const linkedPlan=new URLSearchParams(window.location.search).get('plan');if(linkedPlan&&findEvent(linkedPlan))openDetail(linkedPlan);if(embedded){showDataStatus({automaticIngestionEnabled:false})}else{refreshCatalog()}}catch(err){$('recommendations').innerHTML='<div class="loading">No pudimos cargar la agenda. Revisá la conexión e intentá de nuevo.</div>';$('eventGrid').innerHTML='';$('resultCount').textContent='Agenda no disponible';console.error('ONDA: error cargando agenda',err)}}
+ try{const embedded=document.getElementById('embedded-events');let data;if(embedded){data=JSON.parse(embedded.textContent)}else{const res=await fetch('./data/events.json',{cache:'no-store'});if(!res.ok)throw Error('HTTP '+res.status);data=await res.json()};if(!Array.isArray(data))throw Error('Formato inesperado');state.events=attachImages(data);const cities=[...new Set(data.map(e=>e.city).filter(Boolean))].sort((a,b)=>a.localeCompare(b,'es'));for(const city of cities){const o=document.createElement('option');o.value=city;o.textContent=city;$('zoneSelect').append(o)}const cats=[...new Set(data.map(e=>e.category).filter(Boolean))].sort((a,b)=>a.localeCompare(b,'es'));for(const cat of cats){const o=document.createElement('option');o.value=cat;o.textContent=cat;$('categorySelect').append(o)}refreshTimeSensitiveUI();renderSharedPlans();if(window.location.hash==='#plan-del-grupo'&&!$('plan-del-grupo')?.hidden)$('plan-del-grupo').scrollIntoView();const linkedPlan=new URLSearchParams(window.location.search).get('plan');if(linkedPlan&&findEvent(linkedPlan))openDetail(linkedPlan);if(embedded){showDataStatus({automaticIngestionEnabled:false})}else{refreshCatalog()}}catch(err){renderSharedPlans();$('recommendations').innerHTML='<div class="loading">No pudimos cargar la agenda. Revisá la conexión e intentá de nuevo.</div>';$('eventGrid').innerHTML='';$('resultCount').textContent='Agenda no disponible';console.error('ONDA: error cargando agenda',err)}}
 // Recorte móvil/escritorio: si cambia la cantidad de columnas, se recalculan vecinos.
 let visualLayout=window.innerWidth<=720?1:window.innerWidth<=1050?2:3;
 window.addEventListener('resize',()=>{
