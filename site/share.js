@@ -56,11 +56,13 @@
     const safeLine=x=>String(x??'').replace(/\s+/g,' ').trim();
     const lines=ids.map((id,i)=>{
       const row=rows.find(e=>e.id===id);
-      return (i+1)+'. '+[row.title,row.when,row.where,row.price].map(safeLine).filter(Boolean).join(' · ');
+      const title=(i+1)+'. '+safeLine(row.title||'Plan en el Este');
+      const details=[row.when,row.where,row.price].map(safeLine).filter(Boolean).join(' · ');
+      return [title,details,permalink(pageUrl,id)].filter(Boolean).join('\n');
     });
-    const title=ids.length===1?'¿Hacemos este plan?':'¿Cuál hacemos?';
+    const title=ids.length===1?'Un plan para compartir · ONDA':'Ideas para salir · ONDA';
     const finish=ids.length===1?'¿Te prendés?':'Respondan '+ids.map((_,i)=>i+1).join(' o ')+' en el grupo.';
-    return 'https://wa.me/?text='+encodeURIComponent([title,shortlistUrl(pageUrl,ids),'',...lines,'',finish].join('\n'));
+    return 'https://wa.me/?text='+encodeURIComponent([title,...lines,finish].join('\n\n'));
   }
   root.ONDAShare=Object.freeze({permalink,directions,message,whatsapp,shortlistFromUrl,shortlistUrl,shortlistWhatsApp});
 })(globalThis);

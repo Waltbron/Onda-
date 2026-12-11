@@ -65,30 +65,35 @@ function diverseRecs(scored){
  if(out.length<3)for(const item of scored){if(!out.some(e=>e.id===item.e.id)){out.push(item.e);if(out.length===3)break}}
  return out;
 }
-let variedRecs=null;
+const selectedByFilters=new Map();
 const recFilterKey=()=>JSON.stringify([state.when,state.mood,state.zone]);
+function shufflePool(pool){
+ for(let i=pool.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[pool[i],pool[j]]=[pool[j],pool[i]]}
+ return pool;
+}
 function selectRecs(){
- const ranked=rankedRecs();
- if(variedRecs?.key===recFilterKey()){
-  const selected=variedRecs.ids.map(id=>ranked.find(x=>x.e.id===id)?.e);
-  if(selected.length===Math.min(3,ranked.length)&&selected.every(Boolean))return selected;
- }
- return diverseRecs(ranked);
+ const ranked=rankedRecs(),key=recFilterKey(),ids=selectedByFilters.get(key)||[];
+ const selected=ids.map(id=>ranked.find(x=>x.e.id===id)?.e);
+ if(selected.length===Math.min(3,ranked.length)&&selected.every(Boolean))return selected;
+ // Sorteo acotado entre opciones relevantes; se conserva por filtros mientras la pestaña está abierta.
+ const pool=ranked.filter(x=>x.score>=ranked[0].score-4).slice(0,10);
+ const out=diverseRecs([...shufflePool(pool),...ranked.filter(x=>!pool.includes(x))]);
+ selectedByFilters.set(key,out.map(e=>e.id));
+ return out;
 }
 function anotherGroup(){
  const ranked=rankedRecs(),previous=new Set(selectRecs().map(e=>e.id));
  if(ranked.length<=previous.size)return;
  const candidates=ranked.filter(x=>!previous.has(x.e.id)).slice(0,12);
- for(let i=candidates.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[candidates[i],candidates[j]]=[candidates[j],candidates[i]]}
- const fresh=diverseRecs(candidates);
+ const fresh=diverseRecs(shufflePool(candidates));
  const fill=ranked.filter(x=>previous.has(x.e.id)).map(x=>x.e);
- variedRecs={key:recFilterKey(),ids:[...fresh,...fill].slice(0,3).map(e=>e.id)};
+ selectedByFilters.set(recFilterKey(),[...fresh,...fill].slice(0,3).map(e=>e.id));
  renderRecs();
 }
-function activeVisualPlan(section){
+function activeVisualPlan(section,recommendationItems){
  const mobile=window.innerWidth<=720;
  const columns=section==='recommendations'?(mobile?1:3):(mobile?1:window.innerWidth<=1050?2:3);
- const cards=section==='recommendations'?selectRecs():agendaItems().slice(0,state.shown);
+ const cards=section==='recommendations'?(recommendationItems||selectRecs()):agendaItems().slice(0,state.shown);
  return VISUALS.allocate(cards,{columns});
 }
 function visualBackups(e,visual){
@@ -178,7 +183,7 @@ function renderSharedPlans(){
 function renderRecs(){const x=selectRecs();const area=$('recommendations');if(!area)return;
  updateGroupLink(x);
  $('recs-summary').textContent=x.length?`${x.length} ${x.length===1?'idea':'ideas'} reales para tu búsqueda. Elegidas por fecha, zona y categoría.`:'No encontramos propuestas confirmadas con estos filtros.';
- const assigned=activeVisualPlan('recommendations');
+ const assigned=activeVisualPlan('recommendations',x);
  area.innerHTML=x.length?x.map((e,i)=>recCard(e,i,assigned.get(e.id))).join(''):`<div class="loading"><strong>No encontramos una opción adecuada ahora.</strong><p>Probá «Próximos días» o «Sorprendeme». Nunca inventamos eventos para completar las tres recomendaciones.</p></div>`;
 }
 function eventCard(e,visualOverride){const visual=visualOverride||VISUALS.forEvent(e);const cover=editorialCover(e,visual);const classes=mediaClasses(visual);const visualClass=visual.src?('event-visual has-art'+(visual.scope==='identidad'?' has-brand':classes.extra)):'event-visual has-editorial';const day=e.kind==='exposicion'?'↗':new Date(e.date+'T12:00:00Z').getUTCDate();return `<article class="event-card${visual.scope==='foto'?' media-'+classes.layout:''}"><div class="${visualClass}" style="${colors(e)}">${cover}<div class="ev-category">${escapeHtml(e.category)}</div><div class="ev-date">${day}<small>${escapeHtml(month(e.kind==='exposicion'?e.endDate:e.date))}</small></div></div><div class="event-content"><h3>${escapeHtml(e.title)}</h3><div class="event-meta">⌖ ${escapeHtml(e.city)} · ${escapeHtml(dateLabel(e))} ${formatChip(e)}</div><p>${escapeHtml(e.description)}</p><div class="event-meta">${escapeHtml(priceLabel(e))} · ${escapeHtml(ticketLabel(e))}</div><div class="event-meta">${escapeHtml(freshnessLabel(e))}</div><div class="event-actions">${ticketAction(e)}<button type="button" class="card-action detail-btn" data-id="${escapeHtml(e.id)}">Ver detalles →</button><a class="card-action wa-cta" target="_blank" rel="noopener noreferrer" href="${safeUrl(ONDAShare.whatsapp(e,window.location.href))}" aria-label="Compartir ${escapeHtml(e.title)} por WhatsApp">WhatsApp ↗</a></div></div></article>`}
