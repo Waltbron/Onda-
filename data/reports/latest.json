@@ -1,12 +1,12 @@
 {
   "version": "3.0",
-  "at": "2026-12-11T14:39:33.886Z",
+  "at": "2026-12-11T16:07:01.288Z",
   "mode": "live",
   "status": "ok",
-  "activeConnectors": 1,
+  "activeConnectors": 2,
   "automaticUpdatesEnabled": true,
-  "publishedChanges": 4,
-  "publicItems": 134,
+  "publishedChanges": 0,
+  "publicItems": 244,
   "sources": [
     {
       "sourceId": "idm-actividades",
@@ -24,14 +24,31 @@
       "name": "events.uy contributors · Deportes (CC BY 4.0)",
       "status": "ok",
       "found": 14,
-      "new": 1,
-      "modified": 3,
+      "new": 0,
+      "modified": 0,
+      "duplicates": 0,
+      "held": 0,
+      "error": null
+    },
+    {
+      "sourceId": "tickantel-maldonado",
+      "name": "Tickantel · espectáculos en Maldonado",
+      "status": "ok",
+      "found": 0,
+      "new": 0,
+      "modified": 0,
       "duplicates": 0,
       "held": 0,
       "error": null
     }
   ],
   "issues": [
+    {
+      "type": "pending-review",
+      "sourceId": "idm-actividades",
+      "id": "onda-b30329f477da32a6",
+      "why": "publicación no autorizada"
+    },
     {
       "type": "pending-review",
       "sourceId": "idm-actividades",
@@ -42,12 +59,6 @@
       "type": "pending-review",
       "sourceId": "idm-actividades",
       "id": "onda-262672668c5a8886",
-      "why": "publicación no autorizada"
-    },
-    {
-      "type": "pending-review",
-      "sourceId": "idm-actividades",
-      "id": "onda-b30329f477da32a6",
       "why": "publicación no autorizada"
     },
     {
@@ -77,6 +88,12 @@
     {
       "type": "pending-review",
       "sourceId": "idm-actividades",
+      "id": "onda-f532ba733e14b1c0",
+      "why": "publicación no autorizada"
+    },
+    {
+      "type": "pending-review",
+      "sourceId": "idm-actividades",
       "id": "onda-0dad172726f79f32",
       "why": "publicación no autorizada"
     },
@@ -85,93 +102,8 @@
       "sourceId": "idm-actividades",
       "id": "onda-755351bfdb230bf1",
       "why": "publicación no autorizada"
-    },
-    {
-      "type": "pending-review",
-      "sourceId": "idm-actividades",
-      "id": "onda-df89e87974123c76",
-      "why": "publicación no autorizada"
     }
   ],
-  "changes": [
-    {
-      "type": "modified",
-      "id": "onda-e72aa28a719596dd",
-      "sourceId": "events-uy-deportes",
-      "diff": {
-        "time": {
-          "before": null,
-          "after": "09:15"
-        },
-        "ticketUrl": {
-          "before": null,
-          "after": "https://ticketfacil.uy/event/Se-viene-la-Travesia-Internacional-de-Aguas-Abiertas-Playa-Solanas/registerToEvent/"
-        },
-        "organizerUrl": {
-          "before": "https://www.instagram.com/p/DebwreQzmcP/",
-          "after": "https://www.instagram.com/p/DgsHXjszmXd/"
-        },
-        "description": {
-          "before": "Organiza: Travesías Uruguay.",
-          "after": "Modalidades/distancias: 5 km, \"2,5 km\", \"1,25 km\". Organiza: Travesías Uruguay."
-        }
-      }
-    },
-    {
-      "type": "modified",
-      "id": "onda-bbe3311eda18b646",
-      "sourceId": "events-uy-deportes",
-      "diff": {
-        "time": {
-          "before": null,
-          "after": "06:00"
-        },
-        "place": {
-          "before": "Punta del Este",
-          "after": "Campus de Maldonado"
-        },
-        "city": {
-          "before": "Punta del Este",
-          "after": "Maldonado"
-        },
-        "ticketUrl": {
-          "before": null,
-          "after": "https://rando.uy/inscripciones/?lang=es-UY&event=punta-del-este-09-10-01-2027"
-        },
-        "organizerUrl": {
-          "before": "https://rando.uy/calendario/",
-          "after": "https://rando.uy/punta2027/"
-        },
-        "description": {
-          "before": "Modalidades/distancias: 300 km, 200 km, 100 km. Organiza: Randonneurs Uruguay.",
-          "after": "Modalidades/distancias: 300 km, 200 km, 120 km, 100 km. Organiza: Randonneurs Uruguay."
-        }
-      }
-    },
-    {
-      "type": "modified",
-      "id": "onda-cda7024816bea191",
-      "sourceId": "events-uy-deportes",
-      "diff": {
-        "ticketUrl": {
-          "before": null,
-          "after": "https://ticketfacil.uy/event/Travesia-Internacional-de-Aguas-Abiertas-La-Barra"
-        },
-        "organizerUrl": {
-          "before": "https://www.instagram.com/p/DebwreQzmcP/",
-          "after": "https://www.instagram.com/travesiasuruguay/"
-        },
-        "description": {
-          "before": "Organiza: Travesías Uruguay.",
-          "after": "Modalidades/distancias: 5 km, 3 km, 1 km. Organiza: Travesías Uruguay."
-        }
-      }
-    },
-    {
-      "type": "new",
-      "id": "onda-8f5af10d5a69b050",
-      "sourceId": "events-uy-deportes"
-    }
-  ],
+  "changes": [],
   "notSeenIsNotCancellation": true
 }
