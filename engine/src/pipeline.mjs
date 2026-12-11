@@ -98,7 +98,7 @@ export function updatePipeline({manual,automatic=[],state={schema:1,sources:{}},
     }
     const raw=result.candidates??[];
     summary.found=raw.length;
-    if(raw.length < (source.minItems||1) || (result.issues||[]).length) {
+    if(raw.length < (source.minItems??1) || (result.issues||[]).length) {
       summary.status='degradada';summary.error=raw.length===0?'lista vacía':`volumen insuficiente o ${result.issues?.length||0} fallas del parser`;
       nextState.sources[source.id]={...prevStatus,failures:(prevStatus.failures||0)+1,lastAttemptAt:now,status:'degradada',lastError:summary.error};
       sourceReports.push(summary);continue;

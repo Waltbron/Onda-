@@ -1,21 +1,21 @@
 {
   "schema": "onda.catalog-health.v1",
-  "generatedAt": "2026-12-11T13:57:22.079Z",
+  "generatedAt": "2026-12-11T15:31:59.428Z",
   "today": "2026-12-11",
   "analysis": "static-file-audit",
   "note": "Son señales de calidad de los archivos. La presencia de URL no confirma disponibilidad en vivo ni existencia de entradas.",
   "totals": {
-    "events": 133,
-    "remainingByDate": 64,
-    "freshWithinSevenDays": 42,
-    "stale": 22,
-    "withEventTicket": 5,
+    "events": 244,
+    "remainingByDate": 175,
+    "freshWithinSevenDays": 166,
+    "stale": 9,
+    "withEventTicket": 119,
     "withSeriesRegistration": 0,
-    "withPortalOnly": 1,
-    "withoutTicket": 58,
-    "withStartTime": 32,
+    "withPortalOnly": 2,
+    "withoutTicket": 54,
+    "withStartTime": 43,
     "withoutSource": 0,
-    "enabledAuthorizedConnectors": 1
+    "enabledAuthorizedConnectors": 2
   },
   "stale": [
     {
@@ -80,104 +80,18 @@
       "date": "2027-01-21",
       "checkedAt": "2026-11-23",
       "daysSinceCheck": 18
-    },
-    {
-      "id": "onda-bbe3311eda18b646",
-      "title": "Brevets y Randos Punta del Este",
-      "date": "2027-01-09",
-      "checkedAt": "2026-12-03",
-      "daysSinceCheck": 8
-    },
-    {
-      "id": "onda-79d5821e92f23bd3",
-      "title": "Gran Fondo Punta del Este",
-      "date": "2027-01-10",
-      "checkedAt": "2026-12-03",
-      "daysSinceCheck": 8
-    },
-    {
-      "id": "onda-ca4ceb9d731bce49",
-      "title": "101k San Carlos",
-      "date": "2027-01-24",
-      "checkedAt": "2026-12-03",
-      "daysSinceCheck": 8
-    },
-    {
-      "id": "onda-8e4ce3fed1ceab93",
-      "title": "Tour de San Carlos",
-      "date": "2027-01-29",
-      "checkedAt": "2026-12-03",
-      "daysSinceCheck": 8
-    },
-    {
-      "id": "onda-04d1e57587a6c2a7",
-      "title": "Rocha Corre, etapa La Paloma",
-      "date": "2027-02-06",
-      "checkedAt": "2026-12-03",
-      "daysSinceCheck": 8
-    },
-    {
-      "id": "onda-10df1fdc7203c9ab",
-      "title": "Campeonato Nacional de Triatlón, fecha Piriápolis",
-      "date": "2027-02-28",
-      "checkedAt": "2026-12-03",
-      "daysSinceCheck": 8
-    },
-    {
-      "id": "onda-8dc5567306f788a9",
-      "title": "IRONMAN 70.3 Punta del Este",
-      "date": "2027-03-07",
-      "checkedAt": "2026-12-03",
-      "daysSinceCheck": 8
-    },
-    {
-      "id": "onda-2b3828f8767fc75a",
-      "title": "GFNY Punta del Este",
-      "date": "2027-03-14",
-      "checkedAt": "2026-12-03",
-      "daysSinceCheck": 8
-    },
-    {
-      "id": "onda-1696ef81c9099ed9",
-      "title": "Media Maratón de Piriápolis",
-      "date": "2027-04-11",
-      "checkedAt": "2026-12-03",
-      "daysSinceCheck": 8
-    },
-    {
-      "id": "onda-e21cf01c28645218",
-      "title": "Brevets 200, 300, 400 y 600 km Punta del Este",
-      "date": "2027-05-01",
-      "checkedAt": "2026-12-03",
-      "daysSinceCheck": 8
-    },
-    {
-      "id": "onda-e72aa28a719596dd",
-      "title": "Travesías Uruguay, Playa Solanas",
-      "date": "2026-12-19",
-      "checkedAt": "2026-12-03",
-      "daysSinceCheck": 8
-    },
-    {
-      "id": "onda-cda7024816bea191",
-      "title": "Travesías Uruguay, Puente de La Barra",
-      "date": "2027-02-20",
-      "checkedAt": "2026-12-03",
-      "daysSinceCheck": 8
-    },
-    {
-      "id": "onda-d358a66f6ead7d83",
-      "title": "La Ruta de José Ignacio",
-      "date": "2027-02-07",
-      "checkedAt": "2026-12-03",
-      "daysSinceCheck": 8
     }
   ],
   "genericTicketLinks": [
     {
+      "id": "onda-bbe3311eda18b646",
+      "title": "Brevets y Randos Punta del Este",
+      "checkedAt": "2026-12-11"
+    },
+    {
       "id": "onda-79d5821e92f23bd3",
       "title": "Gran Fondo Punta del Este",
-      "checkedAt": "2026-12-03"
+      "checkedAt": "2026-12-11"
     }
   ],
   "missingTicketLinks": [
@@ -342,19 +256,9 @@
       "date": "2027-01-09"
     },
     {
-      "id": "jorge-drexler-presenta-taraca-2027-01-10",
-      "title": "Jorge Drexler presenta «Taracá»",
-      "date": "2027-01-10"
-    },
-    {
       "id": "los-poetas-voces-del-mar-2027-01-10",
       "title": "Los poetas, voces del mar",
       "date": "2027-01-10"
-    },
-    {
-      "id": "punta-tech-meetup-27-2027-01-11",
-      "title": "Punta Tech Meetup '27",
-      "date": "2027-01-11"
     },
     {
       "id": "el-marido-de-la-senora-hinojosa-hernan-fontanet-2027-01-13",
@@ -427,11 +331,6 @@
       "date": "2027-03-06"
     },
     {
-      "id": "onda-bbe3311eda18b646",
-      "title": "Brevets y Randos Punta del Este",
-      "date": "2027-01-09"
-    },
-    {
       "id": "onda-ca4ceb9d731bce49",
       "title": "101k San Carlos",
       "date": "2027-01-24"
@@ -462,14 +361,9 @@
       "date": "2027-05-01"
     },
     {
-      "id": "onda-e72aa28a719596dd",
-      "title": "Travesías Uruguay, Playa Solanas",
-      "date": "2026-12-19"
-    },
-    {
-      "id": "onda-cda7024816bea191",
-      "title": "Travesías Uruguay, Puente de La Barra",
-      "date": "2027-02-20"
+      "id": "onda-8f5af10d5a69b050",
+      "title": "Maratón de Punta del Este",
+      "date": "2027-09-05"
     }
   ]
 }

@@ -54,5 +54,21 @@
     "publicationPolicy": "automatic",
     "expectedHost": "github.com",
     "notes": "Datos de eventos deportivos abiertos CC BY 4.0; atribución visible al origen; solo ciudades del corredor Maldonado/Rocha; sin fechas tentativas ni imprecisas. GitHub API pública, no scraping. No habilita ninguna ticketera."
+  },
+  {
+    "id": "tickantel-maldonado",
+    "name": "Tickantel · espectáculos en Maldonado",
+    "url": "https://tickantel.com.uy/shows-sitemap.xml",
+    "city": "Maldonado",
+    "adapter": "tickantel-sitemap-meta",
+    "minItems": 0,
+    "maxDetailPages": 120,
+    "enabled": true,
+    "permission": "approved",
+    "permissionEvidence": "https://tickantel.com.uy/robots.txt verificado 2026-12-11 (Allow: /; solo bloquea /admin, /cms y /api; publica sitemap de espectáculos) · autorizado por Javier Brondo 2026-12-11",
+    "publicationPolicy": "automatic",
+    "expectedHost": "tickantel.com.uy",
+    "ticketera": "Tickantel",
+    "notes": "Lee el sitemap público de espectáculos y la meta descripción de cada ficha (título, fecha, sala, precio desde). Solo publica salas del departamento de Maldonado; el resto se descarta. Pausa de 1 s entre fichas y robots revisado en cada URL. No copia textos promocionales."
   }
 ]

@@ -5,6 +5,7 @@ import {parseICS} from './ics-adapter.mjs';
 import {parseIdmAgenda} from './idm-adapter.mjs';
 import {fetchOpenSports} from './open-sports.mjs';
 import {fetchPartnerTicketera} from './ticketera-feed.mjs';
+import {parseSitemap,parseTickantelPage} from './tickantel-adapter.mjs';
 const WAIT=1000;
 const RETRIES=2;
 const NET_CODES=new Set(['ECONNRESET','ETIMEDOUT','ENOTFOUND','EAI_AGAIN','ECONNREFUSED','UND_ERR_CONNECT_TIMEOUT','UND_ERR_SOCKET']);
@@ -33,7 +34,7 @@ export async function fetchSource(source,env=process.env){
   if(!source.permissionEvidence) return {sourceId:source.id,ok:false,error:'falta evidencia de la revisión de acceso'};
   if(source.adapter==='github-open-sports-yaml')return await fetchOpenSports(source,env);
   if(source.adapter==='partner-ticket-feed-json')return await fetchPartnerTicketera(source,env);
-  const ADAPTERS=['jsonld-event-html','jsonld-crawl-html','ics-feed','idm-agenda-html'];
+  const ADAPTERS=['jsonld-event-html','jsonld-crawl-html','ics-feed','idm-agenda-html','tickantel-sitemap-meta'];
   if(!ADAPTERS.includes(source.adapter))return {sourceId:source.id,ok:false,error:'parser no implementado'};
   if(!/^https:$/.test(base.protocol)||base.hostname!==source.expectedHost||base.username||base.password) return {sourceId:source.id,ok:false,error:'destino no autorizado'};
   const contact=env.ONDA_CONTACT_EMAIL||'';
@@ -45,6 +46,22 @@ export async function fetchSource(source,env=process.env){
     if(!decision.allowed)throw Error('robots bloquea agenda pública: '+decision.reason);
     await new Promise(r=>setTimeout(r,WAIT));
     const ctx={sourceId:source.id,baseUrl:source.url,sourceName:source.name,city:source.city};
+    if(source.adapter==='tickantel-sitemap-meta'){
+      // Sitemap público de espectáculos → una ficha por vez, con pausa, respetando robots en cada URL.
+      const urls=parseSitemap(await read(source.url,contact,2_000_000,'application/xml,text/xml;q=0.9')).slice(0,Math.min(Number(source.maxDetailPages)||120,150));
+      // Tickantel es mayormente Montevideo: fichas sin fecha o de otras salas se cuentan, no frenan la fuente.
+      const candidates=[],issues=[];let visited=0,outside=0,skipped=0,failed=0;
+      for(const link of urls){
+        if(!mayFetch(robots,link,'ONDA-Hormiga/1.0').allowed){skipped++;continue}
+        await new Promise(r=>setTimeout(r,WAIT));
+        try{
+          const r=parseTickantelPage(await read(link,contact),link,{...ctx,now:new Date().toISOString()});visited++;
+          if(r.candidate)candidates.push(r.candidate);else if(r.skip==='fuera de Maldonado')outside++;else skipped++;
+        }catch{failed++}
+      }
+      if(urls.length&&failed>urls.length/4)issues.push({reason:`${failed} de ${urls.length} fichas no se pudieron leer`,eventTitle:source.url});
+      return {sourceId:source.id,ok:true,candidates,issues,parser:{source:'tickantel-sitemap',sitemapUrls:urls.length,detailPagesVisited:visited,outsideMaldonado:outside,skipped,failed,accepted:candidates.length,networkAccess:true}};
+    }
     if(source.adapter==='ics-feed'){
       const ics=await read(source.url,contact,1_000_000,'text/calendar,text/plain;q=0.8');
       const parsed=parseICS(ics,ctx);
