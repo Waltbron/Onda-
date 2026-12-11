@@ -7,7 +7,8 @@ const root=new URL('../',import.meta.url);
 const load=path=>JSON.parse(readFileSync(new URL(path,root),'utf8'));
 const clean=s=>String(s??'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[^a-z0-9]+/g,' ').trim();
 const STOP=new Set('de del la las los el en un una por y para concierto evento festival internacional musica teatro cine maca punta este maldonado 2026 2027'.split(' '));
-const providers=['maldonado.gub.uy','macamuseo.org','passline.com','rseventosdeportivos.com','ironman.com','gfny.com','toururuguay.uy','rochacorre.uy','lolograste.uy','granfondoargentina.com','puntadeleste.gfny.com'];
+const providers=['maldonado.gub.uy','macamuseo.org','passline.com','rseventosdeportivos.com','ironman.com','gfny.com','toururuguay.uy','rochacorre.uy','lolograste.uy','granfondoargentina.com','puntadeleste.gfny.com',
+ 'entraste.com','ticketfacil.uy','elevenflow.app'];
 const safeUrl=s=>{try{const u=new URL(s);return u.protocol==='https:'&&!u.username&&!u.password?u:null}catch{return null}};
 export function validImageUrl(s){
  const u=safeUrl(s);
@@ -49,7 +50,42 @@ export function matchesEvent(event,pageTitle){
  if(!b||!a.length)return false;
  return a.filter(x=>b.includes(x)).length>=Math.min(2,a.length);
 }
+// Reglas para robots: solo se leen páginas que el sitio permite leer en forma automática.
+// Si el archivo no se puede leer (salvo 404), la fuente se saltea.
+export function robotsAllows(txt,path,agent='onda-lab'){
+ const groups=[];let cur=null,lastWasAgent=false;
+ for(const raw of String(txt||'').split(/\r?\n/)){
+  const line=raw.replace(/#.*/,'').trim();if(!line)continue;
+  const i=line.indexOf(':');if(i<0)continue;
+  const key=line.slice(0,i).trim().toLowerCase(),val=line.slice(i+1).trim();
+  if(key==='user-agent'){if(!lastWasAgent){cur={agents:[],rules:[]};groups.push(cur)}cur.agents.push(val.toLowerCase());lastWasAgent=true;continue}
+  lastWasAgent=false;
+  if(cur&&(key==='allow'||key==='disallow'))cur.rules.push({allow:key==='allow',path:val});
+ }
+ const mine=groups.filter(g=>g.agents.some(a=>a!=='*'&&agent.includes(a)));
+ const rules=(mine.length?mine:groups.filter(g=>g.agents.includes('*'))).flatMap(g=>g.rules).filter(r=>r.path);
+ let best=null;
+ for(const r of rules){
+  const pattern=new RegExp('^'+r.path.replace(/[.+?^${}()|[\]\\]/g,'\\$&').replace(/\*/g,'.*').replace(/\\\$$/,'$'));
+  if(pattern.test(path)&&(!best||r.path.length>best.path.length||(r.path.length===best.path.length&&r.allow)))best=r;
+ }
+ return !best||best.allow;
+}
+const robotsCache=new Map();
+async function allowedByRobots(url){
+ const u=safeUrl(url);if(!u)return false;
+ if(!robotsCache.has(u.origin))robotsCache.set(u.origin,(async()=>{
+  try{
+   const res=await fetch(u.origin+'/robots.txt',{headers:{'User-Agent':'ONDA-Lab/1.0 (event-card-image-discovery)'},signal:AbortSignal.timeout(6500)});
+   if(res.status===404||res.status===410)return '';
+   return res.ok?await res.text():null;
+  }catch{return null}
+ })());
+ const txt=await robotsCache.get(u.origin);
+ return txt!==null&&robotsAllows(txt,u.pathname+u.search);
+}
 async function inspect(event,url){
+ if(!await allowedByRobots(url))return null;
  const ctrl=new AbortController(),timeout=setTimeout(()=>ctrl.abort(),6500);
  try{
   const res=await fetch(url,{headers:{'Accept':'text/html','User-Agent':'ONDA-Lab/1.0 (event-card-image-discovery)'},signal:ctrl.signal});
@@ -64,14 +100,16 @@ async function inspect(event,url){
 async function main(){
  const events=load('site/data/events.json'), prior=load('site/data/event-images.json');
  const today=new Intl.DateTimeFormat('en-CA',{timeZone:'America/Montevideo',year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date());
- const eligible=events.filter(e=>(e.endDate||e.date)>=today&&!e.imageUrl&&!prior[e.id]).slice(0,42);
+ const pages=e=>[e.sourceUrl,e.ticketUrl,e.organizerUrl].filter((u,j,arr)=>u&&arr.indexOf(u)===j&&eligiblePage(u));
+ // Primero se filtra por página específica y después se limita, para que las fichas sin página propia no ocupen el cupo.
+ const eligible=events.filter(e=>(e.endDate||e.date)>=today&&!e.imageUrl&&!prior[e.id]&&pages(e).length).slice(0,42);
  const result=Object.fromEntries(Object.entries(prior).filter(([,x])=>x&&validImageUrl(x.imageUrl)));
  const removed=Object.keys(prior).length-Object.keys(result).length;
  let checked=0,added=0;
  // Tope de 3 solicitudes simultáneas; nunca solicita galerías, páginas privadas o fotos en binario.
  for(let i=0;i<eligible.length;i+=3){
   await Promise.all(eligible.slice(i,i+3).map(async e=>{
-   const urls=[e.sourceUrl,e.ticketUrl,e.organizerUrl].filter((u,j,arr)=>u&&arr.indexOf(u)===j&&eligiblePage(u));
+   const urls=pages(e);
    for(const url of urls.slice(0,2)){
     checked++;
     const media=await inspect(e,url);
