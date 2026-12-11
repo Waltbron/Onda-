@@ -8397,40 +8397,5 @@
     ],
     "externalStatus": "",
     "sourceVerification": "upstream-reviewed-cc-by-4.0"
-  },
-  {
-    "id": "prueba-onda-refresco-2026-12-12",
-    "title": "EVENTO DE PRUEBA ONDA (se borra)",
-    "kind": "evento",
-    "category": "Cultura",
-    "emoji": null,
-    "date": "2026-12-12",
-    "endDate": null,
-    "time": "18:00",
-    "endTime": null,
-    "city": "Punta del Este",
-    "place": "Museo Ralli",
-    "address": "Museo Ralli, Punta del Este, Maldonado, Uruguay",
-    "cost": "Entrada libre",
-    "priceTier": "gratis",
-    "description": "Evento ficticio para probar que la página se actualiza sola. No existe.",
-    "note": "Prueba técnica; se borra enseguida.",
-    "weatherSensitive": false,
-    "rainNote": null,
-    "tags": [
-      "cultura",
-      "solo",
-      "pareja",
-      "gratis"
-    ],
-    "sourceName": "Estilo Punta",
-    "sourceUrl": "https://estilopunta.com/que-hacer-en-punta-del-este-en-el-verano-2027-la-agenda-de-eventos-de-diciembre-a-marzo/",
-    "checkedAt": "2026-12-11",
-    "ticketUrl": null,
-    "confidence": "B",
-    "status": "verificado",
-    "imageUrl": null,
-    "timezone": "America/Montevideo",
-    "ageRestriction": null
   }
 ]
