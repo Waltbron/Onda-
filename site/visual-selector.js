@@ -4,6 +4,7 @@
 'use strict';
 const normal=s=>String(s??'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/\s+/g,' ').trim();
 const EVENT_ONLY=new Set([
+'onda_arte_cultura_03',
 'onda_evento_cine_proyeccion_generica_01','onda_evento_running_carrera_popular_01',
 'onda_evento_jazz_ensamble_vivo_01','onda_evento_ballet_danza_clase_01',
 'onda_evento_charla_conferencia_generica_01','onda_evento_presentacion_libro_autor_01',
@@ -118,6 +119,24 @@ function candidates(e){
 
  if(category==='aire libre'&&matches(info,/\b(dunas|caminata costera|senderismo costero|pasarela de playa)\b/))
   add('onda_naturaleza_caminata_dunas_pasarela_01',92,'formato','Caminata por las dunas');
+
+ // Propuesta 2026-12-11: mejores coincidencias con imágenes ya aprobadas, antes del ambiente general.
+ if(music&&matches(info,/\b(orquesta|sinfonic[oa]|camerata|candlelight|pianista|piano|lirico|opera|vivaldi|cuarteto de cuerdas)\b/))
+  add('onda_evento_musica_camara_chelo_piano_01',88,'formato','Concierto de música clásica o de cámara');
+ if(music&&matches(info,/\b(jazz|escalandrum|malosetti)\b/))
+  add('onda_evento_jazz_ensamble_vivo_01',87,'formato','Música de jazz en vivo');
+ if((music||culture)&&matches(info,/\b(flamenco|ballet|danza|dia de la danza)\b/)&&!matches(info,/\b(clase|masterclass|taller)\b/))
+  add('onda_arte_cultura_03',86,'formato','Función de danza sobre un escenario');
+ if(culture&&matches(info,/\b(humor|stand-?up|monologo|comedia|espectaculo|medium|ilusionista|mago|magia)\b/))
+  add('onda_evento_charla_conferencia_generica_01',55,'formato','Provisoria: artista frente al público; falta escena propia');
+ if(culture&&matches(info,/\b(conferencia|charla|neurociencia|ideas)\b/))
+  add('onda_evento_charla_conferencia_generica_01',80,'formato','Charla frente al público');
+ if(culture&&matches(info,/\b(poetas?|poesia|lectura de poemas)\b/))
+  add('onda_evento_presentacion_libro_autor_01',80,'formato','Lectura y conversación literaria');
+ if(category==='encuentros'&&matches(info,/\b(congreso|foro|meetup|summit|jornadas? profesional|agronegocios)\b/))
+  add('onda_evento_charla_conferencia_generica_01',80,'formato','Congreso o encuentro profesional');
+ if(category==='encuentros'&&matches(info,/\b(bienestar|yoga|meditacion)\b/))
+  add('onda_bienestar_yoga_patio_luminoso_01',80,'formato','Jornada de bienestar al aire libre');
 
  // Selección flexible: el ambiente ilustra la actividad, no asegura artista, escenario ni fecha.
  const ambient={
