@@ -44,6 +44,36 @@ function visualFor(e) {
 
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'}[c]));
 
+const isoTime = t => (/^([01]\d|2[0-3]):[0-5]\d$/.test(t || '') ? t : '');
+const httpsUrl = u => (typeof u === 'string' && /^https?:\/\/[^\s<>"']+$/i.test(u) ? u : null);
+function priceText(e) {
+  if (e.priceTier === 'gratis') return 'Gratis';
+  if ((e.priceTier === 'pago' || e.priceTier === 'mixto') && e.cost && !/a confirmar|consultar/i.test(e.cost)) return e.cost;
+  return e.priceTier === 'pago' ? 'Con entrada' : 'A confirmar en la fuente';
+}
+// Datos estructurados Event solo para planes concretos con fecha y lugar (guía de Google).
+function eventLd(e, url, image) {
+  if (!e.place && !e.address) return null;
+  const at = (ymd, t) => (isoTime(t) ? `${ymd}T${t}:00-03:00` : ymd);
+  const status = {cancelado: 'EventCancelled', postergado: 'EventPostponed', reprogramado: 'EventRescheduled'}[e.status] || 'EventScheduled';
+  const ld = {
+    '@context': 'https://schema.org', '@type': 'Event', name: e.title, url,
+    startDate: at(e.date, e.time),
+    eventStatus: 'https://schema.org/' + status,
+    eventAttendanceMode: 'https://schema.org/OfflineEventAttendanceMode',
+    location: {'@type': 'Place', name: e.place || e.city,
+      address: {'@type': 'PostalAddress', streetAddress: e.address || undefined, addressLocality: e.city || undefined, addressRegion: 'Maldonado', addressCountry: 'UY'}},
+    image: [image],
+    description: e.description || undefined,
+  };
+  if (e.endDate || e.endTime) ld.endDate = at(e.endDate || e.date, e.endTime);
+  if (e.city === 'La Paloma') ld.location.address.addressRegion = 'Rocha';
+  if (e.priceTier === 'gratis') { ld.isAccessibleForFree = true; ld.offers = {'@type': 'Offer', price: 0, priceCurrency: 'UYU', url: httpsUrl(e.ticketUrl) || httpsUrl(e.sourceUrl) || url, availability: 'https://schema.org/InStock'}; }
+  else if (httpsUrl(e.ticketUrl)) ld.offers = {'@type': 'Offer', url: e.ticketUrl};
+  return JSON.stringify(ld).replace(/</g, '\\u003c');
+}
+
+// Ficha estática: liviana, se lee sin JavaScript y lleva al plan dentro de la agenda con un toque.
 function page(e) {
   const url = `${ORIGIN}/e/${e.id}/`;
   const app = `/?plan=${encodeURIComponent(e.id)}`;
@@ -51,15 +81,18 @@ function page(e) {
   const image = hasCard ? `${url}og.jpg` : `${ORIGIN}/assets/og-onda.jpg`;
   const when = [dateLabel(e), timeLabel(e)].filter(Boolean).join(' · ');
   const desc = [when, placeLabel(e)].filter(Boolean).join(' · ') + '. Mirá el plan en ONDA, la agenda del Este.';
-  const title = `${e.title} · ONDA`;
+  const title = `${e.title} · ${dateLabel(e)}${e.city ? ' · ' + e.city : ''} · ONDA`;
+  const ld = upcoming(e) ? eventLd(e, url, image) : null;
+  const src = httpsUrl(e.sourceUrl), tickets = httpsUrl(e.ticketUrl);
   return `<!doctype html>
-<html lang="es">
+<html lang="es-UY">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#FAF7EF">
 <title>${esc(title)}</title>
 <meta name="description" content="${esc(desc)}">
-<meta name="robots" content="noindex, follow">
+<meta name="robots" content="${upcoming(e) ? 'index, follow' : 'noindex, follow'}">
 <link rel="canonical" href="${esc(url)}">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="ONDA">
@@ -75,16 +108,34 @@ function page(e) {
 <meta name="twitter:title" content="${esc(e.title)}">
 <meta name="twitter:description" content="${esc(desc)}">
 <meta name="twitter:image" content="${esc(image)}">
-<meta http-equiv="refresh" content="0; url=${esc(app)}">
 <link rel="icon" type="image/svg+xml" href="/favicon.svg">
-<style>body{margin:0;font:17px/1.5 system-ui,sans-serif;background:#faf7ef;color:#131b2c;display:grid;place-items:center;min-height:100vh;padding:24px;text-align:center}a{color:#f76457;font-weight:700}</style>
-</head>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&display=swap">
+<link rel="stylesheet" href="/guias.css">
+${ld ? `<script type="application/ld+json">${ld}</script>\n` : ''}</head>
 <body>
-<main>
-<p><strong>${esc(e.title)}</strong><br>${esc(desc)}</p>
-<p><a href="${esc(app)}">Abrir el plan en ONDA →</a></p>
+<header class="g-header">
+<a class="wordmark" href="/" aria-label="ONDA, inicio"><img src="/favicon.svg" alt="" width="34" height="34"><span aria-hidden="true">NDA</span></a>
+<nav aria-label="Guías"><a href="/que-hacer-hoy-punta-del-este/">Hoy</a><a href="/que-hacer-este-finde-maldonado-punta-del-este/">Este finde</a><a href="/planes-gratis-maldonado/">Gratis</a></nav>
+</header>
+<main class="g-main">
+<p class="crumbs"><a href="/">ONDA</a> › ${esc(e.category || 'Plan')}</p>
+<h1>${esc(e.title)}</h1>
+${e.description ? `<p class="lead">${esc(e.description)}</p>` : ''}
+<div class="ficha-facts">
+<p><b>Cuándo</b> ${esc(when)}</p>
+<p><b>Dónde</b> ${esc(placeLabel(e))}</p>
+<p><b>Precio</b> ${esc(priceText(e))}</p>
+${e.sourceName ? `<p><b>Fuente</b> ${src ? `<a href="${esc(src)}" rel="nofollow noopener">${esc(e.sourceName)}</a>` : esc(e.sourceName)}${e.checkedAt ? ` · revisado el ${esc(e.checkedAt.split('-').reverse().join('/'))}` : ''}</p>` : ''}
+</div>
+${upcoming(e) ? '' : '<p class="empty">Este plan ya pasó. Mirá qué hay en la agenda.</p>'}
+<div class="ficha-actions">
+<a class="primary" href="${esc(app)}">Ver en la agenda de ONDA</a>
+${tickets ? `<a href="${esc(tickets)}" rel="nofollow noopener">Entradas</a>` : ''}
+</div>
+${e.note ? `<p class="plan-source">${esc(e.note)}</p>` : ''}
 </main>
-<script>location.replace(${JSON.stringify(app)});</script>
+<footer class="g-footer"><p><a href="/">ONDA</a>, la agenda de Punta del Este, Maldonado y alrededores. Confirmá horario y precio en la fuente antes de salir.</p></footer>
 </body>
 </html>
 `;
