@@ -80,9 +80,9 @@
     </section>
 
     <section class="recs" id="recomendaciones" aria-labelledby="recs-title">
-      <div class="section-intro recs-head"><div><div class="overline">EDICIÓN ONDA · SELECCIÓN EXPERIMENTAL</div><h2 id="recs-title">Tres para <em>vos.</em></h2></div><p id="recs-summary" aria-live="polite">Basado en cuándo y qué te pinta. Siempre con fuentes.</p></div>
+      <div class="section-intro recs-head"><div><div class="overline">ENCONTRÁ TU PRÓXIMO PLAN</div><h2 id="recs-title">Tres para <em>vos.</em></h2></div><p id="recs-summary" aria-live="polite">Basado en cuándo y qué te pinta. Siempre con fuentes.</p></div>
       <div id="recommendations" class="recs-grid" aria-live="polite"><div class="loading">Buscando buenas ideas…</div></div>
-      <div class="recs-footer"><span>La selección usa reglas de fecha, zona e interés. No inventa eventos ni reseñas.</span><a href="#agenda">Prefiero explorar todo <span aria-hidden="true">→</span></a></div>
+      <div class="recs-footer"><span>Confirmá horarios y entradas en el enlace de cada plan.</span><a href="#agenda">Prefiero explorar todo <span aria-hidden="true">→</span></a></div>
     </section>
 
 
@@ -91,13 +91,34 @@
       <div class="agenda-toolbar"><label class="agenda-search"><span aria-hidden="true">⌕</span><input id="searchInput" type="search" placeholder="Evento, lugar, etiqueta o ticketera…" aria-label="Buscar eventos" /></label><label class="agenda-filter" for="categorySelect">Tipo <select id="categorySelect"><option value="todos">Todos los planes</option></select></label><label class="agenda-free"><input type="checkbox" id="freeOnly"/> Gratis</label></div>
       <div class="agenda-results"><p id="resultCount" role="status">Cargando propuestas…</p><span class="source-label"><span class="source-dot"></span> Fichas con fuente</span></div>
       <div id="eventGrid" class="event-grid" aria-live="polite"></div>
-      <div class="empty hidden" id="empty"><h3>Por acá, nada que coincida.</h3><p>Preferimos mostrar menos propuestas antes que inventarte un evento. Probá ampliando las opciones.</p><button type="button" id="resetFilters" class="button-secondary">Ver todos los próximos →</button></div>
+      <div class="empty hidden" id="empty"><h3>Por acá, nada que coincida.</h3><p>Probá ampliando la búsqueda o cambiando los filtros.</p><button type="button" id="resetFilters" class="button-secondary">Ver todos los próximos →</button></div>
       <button class="load-more hidden" id="loadMore" type="button">Ver más actividades ↓</button>
     </section>
 
-    <section class="manifesto" id="nosotros"><div><div class="overline">NUESTRA FORMA DE VER EL ESTE</div><h2>Elegir un plan<br/>también puede ser<br/><em>un buen plan.</em></h2></div><div class="manifesto-copy"><p>Hay muchísimas cosas pasando. Lo difícil no siempre es encontrarlas: es decidir cuál tiene sentido para vos. ONDA prueba otra manera: pocas ideas, buen contexto y enlaces a la fuente original.</p><p class="muted">Esta es una beta editorial. Las ilustraciones son escenas conceptuales, no fotos de los eventos ni prueba de una actividad programada. La curaduría es experimental, no una recomendación basada en haber asistido.</p><a href="https://www.inumet.gub.uy/" target="_blank" rel="noopener noreferrer">Consultá el pronóstico oficial antes de salir ↗</a></div></section>
+    <section class="manifesto" id="nosotros" aria-labelledby="nosotros-title">
+      <div>
+        <div class="overline">UNA IDEA DE HORMIGA</div>
+        <h2 id="nosotros-title">Elegí qué hacer, <em>sin dar mil vueltas.</em></h2>
+      </div>
+      <div class="manifesto-copy">
+        <p>Decinos cuándo querés salir y qué te pinta. Te mostramos opciones con lo que necesitás para decidir.</p>
+        <a href="https://www.inumet.gub.uy/" target="_blank" rel="noopener noreferrer">Pronóstico oficial de INUMET ↗</a>
+      </div>
+    </section>
   </main>
-  <footer><div class="footer-brand">ONDA<span>.</span></div><div>Hecho para descubrir el Este.<br/><small id="dataStatus" role="status">Una prueba de Hormiga · consultá la fuente original para confirmar cambios.</small><br/><small>Medimos visitas con Google Analytics, sin datos personales.</small><br/><small>Ilustración del faro: adaptación de <a href="https://commons.wikimedia.org/wiki/File:El_faro_y_la_playa.JPG">El faro y la playa</a>, de FlorenciaGomez (<a href="https://creativecommons.org/licenses/by-sa/3.0/">CC BY-SA 3.0</a>).</small></div><a href="#inicio">Volver arriba ↑</a></footer>
+  <footer class="site-footer">
+    <div class="site-footer-identity">
+      <a href="#inicio" class="wordmark" aria-label="ONDA, inicio"><img src="./favicon.svg" alt="" width="42" height="42" /><span aria-hidden="true">NDA</span></a>
+      <span>Una idea de Hormiga.</span>
+    </div>
+    <details class="site-footer-notes">
+      <summary>Privacidad y créditos</summary>
+      <p>Usamos Google Analytics para medir el uso del sitio. <a href="https://policies.google.com/technologies/partner-sites?hl=es">Cómo usa Google los datos de sitios asociados ↗</a></p>
+      <p>Ilustración del faro: adaptación de <a href="https://commons.wikimedia.org/wiki/File:El_faro_y_la_playa.JPG">El faro y la playa</a>, de FlorenciaGomez (<a href="https://creativecommons.org/licenses/by-sa/3.0/">CC BY-SA 3.0</a>).</p>
+    </details>
+    <a class="site-footer-top" href="#inicio">Volver arriba ↑</a>
+    <span id="dataStatus" hidden></span>
+  </footer>
 </div>
 <div class="overlay hidden" id="overlay" aria-hidden="true"><div class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle"><button class="close" type="button" id="closeModal" aria-label="Cerrar detalle">×</button><div id="modalBody"></div></div></div>
 <script src="./event-time.js" defer></script>

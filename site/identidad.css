@@ -3,7 +3,7 @@
   height: 76px;
   gap: 26px;
 }
-.site-header .wordmark {
+.site-header .wordmark, .site-footer .wordmark {
   display: inline-flex;
   align-items: center;
   gap: 1px;
@@ -12,7 +12,7 @@
   letter-spacing: -.085em;
   padding-right: .085em;
 }
-.site-header .wordmark img {
+.site-header .wordmark img, .site-footer .wordmark img {
   display: block;
   width: .89em;
   height: .89em;
@@ -130,4 +130,28 @@
     background: linear-gradient(180deg,#faf7eff2 2%,#faf7efcf 32%,#faf7ef52 61%,#faf7ef00 79%),
       linear-gradient(90deg,#faf7efc4 3%,#faf7ef6b 37%,#faf7ef00 76%);
   }
+}
+
+/* Homepage's editorial close: necessary details remain one tap away. */
+.manifesto-copy { align-self: center; }
+.site-footer { align-items: start; }
+.site-footer-identity { display: grid; justify-items: start; gap: 9px; }
+.site-footer .wordmark { font-size: 32px; }
+.site-footer-notes { max-width: 38ch; }
+.site-footer-notes summary {
+  color: var(--ink);
+  font-weight: 800;
+  cursor: pointer;
+}
+.site-footer-notes p { margin: 9px 0 0; }
+.site-footer-notes p a { text-decoration: underline; text-underline-offset: .17em; }
+.site-footer-top { flex: 0 0 auto; }
+@media (max-width: 720px) {
+  .site-footer {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    column-gap: 12px;
+  }
+  .site-footer-notes { grid-column: 1 / -1; grid-row: 2; }
+  .site-footer-top { grid-column: 2; grid-row: 1; }
 }
