@@ -97,7 +97,7 @@ if (process.argv.includes('--manifest')) {
     const v = visualFor(e);
     return {
       id: e.id, title: e.title, category: e.category || '', city: e.city || '',
-      date: dateLabel(e), time: timeLabel(e), place: placeLabel(e),
+      date: dateLabel(e), iso: e.date, time: timeLabel(e), place: placeLabel(e),
       free: e.priceTier === 'gratis',
       visual: v && v.src ? path.join(SITE, v.src.replace(/^\.\//, '')) : null,
       visualKind: v ? v.scope : null,

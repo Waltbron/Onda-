@@ -6,15 +6,17 @@ Lee output/share-manifest.json (de scripts/share-pages.mjs --manifest) y escribe
   post.jpg   1080x1350  post de Instagram
   story.jpg  1080x1920  historia de Instagram / estado de WhatsApp
 Solo necesita Pillow. Si falta o falla, el sitio sigue igual (las páginas usan la imagen general de ONDA).
-Las tarjetas usan solo ilustraciones propias de ONDA, nunca fotos de terceros.
+Las tarjetas son tipográficas: un bloque de color con el día del plan y una onda dibujada.
+No usan ilustraciones ni fotos, así nada sugiere algo que el plan no es.
 """
-import hashlib, json, os, sys
+import hashlib, json, math, os, sys
+from datetime import date as _date
 from PIL import Image, ImageDraw, ImageFont, ImageOps
 
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), '..'))
 FONTS = os.path.join(ROOT, 'scripts', 'fonts')
 STAMPS = os.path.join(ROOT, 'data', 'share-cards.json')
-VERSION = 'cards-v1'
+VERSION = 'cards-v2.1'
 
 PAPER, INK, QUIET, CORAL, COBALT, WHITE = '#faf7ef', '#131b2c', '#526070', '#f76457', '#2559d9', '#ffffff'
 
@@ -52,15 +54,35 @@ def ellipsize(draw, text, font, width):
     while text and draw.textlength(text + '…', font=font) > width: text = text[:-1]
     return text.rstrip(' ,·') + '…'
 
-def picture(item, w, h):
-    if item.get('visual') and os.path.exists(item['visual']):
-        try:
-            img = Image.open(item['visual']).convert('RGB')
-            return ImageOps.fit(img, (w, h), Image.LANCZOS, centering=(0.5, 0.45))
-        except Exception: pass
-    img = Image.new('RGB', (w, h), COBALT)
-    d = ImageDraw.Draw(img); f = serif(int(min(w, h) * 0.32))
-    d.text((w / 2, h / 2), 'ONDA.', font=f, fill=PAPER, anchor='mm')
+MONTHS = ['enero', 'febrero', 'marzo', 'abril', 'mayo', 'junio', 'julio', 'agosto', 'septiembre', 'octubre', 'noviembre', 'diciembre']
+DAYS = ['lunes', 'martes', 'miércoles', 'jueves', 'viernes', 'sábado', 'domingo']
+TONES = {  # fondo, onda, texto
+    'Música': (CORAL, '#ff9a8f', WHITE), 'Fiestas': (INK, '#3a4a6b', PAPER), 'Cultura': (COBALT, '#5f86ea', WHITE),
+    'Deporte': ('#1d7a55', '#4fa77f', WHITE), 'Aire libre': ('#1d7a55', '#4fa77f', WHITE),
+    'Encuentros': ('#e3a72f', '#f2c76d', INK), 'Bienestar': ('#e3a72f', '#f2c76d', INK), 'Gastronomía': ('#e3a72f', '#f2c76d', INK),
+}
+
+def block(item, w, h):
+    """Bloque de color con el día grande y una onda simple: la cara visual de la tarjeta."""
+    bg, wave, fg = TONES.get(item.get('category'), (COBALT, '#5f86ea', WHITE))
+    img = Image.new('RGB', (w, h), bg); d = ImageDraw.Draw(img)
+    # tres ondas suaves en la parte de abajo
+    amp, lw = h * 0.035, max(3, int(min(w, h) * 0.012))
+    for k in range(3):
+        base = h * (0.74 + k * 0.075)
+        pts = [(x, base + amp * math.sin(x / w * math.pi * 2.4 + k * 0.9)) for x in range(-10, w + 11, 6)]
+        d.line(pts, fill=wave, width=lw, joint='curve')
+    try: day = _date.fromisoformat(item.get('iso') or '')
+    except Exception: day = None
+    if day:
+        top = sans(int(min(w, h) * 0.075), 'Bold')
+        d.text((w / 2, h * 0.15), DAYS[day.weekday()].upper(), font=top, fill=fg, anchor='mm')
+        big = serif(int(min(w, h) * 0.40))
+        d.text((w / 2, h * 0.43), str(day.day), font=big, fill=fg, anchor='mm')
+        mon = sans(int(min(w, h) * 0.075), 'Bold')
+        d.text((w / 2, h * 0.665), MONTHS[day.month - 1].upper(), font=mon, fill=fg, anchor='mm')
+    else:
+        d.text((w / 2, h * 0.42), 'ONDA.', font=serif(int(min(w, h) * 0.3)), fill=fg, anchor='mm')
     return img
 
 def logo(draw, x, y, size, color=INK):
@@ -107,7 +129,7 @@ def panel(draw, item, x, y, w, scale, title_lines, title_start, footer_y):
 def og(item):
     W, H = 1200, 630
     img = Image.new('RGB', (W, H), PAPER)
-    pic = picture(item, 520, H); caption(pic, 'Ilustración ONDA', 15); img.paste(pic, (W - 520, 0))
+    pic = block(item, 520, H); img.paste(pic, (W - 520, 0))
     d = ImageDraw.Draw(img)
     panel(d, item, 56, 52, 1200 - 520 - 56 * 2, 1.0, 3, 64, H - 48)
     return img
@@ -116,7 +138,7 @@ def post(item):
     W, H = 1080, 1350
     img = Image.new('RGB', (W, H), PAPER)
     ph = 690
-    pic = picture(item, W, ph); caption(pic, 'Ilustración ONDA', 20); img.paste(pic, (0, 0))
+    pic = block(item, W, ph); img.paste(pic, (0, 0))
     d = ImageDraw.Draw(img)
     panel(d, item, 72, ph + 48, W - 144, 1.25, 3, 66, H - 60)
     return img
@@ -128,7 +150,7 @@ def story(item):
     d = ImageDraw.Draw(img)
     logo(d, 80, 150, 76)
     d.text((W - 80, 150), 'Planes en el Este', font=sans(30, 'Medium'), fill=QUIET, anchor='rs')
-    pic = picture(item, W - 160, ph); caption(pic, 'Ilustración ONDA', 22); img.paste(pic, (80, top))
+    pic = block(item, W - 160, ph); img.paste(pic, (80, top))
     panel(d, item, 80, top + ph + 70, W - 160, 1.45, 3, 64, H - 130)
     fm = sans(32, 'Bold'); msg = 'Mirá más planes en enonda.app'
     d.text((W / 2, H - 50), msg, font=fm, fill=INK, anchor='ms')
@@ -142,9 +164,8 @@ def main():
     font_sig = ''.join(str(os.path.getsize(os.path.join(FONTS, f))) for f in sorted(os.listdir(FONTS)))
     for item in data['items']:
         out = os.path.join(ROOT, 'site', 'e', item['id'])
-        key = {k: item.get(k) for k in ('title', 'category', 'date', 'time', 'place', 'free')}
-        vis = item.get('visual') or ''
-        sig = hashlib.sha256(json.dumps([VERSION, key, os.path.basename(vis), font_sig], ensure_ascii=False).encode()).hexdigest()[:16]
+        key = {k: item.get(k) for k in ('title', 'category', 'date', 'iso', 'time', 'place', 'free')}
+        sig = hashlib.sha256(json.dumps([VERSION, key, font_sig], ensure_ascii=False).encode()).hexdigest()[:16]
         files = [os.path.join(out, n) for n in ('og.jpg', 'post.jpg', 'story.jpg')]
         if stamps.get(item['id']) == sig and all(os.path.exists(f) for f in files): kept += 1; continue
         try:
