@@ -76,7 +76,7 @@ function visualBackups(e,visual){
  return {curated,alternate,final};
 }
 function visualLabel(visual){
- return visual.scope==='foto'?(visual.imageType==='poster'?'Afiche completo del organizador':visual.imageType==='reference'?'Imagen de referencia · filtro ONDA':'Imagen del evento · filtro ONDA'):visual.scope==='identidad'?'Portada ONDA · no es el afiche oficial':'Imagen ilustrativa · no es fotografía del evento';
+ return visual.scope==='foto'?(visual.imageType==='poster'?'Afiche completo del organizador':visual.imageType==='reference'?'Imagen de referencia':'Imagen del evento'):visual.scope==='identidad'?'Portada ONDA · no es el afiche oficial':'Imagen ilustrativa · no es fotografía del evento';
 }
 function mediaClasses(visual){
  const isPhoto=visual.scope==='foto',poster=isPhoto&&visual.imageType==='poster';
@@ -85,7 +85,8 @@ function mediaClasses(visual){
 }
 function editorialCover(e,visual){
  const {curated,alternate,final}=visualBackups(e,visual);
- const label=visual.scope==='foto'?(visual.imageType==='poster'?'Afiche original':visual.imageType==='reference'?'Imagen referencial':'Imagen del evento'):visual.scope==='identidad'?'':'';
+ // Fotos y afiches del evento van sin etiqueta sobre la imagen (pedido de Javier, 11/12/2026); el crédito queda en el detalle.
+ const label='';
  const badge=label?'<span class="visual-disclaimer'+(visual.scope==='foto'?' photo-label':'')+'">'+label+'</span>':'';
  if(visual.src){
   const typeClass=visual.scope==='foto'?' onda-photo':visual.scope==='identidad'?' brand-fallback':'';
@@ -122,7 +123,7 @@ let focusBefore=null;
 function openDetail(id){const e=findEvent(id);if(!e)return;focusBefore=document.activeElement;state.modal=id;const ticket=TIX.access(e);const t=ticket.hasDirectTicket?`<a href="${safeUrl(ticket.url)}" class="primary" target="_blank" rel="noopener noreferrer">${escapeHtml(ticket.label)}</a>`:'';
  const visual=activeVisualPlan('recommendations').get(e.id)||activeVisualPlan('agenda').get(e.id)||VISUALS.forEvent(e);
  const {curated,alternate,final}=visualBackups(e,visual);
- const photoCredit=visual.scope==='foto'?(visual.sourceUrl?'<a href="'+safeUrl(visual.sourceUrl)+'" target="_blank" rel="noopener noreferrer">Imagen: '+escapeHtml(visual.credit)+'</a> · filtro ONDA':'Imagen del evento · filtro ONDA'):escapeHtml(visualLabel(visual));
+ const photoCredit=visual.scope==='foto'?(visual.sourceUrl?'<a href="'+safeUrl(visual.sourceUrl)+'" target="_blank" rel="noopener noreferrer">Imagen: '+escapeHtml(visual.credit)+'</a>':'Imagen: '+escapeHtml(visual.credit)):escapeHtml(visualLabel(visual));
  const modalCover=visual.src
   ?'<figure class="modal-visual'+(visual.scope==='foto'?(visual.imageType==='poster'?' has-photo has-poster':' has-photo'):'')+'"><img class="event-art-img'+(visual.scope==='foto'?' onda-photo':'')+'" src="'+escapeHtml(visual.src)+'" data-fallback-src="'+escapeHtml(curated.src)+'" data-fallback-kind="'+escapeHtml(curated.scope)+'" data-fallback-caption="'+escapeHtml(visualLabel(curated))+'" data-image-type="'+escapeHtml(visual.imageType||'')+'" data-image-layout="'+escapeHtml(visual.imageLayout||'auto')+'" data-second-src="'+escapeHtml(alternate.src)+'" data-second-kind="'+escapeHtml(alternate.scope)+'" data-second-caption="'+escapeHtml(visualLabel(alternate))+'" data-final-src="'+escapeHtml(final.src)+'" alt="'+escapeHtml(visual.caption)+'" decoding="async"><figcaption>'+photoCredit+'</figcaption></figure>'
   :'<div class="modal-visual modal-editorial" style="'+colors(e)+'"><span>ONDA / '+escapeHtml(e.category)+'</span><strong>'+escapeHtml(e.title)+'</strong><small>Portada editorial · no es el afiche oficial</small></div>';

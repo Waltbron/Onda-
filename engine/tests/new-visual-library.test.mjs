@@ -82,7 +82,8 @@ test('la interfaz recupera la carga si falla un recurso y recalcula la cantidad 
 
 test('los fondos ONDA no muestran etiqueta técnica y una imagen recuperada elimina el badge editorial',()=>{
  const app=readFileSync(new URL('../../site/app.js',import.meta.url),'utf8');
- assert.match(app,/const label=visual\.scope==='foto'/);
+ assert.match(app,/const label='';/);
+ assert.doesNotMatch(app,/filtro ONDA/);
  assert.match(app,/if\(badge\)badge\.remove\(\)/);
  assert.doesNotMatch(app,/badge\.textContent='Identidad ONDA'/);
  assert.match(app,/Imagen ilustrativa, no fotografía del evento/);

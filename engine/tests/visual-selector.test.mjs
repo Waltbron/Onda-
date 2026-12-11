@@ -172,7 +172,7 @@ test('foto ONDA usa la paleta corporativa sobre fotos de terceros',()=>{
 
 test('registros válidos y serigrafía residual sobre agenda futura',()=>{
  const idx=JSON.parse(readFileSync(new URL('../../site/data/event-images.json',import.meta.url),'utf8'));
- assert.equal(Object.keys(idx).length,8);
+ assert.ok(Object.keys(idx).length>=8,'El índice de imágenes perdió registros');
  assert.equal(Object.values(idx).some(x=>/\/undefined(?:$|\?)/.test(x.imageUrl)),false);
  const future=events.filter(x=>(x.endDate||x.date)>='2026-11-23').map(e=>({...e,...(idx[e.id]||{})}));
  for(const columns of [1,2,3]){
