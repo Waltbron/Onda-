@@ -1,31 +1,31 @@
 {
   "version": "3.0",
-  "at": "2026-12-03T13:41:58.947Z",
+  "at": "2026-12-11T14:39:33.886Z",
   "mode": "live",
   "status": "ok",
   "activeConnectors": 1,
   "automaticUpdatesEnabled": true,
-  "publishedChanges": 1,
-  "publicItems": 91,
+  "publishedChanges": 4,
+  "publicItems": 134,
   "sources": [
     {
       "sourceId": "idm-actividades",
       "name": "IDM · Agenda oficial de actividades",
       "status": "revisión",
-      "found": 7,
+      "found": 10,
       "new": 0,
       "modified": 0,
       "duplicates": 0,
-      "held": 7,
+      "held": 10,
       "error": null
     },
     {
       "sourceId": "events-uy-deportes",
       "name": "events.uy contributors · Deportes (CC BY 4.0)",
       "status": "ok",
-      "found": 16,
+      "found": 14,
       "new": 1,
-      "modified": 0,
+      "modified": 3,
       "duplicates": 0,
       "held": 0,
       "error": null
@@ -35,31 +35,25 @@
     {
       "type": "pending-review",
       "sourceId": "idm-actividades",
-      "id": "onda-dea9c648ca766ab5",
+      "id": "onda-f9ceb42300a63b76",
       "why": "publicación no autorizada"
     },
     {
       "type": "pending-review",
       "sourceId": "idm-actividades",
-      "id": "onda-fa222adcd6ec61cd",
+      "id": "onda-262672668c5a8886",
       "why": "publicación no autorizada"
     },
     {
       "type": "pending-review",
       "sourceId": "idm-actividades",
-      "id": "onda-2c85e78cced65afc",
+      "id": "onda-b30329f477da32a6",
       "why": "publicación no autorizada"
     },
     {
       "type": "pending-review",
       "sourceId": "idm-actividades",
-      "id": "onda-e4c01a5145ff3796",
-      "why": "publicación no autorizada"
-    },
-    {
-      "type": "pending-review",
-      "sourceId": "idm-actividades",
-      "id": "onda-e28019be425d4510",
+      "id": "onda-970744f7d0c4de1c",
       "why": "publicación no autorizada"
     },
     {
@@ -71,14 +65,111 @@
     {
       "type": "pending-review",
       "sourceId": "idm-actividades",
-      "id": "onda-f3eaddd5151b5724",
+      "id": "onda-7e4a986d3d3062a1",
+      "why": "publicación no autorizada"
+    },
+    {
+      "type": "pending-review",
+      "sourceId": "idm-actividades",
+      "id": "onda-4270cf7623e531b9",
+      "why": "publicación no autorizada"
+    },
+    {
+      "type": "pending-review",
+      "sourceId": "idm-actividades",
+      "id": "onda-0dad172726f79f32",
+      "why": "publicación no autorizada"
+    },
+    {
+      "type": "pending-review",
+      "sourceId": "idm-actividades",
+      "id": "onda-755351bfdb230bf1",
+      "why": "publicación no autorizada"
+    },
+    {
+      "type": "pending-review",
+      "sourceId": "idm-actividades",
+      "id": "onda-df89e87974123c76",
       "why": "publicación no autorizada"
     }
   ],
   "changes": [
     {
+      "type": "modified",
+      "id": "onda-e72aa28a719596dd",
+      "sourceId": "events-uy-deportes",
+      "diff": {
+        "time": {
+          "before": null,
+          "after": "09:15"
+        },
+        "ticketUrl": {
+          "before": null,
+          "after": "https://ticketfacil.uy/event/Se-viene-la-Travesia-Internacional-de-Aguas-Abiertas-Playa-Solanas/registerToEvent/"
+        },
+        "organizerUrl": {
+          "before": "https://www.instagram.com/p/DebwreQzmcP/",
+          "after": "https://www.instagram.com/p/DgsHXjszmXd/"
+        },
+        "description": {
+          "before": "Organiza: Travesías Uruguay.",
+          "after": "Modalidades/distancias: 5 km, \"2,5 km\", \"1,25 km\". Organiza: Travesías Uruguay."
+        }
+      }
+    },
+    {
+      "type": "modified",
+      "id": "onda-bbe3311eda18b646",
+      "sourceId": "events-uy-deportes",
+      "diff": {
+        "time": {
+          "before": null,
+          "after": "06:00"
+        },
+        "place": {
+          "before": "Punta del Este",
+          "after": "Campus de Maldonado"
+        },
+        "city": {
+          "before": "Punta del Este",
+          "after": "Maldonado"
+        },
+        "ticketUrl": {
+          "before": null,
+          "after": "https://rando.uy/inscripciones/?lang=es-UY&event=punta-del-este-09-10-01-2027"
+        },
+        "organizerUrl": {
+          "before": "https://rando.uy/calendario/",
+          "after": "https://rando.uy/punta2027/"
+        },
+        "description": {
+          "before": "Modalidades/distancias: 300 km, 200 km, 100 km. Organiza: Randonneurs Uruguay.",
+          "after": "Modalidades/distancias: 300 km, 200 km, 120 km, 100 km. Organiza: Randonneurs Uruguay."
+        }
+      }
+    },
+    {
+      "type": "modified",
+      "id": "onda-cda7024816bea191",
+      "sourceId": "events-uy-deportes",
+      "diff": {
+        "ticketUrl": {
+          "before": null,
+          "after": "https://ticketfacil.uy/event/Travesia-Internacional-de-Aguas-Abiertas-La-Barra"
+        },
+        "organizerUrl": {
+          "before": "https://www.instagram.com/p/DebwreQzmcP/",
+          "after": "https://www.instagram.com/travesiasuruguay/"
+        },
+        "description": {
+          "before": "Organiza: Travesías Uruguay.",
+          "after": "Modalidades/distancias: 5 km, 3 km, 1 km. Organiza: Travesías Uruguay."
+        }
+      }
+    },
+    {
       "type": "new",
-      "id": "onda-d358a66f6ead7d83",
+      "id": "onda-8f5af10d5a69b050",
       "sourceId": "events-uy-deportes"
     }
   ],

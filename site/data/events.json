@@ -4090,14 +4090,14 @@
     "category": "Deporte",
     "date": "2027-01-09",
     "endDate": "2027-01-10",
-    "time": null,
+    "time": "06:00",
     "endTime": null,
-    "place": "Punta del Este",
-    "city": "Punta del Este",
+    "place": "Campus de Maldonado",
+    "city": "Maldonado",
     "address": "",
     "cost": "Consultar en fuente",
     "priceTier": "sin-informar",
-    "description": "Modalidades/distancias: 300 km, 200 km, 100 km. Organiza: Randonneurs Uruguay.",
+    "description": "Modalidades/distancias: 300 km, 200 km, 120 km, 100 km. Organiza: Randonneurs Uruguay.",
     "note": "Datos de events.uy contributors (CC BY 4.0), revisados por esa comunidad. Confirmá horarios, inscripciones y cambios con el organizador.",
     "weatherSensitive": false,
     "tags": [
@@ -4105,14 +4105,14 @@
       "ciclismo",
       "gravel"
     ],
-    "ticketUrl": null,
-    "organizerUrl": "https://rando.uy/calendario/",
+    "ticketUrl": "https://rando.uy/inscripciones/?lang=es-UY&event=punta-del-este-09-10-01-2027",
+    "organizerUrl": "https://rando.uy/punta2027/",
     "imageUrl": null,
     "timezone": "America/Montevideo",
     "confidence": "B",
     "status": "verificado",
-    "checkedAt": "2026-12-03",
-    "lastSeenAt": "2026-12-03T13:41:58.947Z",
+    "checkedAt": "2026-12-11",
+    "lastSeenAt": "2026-12-11T14:39:33.886Z",
     "evidence": [
       {
         "field": "date",
@@ -4126,12 +4126,16 @@
       },
       {
         "field": "organizer",
-        "text": "https://rando.uy/calendario/",
+        "text": "https://rando.uy/punta2027/",
         "origin": "enlace declarado por la fuente"
       }
     ],
     "externalStatus": "",
-    "sourceVerification": "upstream-reviewed-cc-by-4.0"
+    "sourceVerification": "upstream-reviewed-cc-by-4.0",
+    "priceAmount": null,
+    "priceCurrency": null,
+    "priceCheckedAt": null,
+    "ticketera": null
   },
   {
     "id": "onda-79d5821e92f23bd3",
@@ -4164,8 +4168,8 @@
     "timezone": "America/Montevideo",
     "confidence": "B",
     "status": "verificado",
-    "checkedAt": "2026-12-03",
-    "lastSeenAt": "2026-12-03T13:41:58.947Z",
+    "checkedAt": "2026-12-11",
+    "lastSeenAt": "2026-12-11T14:39:33.886Z",
     "evidence": [
       {
         "field": "date",
@@ -4217,8 +4221,8 @@
     "timezone": "America/Montevideo",
     "confidence": "B",
     "status": "verificado",
-    "checkedAt": "2026-12-03",
-    "lastSeenAt": "2026-12-03T13:41:58.947Z",
+    "checkedAt": "2026-12-11",
+    "lastSeenAt": "2026-12-11T14:39:33.886Z",
     "evidence": [
       {
         "field": "date",
@@ -4270,8 +4274,8 @@
     "timezone": "America/Montevideo",
     "confidence": "B",
     "status": "verificado",
-    "checkedAt": "2026-12-03",
-    "lastSeenAt": "2026-12-03T13:41:58.947Z",
+    "checkedAt": "2026-12-11",
+    "lastSeenAt": "2026-12-11T14:39:33.886Z",
     "evidence": [
       {
         "field": "date",
@@ -4323,8 +4327,8 @@
     "timezone": "America/Montevideo",
     "confidence": "B",
     "status": "verificado",
-    "checkedAt": "2026-12-03",
-    "lastSeenAt": "2026-12-03T13:41:58.947Z",
+    "checkedAt": "2026-12-11",
+    "lastSeenAt": "2026-12-11T14:39:33.886Z",
     "evidence": [
       {
         "field": "date",
@@ -4376,8 +4380,8 @@
     "timezone": "America/Montevideo",
     "confidence": "B",
     "status": "verificado",
-    "checkedAt": "2026-12-03",
-    "lastSeenAt": "2026-12-03T13:41:58.947Z",
+    "checkedAt": "2026-12-11",
+    "lastSeenAt": "2026-12-11T14:39:33.886Z",
     "evidence": [
       {
         "field": "date",
@@ -4429,8 +4433,8 @@
     "timezone": "America/Montevideo",
     "confidence": "B",
     "status": "verificado",
-    "checkedAt": "2026-12-03",
-    "lastSeenAt": "2026-12-03T13:41:58.947Z",
+    "checkedAt": "2026-12-11",
+    "lastSeenAt": "2026-12-11T14:39:33.886Z",
     "evidence": [
       {
         "field": "date",
@@ -4482,8 +4486,8 @@
     "timezone": "America/Montevideo",
     "confidence": "B",
     "status": "verificado",
-    "checkedAt": "2026-12-03",
-    "lastSeenAt": "2026-12-03T13:41:58.947Z",
+    "checkedAt": "2026-12-11",
+    "lastSeenAt": "2026-12-11T14:39:33.886Z",
     "evidence": [
       {
         "field": "date",
@@ -4535,8 +4539,8 @@
     "timezone": "America/Montevideo",
     "confidence": "B",
     "status": "verificado",
-    "checkedAt": "2026-12-03",
-    "lastSeenAt": "2026-12-03T13:41:58.947Z",
+    "checkedAt": "2026-12-11",
+    "lastSeenAt": "2026-12-11T14:39:33.886Z",
     "evidence": [
       {
         "field": "date",
@@ -4588,8 +4592,8 @@
     "timezone": "America/Montevideo",
     "confidence": "B",
     "status": "verificado",
-    "checkedAt": "2026-12-03",
-    "lastSeenAt": "2026-12-03T13:41:58.947Z",
+    "checkedAt": "2026-12-11",
+    "lastSeenAt": "2026-12-11T14:39:33.886Z",
     "evidence": [
       {
         "field": "date",
@@ -4678,7 +4682,7 @@
     "category": "Deporte",
     "date": "2026-12-19",
     "endDate": "2026-12-19",
-    "time": null,
+    "time": "09:15",
     "endTime": null,
     "place": "Playa Solanas",
     "city": "Punta Ballena",
@@ -4689,21 +4693,21 @@
     "priceCurrency": null,
     "priceCheckedAt": null,
     "ticketera": null,
-    "description": "Organiza: Travesías Uruguay.",
+    "description": "Modalidades/distancias: 5 km, \"2,5 km\", \"1,25 km\". Organiza: Travesías Uruguay.",
     "note": "Datos de events.uy contributors (CC BY 4.0), revisados por esa comunidad. Confirmá horarios, inscripciones y cambios con el organizador.",
     "weatherSensitive": false,
     "tags": [
       "deporte",
       "natacion"
     ],
-    "ticketUrl": null,
-    "organizerUrl": "https://www.instagram.com/p/DebwreQzmcP/",
+    "ticketUrl": "https://ticketfacil.uy/event/Se-viene-la-Travesia-Internacional-de-Aguas-Abiertas-Playa-Solanas/registerToEvent/",
+    "organizerUrl": "https://www.instagram.com/p/DgsHXjszmXd/",
     "imageUrl": null,
     "timezone": "America/Montevideo",
     "confidence": "B",
     "status": "verificado",
-    "checkedAt": "2026-12-03",
-    "lastSeenAt": "2026-12-03T13:41:58.947Z",
+    "checkedAt": "2026-12-11",
+    "lastSeenAt": "2026-12-11T14:39:33.886Z",
     "evidence": [
       {
         "field": "date",
@@ -4717,7 +4721,7 @@
       },
       {
         "field": "organizer",
-        "text": "https://www.instagram.com/p/DebwreQzmcP/",
+        "text": "https://www.instagram.com/p/DgsHXjszmXd/",
         "origin": "enlace declarado por la fuente"
       }
     ],
@@ -4746,21 +4750,21 @@
     "priceCurrency": null,
     "priceCheckedAt": null,
     "ticketera": null,
-    "description": "Organiza: Travesías Uruguay.",
+    "description": "Modalidades/distancias: 5 km, 3 km, 1 km. Organiza: Travesías Uruguay.",
     "note": "Datos de events.uy contributors (CC BY 4.0), revisados por esa comunidad. Confirmá horarios, inscripciones y cambios con el organizador.",
     "weatherSensitive": false,
     "tags": [
       "deporte",
       "natacion"
     ],
-    "ticketUrl": null,
-    "organizerUrl": "https://www.instagram.com/p/DebwreQzmcP/",
+    "ticketUrl": "https://ticketfacil.uy/event/Travesia-Internacional-de-Aguas-Abiertas-La-Barra",
+    "organizerUrl": "https://www.instagram.com/travesiasuruguay/",
     "imageUrl": null,
     "timezone": "America/Montevideo",
     "confidence": "B",
     "status": "verificado",
-    "checkedAt": "2026-12-03",
-    "lastSeenAt": "2026-12-03T13:41:58.947Z",
+    "checkedAt": "2026-12-11",
+    "lastSeenAt": "2026-12-11T14:39:33.886Z",
     "evidence": [
       {
         "field": "date",
@@ -4774,7 +4778,7 @@
       },
       {
         "field": "organizer",
-        "text": "https://www.instagram.com/p/DebwreQzmcP/",
+        "text": "https://www.instagram.com/travesiasuruguay/",
         "origin": "enlace declarado por la fuente"
       }
     ],
@@ -4816,8 +4820,8 @@
     "timezone": "America/Montevideo",
     "confidence": "B",
     "status": "verificado",
-    "checkedAt": "2026-12-03",
-    "lastSeenAt": "2026-12-03T13:41:58.947Z",
+    "checkedAt": "2026-12-11",
+    "lastSeenAt": "2026-12-11T14:39:33.886Z",
     "evidence": [
       {
         "field": "date",
@@ -4832,6 +4836,63 @@
       {
         "field": "organizer",
         "text": "https://redtickets.uy/evento/La-Ruta-de-Jose-Ignacio--Las-Musas/35130/",
+        "origin": "enlace declarado por la fuente"
+      }
+    ],
+    "externalStatus": "",
+    "sourceVerification": "upstream-reviewed-cc-by-4.0"
+  },
+  {
+    "id": "onda-8f5af10d5a69b050",
+    "sourceId": "events-uy-deportes",
+    "sourceItemId": "events/2027/maraton-internacional-de-punta-del-este.yaml",
+    "sourceUrl": "https://github.com/suzrik/data.events.uy/blob/main/events/2027/maraton-internacional-de-punta-del-este.yaml",
+    "sourceName": "events.uy contributors · Deportes (CC BY 4.0)",
+    "title": "Maratón de Punta del Este",
+    "kind": "evento",
+    "category": "Deporte",
+    "date": "2027-09-05",
+    "endDate": "2027-09-05",
+    "time": null,
+    "endTime": null,
+    "place": "Punta del Este",
+    "city": "Punta del Este",
+    "address": "",
+    "cost": "Consultar en fuente",
+    "priceTier": "sin-informar",
+    "priceAmount": null,
+    "priceCurrency": null,
+    "priceCheckedAt": null,
+    "ticketera": null,
+    "description": "Modalidades/distancias: 42K, 21K, 10K, 5K.",
+    "note": "Datos de events.uy contributors (CC BY 4.0), revisados por esa comunidad. Confirmá horarios, inscripciones y cambios con el organizador.",
+    "weatherSensitive": false,
+    "tags": [
+      "deporte",
+      "running"
+    ],
+    "ticketUrl": null,
+    "organizerUrl": "https://maratondepuntadeleste.com.uy/",
+    "imageUrl": null,
+    "timezone": "America/Montevideo",
+    "confidence": "B",
+    "status": "verificado",
+    "checkedAt": "2026-12-11",
+    "lastSeenAt": "2026-12-11T14:39:33.886Z",
+    "evidence": [
+      {
+        "field": "date",
+        "text": "2027-09-05",
+        "origin": "events.uy YAML con licencia CC BY 4.0"
+      },
+      {
+        "field": "title",
+        "text": "Maratón de Punta del Este",
+        "origin": "events.uy YAML"
+      },
+      {
+        "field": "organizer",
+        "text": "https://maratondepuntadeleste.com.uy/",
         "origin": "enlace declarado por la fuente"
       }
     ],
