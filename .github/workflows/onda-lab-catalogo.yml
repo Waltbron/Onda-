@@ -43,6 +43,13 @@ jobs:
       - name: Descubrir imágenes de las fichas nuevas (no bloquea si falla)
         continue-on-error: true
         run: npm run images:discover
+      - name: Páginas para compartir e imágenes por evento (no bloquea si falla)
+        continue-on-error: true
+        run: |
+          node scripts/share-pages.mjs --manifest
+          python3 -m pip install --quiet --user pillow
+          python3 scripts/share-cards.py
+          node scripts/share-pages.mjs
       - name: Validación posterior
         run: npm run check
       - name: Publicar solo en rama Lab si hubo cambios
@@ -50,6 +57,7 @@ jobs:
           git config user.name 'ONDA Lab automation'
           git config user.email 'github-actions[bot]@users.noreply.github.com'
           git add data/automatic.json data/state.json data/reports/latest.json site/data/events.json site/data/meta.json site/data/event-images.json
+          git add -A site/e data/share-cards.json
           if ! git diff --cached --quiet; then
             # Ahorro de créditos de Netlify: si solo cambió estado interno (state.json, informe), no se reconstruye el sitio.
             # meta.json cambia la hora de la última corrida en cada ejecución: solo cuenta si cambia el día o algo más.
