@@ -54,5 +54,12 @@
     "imageAlt": "Imagen publicada para Cordera y La Caravana Mágica",
     "imageCredit": "Passline",
     "imageSourceUrl": "https://www.passline.com/eventos/cordera-y-la-caravana-magica"
+  },
+  "miss-monique-open-park-2027-01-04": {
+    "imageUrl": "https://nxfwjuobcaycszirliqr.supabase.co/storage/v1/object/public/blog_images/5a0f1734-a3c1-4f14-ae5d-fafdfea51094/ovb00xfhey-1791405348104.jpg",
+    "imageType": "photo",
+    "imageAlt": "Imagen publicada para Miss Monique con Juan Hansen y JP Posada",
+    "imageCredit": "Elevenflow",
+    "imageSourceUrl": "https://elevenflow.app/blog/miss-monique-en-punta-del-este-2027-fecha-y-line-up"
   }
 }
