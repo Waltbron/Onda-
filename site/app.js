@@ -111,9 +111,9 @@ function mediaClasses(visual){
  const layout=MEDIA_LAYOUT.decide(visual);
  return {layout,poster,extra:isPhoto?(' has-photo'+(poster?' has-poster':'')+' media-'+layout):''};
 }
-// Ilustraciones propias: miniatura de 480 px en las tarjetas y la de 1000 px en la ficha. Las fotos externas quedan como vienen.
-const CARD_SIZES={rec:'(max-width:720px) 83vw, 31vw',agenda:'(max-width:720px) 28vw, 10vw'};
-function artSrcset(src){const m=/^\.\/assets\/editorial\/([\w.-]+\.webp)$/.exec(src||'');return m?'./assets/editorial/480/'+m[1]+' 480w, '+src+' 1000w':''}
+// Ilustraciones propias: miniaturas de 480 y 720 px en las tarjetas y la de 1000 px en la ficha. Las fotos externas quedan como vienen.
+const CARD_SIZES={rec:'(max-width:720px) min(83vw, 310px), 31vw',agenda:'(max-width:720px) 28vw, 10vw'};
+function artSrcset(src){const m=/^\.\/assets\/editorial\/([\w.-]+\.webp)$/.exec(src||'');return m?'./assets/editorial/480/'+m[1]+' 480w, ./assets/editorial/720/'+m[1]+' 720w, '+src+' 1000w':''}
 function artSizesAttr(src,sizes){const set=artSrcset(src);return set&&sizes?' srcset="'+escapeHtml(set)+'" sizes="'+escapeHtml(sizes)+'"':''}
 function editorialCover(e,visual,sizes){
  const {curated,alternate,final}=visualBackups(e,visual);
@@ -264,6 +264,10 @@ async function refreshCatalog() {
 }
 async function start(){
  init();
+ // Fotos y agenda se piden a la vez (antes, una esperaba a la otra: en 4G lenta eso suma medio segundo).
+ const embeddedFeed=document.getElementById('embedded-events');
+ const feedRequest=embeddedFeed?null:fetch('./data/events.json');
+ feedRequest?.catch(()=>{});
  try{
   const mediaResponse=await fetch('./data/event-images.json');
   if(mediaResponse.ok){
@@ -271,7 +275,7 @@ async function start(){
    if(media&&typeof media==='object'&&!Array.isArray(media))state.imageIndex=media;
   }
  }catch(error){console.warn('ONDA: sin catálogo extra de fotos, se usa biblioteca visual',error)}
- try{const embedded=document.getElementById('embedded-events');let data;if(embedded){data=JSON.parse(embedded.textContent)}else{const res=await fetch('./data/events.json');if(!res.ok)throw Error('HTTP '+res.status);data=await res.json()};if(!Array.isArray(data))throw Error('Formato inesperado');state.events=attachImages(data);const cities=[...new Set(data.map(e=>e.city).filter(Boolean))].sort((a,b)=>a.localeCompare(b,'es'));for(const city of cities){const o=document.createElement('option');o.value=city;o.textContent=city;$('zoneSelect').append(o)}const cats=[...new Set(data.map(e=>e.category).filter(Boolean))].sort((a,b)=>a.localeCompare(b,'es'));for(const cat of cats){const o=document.createElement('option');o.value=cat;o.textContent=cat;$('categorySelect').append(o)}refreshTimeSensitiveUI();renderSharedPlans();if(window.location.hash==='#plan-del-grupo'&&!$('plan-del-grupo')?.hidden)$('plan-del-grupo').scrollIntoView();const linkedPlan=new URLSearchParams(window.location.search).get('plan');if(linkedPlan&&findEvent(linkedPlan))openDetail(linkedPlan);if(embedded){showDataStatus({automaticIngestionEnabled:false})}else{refreshCatalog()}}catch(err){renderSharedPlans();$('recommendations').innerHTML='<div class="loading">No pudimos cargar la agenda. Revisá la conexión e intentá de nuevo.</div>';$('eventGrid').innerHTML='';$('resultCount').textContent='Agenda no disponible';console.error('ONDA: error cargando agenda',err)}}
+ try{const embedded=embeddedFeed;let data;if(embedded){data=JSON.parse(embedded.textContent)}else{const res=await feedRequest;if(!res.ok)throw Error('HTTP '+res.status);data=await res.json()};if(!Array.isArray(data))throw Error('Formato inesperado');state.events=attachImages(data);const cities=[...new Set(data.map(e=>e.city).filter(Boolean))].sort((a,b)=>a.localeCompare(b,'es'));for(const city of cities){const o=document.createElement('option');o.value=city;o.textContent=city;$('zoneSelect').append(o)}const cats=[...new Set(data.map(e=>e.category).filter(Boolean))].sort((a,b)=>a.localeCompare(b,'es'));for(const cat of cats){const o=document.createElement('option');o.value=cat;o.textContent=cat;$('categorySelect').append(o)}refreshTimeSensitiveUI();renderSharedPlans();if(window.location.hash==='#plan-del-grupo'&&!$('plan-del-grupo')?.hidden)$('plan-del-grupo').scrollIntoView();const linkedPlan=new URLSearchParams(window.location.search).get('plan');if(linkedPlan&&findEvent(linkedPlan))openDetail(linkedPlan);if(embedded){showDataStatus({automaticIngestionEnabled:false})}else{setTimeout(refreshCatalog,4000)}}catch(err){renderSharedPlans();$('recommendations').innerHTML='<div class="loading">No pudimos cargar la agenda. Revisá la conexión e intentá de nuevo.</div>';$('eventGrid').innerHTML='';$('resultCount').textContent='Agenda no disponible';console.error('ONDA: error cargando agenda',err)}}
 // Recorte móvil/escritorio: si cambia la cantidad de columnas, se recalculan vecinos.
 let visualLayout=window.innerWidth<=720?1:window.innerWidth<=1050?2:3;
 window.addEventListener('resize',()=>{
