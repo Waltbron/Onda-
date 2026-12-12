@@ -1,0 +1,2577 @@
+{
+  "schemaVersion": "1.0",
+  "at": "2026-12-12T15:47:02.569Z",
+  "mode": "review-only",
+  "published": false,
+  "sourceFiles": 21,
+  "total": 163,
+  "pending": 75,
+  "expired": 84,
+  "possibleDuplicates": 4,
+  "invalid": 0,
+  "leads": [
+    {
+      "key": "radar-massano-2027-01-31",
+      "title": "Massano",
+      "date": "2027-01-31",
+      "city": "Punta del Este",
+      "venue": "Open Park",
+      "category": "Fiestas",
+      "sourceUrl": "https://app.entraste.com/events/key-mood-wmassano-more",
+      "status": "pendiente-de-verificar",
+      "sourceFile": "inbox-2026-11-08.json",
+      "tags": [],
+      "sourceType": "otra-fuente",
+      "ticketera": null
+    },
+    {
+      "key": "radar-colyn-2026-12-27",
+      "title": "Colyn",
+      "date": "2026-12-27",
+      "city": "Punta del Este",
+      "venue": "Roll and Rock Beach House",
+      "category": "Fiestas",
+      "sourceUrl": "https://venti.live/evento/colyn-27-de-diciembre-en-pde",
+      "status": "pendiente-de-verificar",
+      "sourceFile": "inbox-2026-11-08.json",
+      "tags": [
+        "electronica"
+      ],
+      "sourceType": "otra-fuente",
+      "ticketera": null
+    },
+    {
+      "key": "radar-arcana-2027-01-03",
+      "title": "ARCANA Experience",
+      "date": "2027-01-03",
+      "city": "Maldonado",
+      "venue": "MACA",
+      "category": "Fiestas",
+      "sourceUrl": "https://venti.live/evento/arcana-experience-3-de-enero-en-punta-del-este",
+      "status": "pendiente-de-verificar",
+      "sourceFile": "inbox-2026-11-08.json",
+      "tags": [],
+      "sourceType": "otra-fuente",
+      "ticketera": null
+    },
+    {
+      "key": "radar-my-tribe-2027-01-08",
+      "title": "MY TRIBE Closing",
+      "date": "2027-01-08",
+      "city": "Punta del Este",
+      "venue": "Narbona",
+      "category": "Fiestas",
+      "sourceUrl": "https://www.passline.com/eventos/801-my-tribe-closing-you-are-my-tribe",
+      "status": "pendiente-de-verificar",
+      "sourceFile": "inbox-2026-11-08.json",
+      "tags": [],
+      "sourceType": "ticketera",
+      "ticketera": "Passline"
+    },
+    {
+      "key": "radar-moonlight-de-la-calle-2026-11-14",
+      "title": "De la Calle en vivo · Moonlight Disco",
+      "date": "2026-11-14",
+      "city": "Punta del Este",
+      "venue": "Moonlight Disco",
+      "category": "Fiestas",
+      "sourceUrl": "https://www.passline.com/eventos/de-la-calle-en-vivo-moonlightdisco",
+      "status": "vencido",
+      "sourceFile": "inbox-2026-11-08.json",
+      "tags": [],
+      "sourceType": "ticketera",
+      "ticketera": "Passline"
+    },
+    {
+      "key": "radar-jazz-en-el-bosque-2026-11-21",
+      "title": "Jazz en el Bosque 2026",
+      "date": "2026-11-21",
+      "city": "Sauce de Portezuelo",
+      "venue": "Bosque de Sauce de Portezuelo",
+      "category": "Música",
+      "sourceUrl": "https://www.maldonado.gub.uy/noticias/sauce-portezuelo-recibira-una-nueva-edicion-jazz-bosque",
+      "status": "vencido",
+      "sourceFile": "inbox-2026-11-08.json",
+      "tags": [
+        "aire-libre"
+      ],
+      "sourceType": "institucional",
+      "ticketera": null
+    },
+    {
+      "key": "maca-cine-un-dia-y-los-hijos-20261112",
+      "title": "Cine: Un día para soñar + Los hijos de la montaña",
+      "date": "2026-11-12",
+      "city": "Manantiales",
+      "venue": "Cine MACA",
+      "category": "Cultura",
+      "sourceUrl": "https://macamuseo.org/eventosmaca",
+      "status": "vencido",
+      "sourceFile": "inbox-2026-11-08.json",
+      "tags": [
+        "cine"
+      ],
+      "sourceType": "otra-fuente",
+      "ticketera": null
+    },
+    {
+      "key": "maca-cine-atchugarry-monumental-20261113",
+      "title": "Cine: Atchugarry Monumental",
+      "date": "2026-11-13",
+      "city": "Manantiales",
+      "venue": "MACA",
+      "category": "Cultura",
+      "sourceUrl": "https://macamuseo.org/eventosmaca",
+      "status": "vencido",
+      "sourceFile": "inbox-2026-11-08.json",
+      "tags": [
+        "cine"
+      ],
+      "sourceType": "otra-fuente",
+      "ticketera": null
+    },
+    {
+      "key": "maca-teatro-diario-del-lunes-20261114",
+      "title": "Teatro: El diario del lunes",
+      "date": "2026-11-14",
+      "city": "Manantiales",
+      "venue": "Teatro MACA",
+      "category": "Cultura",
+      "sourceUrl": "https://macamuseo.org/eventosmaca",
+      "status": "vencido",
+      "sourceFile": "inbox-2026-11-08.json",
+      "tags": [
+        "teatro"
+      ],
+      "sourceType": "otra-fuente",
+      "ticketera": null
+    },
+    {
+      "key": "maca-poetica-marina-de-la-riva-20261115",
+      "title": "POÉTICA: concierto de Marina de la Riva",
+      "date": "2026-11-15",
+      "city": "Manantiales",
+      "venue": "Sala 1 de MACA",
+      "category": "Música",
+      "sourceUrl": "https://macamuseo.org/eventosmaca",
+      "status": "vencido",
+      "sourceFile": "inbox-2026-11-08.json",
+      "tags": [
+        "musica-en-vivo"
+      ],
+      "sourceType": "otra-fuente",
+      "ticketera": null
+    },
+    {
+      "key": "maca-masterclass-nadia-mara-20261121",
+      "title": "Clase abierta y masterclass de ballet con Nadia Mara",
+      "date": "2026-11-21",
+      "city": "Manantiales",
+      "venue": "Teatro MACA",
+      "category": "Cultura",
+      "sourceUrl": "https://macamuseo.org/eventosmaca",
+      "status": "vencido",
+      "sourceFile": "inbox-2026-11-08.json",
+      "tags": [
+        "teatro"
+      ],
+      "sourceType": "otra-fuente",
+      "ticketera": null
+    },
+    {
+      "key": "jornadas-carolinas-2026",
+      "title": "Jornadas Carolinas",
+      "date": "2026-11-10",
+      "city": "San Carlos",
+      "venue": "Plaza Artigas de San Carlos",
+      "category": "Música",
+      "sourceUrl": "https://maldonado.gub.uy/actividades/jornadas-carolinas",
+      "status": "vencido",
+      "sourceFile": "inbox-2026-11-09.json",
+      "tags": [
+        "aire-libre"
+      ],
+      "sourceType": "institucional",
+      "ticketera": null
+    },
+    {
+      "key": "euforia-libro-2026",
+      "title": "Vuelve “Euforia del Libro” con su segunda edición",
+      "date": "2026-11-12",
+      "city": "Maldonado",
+      "venue": "Espacios de todos los municipios de Maldonado",
+      "category": "Cultura",
+      "sourceUrl": "https://www.maldonado.gub.uy/actividades/vuelve-euforia-del-libro-su-segunda-edicion",
+      "status": "vencido",
+      "sourceFile": "inbox-2026-11-09.json",
+      "tags": [],
+      "sourceType": "institucional",
+      "ticketera": null
+    },
+    {
+      "key": "festival-chivito-2026",
+      "title": "FESTIVAL DEL CHIVITO",
+      "date": "2026-11-15",
+      "city": "Punta del Este",
+      "venue": "Estacionamiento Punta Shopping",
+      "category": "Gastronomía",
+      "sourceUrl": "https://www.mientrada.com.uy/evento/festival-del-chivito-30713",
+      "status": "vencido",
+      "sourceFile": "inbox-2026-11-09.json",
+      "tags": [
+        "musica-en-vivo",
+        "teatro",
+        "gastronomia"
+      ],
+      "sourceType": "otra-fuente",
+      "ticketera": null
+    },
+    {
+      "key": "copa-mercosur-golf-2026",
+      "title": "Torneo Internacional Senior de Golf Copa Mercosur",
+      "date": "2026-11-09",
+      "city": "Punta del Este",
+      "venue": "Cantegril Country Club",
+      "category": "Deporte",
+      "sourceUrl": "https://maldonado.gub.uy/turismo-deportivo",
+      "status": "vencido",
+      "sourceFile": "inbox-2026-11-09.json",
+      "tags": [
+        "deporte"
+      ],
+      "sourceType": "institucional",
+      "ticketera": null
+    },
+    {
+      "key": "epica-gravel-2026",
+      "title": "ÉPICA Gravel Cuarta Edición",
+      "date": "2026-11-21",
+      "city": "Punta del Este",
+      "venue": "Épica Punta del Este",
+      "category": "Deporte",
+      "sourceUrl": "https://maldonado.gub.uy/turismo-deportivo",
+      "status": "vencido",
+      "sourceFile": "inbox-2026-11-09.json",
+      "tags": [
+        "deporte"
+      ],
+      "sourceType": "institucional",
+      "ticketera": null
+    },
+    {
+      "key": "expo-moto-salon-2027",
+      "title": "Expo Moto Salón 2027",
+      "date": "2027-02-19",
+      "city": "Punta del Este",
+      "venue": "Centro de Convenciones de Punta del Este",
+      "category": "Encuentros",
+      "sourceUrl": "https://www.maldonado.gub.uy/eventos",
+      "status": "pendiente-de-verificar",
+      "sourceFile": "inbox-2026-11-09.json",
+      "tags": [],
+      "sourceType": "institucional",
+      "ticketera": null
+    },
+    {
+      "key": "maca-cine-dia-sonar-hijos-montana-2026-11-11",
+      "title": "CINE: Un día para soñar + Los hijos de la montaña",
+      "date": "2026-11-11",
+      "city": "Manantiales",
+      "venue": "Cine MACA",
+      "category": "Cultura",
+      "sourceUrl": "https://macamuseo.org/eventosmaca",
+      "status": "vencido",
+      "sourceFile": "inbox-2026-11-10.json",
+      "tags": [
+        "cine"
+      ],
+      "sourceType": "otra-fuente",
+      "ticketera": null
+    },
+    {
+      "key": "maca-cine-dia-sonar-2026-11-13",
+      "title": "CINE: Un día para soñar",
+      "date": "2026-11-13",
+      "city": "Manantiales",
+      "venue": "Cine MACA",
+      "category": "Cultura",
+      "sourceUrl": "https://macamuseo.org/",
+      "status": "vencido",
+      "sourceFile": "inbox-2026-11-10.json",
+      "tags": [
+        "cine"
+      ],
+      "sourceType": "otra-fuente",
+      "ticketera": null
+    },
+    {
+      "key": "maca-waksman-proyeccion-2026-11-15",
+      "title": "Proyección + encuentro con Andrés Waksman",
+      "date": "2026-11-15",
+      "city": "Manantiales",
+      "venue": "Cine MACA",
+      "category": "Cultura",
+      "sourceUrl": "https://macamuseo.org/eventosmaca",
+      "status": "vencido",
+      "sourceFile": "inbox-2026-11-10.json",
+      "tags": [
+        "cine"
+      ],
+      "sourceType": "otra-fuente",
+      "ticketera": null
+    },
+    {
+      "key": "maca-octavio-podesta-escala-2026",
+      "title": "Octavio Podestá: La escala Podestá",
+      "date": "2026-11-14",
+      "city": "Manantiales",
+      "venue": "Pabellón 1, MACA",
+      "category": "Cultura",
+      "sourceUrl": "https://macamuseo.org/",
+      "status": "vencido",
+      "sourceFile": "inbox-2026-11-10.json",
+      "tags": [],
+      "sourceType": "otra-fuente",
+      "ticketera": null
+    },
+    {
+      "key": "maca-las-rodetts-mas-que-jazz-2026",
+      "title": "Más que jazz de Las Rodetts",
+      "date": "2026-11-28",
+      "city": "Manantiales",
+      "venue": "Teatro MACA",
+      "category": "Música",
+      "sourceUrl": "https://entradas.macamuseo.org/evento/las-rodetts",
+      "status": "vencido",
+      "sourceFile": "inbox-2026-11-10.json",
+      "tags": [
+        "teatro"
+      ],
+      "sourceType": "otra-fuente",
+      "ticketera": null
+    },
+    {
+      "key": "maca-mi-nueva-forma-de-ver-2026-11-15",
+      "title": "Mi nueva forma de ver",
+      "date": "2026-11-15",
+      "city": "Manantiales",
+      "venue": "Cine MACA",
+      "category": "Cultura",
+      "sourceUrl": "https://macamuseo.org/eventosmaca",
+      "status": "vencido",
+      "sourceFile": "inbox-2026-11-11.json",
+      "tags": [
+        "cine"
+      ],
+      "sourceType": "otra-fuente",
+      "ticketera": null
+    },
+    {
+      "key": "maca-cortos-infancias-2026-11-29",
+      "title": "CINE: CORTOS PARA INFANCIAS",
+      "date": "2026-11-29",
+      "city": "Manantiales",
+      "venue": "Cine MACA",
+      "category": "Cultura",
+      "sourceUrl": "https://macamuseo.org/eventosmaca",
+      "status": "vencido",
+      "sourceFile": "inbox-2026-11-11.json",
+      "tags": [
+        "cine"
+      ],
+      "sourceType": "otra-fuente",
+      "ticketera": null
+    },
+    {
+      "key": "piriapolis-correcaminata-liceo-invernizzi-2026-11-13",
+      "title": "Correcaminata benéfica del Liceo José Luis Invernizzi",
+      "date": "2026-11-13",
+      "city": "Piriápolis",
+      "venue": "Hotel Colón (largada)",
+      "category": "Deporte",
+      "sourceUrl": "https://maldonado.gub.uy/noticias/correcaminata-motorshow-nautica-piriapolis",
+      "status": "vencido",
+      "sourceFile": "inbox-2026-11-12.json",
+      "tags": [
+        "deporte",
+        "familias"
+      ],
+      "sourceType": "institucional",
+      "ticketera": null
+    },
+    {
+      "key": "encuentro-nautico-piriapolis-2026-11-14",
+      "title": "Encuentro Náutico de Piriápolis",
+      "date": "2026-11-14",
+      "city": "Piriápolis",
+      "venue": "Playa La Rinconada",
+      "category": "Deporte",
+      "sourceUrl": "https://maldonado.gub.uy/noticias/correcaminata-motorshow-nautica-piriapolis",
+      "status": "vencido",
+      "sourceFile": "inbox-2026-11-12.json",
+      "tags": [
+        "deporte",
+        "aire-libre"
+      ],
+      "sourceType": "institucional",
+      "ticketera": null
+    },
+    {
+      "key": "arboretum-lussich-gallardo-alvi-2026-11-14",
+      "title": "Espectáculo musical gratuito en Arboretum Lussich",
+      "date": "2026-11-14",
+      "city": "Punta Ballena",
+      "venue": "Salón Don Antonio, Arboretum Lussich",
+      "category": "Música",
+      "sourceUrl": "https://maldonado.gub.uy/noticias/espectaculo-musical-gratuito-este-sabado-14-noviembre-arboretum-lussich",
+      "status": "vencido",
+      "sourceFile": "inbox-2026-11-12.json",
+      "tags": [],
+      "sourceType": "institucional",
+      "ticketera": null
+    },
+    {
+      "key": "vida-social-del-900-punta-este-2026-11-13",
+      "title": "Conferencia sobre “La vida social del 900”",
+      "date": "2026-11-13",
+      "city": "Punta del Este",
+      "venue": "Municipio de Punta del Este, Av. Gorlero y Calle 30",
+      "category": "Cultura",
+      "sourceUrl": "https://maldonado.gub.uy/noticias/conferencia-sobre-vida-social-del-900-se-realizara-municipio-punta-del-este",
+      "status": "vencido",
+      "sourceFile": "inbox-2026-11-12.json",
+      "tags": [
+        "taller"
+      ],
+      "sourceType": "institucional",
+      "ticketera": null
+    },
+    {
+      "key": "muestra-emae-maquillaje-vestuario-2026",
+      "title": "Estudiantes y docentes de la EMAE exhiben sus trabajos finales de Maquillaje y Vestuario",
+      "date": "2026-11-10",
+      "city": "Maldonado",
+      "venue": "Foyer María Emma Núñez, Teatro de la Casa de la Cultura",
+      "category": "Cultura",
+      "sourceUrl": "https://maldonado.gub.uy/noticias/estudiantes-docentes-emae-exhiben-sus-trabajos-finales-maquillaje-vestuario",
+      "status": "vencido",
+      "sourceFile": "inbox-2026-11-12.json",
+      "tags": [
+        "teatro"
+      ],
+      "sourceType": "institucional",
+      "ticketera": null
+    },
+    {
+      "key": "museo-mazzoni-la-luz-guillermo-molina-2026",
+      "title": "Exposición “La luz” en el Museo Regional Francisco Mazzoni",
+      "date": "2026-11-07",
+      "city": "Maldonado",
+      "venue": "Museo Regional Francisco Mazzoni",
+      "category": "Cultura",
+      "sourceUrl": "https://www.maldonado.gub.uy/actividades/exposicion-luz-museo-regional-francisco-mazzoni",
+      "status": "vencido",
+      "sourceFile": "inbox-2026-11-12.json",
+      "tags": [],
+      "sourceType": "institucional",
+      "ticketera": null
+    },
+    {
+      "key": "maca-cine-hijos-montana-2026-11-18",
+      "title": "CINE: Un día para soñar + Los hijos de la montaña",
+      "date": "2026-11-18",
+      "city": "Manantiales",
+      "venue": "Cine MACA",
+      "category": "Cultura",
+      "sourceUrl": "https://macamuseo.org/eventosmaca",
+      "status": "vencido",
+      "sourceFile": "inbox-2026-11-12.json",
+      "tags": [
+        "cine"
+      ],
+      "sourceType": "otra-fuente",
+      "ticketera": null
+    },
+    {
+      "key": "maca-cine-atchugarry-monumental-2026-11-20",
+      "title": "CINE: ATCHUGARRY MONUMENTAL",
+      "date": "2026-11-20",
+      "city": "Manantiales",
+      "venue": "Cine MACA",
+      "category": "Cultura",
+      "sourceUrl": "https://macamuseo.org/eventosmaca",
+      "status": "vencido",
+      "sourceFile": "inbox-2026-11-12.json",
+      "tags": [
+        "cine"
+      ],
+      "sourceType": "otra-fuente",
+      "ticketera": null
+    },
+    {
+      "key": "refugio-municipal-visita-2026-11-14",
+      "title": "Jornada de visita al refugio municipal",
+      "date": "2026-11-14",
+      "city": "Maldonado",
+      "venue": "Refugio municipal, Ruta 39 km 11.500",
+      "category": "Encuentros",
+      "sourceUrl": "https://maldonado.gub.uy/noticias/promueven-jornada-visita-refugio-municipal",
+      "status": "vencido",
+      "sourceFile": "inbox-2026-11-12.json",
+      "tags": [],
+      "sourceType": "institucional",
+      "ticketera": null
+    },
+    {
+      "key": "maldonado-newcom-campus-2026-11-14",
+      "title": "Encuentro recreativo de Newcom",
+      "date": "2026-11-14",
+      "city": "Maldonado",
+      "venue": "Frontón del Campus",
+      "category": "Deporte",
+      "sourceUrl": "https://maldonado.gub.uy/noticias/amplia-propuesta-actividades-centros-deportivos-municipales",
+      "status": "vencido",
+      "sourceFile": "inbox-2026-11-13.json",
+      "tags": [
+        "deporte"
+      ],
+      "sourceType": "institucional",
+      "ticketera": null
+    },
+    {
+      "key": "maldonado-natacion-artistica-2026-11-14",
+      "title": "Campeonato nacional de natación artística",
+      "date": "2026-11-14",
+      "city": "Maldonado",
+      "venue": "Piscina olímpica Profesor Wilfredo Raymondo, Campus",
+      "category": "Deporte",
+      "sourceUrl": "https://maldonado.gub.uy/noticias/amplia-propuesta-actividades-centros-deportivos-municipales",
+      "status": "vencido",
+      "sourceFile": "inbox-2026-11-13.json",
+      "tags": [
+        "deporte"
+      ],
+      "sourceType": "institucional",
+      "ticketera": null
+    },
+    {
+      "key": "maldonado-basquet-3x3-san-martin-2026-11-14",
+      "title": "Básquetbol 3x3",
+      "date": "2026-11-14",
+      "city": "Maldonado",
+      "venue": "Polideportivo San Martín",
+      "category": "Deporte",
+      "sourceUrl": "https://maldonado.gub.uy/noticias/amplia-propuesta-actividades-centros-deportivos-municipales",
+      "status": "vencido",
+      "sourceFile": "inbox-2026-11-13.json",
+      "tags": [
+        "deporte"
+      ],
+      "sourceType": "institucional",
+      "ticketera": null
+    },
+    {
+      "key": "piriapolis-atletismo-aebu-2026-11-14",
+      "title": "Encuentro departamental de atletismo",
+      "date": "2026-11-14",
+      "city": "Piriápolis",
+      "venue": "Camping AEBU",
+      "category": "Deporte",
+      "sourceUrl": "https://maldonado.gub.uy/noticias/amplia-propuesta-actividades-centros-deportivos-municipales",
+      "status": "vencido",
+      "sourceFile": "inbox-2026-11-13.json",
+      "tags": [
+        "deporte"
+      ],
+      "sourceType": "institucional",
+      "ticketera": null
+    },
+    {
+      "key": "maldonado-natacion-federal-2026-11-15",
+      "title": "Campeonato Federal de Natación",
+      "date": "2026-11-15",
+      "city": "Maldonado",
+      "venue": "Piscina olímpica del Campus",
+      "category": "Deporte",
+      "sourceUrl": "https://maldonado.gub.uy/noticias/amplia-propuesta-actividades-centros-deportivos-municipales",
+      "status": "vencido",
+      "sourceFile": "inbox-2026-11-13.json",
+      "tags": [
+        "deporte"
+      ],
+      "sourceType": "institucional",
+      "ticketera": null
+    },
+    {
+      "key": "la-juanita-cierre-canto-2026-11-13",
+      "title": "Cierre de curso de Canto",
+      "date": "2026-11-13",
+      "city": "La Juanita",
+      "venue": "Comunal La Juanita",
+      "category": "Cultura",
+      "sourceUrl": "https://www.maldonado.gub.uy/noticias/cierran-cursos-intendencia-garzon",
+      "status": "vencido",
+      "sourceFile": "inbox-2026-11-13.json",
+      "tags": [
+        "taller"
+      ],
+      "sourceType": "institucional",
+      "ticketera": null
+    },
+    {
+      "key": "garzon-cierre-cursos-2026-11-16",
+      "title": "Cierre de cursos de Torta y Postres, Crochet y Tejido y Lana Rústica",
+      "date": "2026-11-16",
+      "city": "Garzón",
+      "venue": "Casa de la Cultura de Garzón",
+      "category": "Talleres",
+      "sourceUrl": "https://www.maldonado.gub.uy/noticias/cierran-cursos-intendencia-garzon",
+      "status": "vencido",
+      "sourceFile": "inbox-2026-11-13.json",
+      "tags": [],
+      "sourceType": "institucional",
+      "ticketera": null
+    },
+    {
+      "key": "punta-este-naf-travesia-gorriti-2026-11-22",
+      "title": "NAF Maldonado Travesía Isla Gorriti ida y vuelta",
+      "date": "2026-11-22",
+      "city": "Punta del Este",
+      "venue": "Isla Gorriti / costa de Punta del Este",
+      "category": "Deporte",
+      "sourceUrl": "https://maldonado.gub.uy/turismo-deportivo",
+      "status": "vencido",
+      "sourceFile": "inbox-2026-11-13.json",
+      "tags": [
+        "deporte"
+      ],
+      "sourceType": "institucional",
+      "ticketera": null
+    },
+    {
+      "key": "punta-este-tenis-otto-hauser-2026-11-23",
+      "title": "Torneo Internacional de tenis MT 400 Copa Otto Hauser",
+      "date": "2026-11-23",
+      "city": "Punta del Este",
+      "venue": "Cantegril Country Club",
+      "category": "Deporte",
+      "sourceUrl": "https://maldonado.gub.uy/turismo-deportivo",
+      "status": "vencido",
+      "sourceFile": "inbox-2026-11-13.json",
+      "tags": [
+        "deporte"
+      ],
+      "sourceType": "institucional",
+      "ticketera": null
+    },
+    {
+      "key": "maldonado-vibe-fiesta-brasilera-2026-11-14",
+      "title": "VIBE FIESTA BRASILERA 🇧🇷",
+      "date": "2026-11-14",
+      "city": "Maldonado",
+      "venue": "Sala Maldonado",
+      "category": "Fiestas",
+      "sourceUrl": "https://www.passline.com/eventos/vibe-fiesta-brasilera",
+      "status": "vencido",
+      "sourceFile": "inbox-2026-11-13.json",
+      "tags": [],
+      "sourceType": "ticketera",
+      "ticketera": "Passline"
+    },
+    {
+      "key": "pde-peligro-vol12-m2-2026-11-14",
+      "title": "PELIGRO Vol.12 (+21)",
+      "date": "2026-11-14",
+      "city": "Punta del Este",
+      "venue": "M2, Rambla General Artigas 650",
+      "category": "Fiestas",
+      "sourceUrl": "https://www.passline.com/eventos/peligro-vol12",
+      "status": "vencido",
+      "sourceFile": "inbox-2026-11-14.json",
+      "tags": [
+        "aire-libre"
+      ],
+      "sourceType": "ticketera",
+      "ticketera": "Passline"
+    },
+    {
+      "key": "maca-taller-mosaicos-2026-11-15",
+      "title": "Taller de mosaicos",
+      "date": "2026-11-15",
+      "city": "Manantiales",
+      "venue": "Fundación Pablo Atchugarry / MACA",
+      "category": "Talleres",
+      "sourceUrl": "https://macamuseo.org/eventosmaca",
+      "status": "vencido",
+      "sourceFile": "inbox-2026-11-14.json",
+      "tags": [
+        "taller"
+      ],
+      "sourceType": "otra-fuente",
+      "ticketera": null
+    },
+    {
+      "key": "maca-natalio-faingold-ameli-2026-11-27",
+      "title": "Concierto de Natalio Faingold y Amelí — Canciones desnudas de la cordillera al mar",
+      "date": "2026-11-27",
+      "city": "Manantiales",
+      "venue": "Teatro MACA",
+      "category": "Música",
+      "sourceUrl": "https://macamuseo.org/eventosmaca",
+      "status": "vencido",
+      "sourceFile": "inbox-2026-11-14.json",
+      "tags": [
+        "musica-en-vivo",
+        "teatro"
+      ],
+      "sourceType": "otra-fuente",
+      "ticketera": null
+    },
+    {
+      "key": "maca-clase-lenguajes-personajes-2026-11-17",
+      "title": "Clase abierta de la Clínica, los 5 lenguajes para crear personajes",
+      "date": "2026-11-17",
+      "city": "Manantiales",
+      "venue": "Teatro MACA / Fundación Pablo Atchugarry",
+      "category": "Talleres",
+      "sourceUrl": "https://macamuseo.org/eventosmaca",
+      "status": "vencido",
+      "sourceFile": "inbox-2026-11-15.json",
+      "tags": [
+        "teatro"
+      ],
+      "sourceType": "otra-fuente",
+      "ticketera": null
+    },
+    {
+      "key": "maca-embutidos-ibargoyen-varela-2026-11-19",
+      "title": "Embutidos Ibargoyen Varela",
+      "date": "2026-11-19",
+      "city": "Manantiales",
+      "venue": "Teatro MACA",
+      "category": "Teatro",
+      "sourceUrl": "https://macamuseo.org/eventosmaca",
+      "status": "vencido",
+      "sourceFile": "inbox-2026-11-15.json",
+      "tags": [
+        "teatro"
+      ],
+      "sourceType": "otra-fuente",
+      "ticketera": null
+    },
+    {
+      "key": "maca-embutidos-ibargoyen-varela-2026-11-26",
+      "title": "Embutidos Ibargoyen Varela",
+      "date": "2026-11-26",
+      "city": "Manantiales",
+      "venue": "Teatro MACA",
+      "category": "Teatro",
+      "sourceUrl": "https://macamuseo.org/eventosmaca",
+      "status": "vencido",
+      "sourceFile": "inbox-2026-11-15.json",
+      "tags": [
+        "teatro"
+      ],
+      "sourceType": "otra-fuente",
+      "ticketera": null
+    },
+    {
+      "key": "maca-embutidos-ibargoyen-varela-2026-12-04",
+      "title": "Embutidos Ibargoyen Varela",
+      "date": "2026-12-04",
+      "city": "Manantiales",
+      "venue": "Teatro MACA",
+      "category": "Teatro",
+      "sourceUrl": "https://macamuseo.org/eventosmaca",
+      "status": "vencido",
+      "sourceFile": "inbox-2026-11-15.json",
+      "tags": [
+        "teatro"
+      ],
+      "sourceType": "otra-fuente",
+      "ticketera": null
+    },
+    {
+      "key": "maca-nadia-mara-ballet-2026-11-21",
+      "title": "Clase abierta a todo público y Masterclass de Ballet con Nadia Mara",
+      "date": "2026-11-21",
+      "city": "Manantiales",
+      "venue": "Teatro MACA",
+      "category": "Danza",
+      "sourceUrl": "https://entradas.macamuseo.org/evento/clase-abierta-a-todo-publico-y-masterclass",
+      "status": "vencido",
+      "sourceFile": "inbox-2026-11-15.json",
+      "tags": [
+        "teatro"
+      ],
+      "sourceType": "otra-fuente",
+      "ticketera": null
+    },
+    {
+      "key": "pde-euforia-libro-isla-gorriti-2026-11-28",
+      "title": "Euforia del Libro: salida a Isla Gorriti",
+      "date": "2026-11-28",
+      "city": "Punta del Este",
+      "venue": "Puerto de Punta del Este (punto de encuentro)",
+      "category": "Cultura",
+      "sourceUrl": "https://www.maldonado.gub.uy/noticias/euforia-del-libro-cambio-fecha-salida-isla-gorriti",
+      "status": "vencido",
+      "sourceFile": "inbox-2026-11-15.json",
+      "tags": [],
+      "sourceType": "institucional",
+      "ticketera": null
+    },
+    {
+      "key": "cierre-ninos-en-bici-20261118",
+      "title": "Cierre del programa Niños en Bici",
+      "date": "2026-11-18",
+      "city": "Maldonado",
+      "venue": "Pista de ciclismo Walter Moyano",
+      "category": "Deporte",
+      "sourceUrl": "https://www.maldonado.gub.uy/noticias/amplia-propuesta-actividades-centros-deportivos-municipales",
+      "status": "vencido",
+      "sourceFile": "inbox-2026-11-16.json",
+      "tags": [
+        "deporte",
+        "familias"
+      ],
+      "sourceType": "institucional",
+      "ticketera": null
+    },
+    {
+      "key": "muestra-habilidades-gimnasticas-20261120",
+      "title": "Muestra de habilidades gimnásticas",
+      "date": "2026-11-20",
+      "city": "Maldonado",
+      "venue": "Polideportivo San Martín",
+      "category": "Deporte",
+      "sourceUrl": "https://www.maldonado.gub.uy/noticias/amplia-propuesta-actividades-centros-deportivos-municipales",
+      "status": "vencido",
+      "sourceFile": "inbox-2026-11-16.json",
+      "tags": [
+        "deporte"
+      ],
+      "sourceType": "institucional",
+      "ticketera": null
+    },
+    {
+      "key": "cierre-planteles-voley-20261120",
+      "title": "Cierre de planteles de vóley",
+      "date": "2026-11-20",
+      "city": "Maldonado",
+      "venue": "Frontón del Campus de Maldonado",
+      "category": "Deporte",
+      "sourceUrl": "https://www.maldonado.gub.uy/noticias/amplia-propuesta-actividades-centros-deportivos-municipales",
+      "status": "vencido",
+      "sourceFile": "inbox-2026-11-16.json",
+      "tags": [
+        "deporte"
+      ],
+      "sourceType": "institucional",
+      "ticketera": null
+    },
+    {
+      "key": "campeonato-absoluto-natacion-20261120",
+      "title": "Campeonato Absoluto de Natación Nacional",
+      "date": "2026-11-20",
+      "city": "Maldonado",
+      "venue": "Piscina olímpica del Campus de Maldonado",
+      "category": "Deporte",
+      "sourceUrl": "https://www.maldonado.gub.uy/noticias/amplia-propuesta-actividades-centros-deportivos-municipales",
+      "status": "vencido",
+      "sourceFile": "inbox-2026-11-16.json",
+      "tags": [
+        "deporte"
+      ],
+      "sourceType": "institucional",
+      "ticketera": null
+    },
+    {
+      "key": "aniversario-polideportivo-cerro-pelado-20261121",
+      "title": "15.º aniversario del Polideportivo de Cerro Pelado",
+      "date": "2026-11-21",
+      "city": "Maldonado",
+      "venue": "Gimnasio principal del Polideportivo de Cerro Pelado",
+      "category": "Encuentros",
+      "sourceUrl": "https://www.maldonado.gub.uy/noticias/amplia-propuesta-actividades-centros-deportivos-municipales",
+      "status": "vencido",
+      "sourceFile": "inbox-2026-11-16.json",
+      "tags": [],
+      "sourceType": "institucional",
+      "ticketera": null
+    },
+    {
+      "key": "master-nacional-natacion-20261127",
+      "title": "Máster Nacional de Natación",
+      "date": "2026-11-27",
+      "city": "Maldonado",
+      "venue": "Piscina olímpica del Campus de Maldonado",
+      "category": "Deporte",
+      "sourceUrl": "https://www.maldonado.gub.uy/noticias/amplia-propuesta-actividades-centros-deportivos-municipales",
+      "status": "vencido",
+      "sourceFile": "inbox-2026-11-16.json",
+      "tags": [
+        "deporte"
+      ],
+      "sourceType": "institucional",
+      "ticketera": null
+    },
+    {
+      "key": "maldonado-me-encanta-semifinal-2026-11-21",
+      "title": "La semifinal de “Me EnCanta Maldonado”",
+      "date": "2026-11-21",
+      "city": "Maldonado",
+      "venue": "Teatro de la Casa de la Cultura",
+      "category": "Música",
+      "sourceUrl": "https://www.maldonado.gub.uy/noticias/semifinal-me-encanta-maldonado-se-hara-este-sabado-teatro-casa-cultura",
+      "status": "vencido",
+      "sourceFile": "inbox-2026-11-17.json",
+      "tags": [
+        "teatro"
+      ],
+      "sourceType": "institucional",
+      "ticketera": null
+    },
+    {
+      "key": "maca-el-coleccionista-de-cuentos-2026-11-22",
+      "title": "El coleccionista de cuentos",
+      "date": "2026-11-22",
+      "city": "Manantiales",
+      "venue": "Teatro MACA",
+      "category": "Teatro",
+      "sourceUrl": "https://macamuseo.org/eventosmaca",
+      "status": "vencido",
+      "sourceFile": "inbox-2026-11-18.json",
+      "tags": [
+        "teatro"
+      ],
+      "sourceType": "otra-fuente",
+      "ticketera": null
+    },
+    {
+      "key": "maca-cine-un-dia-hijos-montana-2026-11-25",
+      "title": "CINE: Un día para soñar + Los hijos de la montaña",
+      "date": "2026-11-25",
+      "city": "Manantiales",
+      "venue": "Cine MACA",
+      "category": "Cine",
+      "sourceUrl": "https://macamuseo.org/eventosmaca/33f76mg7at8eamm5w34a9spk9rm6ma-xyerf-nwj96-rblpn-d2eaw",
+      "status": "vencido",
+      "sourceFile": "inbox-2026-11-18.json",
+      "tags": [
+        "cine"
+      ],
+      "sourceType": "otra-fuente",
+      "ticketera": null
+    },
+    {
+      "key": "la-barra-tartot-ecstatic-dance-2026-12-05",
+      "title": "Tartot & Ecstatic Dance",
+      "date": "2026-12-05",
+      "city": "La Barra",
+      "venue": "El Templo del Tesoro",
+      "category": "Bienestar",
+      "sourceUrl": "https://www.passline.com/eventos/tartot-ecstatic-dance",
+      "status": "vencido",
+      "sourceFile": "inbox-2026-11-18.json",
+      "tags": [],
+      "sourceType": "ticketera",
+      "ticketera": "Passline"
+    },
+    {
+      "key": "narbona-la-tm-new-years-eve-2026-12-31",
+      "title": "LA TM - NEW YEARS EVE - PDE NARBONA 31.12",
+      "date": "2026-12-31",
+      "city": "Manantiales",
+      "venue": "Narbona PDE",
+      "category": "Fiestas",
+      "sourceUrl": "https://www.passline.com/eventos/la-tm-new-years-eve-pde-narbona-3112",
+      "status": "pendiente-de-verificar",
+      "sourceFile": "inbox-2026-11-18.json",
+      "tags": [],
+      "sourceType": "ticketera",
+      "ticketera": "Passline"
+    },
+    {
+      "key": "arboretum-artemisa-2026-11-21",
+      "title": "Artemisa — Ciclo de música en vivo en Arboretum Lussich",
+      "date": "2026-11-21",
+      "city": "Punta Ballena",
+      "venue": "Salón Don Antonio, Arboretum Lussich",
+      "category": "Música en vivo",
+      "sourceUrl": "https://www.maldonado.gub.uy/noticias/continua-ciclo-musica-vivo-arboretum-lussich",
+      "status": "vencido",
+      "sourceFile": "inbox-2026-11-19.json",
+      "tags": [
+        "musica-en-vivo"
+      ],
+      "sourceType": "institucional",
+      "ticketera": null
+    },
+    {
+      "key": "piriapolis-exposicion-la-pasiva-2026-11-28",
+      "title": "Exposición en el Paseo de La Pasiva",
+      "date": "2026-11-28",
+      "city": "Piriápolis",
+      "venue": "Patio exterior del Paseo de La Pasiva",
+      "category": "Feria y exposición",
+      "sourceUrl": "https://www.maldonado.gub.uy/noticias/convocatoria-exponer-pasiva",
+      "status": "vencido",
+      "sourceFile": "inbox-2026-11-19.json",
+      "tags": [
+        "feria"
+      ],
+      "sourceType": "institucional",
+      "ticketera": null
+    },
+    {
+      "key": "piriapolis-monumento-paella-2026-11-28",
+      "title": "Inauguración: Monumento a Piriápolis Capital Nacional de la Paella",
+      "date": "2026-11-28",
+      "city": "Piriápolis",
+      "venue": "Rambla de los Argentinos entre Lázaro Gadea y Edgardo Mondelo",
+      "category": "Patrimonio y cultura",
+      "sourceUrl": "https://maldonado.gub.uy/actividades/inauguracion-monumento-piriapolis-capital-nacional-paella",
+      "status": "vencido",
+      "sourceFile": "inbox-2026-11-19.json",
+      "tags": [
+        "gastronomia",
+        "aire-libre"
+      ],
+      "sourceType": "institucional",
+      "ticketera": null
+    },
+    {
+      "key": "punta-este-navidad-grand-hotel-2026-12-24",
+      "title": "Navidad en The Grand Hotel",
+      "date": "2026-12-24",
+      "city": "Punta del Este",
+      "venue": "The Grand Hotel Punta del Este",
+      "category": "Gastronomía y celebración",
+      "sourceUrl": "https://www.passline.com/eventos/navidad-en-the-grand-hotel",
+      "status": "pendiente-de-verificar",
+      "sourceFile": "inbox-2026-11-19.json",
+      "tags": [
+        "gastronomia"
+      ],
+      "sourceType": "ticketera",
+      "ticketera": "Passline"
+    },
+    {
+      "key": "punta-este-ano-nuevo-grand-hotel-2026-12-31",
+      "title": "Año Nuevo en The Grand Hotel",
+      "date": "2026-12-31",
+      "city": "Punta del Este",
+      "venue": "The Grand Center - The Grand Hotel",
+      "category": "Celebración",
+      "sourceUrl": "https://www.passline.com/eventos/ano-nuevo-en-the-grand-hotel",
+      "status": "pendiente-de-verificar",
+      "sourceFile": "inbox-2026-11-19.json",
+      "tags": [],
+      "sourceType": "ticketera",
+      "ticketera": "Passline"
+    },
+    {
+      "key": "maca-atchugarry-monumental-2026-11-20",
+      "title": "CINE: ATCHUGARRY MONUMENTAL",
+      "date": "2026-11-20",
+      "city": "Manantiales",
+      "venue": "Fundación Pablo Atchugarry / Cine MACA",
+      "category": "Cine",
+      "sourceUrl": "https://macamuseo.org/eventosmaca",
+      "status": "vencido",
+      "sourceFile": "inbox-2026-11-20.json",
+      "tags": [
+        "cine"
+      ],
+      "sourceType": "otra-fuente",
+      "ticketera": null
+    },
+    {
+      "key": "maca-taller-modelado-rostros-2026-11-21",
+      "title": "Taller de modelado de rostros en cerámica",
+      "date": "2026-11-21",
+      "city": "Manantiales",
+      "venue": "Fundación Pablo Atchugarry / MACA",
+      "category": "Talleres",
+      "sourceUrl": "https://macamuseo.org/eventosmaca",
+      "status": "vencido",
+      "sourceFile": "inbox-2026-11-20.json",
+      "tags": [
+        "taller"
+      ],
+      "sourceType": "otra-fuente",
+      "ticketera": null
+    },
+    {
+      "key": "pueblo-gaucho-feria-turismo-rural-natural-2026-11-24",
+      "title": "Feria de Turismo Rural y Natural",
+      "date": "2026-11-24",
+      "city": "Punta del Este",
+      "venue": "Pueblo Gaucho, Elías Regules y Aparicio Saravia",
+      "category": "Ferias y turismo",
+      "sourceUrl": "https://maldonado.gub.uy/actividades/feria-turismo-rural-natural",
+      "status": "vencido",
+      "sourceFile": "inbox-2026-11-20.json",
+      "tags": [
+        "feria"
+      ],
+      "sourceType": "institucional",
+      "ticketera": null
+    },
+    {
+      "key": "sancarlos-cierre-cursos-municipales-2026-11-24",
+      "title": "Cierre de Cursos Municipales del Departamento de Desarrollo e Integración Social dictados en San Carlos",
+      "date": "2026-11-24",
+      "city": "San Carlos",
+      "venue": "Rural de San Carlos",
+      "category": "Formación y comunidad",
+      "sourceUrl": "https://www.maldonado.gub.uy/actividades/cierre-cursos-municipales-del-departamento-desarrollo-integracion-social-dictados-san",
+      "status": "vencido",
+      "sourceFile": "inbox-2026-11-21.json",
+      "tags": [
+        "taller"
+      ],
+      "sourceType": "institucional",
+      "ticketera": null
+    },
+    {
+      "key": "balneario-buenos-aires-cierre-cursos-comunales-2026-11-27",
+      "title": "Cierre de Cursos Municipales del Departamento de Desarrollo e Integración Social dictados en Comunales de la Costa",
+      "date": "2026-11-27",
+      "city": "Balneario Buenos Aires",
+      "venue": "Comunal del Balneario Bs As.",
+      "category": "Formación y comunidad",
+      "sourceUrl": "https://maldonado.gub.uy/actividades/cierre-cursos-municipales-del-departamento-desarrollo-integracion-social-dictados",
+      "status": "vencido",
+      "sourceFile": "inbox-2026-11-21.json",
+      "tags": [
+        "taller"
+      ],
+      "sourceType": "institucional",
+      "ticketera": null
+    },
+    {
+      "key": "2026-11-24-maldonado-certificados-emprendedurismo-pedro-figari",
+      "title": "Entrega de certificados de talleres de emprendedurismo",
+      "date": "2026-11-24",
+      "city": "Maldonado",
+      "venue": "Parador Pedro Figari",
+      "category": "Formación y comunidad",
+      "sourceUrl": "https://maldonado.gub.uy/agenda-actividades-idm",
+      "status": "vencido",
+      "sourceFile": "inbox-2026-11-22.json",
+      "tags": [
+        "taller"
+      ],
+      "sourceType": "institucional",
+      "ticketera": null
+    },
+    {
+      "key": "2026-11-25-punta-del-este-cierre-cursos-desarrollo-social",
+      "title": "Cierre de cursos que brinda Desarrollo Social en Punta del Este",
+      "date": "2026-11-25",
+      "city": "Punta del Este",
+      "venue": "Municipio de Punta del Este",
+      "category": "Formación y comunidad",
+      "sourceUrl": "https://maldonado.gub.uy/agenda-actividades-idm",
+      "status": "vencido",
+      "sourceFile": "inbox-2026-11-22.json",
+      "tags": [
+        "taller"
+      ],
+      "sourceType": "institucional",
+      "ticketera": null
+    },
+    {
+      "key": "2026-11-27-maldonado-certificados-acompanante-terapeutico",
+      "title": "Entrega de certificados de acompañante terapéutico",
+      "date": "2026-11-27",
+      "city": "Maldonado",
+      "venue": "Comunal El Molino",
+      "category": "Formación y comunidad",
+      "sourceUrl": "https://maldonado.gub.uy/agenda-actividades-idm",
+      "status": "vencido",
+      "sourceFile": "inbox-2026-11-22.json",
+      "tags": [
+        "taller"
+      ],
+      "sourceType": "institucional",
+      "ticketera": null
+    },
+    {
+      "key": "2026-11-28-maldonado-cierre-cursos-desarrollo-integracion-social",
+      "title": "Cierre de Cursos Municipales del Departamento de Desarrollo e Integración Social en Maldonado",
+      "date": "2026-11-28",
+      "city": "Maldonado",
+      "venue": "Plaza San Fernando",
+      "category": "Formación y comunidad",
+      "sourceUrl": "https://maldonado.gub.uy/agenda-actividades-idm",
+      "status": "vencido",
+      "sourceFile": "inbox-2026-11-22.json",
+      "tags": [
+        "taller",
+        "aire-libre"
+      ],
+      "sourceType": "institucional",
+      "ticketera": null
+    },
+    {
+      "key": "2026-11-28-maca-taller-dibujo-parque-janinne-wolfsohn",
+      "title": "Taller de dibujo: Un parque para dibujar",
+      "date": "2026-11-28",
+      "city": "Manantiales",
+      "venue": "Fundación Pablo Atchugarry / Parque de Esculturas MACA",
+      "category": "Talleres y arte",
+      "sourceUrl": "https://macamuseo.org/eventosmaca/fq7qyk3zhs6j3u164iqrnn0njqf31d",
+      "status": "vencido",
+      "sourceFile": "inbox-2026-11-23.json",
+      "tags": [
+        "taller",
+        "aire-libre"
+      ],
+      "sourceType": "otra-fuente",
+      "ticketera": null
+    },
+    {
+      "key": "2026-11-26-maldonado-muestra-escuela-construccion",
+      "title": "Muestra escuela de la construcción",
+      "date": "2026-11-26",
+      "city": "Maldonado",
+      "venue": "Av. Aiguá y Bulevar Artigas",
+      "category": "Formación y comunidad",
+      "sourceUrl": "https://www.maldonado.gub.uy/agenda-actividades-idm",
+      "status": "vencido",
+      "sourceFile": "inbox-2026-11-23.json",
+      "tags": [
+        "taller"
+      ],
+      "sourceType": "institucional",
+      "ticketera": null
+    },
+    {
+      "key": "2026-11-27-aigua-inauguracion-centro-deportivo-municipal",
+      "title": "Inauguración de obras en el Centro Deportivo Municipal de Aiguá",
+      "date": "2026-11-27",
+      "city": "Aiguá",
+      "venue": "Centro Deportivo Municipal de Aiguá",
+      "category": "Deporte y comunidad",
+      "sourceUrl": "https://www.maldonado.gub.uy/agenda-actividades-idm",
+      "status": "vencido",
+      "sourceFile": "inbox-2026-11-23.json",
+      "tags": [
+        "deporte"
+      ],
+      "sourceType": "institucional",
+      "ticketera": null
+    },
+    {
+      "key": "2026-12-27-my-tribe-opening-narbona",
+      "title": "MY TRIBE Opening - You Are My Tribe",
+      "date": "2026-12-27",
+      "city": "Manantiales",
+      "venue": "Narbona PDE",
+      "category": "Fiestas y electrónica",
+      "sourceUrl": "https://www.passline.com/eventos/2712-my-tribe-opening-you-are-my-tribe",
+      "status": "pendiente-de-verificar",
+      "sourceFile": "inbox-2026-11-23.json",
+      "tags": [
+        "electronica"
+      ],
+      "sourceType": "ticketera",
+      "ticketera": "Passline"
+    },
+    {
+      "key": "2027-01-02-odisea-paradise-2-fancy-set",
+      "title": "PARADISE - 2 FANCY X ODISEA X SET",
+      "date": "2027-01-02",
+      "city": "Punta del Este",
+      "venue": "Centro de Convenciones de Punta del Este",
+      "category": "Fiestas y electrónica",
+      "sourceUrl": "https://www.odiseaoficial.com/",
+      "status": "pendiente-de-verificar",
+      "sourceFile": "inbox-2026-11-23.json",
+      "tags": [
+        "electronica"
+      ],
+      "sourceType": "otra-fuente",
+      "ticketera": null
+    },
+    {
+      "key": "2027-01-06-este-arte-pavilion-vik",
+      "title": "ESTE ARTE 2027",
+      "date": "2027-01-06",
+      "city": "José Ignacio",
+      "venue": "Pavilion VIK",
+      "category": "Arte y ferias",
+      "sourceUrl": "https://es.estearte.com/info",
+      "status": "pendiente-de-verificar",
+      "sourceFile": "inbox-2026-11-24.json",
+      "tags": [
+        "feria"
+      ],
+      "sourceType": "otra-fuente",
+      "ticketera": null
+    },
+    {
+      "key": "2027-01-03-gfny-jose-ignacio-garzon",
+      "title": "GFNY José Ignacio – Uruguay",
+      "date": "2027-01-03",
+      "city": "Garzón",
+      "venue": "Pueblo Garzón (salida y llegada)",
+      "category": "Deporte",
+      "sourceUrl": "https://salinas.gfny.com/gfny-announces-jose-ignacio-race-on-uruguays-atlantic-coast/",
+      "status": "pendiente-de-verificar",
+      "sourceFile": "inbox-2026-11-24.json",
+      "tags": [
+        "deporte"
+      ],
+      "sourceType": "otra-fuente",
+      "ticketera": null
+    },
+    {
+      "key": "2027-01-03-punta-verano-hugel",
+      "title": "PUNTA VERANO 2027 | HUGEL | CLOSING SEASON",
+      "date": "2027-01-03",
+      "city": "Manantiales",
+      "venue": "Manantiales Beach",
+      "category": "Fiestas y electrónica",
+      "sourceUrl": "https://puntaverano.uy/",
+      "status": "pendiente-de-verificar",
+      "sourceFile": "inbox-2026-11-24.json",
+      "tags": [
+        "electronica"
+      ],
+      "sourceType": "otra-fuente",
+      "ticketera": null
+    },
+    {
+      "key": "la-dorotea-2026-11-25",
+      "title": "La Dorotea",
+      "date": "2026-11-25",
+      "city": "Maldonado",
+      "venue": "Teatro Casa de la Cultura",
+      "category": "Teatro",
+      "sourceUrl": "https://maldonado.gub.uy/sites/default/files/2026-11/programa%202026%20muestras.pdf",
+      "status": "vencido",
+      "sourceFile": "inbox-2026-11-25.json",
+      "tags": [
+        "teatro"
+      ],
+      "sourceType": "institucional",
+      "ticketera": null
+    },
+    {
+      "key": "felisberto-2026-11-26",
+      "title": "Felisberto, el naif",
+      "date": "2026-11-26",
+      "city": "Maldonado",
+      "venue": "Teatro Casa de la Cultura",
+      "category": "Teatro",
+      "sourceUrl": "https://maldonado.gub.uy/sites/default/files/2026-11/programa%202026%20muestras.pdf",
+      "status": "vencido",
+      "sourceFile": "inbox-2026-11-25.json",
+      "tags": [
+        "teatro"
+      ],
+      "sourceType": "institucional",
+      "ticketera": null
+    },
+    {
+      "key": "gracias-vida-2026-11-29",
+      "title": "Gracias a la vida",
+      "date": "2026-11-29",
+      "city": "Maldonado",
+      "venue": "Teatro Casa de la Cultura",
+      "category": "Teatro",
+      "sourceUrl": "https://maldonado.gub.uy/sites/default/files/2026-11/programa%202026%20muestras.pdf",
+      "status": "vencido",
+      "sourceFile": "inbox-2026-11-25.json",
+      "tags": [
+        "teatro",
+        "taller"
+      ],
+      "sourceType": "institucional",
+      "ticketera": null
+    },
+    {
+      "key": "todo-pasado-2026-11-30",
+      "title": "Todo pasado fue mejor",
+      "date": "2026-11-30",
+      "city": "Punta del Este",
+      "venue": "Azotea de Haedo",
+      "category": "Teatro",
+      "sourceUrl": "https://maldonado.gub.uy/sites/default/files/2026-11/programa%202026%20muestras.pdf",
+      "status": "vencido",
+      "sourceFile": "inbox-2026-11-25.json",
+      "tags": [
+        "teatro"
+      ],
+      "sourceType": "institucional",
+      "ticketera": null
+    },
+    {
+      "key": "lutheria-2026-11-25",
+      "title": "Luthería. Expo-concierto-disertación",
+      "date": "2026-11-25",
+      "city": "Maldonado",
+      "venue": "Museo Colección Nicolás García Uriburu",
+      "category": "Música y cultura",
+      "sourceUrl": "https://maldonado.gub.uy/sites/default/files/2026-11/programa%202026%20muestras.pdf",
+      "status": "vencido",
+      "sourceFile": "inbox-2026-11-25.json",
+      "tags": [
+        "musica-en-vivo"
+      ],
+      "sourceType": "institucional",
+      "ticketera": null
+    },
+    {
+      "key": "canto-san-fernando-2026-11-25",
+      "title": "Canto",
+      "date": "2026-11-25",
+      "city": "Maldonado",
+      "venue": "Paseo San Fernando",
+      "category": "Música",
+      "sourceUrl": "https://maldonado.gub.uy/sites/default/files/2026-11/programa%202026%20muestras.pdf",
+      "status": "vencido",
+      "sourceFile": "inbox-2026-11-25.json",
+      "tags": [],
+      "sourceType": "institucional",
+      "ticketera": null
+    },
+    {
+      "key": "muestra-haedo-2026-11-25",
+      "title": "Muestra final",
+      "date": "2026-11-25",
+      "city": "Punta del Este",
+      "venue": "Azotea de Haedo",
+      "category": "Arte",
+      "sourceUrl": "https://maldonado.gub.uy/sites/default/files/2026-11/programa%202026%20muestras.pdf",
+      "status": "vencido",
+      "sourceFile": "inbox-2026-11-25.json",
+      "tags": [],
+      "sourceType": "institucional",
+      "ticketera": null
+    },
+    {
+      "key": "muestra-municipio-2026-11-25",
+      "title": "Muestra final",
+      "date": "2026-11-25",
+      "city": "Punta del Este",
+      "venue": "Municipio de Punta del Este",
+      "category": "Arte",
+      "sourceUrl": "https://maldonado.gub.uy/sites/default/files/2026-11/programa%202026%20muestras.pdf",
+      "status": "vencido",
+      "sourceFile": "inbox-2026-11-25.json",
+      "tags": [],
+      "sourceType": "institucional",
+      "ticketera": null
+    },
+    {
+      "key": "ossodre-2026-11-28",
+      "title": "La Ossodre en tu ciudad",
+      "date": "2026-11-28",
+      "city": "Maldonado",
+      "venue": "Catedral San Fernando",
+      "category": "Música clásica",
+      "sourceUrl": "https://maldonado.gub.uy/noticias/orquesta-sinfonica-nacional-del-sodre-llega-maldonado-concierto-ossodre-tu-ciudad",
+      "status": "vencido",
+      "sourceFile": "inbox-2026-11-25.json",
+      "tags": [],
+      "sourceType": "institucional",
+      "ticketera": null
+    },
+    {
+      "key": "jornadas-costa-2026-12-05",
+      "title": "Jornadas de la Costa",
+      "date": "2026-12-05",
+      "city": "La Barra",
+      "venue": "Pista de Skate de La Barra",
+      "category": "Feria y comunidad",
+      "sourceUrl": "https://maldonado.gub.uy/noticias/jornadas-costa-al-este-del-arroyo-maldonado",
+      "status": "vencido",
+      "sourceFile": "inbox-2026-11-25.json",
+      "tags": [
+        "feria",
+        "aire-libre"
+      ],
+      "sourceType": "institucional",
+      "ticketera": null
+    },
+    {
+      "key": "my-tribe-pasan-2026-12-29",
+      "title": "29.12 MY TRIBE -Pasan Cosas- (+21)",
+      "date": "2026-12-29",
+      "city": "Manantiales",
+      "venue": "Narbona PDE",
+      "category": "Electrónica",
+      "sourceUrl": "https://linktr.ee/mytribepde",
+      "status": "pendiente-de-verificar",
+      "sourceFile": "inbox-2026-11-25.json",
+      "tags": [
+        "electronica"
+      ],
+      "sourceType": "otra-fuente",
+      "ticketera": null
+    },
+    {
+      "key": "my-tribe-closing-2027-01-08",
+      "title": "8.01 MY TRIBE Closing -You Are My Tribe- (+21)",
+      "date": "2027-01-08",
+      "city": "Manantiales",
+      "venue": "Narbona PDE",
+      "category": "Electrónica",
+      "sourceUrl": "https://linktr.ee/mytribepde",
+      "status": "pendiente-de-verificar",
+      "sourceFile": "inbox-2026-11-25.json",
+      "tags": [
+        "electronica"
+      ],
+      "sourceType": "otra-fuente",
+      "ticketera": null
+    },
+    {
+      "key": "candlelight-vivaldi-2027-01-09",
+      "title": "Candlelight: Las Cuatro Estaciones de Vivaldi",
+      "date": "2027-01-09",
+      "city": "Punta del Este",
+      "venue": "Jean Clevers Parque Hotel",
+      "category": "Música en vivo",
+      "sourceUrl": "https://feverup.com/m/804600",
+      "status": "pendiente-de-verificar",
+      "sourceFile": "inbox-2026-11-25.json",
+      "tags": [
+        "musica-en-vivo",
+        "aire-libre"
+      ],
+      "sourceType": "otra-fuente",
+      "ticketera": null
+    },
+    {
+      "key": "candlelight-sheeran-coldplay-2027-01-09",
+      "title": "Candlelight: Ed Sheeran y Coldplay",
+      "date": "2027-01-09",
+      "city": "Punta del Este",
+      "venue": "Jean Clevers Parque Hotel",
+      "category": "Música en vivo",
+      "sourceUrl": "https://feverup.com/es/punta-del-este-uruguay/candlelight?seasonal=ksdwtsyoid",
+      "status": "pendiente-de-verificar",
+      "sourceFile": "inbox-2026-11-25.json",
+      "tags": [
+        "musica-en-vivo",
+        "aire-libre"
+      ],
+      "sourceType": "otra-fuente",
+      "ticketera": null
+    },
+    {
+      "key": "candlelight-zimmer-2027-01-23",
+      "title": "Candlelight: Lo Mejor de Hans Zimmer",
+      "date": "2027-01-23",
+      "city": "Punta del Este",
+      "venue": "Jean Clevers Parque Hotel",
+      "category": "Música en vivo",
+      "sourceUrl": "https://feverup.com/es/punta-del-este-uruguay/candlelight?seasonal=ksdwtsyoid",
+      "status": "pendiente-de-verificar",
+      "sourceFile": "inbox-2026-11-25.json",
+      "tags": [
+        "musica-en-vivo",
+        "aire-libre"
+      ],
+      "sourceType": "otra-fuente",
+      "ticketera": null
+    },
+    {
+      "key": "candlelight-serrat-2027-01-23",
+      "title": "Candlelight: Tributo a Joan Manuel Serrat",
+      "date": "2027-01-23",
+      "city": "Punta del Este",
+      "venue": "Jean Clevers Parque Hotel",
+      "category": "Música en vivo",
+      "sourceUrl": "https://feverup.com/m/828069",
+      "status": "pendiente-de-verificar",
+      "sourceFile": "inbox-2026-11-25.json",
+      "tags": [
+        "musica-en-vivo",
+        "aire-libre"
+      ],
+      "sourceType": "otra-fuente",
+      "ticketera": null
+    },
+    {
+      "key": "candlelight-sheeran-coldplay-2027-01-24",
+      "title": "Candlelight: Ed Sheeran y Coldplay",
+      "date": "2027-01-24",
+      "city": "Punta del Este",
+      "venue": "Jean Clevers Parque Hotel",
+      "category": "Música en vivo",
+      "sourceUrl": "https://feverup.com/es/punta-del-este-uruguay/candlelight?seasonal=ksdwtsyoid",
+      "status": "pendiente-de-verificar",
+      "sourceFile": "inbox-2026-11-25.json",
+      "tags": [
+        "musica-en-vivo",
+        "aire-libre"
+      ],
+      "sourceType": "otra-fuente",
+      "ticketera": null
+    },
+    {
+      "key": "candlelight-charly-2027-01-24",
+      "title": "Candlelight: Homenaje a Charly García",
+      "date": "2027-01-24",
+      "city": "Punta del Este",
+      "venue": "Jean Clevers Parque Hotel",
+      "category": "Música en vivo",
+      "sourceUrl": "https://feverup.com/es/punta-del-este-uruguay/candlelight?seasonal=ksdwtsyoid",
+      "status": "posible-duplicado",
+      "sourceFile": "inbox-2026-11-25.json",
+      "tags": [
+        "musica-en-vivo",
+        "aire-libre"
+      ],
+      "sourceType": "otra-fuente",
+      "ticketera": null
+    },
+    {
+      "key": "candlelight-queen-abba-2027-02-06",
+      "title": "Candlelight: Queen vs. ABBA",
+      "date": "2027-02-06",
+      "city": "Punta del Este",
+      "venue": "Jean Clevers Parque Hotel",
+      "category": "Música en vivo",
+      "sourceUrl": "https://feverup.com/m/804598",
+      "status": "posible-duplicado",
+      "sourceFile": "inbox-2026-11-25.json",
+      "tags": [
+        "musica-en-vivo",
+        "aire-libre"
+      ],
+      "sourceType": "otra-fuente",
+      "ticketera": null
+    },
+    {
+      "key": "candlelight-sheeran-coldplay-2027-02-06",
+      "title": "Candlelight: Ed Sheeran y Coldplay",
+      "date": "2027-02-06",
+      "city": "Punta del Este",
+      "venue": "Jean Clevers Parque Hotel",
+      "category": "Música en vivo",
+      "sourceUrl": "https://feverup.com/es/punta-del-este-uruguay/candlelight?seasonal=ksdwtsyoid",
+      "status": "pendiente-de-verificar",
+      "sourceFile": "inbox-2026-11-25.json",
+      "tags": [
+        "musica-en-vivo",
+        "aire-libre"
+      ],
+      "sourceType": "otra-fuente",
+      "ticketera": null
+    },
+    {
+      "key": "candlelight-vivaldi-2027-02-20",
+      "title": "Candlelight: Las Cuatro Estaciones de Vivaldi",
+      "date": "2027-02-20",
+      "city": "Punta del Este",
+      "venue": "Jean Clevers Parque Hotel",
+      "category": "Música en vivo",
+      "sourceUrl": "https://feverup.com/es/punta-del-este-uruguay/candlelight?seasonal=ksdwtsyoid",
+      "status": "pendiente-de-verificar",
+      "sourceFile": "inbox-2026-11-25.json",
+      "tags": [
+        "musica-en-vivo",
+        "aire-libre"
+      ],
+      "sourceType": "otra-fuente",
+      "ticketera": null
+    },
+    {
+      "key": "candlelight-musica-ligera-2027-02-20",
+      "title": "Candlelight: De Música Ligera",
+      "date": "2027-02-20",
+      "city": "Punta del Este",
+      "venue": "Jean Clevers Parque Hotel",
+      "category": "Música en vivo",
+      "sourceUrl": "https://feverup.com/m/828070",
+      "status": "pendiente-de-verificar",
+      "sourceFile": "inbox-2026-11-25.json",
+      "tags": [
+        "musica-en-vivo",
+        "aire-libre"
+      ],
+      "sourceType": "otra-fuente",
+      "ticketera": null
+    },
+    {
+      "key": "candlelight-sheeran-coldplay-2027-02-21",
+      "title": "Candlelight: Ed Sheeran y Coldplay",
+      "date": "2027-02-21",
+      "city": "Punta del Este",
+      "venue": "Jean Clevers Parque Hotel",
+      "category": "Música en vivo",
+      "sourceUrl": "https://feverup.com/es/punta-del-este-uruguay/candlelight?seasonal=ksdwtsyoid",
+      "status": "pendiente-de-verificar",
+      "sourceFile": "inbox-2026-11-25.json",
+      "tags": [
+        "musica-en-vivo",
+        "aire-libre"
+      ],
+      "sourceType": "otra-fuente",
+      "ticketera": null
+    },
+    {
+      "key": "paella-gigante-piriapolis-2026-12-12",
+      "title": "27.ª Paella Gigante de Piriápolis",
+      "date": "2026-12-12",
+      "city": "Piriápolis",
+      "venue": "Puerto de Piriápolis",
+      "category": "Gastronomía",
+      "sourceUrl": "https://maldonado.gub.uy/noticias/paella-gigante-sera-puerto",
+      "status": "pendiente-de-verificar",
+      "sourceFile": "inbox-2026-11-28.json",
+      "tags": [
+        "gastronomia"
+      ],
+      "sourceType": "institucional",
+      "ticketera": null
+    },
+    {
+      "key": "fattoruso-ibarburu-2026-12-27",
+      "title": "H. Fattoruso & N. Ibarburu + La Rueda de Candombe",
+      "date": "2026-12-27",
+      "city": "Punta Ballena",
+      "venue": "Medio y Medio",
+      "category": "Música en vivo",
+      "sourceUrl": "https://www.medioymedio.com/",
+      "status": "pendiente-de-verificar",
+      "sourceFile": "inbox-2026-11-28.json",
+      "tags": [
+        "musica-en-vivo"
+      ],
+      "sourceType": "otra-fuente",
+      "ticketera": null
+    },
+    {
+      "key": "campodonico-supervielle-2026-12-29",
+      "title": "Juan Campodónico & Luciano Supervielle",
+      "date": "2026-12-29",
+      "city": "Punta Ballena",
+      "venue": "Medio y Medio",
+      "category": "Música en vivo",
+      "sourceUrl": "https://www.medioymedio.com/",
+      "status": "pendiente-de-verificar",
+      "sourceFile": "inbox-2026-11-28.json",
+      "tags": [
+        "musica-en-vivo"
+      ],
+      "sourceType": "otra-fuente",
+      "ticketera": null
+    },
+    {
+      "key": "fiesta-polenta-2026-12-31",
+      "title": "Fiesta Polenta",
+      "date": "2026-12-31",
+      "city": "Punta Ballena",
+      "venue": "Medio y Medio",
+      "category": "Fiestas",
+      "sourceUrl": "https://www.medioymedio.com/",
+      "status": "pendiente-de-verificar",
+      "sourceFile": "inbox-2026-11-28.json",
+      "tags": [],
+      "sourceType": "otra-fuente",
+      "ticketera": null
+    },
+    {
+      "key": "michael-bibi-2027-01-02",
+      "title": "Michael Bibi",
+      "date": "2027-01-02",
+      "city": "Manantiales",
+      "venue": "Narbona PDE",
+      "category": "Electrónica",
+      "sourceUrl": "https://linktr.ee/mytribepde",
+      "status": "pendiente-de-verificar",
+      "sourceFile": "inbox-2026-11-28.json",
+      "tags": [
+        "electronica"
+      ],
+      "sourceType": "otra-fuente",
+      "ticketera": null
+    },
+    {
+      "key": "encendido-navidad-garzon-2026-12-10",
+      "title": "Encendido del árbol de Navidad en Garzón",
+      "date": "2026-12-10",
+      "city": "Garzón",
+      "venue": "Plaza del Municipio de Garzón",
+      "category": "Familiar",
+      "sourceUrl": "https://maldonado.gub.uy/actividades",
+      "status": "vencido",
+      "sourceFile": "inbox-2026-12-09.json",
+      "tags": [
+        "aire-libre"
+      ],
+      "sourceType": "institucional",
+      "ticketera": null
+    },
+    {
+      "key": "encendido-navidad-aigua-2026-12-11",
+      "title": "Encendido del árbol de Navidad en Aiguá",
+      "date": "2026-12-11",
+      "city": "Aiguá",
+      "venue": "Municipio de Aiguá",
+      "category": "Familiar",
+      "sourceUrl": "https://maldonado.gub.uy/actividades",
+      "status": "vencido",
+      "sourceFile": "inbox-2026-12-09.json",
+      "tags": [],
+      "sourceType": "institucional",
+      "ticketera": null
+    },
+    {
+      "key": "encendido-navidad-san-carlos-artigas-2026-12-12",
+      "title": "Encendido del árbol de Navidad en San Carlos",
+      "date": "2026-12-12",
+      "city": "San Carlos",
+      "venue": "Plaza Artigas",
+      "category": "Familiar",
+      "sourceUrl": "https://maldonado.gub.uy/actividades",
+      "status": "pendiente-de-verificar",
+      "sourceFile": "inbox-2026-12-09.json",
+      "tags": [
+        "aire-libre"
+      ],
+      "sourceType": "institucional",
+      "ticketera": null
+    },
+    {
+      "key": "encendido-navidad-san-carlos-19-abril-2026-12-13",
+      "title": "Encendido del árbol de Navidad en San Carlos",
+      "date": "2026-12-13",
+      "city": "San Carlos",
+      "venue": "Plaza 19 de Abril",
+      "category": "Familiar",
+      "sourceUrl": "https://maldonado.gub.uy/actividades",
+      "status": "pendiente-de-verificar",
+      "sourceFile": "inbox-2026-12-09.json",
+      "tags": [
+        "aire-libre"
+      ],
+      "sourceType": "institucional",
+      "ticketera": null
+    },
+    {
+      "key": "playa-accesible-solis-2026-12-12",
+      "title": "Inauguración de Playa accesible en Solís Grande",
+      "date": "2026-12-12",
+      "city": "Solís Grande",
+      "venue": "Playa accesible Solís Grande",
+      "category": "Comunidad",
+      "sourceUrl": "https://maldonado.gub.uy/actividades",
+      "status": "posible-duplicado",
+      "sourceFile": "inbox-2026-12-09.json",
+      "tags": [
+        "aire-libre"
+      ],
+      "sourceType": "institucional",
+      "ticketera": null
+    },
+    {
+      "key": "oversize-xxl-2027-01-09",
+      "title": "OVERSIZE XXL - 09.01",
+      "date": "2027-01-09",
+      "city": "Punta del Este",
+      "venue": "Centro de Convenciones de Punta del Este",
+      "category": "Electrónica",
+      "sourceUrl": "https://www.odiseaoficial.com/",
+      "status": "pendiente-de-verificar",
+      "sourceFile": "inbox-2026-12-09.json",
+      "tags": [
+        "electronica"
+      ],
+      "sourceType": "otra-fuente",
+      "ticketera": null
+    },
+    {
+      "key": "maca-amanda-2026-12-12",
+      "title": "Íntimamente Amanda",
+      "date": "2026-12-12",
+      "city": "Manantiales",
+      "venue": "Cine MACA",
+      "category": "Música",
+      "sourceUrl": "https://entradas.macamuseo.org/",
+      "status": "pendiente-de-verificar",
+      "sourceFile": "inbox-2026-12-12.json",
+      "tags": [
+        "cine"
+      ],
+      "sourceType": "otra-fuente",
+      "ticketera": null
+    },
+    {
+      "key": "maca-libro-leeuwenburg-2026-12-12",
+      "title": "À partir de ce qu’elle m’a dit et ce que je ressens",
+      "date": "2026-12-12",
+      "city": "Manantiales",
+      "venue": "Espacio audiovisual MACA",
+      "category": "Cultura",
+      "sourceUrl": "https://entradas.macamuseo.org/",
+      "status": "posible-duplicado",
+      "sourceFile": "inbox-2026-12-12.json",
+      "tags": [],
+      "sourceType": "otra-fuente",
+      "ticketera": null
+    },
+    {
+      "key": "maca-el-24-2026-12-13",
+      "title": "El 24",
+      "date": "2026-12-13",
+      "city": "Manantiales",
+      "venue": "Teatro MACA",
+      "category": "Teatro",
+      "sourceUrl": "https://entradas.macamuseo.org/",
+      "status": "pendiente-de-verificar",
+      "sourceFile": "inbox-2026-12-12.json",
+      "tags": [
+        "teatro"
+      ],
+      "sourceType": "otra-fuente",
+      "ticketera": null
+    },
+    {
+      "key": "maca-tango-somos-2026-12-18",
+      "title": "TANGO SOMOS - Che Papusa",
+      "date": "2026-12-18",
+      "city": "Manantiales",
+      "venue": "Teatro MACA",
+      "category": "Música",
+      "sourceUrl": "https://entradas.macamuseo.org/",
+      "status": "pendiente-de-verificar",
+      "sourceFile": "inbox-2026-12-12.json",
+      "tags": [
+        "teatro"
+      ],
+      "sourceType": "otra-fuente",
+      "ticketera": null
+    },
+    {
+      "key": "maca-perpendiculares-2026-12-20",
+      "title": "PERPENDICULARES",
+      "date": "2026-12-20",
+      "city": "Manantiales",
+      "venue": "Teatro MACA",
+      "category": "Teatro",
+      "sourceUrl": "https://entradas.macamuseo.org/",
+      "status": "pendiente-de-verificar",
+      "sourceFile": "inbox-2026-12-12.json",
+      "tags": [
+        "teatro"
+      ],
+      "sourceType": "otra-fuente",
+      "ticketera": null
+    },
+    {
+      "key": "arboretum-2026-12-19-homenaje-a-john-lennon",
+      "title": "Homenaje a John Lennon",
+      "date": "2026-12-19",
+      "city": "Punta Ballena",
+      "venue": "Arboretum Lussich",
+      "category": "Música",
+      "sourceUrl": "https://maldonado.gub.uy/sites/default/files/2026-12/Programa%20Arboretum%20Verano%202027.pdf",
+      "status": "pendiente-de-verificar",
+      "sourceFile": "inbox-2026-12-12.json",
+      "tags": [],
+      "sourceType": "institucional",
+      "ticketera": null
+    },
+    {
+      "key": "arboretum-2027-01-02-ensamble-oi",
+      "title": "Ensamble OI",
+      "date": "2027-01-02",
+      "city": "Punta Ballena",
+      "venue": "Arboretum Lussich",
+      "category": "Música",
+      "sourceUrl": "https://maldonado.gub.uy/sites/default/files/2026-12/Programa%20Arboretum%20Verano%202027.pdf",
+      "status": "pendiente-de-verificar",
+      "sourceFile": "inbox-2026-12-12.json",
+      "tags": [],
+      "sourceType": "institucional",
+      "ticketera": null
+    },
+    {
+      "key": "arboretum-2027-01-09-son-de-sierra",
+      "title": "Son de Sierra",
+      "date": "2027-01-09",
+      "city": "Punta Ballena",
+      "venue": "Arboretum Lussich",
+      "category": "Música",
+      "sourceUrl": "https://maldonado.gub.uy/sites/default/files/2026-12/Programa%20Arboretum%20Verano%202027.pdf",
+      "status": "pendiente-de-verificar",
+      "sourceFile": "inbox-2026-12-12.json",
+      "tags": [],
+      "sourceType": "institucional",
+      "ticketera": null
+    },
+    {
+      "key": "arboretum-2027-01-16-santiago-castillo",
+      "title": "Santiago Castillo",
+      "date": "2027-01-16",
+      "city": "Punta Ballena",
+      "venue": "Arboretum Lussich",
+      "category": "Música",
+      "sourceUrl": "https://maldonado.gub.uy/sites/default/files/2026-12/Programa%20Arboretum%20Verano%202027.pdf",
+      "status": "pendiente-de-verificar",
+      "sourceFile": "inbox-2026-12-12.json",
+      "tags": [],
+      "sourceType": "institucional",
+      "ticketera": null
+    },
+    {
+      "key": "arboretum-2027-01-20-orquesta-departamental-de-maldonado",
+      "title": "Orquesta Departamental de Maldonado",
+      "date": "2027-01-20",
+      "city": "Punta Ballena",
+      "venue": "Arboretum Lussich",
+      "category": "Música",
+      "sourceUrl": "https://maldonado.gub.uy/sites/default/files/2026-12/Programa%20Arboretum%20Verano%202027.pdf",
+      "status": "pendiente-de-verificar",
+      "sourceFile": "inbox-2026-12-12.json",
+      "tags": [],
+      "sourceType": "institucional",
+      "ticketera": null
+    },
+    {
+      "key": "arboretum-2027-01-23-martin-y-los-chamanes",
+      "title": "Martín y los Chamanes",
+      "date": "2027-01-23",
+      "city": "Punta Ballena",
+      "venue": "Arboretum Lussich",
+      "category": "Música",
+      "sourceUrl": "https://maldonado.gub.uy/sites/default/files/2026-12/Programa%20Arboretum%20Verano%202027.pdf",
+      "status": "pendiente-de-verificar",
+      "sourceFile": "inbox-2026-12-12.json",
+      "tags": [],
+      "sourceType": "institucional",
+      "ticketera": null
+    },
+    {
+      "key": "arboretum-2027-01-24-yo-y-mis-yo-s-",
+      "title": "Yo y mis yo(s)",
+      "date": "2027-01-24",
+      "city": "Punta Ballena",
+      "venue": "Arboretum Lussich",
+      "category": "Teatro",
+      "sourceUrl": "https://maldonado.gub.uy/sites/default/files/2026-12/Programa%20Arboretum%20Verano%202027.pdf",
+      "status": "pendiente-de-verificar",
+      "sourceFile": "inbox-2026-12-12.json",
+      "tags": [
+        "teatro"
+      ],
+      "sourceType": "institucional",
+      "ticketera": null
+    },
+    {
+      "key": "arboretum-2027-01-30-camerata-de-cuerdas-de-la-escuela-departamental-de-musica",
+      "title": "Camerata de Cuerdas de la Escuela Departamental de Música",
+      "date": "2027-01-30",
+      "city": "Punta Ballena",
+      "venue": "Arboretum Lussich",
+      "category": "Música",
+      "sourceUrl": "https://maldonado.gub.uy/sites/default/files/2026-12/Programa%20Arboretum%20Verano%202027.pdf",
+      "status": "pendiente-de-verificar",
+      "sourceFile": "inbox-2026-12-12.json",
+      "tags": [],
+      "sourceType": "institucional",
+      "ticketera": null
+    },
+    {
+      "key": "arboretum-2027-01-31-pedido-de-mano",
+      "title": "Pedido de Mano",
+      "date": "2027-01-31",
+      "city": "Punta Ballena",
+      "venue": "Arboretum Lussich",
+      "category": "Teatro",
+      "sourceUrl": "https://maldonado.gub.uy/sites/default/files/2026-12/Programa%20Arboretum%20Verano%202027.pdf",
+      "status": "pendiente-de-verificar",
+      "sourceFile": "inbox-2026-12-12.json",
+      "tags": [
+        "teatro"
+      ],
+      "sourceType": "institucional",
+      "ticketera": null
+    },
+    {
+      "key": "arboretum-2027-02-06-ensamble-oi",
+      "title": "Ensamble OI",
+      "date": "2027-02-06",
+      "city": "Punta Ballena",
+      "venue": "Arboretum Lussich",
+      "category": "Música",
+      "sourceUrl": "https://maldonado.gub.uy/sites/default/files/2026-12/Programa%20Arboretum%20Verano%202027.pdf",
+      "status": "pendiente-de-verificar",
+      "sourceFile": "inbox-2026-12-12.json",
+      "tags": [],
+      "sourceType": "institucional",
+      "ticketera": null
+    },
+    {
+      "key": "arboretum-2027-02-10-orquesta-departamental-de-maldonado",
+      "title": "Orquesta Departamental de Maldonado",
+      "date": "2027-02-10",
+      "city": "Punta Ballena",
+      "venue": "Arboretum Lussich",
+      "category": "Música",
+      "sourceUrl": "https://maldonado.gub.uy/sites/default/files/2026-12/Programa%20Arboretum%20Verano%202027.pdf",
+      "status": "pendiente-de-verificar",
+      "sourceFile": "inbox-2026-12-12.json",
+      "tags": [],
+      "sourceType": "institucional",
+      "ticketera": null
+    },
+    {
+      "key": "arboretum-2027-02-13-rock-x-3",
+      "title": "Rock x 3",
+      "date": "2027-02-13",
+      "city": "Punta Ballena",
+      "venue": "Arboretum Lussich",
+      "category": "Música",
+      "sourceUrl": "https://maldonado.gub.uy/sites/default/files/2026-12/Programa%20Arboretum%20Verano%202027.pdf",
+      "status": "pendiente-de-verificar",
+      "sourceFile": "inbox-2026-12-12.json",
+      "tags": [],
+      "sourceType": "institucional",
+      "ticketera": null
+    },
+    {
+      "key": "arboretum-2027-02-20-santiago-rotta-y-musicos-invitados",
+      "title": "Santiago Rotta y músicos invitados",
+      "date": "2027-02-20",
+      "city": "Punta Ballena",
+      "venue": "Arboretum Lussich",
+      "category": "Música",
+      "sourceUrl": "https://maldonado.gub.uy/sites/default/files/2026-12/Programa%20Arboretum%20Verano%202027.pdf",
+      "status": "pendiente-de-verificar",
+      "sourceFile": "inbox-2026-12-12.json",
+      "tags": [],
+      "sourceType": "institucional",
+      "ticketera": null
+    },
+    {
+      "key": "arboretum-2027-02-27-festival-hoja-tacuabe-nomade",
+      "title": "Festival Hoja - Tacuabé Nómade",
+      "date": "2027-02-27",
+      "city": "Punta Ballena",
+      "venue": "Arboretum Lussich",
+      "category": "Bienestar",
+      "sourceUrl": "https://maldonado.gub.uy/sites/default/files/2026-12/Programa%20Arboretum%20Verano%202027.pdf",
+      "status": "pendiente-de-verificar",
+      "sourceFile": "inbox-2026-12-12.json",
+      "tags": [
+        "feria",
+        "deporte"
+      ],
+      "sourceType": "institucional",
+      "ticketera": null
+    },
+    {
+      "key": "arboretum-2027-03-06-serrat-intimo",
+      "title": "Serrat Íntimo",
+      "date": "2027-03-06",
+      "city": "Punta Ballena",
+      "venue": "Arboretum Lussich",
+      "category": "Música",
+      "sourceUrl": "https://maldonado.gub.uy/sites/default/files/2026-12/Programa%20Arboretum%20Verano%202027.pdf",
+      "status": "pendiente-de-verificar",
+      "sourceFile": "inbox-2026-12-12.json",
+      "tags": [],
+      "sourceType": "institucional",
+      "ticketera": null
+    },
+    {
+      "key": "pueblo-gaucho-2026-12-27",
+      "title": "Francisco Da Rosa / Magdalena Píriz / Beto Gorozurreta",
+      "date": "2026-12-27",
+      "city": "Punta del Este",
+      "venue": "Parque Temático Pueblo Gaucho",
+      "category": "Cultura",
+      "sourceUrl": "https://maldonado.gub.uy/sites/default/files/2026-12/Programa%20Pueblo%20Gaucho.pdf",
+      "status": "pendiente-de-verificar",
+      "sourceFile": "inbox-2026-12-12.json",
+      "tags": [
+        "aire-libre"
+      ],
+      "sourceType": "institucional",
+      "ticketera": null
+    },
+    {
+      "key": "pueblo-gaucho-2027-01-03",
+      "title": "Raúl Cejas / Agustín Cima / Trovadores Esteños",
+      "date": "2027-01-03",
+      "city": "Punta del Este",
+      "venue": "Parque Temático Pueblo Gaucho",
+      "category": "Cultura",
+      "sourceUrl": "https://maldonado.gub.uy/sites/default/files/2026-12/Programa%20Pueblo%20Gaucho.pdf",
+      "status": "pendiente-de-verificar",
+      "sourceFile": "inbox-2026-12-12.json",
+      "tags": [
+        "aire-libre"
+      ],
+      "sourceType": "institucional",
+      "ticketera": null
+    },
+    {
+      "key": "pueblo-gaucho-2027-01-10",
+      "title": "Pablo Santana / Los Mistoles / Rogelio Correa",
+      "date": "2027-01-10",
+      "city": "Punta del Este",
+      "venue": "Parque Temático Pueblo Gaucho",
+      "category": "Cultura",
+      "sourceUrl": "https://maldonado.gub.uy/sites/default/files/2026-12/Programa%20Pueblo%20Gaucho.pdf",
+      "status": "pendiente-de-verificar",
+      "sourceFile": "inbox-2026-12-12.json",
+      "tags": [
+        "aire-libre"
+      ],
+      "sourceType": "institucional",
+      "ticketera": null
+    },
+    {
+      "key": "pueblo-gaucho-2027-01-16",
+      "title": "Chamuyo Criollo / Pedido de Mano",
+      "date": "2027-01-16",
+      "city": "Punta del Este",
+      "venue": "Parque Temático Pueblo Gaucho",
+      "category": "Cultura",
+      "sourceUrl": "https://maldonado.gub.uy/sites/default/files/2026-12/Programa%20Pueblo%20Gaucho.pdf",
+      "status": "pendiente-de-verificar",
+      "sourceFile": "inbox-2026-12-12.json",
+      "tags": [
+        "teatro",
+        "aire-libre"
+      ],
+      "sourceType": "institucional",
+      "ticketera": null
+    },
+    {
+      "key": "pueblo-gaucho-2027-01-17",
+      "title": "Dúo Qaramta / Entre Bombos y Guitarras / Dúo Coames",
+      "date": "2027-01-17",
+      "city": "Punta del Este",
+      "venue": "Parque Temático Pueblo Gaucho",
+      "category": "Cultura",
+      "sourceUrl": "https://maldonado.gub.uy/sites/default/files/2026-12/Programa%20Pueblo%20Gaucho.pdf",
+      "status": "pendiente-de-verificar",
+      "sourceFile": "inbox-2026-12-12.json",
+      "tags": [
+        "aire-libre"
+      ],
+      "sourceType": "institucional",
+      "ticketera": null
+    },
+    {
+      "key": "pueblo-gaucho-2027-01-24",
+      "title": "Sofía Malvacio / Luis Vila / Grupo La Mitad",
+      "date": "2027-01-24",
+      "city": "Punta del Este",
+      "venue": "Parque Temático Pueblo Gaucho",
+      "category": "Cultura",
+      "sourceUrl": "https://maldonado.gub.uy/sites/default/files/2026-12/Programa%20Pueblo%20Gaucho.pdf",
+      "status": "pendiente-de-verificar",
+      "sourceFile": "inbox-2026-12-12.json",
+      "tags": [
+        "aire-libre"
+      ],
+      "sourceType": "institucional",
+      "ticketera": null
+    },
+    {
+      "key": "pueblo-gaucho-2027-01-31",
+      "title": "Convergente / María Noel / Los Criollos del Este",
+      "date": "2027-01-31",
+      "city": "Punta del Este",
+      "venue": "Parque Temático Pueblo Gaucho",
+      "category": "Cultura",
+      "sourceUrl": "https://maldonado.gub.uy/sites/default/files/2026-12/Programa%20Pueblo%20Gaucho.pdf",
+      "status": "pendiente-de-verificar",
+      "sourceFile": "inbox-2026-12-12.json",
+      "tags": [
+        "aire-libre"
+      ],
+      "sourceType": "institucional",
+      "ticketera": null
+    },
+    {
+      "key": "pueblo-gaucho-2027-02-07",
+      "title": "Criollos Malambo / Patricia Diaz / Dúo Lucero",
+      "date": "2027-02-07",
+      "city": "Punta del Este",
+      "venue": "Parque Temático Pueblo Gaucho",
+      "category": "Cultura",
+      "sourceUrl": "https://maldonado.gub.uy/sites/default/files/2026-12/Programa%20Pueblo%20Gaucho.pdf",
+      "status": "pendiente-de-verificar",
+      "sourceFile": "inbox-2026-12-12.json",
+      "tags": [
+        "aire-libre"
+      ],
+      "sourceType": "institucional",
+      "ticketera": null
+    },
+    {
+      "key": "pueblo-gaucho-2027-02-14",
+      "title": "Chamuyo Criollo / Cruz del Sur / Alexis Roldán",
+      "date": "2027-02-14",
+      "city": "Punta del Este",
+      "venue": "Parque Temático Pueblo Gaucho",
+      "category": "Cultura",
+      "sourceUrl": "https://maldonado.gub.uy/sites/default/files/2026-12/Programa%20Pueblo%20Gaucho.pdf",
+      "status": "pendiente-de-verificar",
+      "sourceFile": "inbox-2026-12-12.json",
+      "tags": [
+        "aire-libre"
+      ],
+      "sourceType": "institucional",
+      "ticketera": null
+    },
+    {
+      "key": "pueblo-gaucho-2027-02-21",
+      "title": "Legado Criollo / Darwin Correa / Alborada",
+      "date": "2027-02-21",
+      "city": "Punta del Este",
+      "venue": "Parque Temático Pueblo Gaucho",
+      "category": "Cultura",
+      "sourceUrl": "https://maldonado.gub.uy/sites/default/files/2026-12/Programa%20Pueblo%20Gaucho.pdf",
+      "status": "pendiente-de-verificar",
+      "sourceFile": "inbox-2026-12-12.json",
+      "tags": [
+        "aire-libre"
+      ],
+      "sourceType": "institucional",
+      "ticketera": null
+    },
+    {
+      "key": "pueblo-gaucho-2027-02-28",
+      "title": "Dúo Qaramta / Agustín Cima / Dúo Coames",
+      "date": "2027-02-28",
+      "city": "Punta del Este",
+      "venue": "Parque Temático Pueblo Gaucho",
+      "category": "Cultura",
+      "sourceUrl": "https://maldonado.gub.uy/sites/default/files/2026-12/Programa%20Pueblo%20Gaucho.pdf",
+      "status": "pendiente-de-verificar",
+      "sourceFile": "inbox-2026-12-12.json",
+      "tags": [
+        "aire-libre"
+      ],
+      "sourceType": "institucional",
+      "ticketera": null
+    },
+    {
+      "key": "pueblo-gaucho-2027-03-07",
+      "title": "Convergente / Rogelio Correa / Alexis Roldán",
+      "date": "2027-03-07",
+      "city": "Punta del Este",
+      "venue": "Parque Temático Pueblo Gaucho",
+      "category": "Cultura",
+      "sourceUrl": "https://maldonado.gub.uy/sites/default/files/2026-12/Programa%20Pueblo%20Gaucho.pdf",
+      "status": "pendiente-de-verificar",
+      "sourceFile": "inbox-2026-12-12.json",
+      "tags": [
+        "aire-libre"
+      ],
+      "sourceType": "institucional",
+      "ticketera": null
+    },
+    {
+      "key": "murgas-categorizacion-2026-12-12",
+      "title": "Categorización departamental de murgas",
+      "date": "2026-12-12",
+      "city": "San Carlos",
+      "venue": "Teatro de Verano Cayetano Silva",
+      "category": "Cultura",
+      "sourceUrl": "https://maldonado.gub.uy/noticias/finaliza-inscripcion-murgas-concurso-del-interior-2027",
+      "status": "pendiente-de-verificar",
+      "sourceFile": "inbox-2026-12-12.json",
+      "tags": [
+        "teatro"
+      ],
+      "sourceType": "institucional",
+      "ticketera": null
+    },
+    {
+      "key": "murgas-interior-2027-02-07",
+      "title": "Concurso del Interior de Murgas",
+      "date": "2027-02-07",
+      "city": "San Carlos",
+      "venue": "Teatro de Verano Cayetano Silva",
+      "category": "Cultura",
+      "sourceUrl": "https://www.maldonado.gub.uy/noticias/carnaval-19-murgas-concurso-del-interior-categorizacion-maldonado-11-12-diciembre",
+      "status": "pendiente-de-verificar",
+      "sourceFile": "inbox-2026-12-12.json",
+      "tags": [
+        "teatro"
+      ],
+      "sourceType": "institucional",
+      "ticketera": null
+    },
+    {
+      "key": "gorriti-2027-01-09",
+      "title": "Travesía a Nado Isla Gorriti",
+      "date": "2027-01-09",
+      "city": "Punta del Este",
+      "venue": "Isla Gorriti",
+      "category": "Deporte",
+      "sourceUrl": "https://maldonado.gub.uy/noticias/idm-anuncia-calendario-travesias-nado-kayak-temporada-2027",
+      "status": "pendiente-de-verificar",
+      "sourceFile": "inbox-2026-12-12.json",
+      "tags": [
+        "deporte"
+      ],
+      "sourceType": "institucional",
+      "ticketera": null
+    },
+    {
+      "key": "gorriti-2027-01-10",
+      "title": "Travesía en Kayak Isla Gorriti",
+      "date": "2027-01-10",
+      "city": "Punta del Este",
+      "venue": "Isla Gorriti",
+      "category": "Deporte",
+      "sourceUrl": "https://maldonado.gub.uy/noticias/idm-anuncia-calendario-travesias-nado-kayak-temporada-2027",
+      "status": "pendiente-de-verificar",
+      "sourceFile": "inbox-2026-12-12.json",
+      "tags": [
+        "deporte"
+      ],
+      "sourceType": "institucional",
+      "ticketera": null
+    },
+    {
+      "key": "gorriti-2027-02-06",
+      "title": "Travesía a Nado Isla Gorriti",
+      "date": "2027-02-06",
+      "city": "Punta del Este",
+      "venue": "Isla Gorriti",
+      "category": "Deporte",
+      "sourceUrl": "https://maldonado.gub.uy/noticias/idm-anuncia-calendario-travesias-nado-kayak-temporada-2027",
+      "status": "pendiente-de-verificar",
+      "sourceFile": "inbox-2026-12-12.json",
+      "tags": [
+        "deporte"
+      ],
+      "sourceType": "institucional",
+      "ticketera": null
+    },
+    {
+      "key": "gorriti-2027-02-07",
+      "title": "Travesía en Kayak Isla Gorriti",
+      "date": "2027-02-07",
+      "city": "Punta del Este",
+      "venue": "Isla Gorriti",
+      "category": "Deporte",
+      "sourceUrl": "https://maldonado.gub.uy/noticias/idm-anuncia-calendario-travesias-nado-kayak-temporada-2027",
+      "status": "pendiente-de-verificar",
+      "sourceFile": "inbox-2026-12-12.json",
+      "tags": [
+        "deporte"
+      ],
+      "sourceType": "institucional",
+      "ticketera": null
+    },
+    {
+      "key": "gorriti-2027-02-28",
+      "title": "Travesía a Nado Isla Gorriti",
+      "date": "2027-02-28",
+      "city": "Punta del Este",
+      "venue": "Isla Gorriti",
+      "category": "Deporte",
+      "sourceUrl": "https://maldonado.gub.uy/noticias/idm-anuncia-calendario-travesias-nado-kayak-temporada-2027",
+      "status": "pendiente-de-verificar",
+      "sourceFile": "inbox-2026-12-12.json",
+      "tags": [
+        "deporte"
+      ],
+      "sourceType": "institucional",
+      "ticketera": null
+    },
+    {
+      "key": "tennis-camp-2027-01-04",
+      "title": "Tennis Camp de la Academia de Rafael Nadal",
+      "date": "2027-01-04",
+      "city": "Punta del Este",
+      "venue": "Cantegril Country Club",
+      "category": "Deporte",
+      "sourceUrl": "https://maldonado.gub.uy/turismo-deportivo",
+      "status": "pendiente-de-verificar",
+      "sourceFile": "inbox-2026-12-12.json",
+      "tags": [
+        "deporte"
+      ],
+      "sourceType": "institucional",
+      "ticketera": null
+    },
+    {
+      "key": "open-verano-2027-01-09",
+      "title": "OPEN DEL VERANO",
+      "date": "2027-01-09",
+      "city": "Punta Ballena",
+      "venue": "Bajada de Solanas",
+      "category": "Deporte",
+      "sourceUrl": "https://maldonado.gub.uy/turismo-deportivo",
+      "status": "pendiente-de-verificar",
+      "sourceFile": "inbox-2026-12-12.json",
+      "tags": [
+        "deporte"
+      ],
+      "sourceType": "institucional",
+      "ticketera": null
+    },
+    {
+      "key": "orquesta-navidad-2026-12-18",
+      "title": "Concierto navideño de la Orquesta Departamental",
+      "date": "2026-12-18",
+      "city": "Aiguá",
+      "venue": "Plaza Artigas",
+      "category": "Música",
+      "sourceUrl": "https://maldonado.gub.uy/noticias/orquesta-departamental-invita-disfrutar-sus-clasicos-conciertos-navidenos",
+      "status": "pendiente-de-verificar",
+      "sourceFile": "inbox-2026-12-12.json",
+      "tags": [
+        "musica-en-vivo",
+        "aire-libre"
+      ],
+      "sourceType": "institucional",
+      "ticketera": null
+    },
+    {
+      "key": "orquesta-navidad-2026-12-19",
+      "title": "Concierto navideño de la Orquesta Departamental",
+      "date": "2026-12-19",
+      "city": "Sauce de Portezuelo",
+      "venue": "Espacio Cultural – Mercadillo",
+      "category": "Música",
+      "sourceUrl": "https://maldonado.gub.uy/noticias/orquesta-departamental-invita-disfrutar-sus-clasicos-conciertos-navidenos",
+      "status": "pendiente-de-verificar",
+      "sourceFile": "inbox-2026-12-12.json",
+      "tags": [
+        "musica-en-vivo"
+      ],
+      "sourceType": "institucional",
+      "ticketera": null
+    },
+    {
+      "key": "orquesta-navidad-2026-12-23",
+      "title": "Concierto navideño de la Orquesta Departamental",
+      "date": "2026-12-23",
+      "city": "Pan de Azúcar",
+      "venue": "Plaza 19 de Abril",
+      "category": "Música",
+      "sourceUrl": "https://maldonado.gub.uy/noticias/orquesta-departamental-invita-disfrutar-sus-clasicos-conciertos-navidenos",
+      "status": "pendiente-de-verificar",
+      "sourceFile": "inbox-2026-12-12.json",
+      "tags": [
+        "musica-en-vivo",
+        "aire-libre"
+      ],
+      "sourceType": "institucional",
+      "ticketera": null
+    }
+  ],
+  "issues": []
+}
