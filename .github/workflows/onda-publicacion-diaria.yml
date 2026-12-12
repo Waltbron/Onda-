@@ -1,0 +1,52 @@
+name: ONDA · Publicación diaria de enonda.app
+
+# Una vez por día, apenas cambia la fecha en Uruguay, vuelve a publicar el sitio
+# para que la guía "hoy", el fin de semana, la agenda y el sitemap usen la fecha nueva
+# y los eventos ya pasados dejen de mostrarse a Google.
+# Escribe la fecha en data/publicacion-diaria.json de la rama que publica Netlify;
+# ese push dispara un deploy de producción (unos 15 créditos de Netlify por día).
+# Para apagarla: Actions > este flujo > "Disable workflow".
+
+on:
+  workflow_dispatch:
+  schedule:
+    # GitHub cron usa UTC: 03:10 UTC = 00:10 en Uruguay.
+    - cron: '10 3 * * *'
+
+permissions:
+  contents: write
+
+concurrency:
+  group: onda-publicacion-diaria
+  cancel-in-progress: false
+
+jobs:
+  publicar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Rama que publica Netlify
+        uses: actions/checkout@v4
+        with:
+          ref: chore/instalar-motor-v3-1
+          persist-credentials: true
+      - name: Anotar la fecha de hoy en Uruguay
+        run: |
+          fecha="$(TZ=America/Montevideo date +%F)"
+          printf '{\n  "fecha": "%s",\n  "motivo": "Publicación diaria para que las guías y el sitemap usen la fecha del día."\n}\n' "$fecha" > data/publicacion-diaria.json
+          echo "FECHA=$fecha" >> "$GITHUB_ENV"
+      - name: Subir y disparar el deploy
+        run: |
+          git config user.name 'ONDA publicación diaria'
+          git config user.email 'github-actions[bot]@users.noreply.github.com'
+          git add data/publicacion-diaria.json
+          if git diff --cached --quiet; then
+            echo "Ya estaba publicada la fecha $FECHA"
+            exit 0
+          fi
+          git commit -m "ONDA: publicación diaria $FECHA"
+          for intento in 1 2 3; do
+            if git push; then exit 0; fi
+            git pull --rebase origin chore/instalar-motor-v3-1
+          done
+          exit 1
