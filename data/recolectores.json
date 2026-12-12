@@ -32,8 +32,9 @@
    "url": "https://ticketfacil.uy/",
    "fichas": "/eventos/",
    "max": 25,
-   "activo": true,
-   "probar": true
+   "activo": false,
+   "probar": false,
+   "nota": "La lista de eventos se arma con JavaScript en el navegador y no trae datos legibles (12/12/2026). Apagado; queda para el radar."
   },
   {
    "id": "entraste",
