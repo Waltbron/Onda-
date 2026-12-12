@@ -299,3 +299,17 @@
  .event-visual.has-art:not(.has-photo){width:24%}
  .rec-poster.has-photo:not(.media-banner){height:210px}
 }
+/* ONDA Compartir v1 · antes de compartir se ve la imagen de historia y el link. */
+#shareOverlay{z-index:30}
+.share-sheet{width:min(100%,420px);padding:24px}
+.share-sheet h2{font-size:clamp(26px,5vw,34px);margin:8px 30px 12px 0}
+.share-preview{margin:0 auto 12px;width:min(100%,220px);aspect-ratio:9/16;border-radius:14px;overflow:hidden;box-shadow:0 10px 30px #11182733;background:#fff;border:1px solid var(--line)}
+.share-preview img{width:100%;height:100%;object-fit:cover;display:block}
+.share-sheet p.share-link{font-size:12px;word-break:break-all;margin:6px 0;color:var(--ink)}
+.share-link strong{color:var(--cobalt);font-size:10px;letter-spacing:1.3px;text-transform:uppercase;margin-right:4px}
+.share-sheet p.share-tip{font-size:12px;margin:6px 0}
+.modal-links button{font-size:12px;font-weight:800;line-height:1.3;display:inline-block;padding:12px;border:1px solid var(--ink);border-radius:30px;background:transparent;color:var(--ink)}
+.modal-links button.primary{background:var(--accent);border-color:var(--accent)}
+.share-sheet .share-actions{margin:12px 0 6px}
+.share-sheet p.share-status{font-size:12px;font-weight:700;min-height:1.2em;margin:0;color:var(--ink)}
+@media(max-width:720px){.share-preview{width:min(100%,190px)}.share-sheet{padding:20px}}
