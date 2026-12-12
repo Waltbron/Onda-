@@ -195,6 +195,8 @@ function agendaItems(){return state.events.filter(e=>current(e)&&(state.category
 function renderAgenda(){const all=agendaItems();$('resultCount').textContent=`${all.length} ${all.length===1?'propuesta':'propuestas'} próximas`; const assigned=activeVisualPlan('agenda');$('eventGrid').innerHTML=all.slice(0,state.shown).map(e=>eventCard(e,assigned.get(e.id))).join('');$('empty').classList.toggle('hidden',all.length!==0);$('loadMore').classList.toggle('hidden',all.length<=state.shown)}
 function findEvent(id){return state.events.find(e=>e.id===id)}
 let focusBefore=null;
+// Agregar al calendario: el .ics publicado con la ficha (iPhone, Samsung, Outlook) y Google Calendar. En Android, Google va primero.
+function calendarLinks(e){try{const ics='<a class="cal-cta" data-id="'+escapeHtml(e.id)+'" data-cal="ics" rel="nofollow" href="'+escapeHtml(ONDAShare.calendarFile(window.location.href,e.id))+'">Agregar al calendario</a>';const g='<a class="cal-cta" data-id="'+escapeHtml(e.id)+'" data-cal="google" target="_blank" rel="noopener noreferrer" href="'+safeUrl(ONDAShare.calendarGoogle(e,window.location.href))+'">Google Calendar ↗</a>';return /Android/i.test(navigator.userAgent)?g+ics:ics+g}catch(_){return ''}}
 function openDetail(id){const e=findEvent(id);if(!e)return;focusBefore=document.activeElement;state.modal=id;const ticket=TIX.access(e);const t=ticket.hasDirectTicket?`<a href="${safeUrl(ticket.url)}" class="primary" target="_blank" rel="noopener noreferrer">${escapeHtml(ticket.label)}</a>`:'';
  const visual=activeVisualPlan('recommendations').get(e.id)||activeVisualPlan('agenda').get(e.id)||VISUALS.forEvent(e);
  const {curated,alternate,final}=visualBackups(e,visual);
@@ -204,9 +206,10 @@ function openDetail(id){const e=findEvent(id);if(!e)return;focusBefore=document.
   :'<div class="modal-visual modal-editorial" style="'+colors(e)+'"><span>ONDA / '+escapeHtml(e.category)+'</span><strong>'+escapeHtml(e.title)+'</strong><small>Portada editorial · no es el afiche oficial</small></div>';
  const gmaps=ONDAShare.directions(e);
  const startedNote=ET.timingNote(e);
+ const calendar=calendarLinks(e);
  $('modalBody').innerHTML=`${modalCover}<div class="overline">${escapeHtml(e.category)} · ${escapeHtml(e.city)}</div><h2 id="modalTitle">${escapeHtml(e.title)}</h2><p>${escapeHtml(e.description)}</p><div class="modal-grid"><div><strong>FECHA</strong>${escapeHtml(dateLabel(e))}</div><div><strong>HORA</strong>${escapeHtml(e.time?e.time+' h'+(e.endTime?' — '+e.endTime+' h':''):'Horario a confirmar')}</div><div><strong>LUGAR</strong>${escapeHtml(whereLabel(e))}</div><div><strong>PRECIO</strong>${escapeHtml(priceLabel(e))}</div></div>
  ${startedNote?`<div class="modal-note"><strong>Horario:</strong> ${escapeHtml(startedNote)}</div>`:''}<div class="modal-note"><strong>Antes de salir:</strong> ${escapeHtml(e.note||'Comprobá posibles cambios de horario y disponibilidad en la fuente.')}${e.weatherSensitive?' · Si es al aire libre, consultá el pronóstico.':''}</div>
- <div class="modal-links">${t}<a class="wa-share-link" target="_blank" rel="noopener noreferrer" href="${safeUrl(ONDAShare.whatsapp(e,window.location.href))}">Compartir por WhatsApp ↗</a><a target="_blank" rel="noopener noreferrer" href="${safeUrl(gmaps)}">Cómo llegar ↗</a><a target="_blank" rel="noopener noreferrer" href="${safeUrl(e.sourceUrl)}">Fuente original ↗</a></div><p>Fuente: ${escapeHtml(e.sourceName)} · Ticketera: ${escapeHtml(e.ticketera||e.ticketingPlatform||'no informada')} · ${escapeHtml(freshnessLabel(e))} · Estado: ${escapeHtml(e.status||'a confirmar')}.</p><p><small>La publicación original es la referencia para reprogramaciones, suspensión o cambios de precio. ONDA no vende entradas.</small></p>`;
+ <div class="modal-links">${t}<a class="wa-share-link" target="_blank" rel="noopener noreferrer" href="${safeUrl(ONDAShare.whatsapp(e,window.location.href))}">Compartir por WhatsApp ↗</a>${calendar}<a target="_blank" rel="noopener noreferrer" href="${safeUrl(gmaps)}">Cómo llegar ↗</a><a target="_blank" rel="noopener noreferrer" href="${safeUrl(e.sourceUrl)}">Fuente original ↗</a></div><p>Fuente: ${escapeHtml(e.sourceName)} · Ticketera: ${escapeHtml(e.ticketera||e.ticketingPlatform||'no informada')} · ${escapeHtml(freshnessLabel(e))} · Estado: ${escapeHtml(e.status||'a confirmar')}.</p><p><small>La publicación original es la referencia para reprogramaciones, suspensión o cambios de precio. ONDA no vende entradas.</small></p>`;
  const overlay=$('overlay');overlay.classList.remove('hidden');overlay.setAttribute('aria-hidden','false');document.body.style.overflow='hidden';$('closeModal').focus();
 }
 function closeDetail(){if(state.modal===null)return;state.modal=null;$('overlay').classList.add('hidden');$('overlay').setAttribute('aria-hidden','true');document.body.style.overflow='';if(focusBefore?.focus)focusBefore.focus()}
@@ -344,5 +347,6 @@ document.addEventListener('click',ev=>{
  const idOf=el=>{const h=el.closest('[data-id]');return h?h.getAttribute('data-id'):''};
  const detail=t.closest('.detail-btn');if(detail){push({event:'onda_ficha_abierta',event_id:idOf(detail)});return}
  const ticket=t.closest('.ticket-cta');if(ticket){let host='';try{host=new URL(ticket.href).hostname}catch(_){}push({event:'onda_clic_entrada',event_id:idOf(ticket),destino:host});return}
- const wa=t.closest('.wa-cta');if(wa){push({event:'onda_whatsapp_compartir',event_id:idOf(wa)})}
+ const wa=t.closest('.wa-cta');if(wa){push({event:'onda_whatsapp_compartir',event_id:idOf(wa)});return}
+ const cal=t.closest('.cal-cta');if(cal){push({event:'onda_agregar_calendario',event_id:idOf(cal),destino:cal.dataset.cal||''})}
 });

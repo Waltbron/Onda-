@@ -66,5 +66,87 @@
     const finish=ids.length===1?'¿Te prendés?':'Respondan '+ids.map((_,i)=>i+1).join(' o ')+' en el grupo.';
     return WA_SEND+encodeURIComponent([title,...lines,finish].join('\n\n'));
   }
-  root.ONDAShare=Object.freeze({permalink,directions,message,whatsapp,shortlistFromUrl,shortlistUrl,shortlistWhatsApp});
+
+  // Agregar al calendario: archivo .ics (iPhone, Mac, Outlook, Samsung) y enlace de Google Calendar.
+  // Sin cuentas ni servidores. Uruguay usa UTC-3 todo el año: las horas se guardan en UTC.
+  const HHMM=/^([01]\d|2[0-3]):[0-5]\d$/;
+  function calendarRange(e){
+    const date=String(e.date||'');
+    if(!/^\d{4}-\d{2}-\d{2}$/.test(date))throw Error('Evento sin fecha concreta');
+    const last=/^\d{4}-\d{2}-\d{2}$/.test(e.endDate||'')&&e.endDate>date?e.endDate:date;
+    const ymd=s=>s.split('-').map(Number);
+    const at=(d,t)=>{const [y,m,dd]=ymd(d),[h,mi]=(t||'00:00').split(':').map(Number);return Date.UTC(y,m-1,dd,h+3,mi)};
+    const allDay=()=>{const [y,m,d]=ymd(date),[y2,m2,d2]=ymd(last);return {allDay:true,start:Date.UTC(y,m-1,d),end:Date.UTC(y2,m2-1,d2+1)}};
+    if(!HHMM.test(e.time||''))return allDay();
+    const start=at(date,e.time);
+    let end=null;
+    if(HHMM.test(e.endTime||'')){end=at(last,e.endTime);if(end<=start)end+=86400000}
+    else if(last===date)end=start+2*3600000;
+    // Varios días (feria, festival, exposición): se agenda como días completos, con el horario en la nota.
+    if(end===null||end-start>86400000)return allDay();
+    return {allDay:false,start,end};
+  }
+  const pad=n=>String(n).padStart(2,'0');
+  const stampDay=ms=>{const d=new Date(ms);return d.getUTCFullYear()+pad(d.getUTCMonth()+1)+pad(d.getUTCDate())};
+  const stampUtc=ms=>{const d=new Date(ms);return stampDay(ms)+'T'+pad(d.getUTCHours())+pad(d.getUTCMinutes())+'00Z'};
+  function calendarPlace(e){
+    const place=String(e.place||'').trim(),address=String(e.address||'').trim();
+    if(address)return address.toLowerCase().includes(place.toLowerCase())?address:[place,address].filter(Boolean).join(', ');
+    return [place,e.city&&e.city!==place?e.city:'','Uruguay'].filter(Boolean).join(', ');
+  }
+  function calendarNotes(e,pageUrl,range){
+    const hours=HHMM.test(e.time||'')?'Horario: '+e.time+(HHMM.test(e.endTime||'')?' a '+e.endTime:'')+' h':'Horario a confirmar';
+    return [
+      String(e.description||'').replace(/\s+/g,' ').trim(),
+      range.allDay?hours:'',
+      e.cost?'Precio: '+String(e.cost).trim():'',
+      'Ficha en ONDA: '+permalink(pageUrl,e.id),
+      'Confirmá horario y entradas con el organizador antes de salir.'
+    ].filter(Boolean).join('\n');
+  }
+  function calendarGoogle(e,pageUrl){
+    const r=calendarRange(e);
+    const dates=r.allDay?stampDay(r.start)+'/'+stampDay(r.end):stampUtc(r.start)+'/'+stampUtc(r.end);
+    const u=new URL('https://calendar.google.com/calendar/render');
+    u.searchParams.set('action','TEMPLATE');
+    u.searchParams.set('text',String(e.title||'Plan en el Este').trim());
+    u.searchParams.set('dates',dates);
+    u.searchParams.set('details',calendarNotes(e,pageUrl,r));
+    u.searchParams.set('location',calendarPlace(e));
+    u.searchParams.set('ctz','America/Montevideo');
+    return u.href;
+  }
+  // Texto iCalendar (RFC 5545): líneas CRLF de hasta 75 bytes, comas, punto y coma y saltos escapados.
+  function icsText(v){return String(v??'').replace(/\\/g,'\\\\').replace(/;/g,'\;').replace(/,/g,'\\,').replace(/\r?\n/g,'\\n')}
+  function fold(line){
+    const out=[];let cur='',bytes=0;
+    for(const ch of line){
+      const c=ch.codePointAt(0),n=c<0x80?1:c<0x800?2:c<0x10000?3:4;
+      if(bytes+n>(out.length?74:75)){out.push(cur);cur='';bytes=0}
+      cur+=ch;bytes+=n;
+    }
+    out.push(cur);return out.join('\r\n ');
+  }
+  function calendarIcs(e,pageUrl){
+    const r=calendarRange(e),url=permalink(pageUrl,e.id);
+    const checked=/^\d{4}-\d{2}-\d{2}$/.test(e.checkedAt||'')?e.checkedAt:e.date;
+    const lines=[
+      'BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//ONDA//Agenda del Este//ES','CALSCALE:GREGORIAN','METHOD:PUBLISH',
+      'BEGIN:VEVENT',
+      'UID:'+e.id+'@enonda.app',
+      'DTSTAMP:'+checked.replace(/-/g,'')+'T120000Z',
+      r.allDay?'DTSTART;VALUE=DATE:'+stampDay(r.start):'DTSTART:'+stampUtc(r.start),
+      r.allDay?'DTEND;VALUE=DATE:'+stampDay(r.end):'DTEND:'+stampUtc(r.end),
+      'SUMMARY:'+icsText(String(e.title||'Plan en el Este').trim()),
+      'LOCATION:'+icsText(calendarPlace(e)),
+      'DESCRIPTION:'+icsText(calendarNotes(e,pageUrl,r)),
+      'URL:'+url,
+      e.status==='cancelado'?'STATUS:CANCELLED':'STATUS:CONFIRMED',
+      'END:VEVENT','END:VCALENDAR'
+    ];
+    return lines.map(fold).join('\r\n')+'\r\n';
+  }
+  // El .ics de cada plan se publica junto a su ficha: /e/<id>/calendario.ics
+  function calendarFile(pageUrl,id){return permalink(pageUrl,id)+'calendario.ics'}
+  root.ONDAShare=Object.freeze({permalink,directions,message,whatsapp,shortlistFromUrl,shortlistUrl,shortlistWhatsApp,calendarRange,calendarGoogle,calendarIcs,calendarFile});
 })(globalThis);

@@ -43,6 +43,13 @@ function visualFor(e) {
   return visualFor(e);
 }
 
+// Agregar al calendario: mismas funciones que usa la agenda (site/share.js), sin duplicar reglas.
+const share = (() => {
+  const ctx = {URL, encodeURIComponent}; ctx.globalThis = ctx;
+  runInNewContext(fs.readFileSync(path.join(SITE, 'share.js'), 'utf8'), ctx);
+  return ctx.ONDAShare;
+})();
+
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'}[c]));
 
 const isoTime = t => (/^([01]\d|2[0-3]):[0-5]\d$/.test(t || '') ? t : '');
@@ -136,7 +143,12 @@ ${upcoming(e) ? '' : '<p class="empty">Este plan ya pasó. Mirá qué hay en la 
 <a class="primary" href="${esc(app)}">Ver en la agenda de ONDA</a>
 ${tickets ? `<a href="${esc(tickets)}" rel="nofollow noopener">Entradas</a>` : ''}
 </div>
-${e.note ? `<p class="plan-source">${esc(e.note)}</p>` : ''}
+${upcoming(e) ? `<div class="ficha-actions ficha-calendario">
+<a href="calendario.ics" rel="nofollow">Agregar al calendario</a>
+<a href="${esc(share.calendarGoogle(e, ORIGIN + '/'))}" rel="nofollow noopener" target="_blank">Google Calendar</a>
+</div>
+<p class="ficha-hint">En iPhone tocá «Agregar al calendario». En Android, «Google Calendar».</p>
+` : ''}${e.note ? `<p class="plan-source">${esc(e.note)}</p>` : ''}
 </main>
 <footer class="g-footer"><p><a href="/">ONDA</a>, la agenda de Punta del Este, Maldonado y alrededores. Confirmá horario y precio en la fuente antes de salir.</p></footer>
 </body>
@@ -170,6 +182,10 @@ if (process.argv.includes('--manifest')) {
     fs.mkdirSync(d, {recursive: true});
     const html = page(e), f = path.join(d, 'index.html');
     if (!fs.existsSync(f) || fs.readFileSync(f, 'utf8') !== html) { fs.writeFileSync(f, html); written++; }
+    // Archivo para agregar el plan al calendario del celular (solo planes vigentes).
+    const ics = path.join(d, 'calendario.ics');
+    if (upcoming(e)) { const text = share.calendarIcs(e, ORIGIN + '/'); if (!fs.existsSync(ics) || fs.readFileSync(ics, 'utf8') !== text) fs.writeFileSync(ics, text); }
+    else fs.rmSync(ics, {force: true});
   }
   // Planes que salieron del catálogo: se borra su carpeta para no compartir algo retirado.
   for (const name of fs.readdirSync(dir)) if (!keep.has(name)) fs.rmSync(path.join(dir, name), {recursive: true, force: true});
