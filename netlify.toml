@@ -1,5 +1,10 @@
 [build]
   publish = "site"
+  # Fichas, guías (hoy, finde, gratis) y sitemap se arman solas desde site/data/events.json en cada deploy.
+  command = "node scripts/share-pages.mjs && node scripts/seo-pages.mjs"
+
+[build.environment]
+  NODE_VERSION = "22"
 
 [[headers]]
   for = "/*"
@@ -11,3 +16,13 @@
   for = "/data/*.json"
   [headers.values]
     Cache-Control = "public, max-age=300, must-revalidate"
+
+[[headers]]
+  for = "/guias.css"
+  [headers.values]
+    Cache-Control = "public, max-age=86400"
+
+[[headers]]
+  for = "/sw.js"
+  [headers.values]
+    Cache-Control = "no-cache"
