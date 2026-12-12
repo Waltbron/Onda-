@@ -59,7 +59,7 @@ function reason(e){
 }
 function rankedRecs(){
  const list=relevant();const timeNow=uyToday();
- const scored=list.map(e=>({e,score:(e.kind==='exposicion'?0:5)+(e.date<=timeNow?4:0)+(e.ticketUrl?2:0)+(e.confidence==='A'?2:0)+Math.max(0,14-Math.max(0,(new Date(e.date+'T12:00:00Z')-new Date(timeNow+'T12:00:00Z'))/86400000))}));
+ const scored=list.map(e=>({e,score:(e.kind==='exposicion'?0:5)+(e.date<=timeNow?4:0)+(e.ticketUrl?2:0)+(e.confidence==='A'?2:0)+(e.imageUrl?3:0)+Math.max(0,14-Math.max(0,(new Date(e.date+'T12:00:00Z')-new Date(timeNow+'T12:00:00Z'))/86400000))}));
  scored.sort((a,b)=>b.score-a.score||a.e.date.localeCompare(b.e.date)||a.e.title.localeCompare(b.e.title));
  return scored;
 }

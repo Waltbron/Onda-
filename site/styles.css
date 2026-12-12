@@ -282,3 +282,20 @@
   linear-gradient(0deg,rgba(23,37,59,.5),transparent 68%);
  background-size:160px 160px,auto,auto;
 }
+
+/* ONDA Foto v3 · la foto original del evento manda sobre la tarjeta.
+   Horizontal: arriba, a todo el ancho. Vertical o cuadrada: al costado, ocupando casi la mitad.
+   Las ilustraciones y portadas de identidad quedan más chicas para que la foto real resalte. */
+.event-card.media-side{min-height:260px}
+.event-card.media-side .event-visual.has-photo{width:44%}
+.event-card.media-banner .event-visual.has-photo:not(.has-poster){aspect-ratio:3/2}
+.event-visual.has-art:not(.has-photo){width:24%}
+.rec-poster.has-photo:not(.media-banner){height:230px}
+.rec-poster.has-photo.has-poster:not(.media-banner){height:260px}
+.event-card:has(.has-photo){border-color:#c9d2e4;box-shadow:0 6px 18px rgba(19,27,44,.08)}
+@media(max-width:720px){
+ .event-card.media-side{min-height:220px}
+ .event-card.media-side .event-visual.has-photo{width:42%}
+ .event-visual.has-art:not(.has-photo){width:24%}
+ .rec-poster.has-photo:not(.media-banner){height:210px}
+}
