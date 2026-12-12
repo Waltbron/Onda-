@@ -81,3 +81,27 @@ test('resumen: una frase con fecha y cantidades para cada guía', () => {
   assert.match(G0.summary('agenda', events, '2026-12-16'), /^La agenda tiene 6 planes vigentes .* hasta el domingo 10 de enero de 2027\.$/);
   assert.match(G0.summary('hoy', [], '2026-12-16'), /no hay planes cargados para hoy/);
 });
+
+test('Año Nuevo: del 30/12 al 2/1, la noche del 31 junta lo que arranca pasada la medianoche, y el 3/1 pasa al año siguiente', () => {
+  const ny = [
+    ev('previa', '2026-12-30', {time: '19:00'}),
+    ev('fiesta-31', '2026-12-31', {time: '23:59'}),
+    ev('cena-31', '2026-12-31', {time: '21:00'}),
+    ev('madrugada', '2027-01-01', {time: '00:30'}),
+    ev('primero-noche', '2027-01-01', {time: '23:00'}),
+    ev('dos', '2027-01-02'),
+    ev('tres', '2027-01-03'),
+    ev('polo', '2026-12-26', {endDate: '2027-01-04'}),
+    ev('rocha', '2026-12-31', {city: 'La Paloma'}),
+  ];
+  const s = G.sections('fin-de-ano', ny, '2026-12-12');
+  assert.deepEqual(s.map(x => x.title), ['Miércoles 30 de diciembre · la previa', 'Jueves 31 de diciembre · la noche del brindis',
+    'Viernes 1 de enero · el primer día del año', 'Sábado 2 de enero · el primer finde', 'Durante esos días']);
+  assert.deepEqual(s[1].items.map(e => e.id), ['cena-31', 'fiesta-31', 'madrugada']);
+  assert.deepEqual(s.flatMap(x => x.items.map(e => e.id)).filter(id => ['tres', 'rocha'].includes(id)), []);
+  assert.equal(G0.summary('fin-de-ano', ny, '2026-12-12'),
+    'Para recibir el 2027 hay 7 planes cargados en Maldonado, Punta del Este y alrededores del miércoles 30 de diciembre al sábado 2 de enero, 3 para la noche del 31.');
+  assert.match(G0.summary('fin-de-ano', ny, '2027-01-02'), /^Para arrancar el 2027 hay 2 planes cargados .* el sábado 2 de enero\.$/);
+  assert.equal(G0.newYear('2027-01-03').year, 2028);
+  assert.deepEqual(G.sections('fin-de-ano', ny, '2027-01-03'), []);
+});

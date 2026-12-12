@@ -10,6 +10,7 @@ Las páginas de abajo son HTML que se lee sin JavaScript. Cada ficha de evento l
 - [Qué hacer este finde en Maldonado y Punta del Este](https://enonda.app/que-hacer-este-finde-maldonado-punta-del-este/): de viernes a domingo, este finde y el siguiente.
 - [Planes gratis en Maldonado](https://enonda.app/planes-gratis-maldonado/): eventos y actividades gratis, por mes.
 - [Agenda de eventos en Punta del Este y Maldonado](https://enonda.app/agenda-punta-del-este-maldonado/): todos los planes vigentes, día por día.
+- [Fin de Año y Año Nuevo en Punta del Este](https://enonda.app/ano-nuevo-punta-del-este/): fiestas, réveillons y planes del 30 de diciembre al 2 de enero, con precio, edad y fuente.
 
 ## Datos
 

@@ -47,6 +47,10 @@ function dayTitle(day,ref){
 }
 // Viernes del finde en curso (o del próximo, de lunes a jueves).
 function fridayOf(ref){const dow=toDate(ref).getUTCDay();return dow===0?addDays(ref,-2):dow===6?addDays(ref,-1):addDays(ref,5-dow)}
+// Fin de Año: del 30 de diciembre al 2 de enero. Del 3 de enero en adelante, la página pasa sola al próximo Año Nuevo.
+function newYear(ref){const y=+ref.slice(0,4),year=ref<=`${y}-01-02`?y:y+1;return {year,from:`${year-1}-12-30`,eve:`${year-1}-12-31`,first:`${year}-01-01`,to:`${year}-01-02`}}
+// La noche del 31: lo del 31 y lo que arranca el 1 antes de las 6 (fiestas que empiezan pasada la medianoche).
+const nightOf=(e,w)=>e.date===w.eve||(e.date===w.first&&/^0[0-5]:/.test(e.time||''));
 // Secciones de una guía: [{title, items, group?}]. Lo que dura varios días va una sola vez, aparte.
 function sections(kind,events,ref=today()){
  const list=current(events,ref),out=[];
@@ -73,6 +77,18 @@ function sections(kind,events,ref=today()){
    const [y,mo]=d.split('-').map(Number);
    out.push({title:dayTitle(d,ref),items:singles.filter(e=>e.date===d),group:`${cap(MONTHS[mo-1])} ${y}`});
   }
+ }else if(kind==='fin-de-ano'){
+  const w=newYear(ref),from=ref>w.from?ref:w.from;
+  const inside=list.filter(e=>e.date<=w.to&&end(e)>=from);
+  const late=e=>(e.date===w.first?'1':'0')+(e.time||'99');
+  const night=inside.filter(e=>nightOf(e,w)&&end(e)<=w.first).sort((a,b)=>late(a).localeCompare(late(b)));
+  const rest=inside.filter(e=>!night.includes(e));
+  const add=(title,items)=>{if(items.length)out.push({title,items})};
+  if(from<=w.from)add(`${cap(longDate(w.from))} · la previa`,rest.filter(e=>!multiDay(e)&&e.date===w.from));
+  if(from<=w.eve)add(`${cap(longDate(w.eve))} · la noche del brindis`,night);
+  add(`${cap(longDate(w.first))} · el primer día del año`,rest.filter(e=>!multiDay(e)&&e.date===w.first));
+  add(`${cap(longDate(w.to))} · el primer finde`,rest.filter(e=>!multiDay(e)&&e.date===w.to));
+  add('Durante esos días',rest.filter(multiDay));
  }else if(kind==='gratis'){
   const free=list.filter(e=>e.priceTier==='gratis');
   for(const m of [...new Set(free.map(e=>e.date.slice(0,7)))]){
@@ -121,6 +137,14 @@ function summary(kind,events,ref=today()){
   const l=list.filter(e=>e.priceTier==='gratis');
   return l.length?`Hay ${plural(l.length,'plan gratis','planes gratis')} ${zone}, desde el ${longDate(ref)}. Algunos piden reserva previa.`:`Por ahora no hay planes gratis cargados ${zone}.`;
  }
+ if(kind==='fin-de-ano'){
+  const w=newYear(ref),from=ref>w.from?ref:w.from;
+  const all=sections(kind,events,ref).flatMap(s=>s.items);
+  const eve=all.filter(e=>nightOf(e,w)&&end(e)<=w.first).length;
+  if(!all.length)return `Todavía no hay planes cargados para recibir el ${w.year} ${zone}. La lista se completa a medida que salen las entradas.`;
+  const range=from===w.to?`el ${longDate(w.to)}`:`del ${longDate(from)} al ${longDate(w.to)}`;
+  return `Para ${ref<=w.eve?'recibir':'arrancar'} el ${w.year} hay ${plural(all.length,'plan cargado','planes cargados')} ${zone} ${range}${eve?`, ${eve===1?'uno':eve} para la noche del 31`:''}.`;
+ }
  if(kind==='agenda'){
   if(!list.length)return `Por ahora no hay planes cargados ${zone}.`;
   const last=list.reduce((m,e)=>end(e)>m?end(e):m,ref);
@@ -130,7 +154,7 @@ function summary(kind,events,ref=today()){
  return '';
 }
 
-const api={ZONE,today,longDate,current,sections,render,count,summary};
+const api={ZONE,today,longDate,newYear,current,sections,render,count,summary};
 root.ONDAGuias=Object.freeze(api);
 
 // En el navegador: mostrar al instante la agenda guardada en el dispositivo y, por detrás,

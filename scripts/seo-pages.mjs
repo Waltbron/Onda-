@@ -1,4 +1,4 @@
-// ONDA · páginas para buscadores: hoy, este finde y planes gratis, más el sitemap.
+// ONDA · páginas para buscadores: hoy, este finde, planes gratis, agenda completa y Año Nuevo, más el sitemap.
 // Sin dependencias ni llamadas a servidores: HTML estático armado desde site/data/events.json.
 // El filtro vive en site/guias.js: el mismo código arma este HTML y, en el teléfono, rehace la lista del día.
 //   node scripts/seo-pages.mjs [--today=AAAA-MM-DD]
@@ -38,7 +38,29 @@ export const GUIDES = [
     title: 'Agenda de eventos en Punta del Este y Maldonado · ONDA',
     lead: 'Todos los planes vigentes de la temporada en Punta del Este, Maldonado, La Barra, José Ignacio, Punta Ballena, Piriápolis y San Carlos, día por día, con lugar, precio y fuente.',
     empty: 'Por ahora no hay planes cargados. Volvé pronto.'},
+  newYearGuide(G.newYear(TODAY).year),
 ];
+
+// Fin de Año y Año Nuevo: del 30/12 al 2/1. El año del título cambia solo el 3 de enero.
+function newYearGuide(y) {
+  return {slug: 'ano-nuevo-punta-del-este', kind: 'fin-de-ano', nav: 'Año Nuevo', h1: `Fin de Año y Año Nuevo ${y} en Punta del Este`,
+    title: `Año Nuevo ${y} en Punta del Este: fiestas del 31 y planes · ONDA`,
+    lead: `Fiestas, réveillons y planes para despedir el año y recibir el ${y} en Punta del Este, La Barra, Manantiales, José Ignacio, Punta Ballena y Piriápolis, del 30 de diciembre al 2 de enero, con precio, edad y fuente.`,
+    empty: 'Todavía no hay planes cargados para Año Nuevo. Mirá la agenda completa.',
+    faq: items => {
+      const usd = items.map(e => [...String(e.cost || '').matchAll(/USD\s?([\d.]+)/g)].map(m => +m[1].replace(/\./g, ''))).flat().filter(n => n > 0);
+      return [
+        [`¿Dónde recibir el ${y} en Punta del Este sin pagar entrada?`,
+          'La rambla de Playa Mansa es el lugar más concurrido para el brindis de las 12; la Brava y la zona del Puerto también se llenan. En el último Año Nuevo la Intendencia de Maldonado cambió los fuegos artificiales por un show de drones sobre la rambla. Si hay un festejo público este año, lo sumamos a la lista.'],
+        ...(usd.length ? [[`¿Cuánto sale una fiesta de Año Nuevo en Punta del Este?`,
+          `En las fiestas de esta lista con precio publicado, las entradas van de USD ${Math.min(...usd)} a USD ${Math.max(...usd)}. Muchas venden por lotes y suben de precio a medida que se agotan; varias incluyen barra libre.`]] : []),
+        ['¿Hay ómnibus el 31 y el 1 de enero?',
+          'El 31 los ómnibus dejan de salir temprano, a la tarde. El 1 de enero, por el feriado de los trabajadores del transporte, normalmente no hay ómnibus en todo Uruguay y el servicio vuelve el 2. Después de las 12 cuesta conseguir taxi: conviene reservar el traslado con tiempo.'],
+        ['¿Qué edad piden?',
+          'Varias fiestas del 31 son solo para mayores de 19, 21, 24 o 30 años. La edad está en la ficha de cada plan y en la ticketera.'],
+      ];
+    }};
+}
 
 export function shell(g, list, hasPlans, resumen = '', items = []) {
   const url = `${ORIGIN}/${g.slug}/`;
@@ -49,6 +71,9 @@ export function shell(g, list, hasPlans, resumen = '', items = []) {
       {'@type': 'ListItem', position: 1, name: 'ONDA', item: ORIGIN + '/'},
       {'@type': 'ListItem', position: 2, name: g.h1, item: url}]}};
   // Lista de los planes de la guía, cada uno con su ficha (que lleva los datos completos del evento).
+  const faq = g.faq ? g.faq(items) : [];
+  const faqLd = faq.length ? {'@context': 'https://schema.org', '@type': 'FAQPage', inLanguage: 'es-UY',
+    mainEntity: faq.map(([q, a]) => ({'@type': 'Question', name: q, acceptedAnswer: {'@type': 'Answer', text: a}}))} : null;
   if (items.length) ld.mainEntity = {'@type': 'ItemList', numberOfItems: items.length,
     itemListElement: items.map((e, i) => ({'@type': 'ListItem', position: i + 1, url: `${ORIGIN}/e/${e.id}/`, name: e.title}))};
   return `<!doctype html>
@@ -73,6 +98,7 @@ export function shell(g, list, hasPlans, resumen = '', items = []) {
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&display=swap">
 <link rel="stylesheet" href="/guias.css">
 <script type="application/ld+json">${JSON.stringify(ld).replace(/</g, '\\u003c')}</script>
+${faqLd ? `<script type="application/ld+json">${JSON.stringify(faqLd).replace(/</g, '\\u003c')}</script>\n` : ''}
 <script src="/guias.js" defer></script>
 <script src="/sw-register.js" defer></script>
 </head>
@@ -90,6 +116,7 @@ ${resumen ? `<p class="resumen" id="guia-resumen">${esc(resumen)}</p>\n` : ''}
 <div id="guia-lista" data-kind="${g.kind}">
 ${list}</div>
 <p class="empty" id="guia-vacia"${hasPlans ? ' hidden' : ''}>${esc(g.empty)}</p>
+${faq.length ? `<section class="faq"><h2>Antes de salir</h2>\n${faq.map(([q, a]) => `<h3>${esc(q)}</h3>\n<p>${esc(a)}</p>`).join('\n')}\n</section>\n` : ''}
 <p class="cta"><a href="/#agenda">Ver toda la agenda de ONDA</a></p>
 </main>
 <footer class="g-footer">
