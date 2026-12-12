@@ -61,5 +61,19 @@
     "imageAlt": "Imagen publicada para Miss Monique con Juan Hansen y JP Posada",
     "imageCredit": "Elevenflow",
     "imageSourceUrl": "https://elevenflow.app/blog/miss-monique-en-punta-del-este-2027-fecha-y-line-up"
+  },
+  "entraste-fantasy-nye-2027-2026-12-31": {
+    "imageUrl": "https://app.entraste.com/events/fantasy-nye-2027/opengraph-image?f30f232fc873918e",
+    "imageType": "photo",
+    "imageAlt": "Imagen publicada para Fantasy NYE 2027",
+    "imageCredit": "Entraste",
+    "imageSourceUrl": "https://app.entraste.com/events/fantasy-nye-2027"
+  },
+  "entraste-sensation-new-years-eve-2026-12-31": {
+    "imageUrl": "https://app.entraste.com/events/sensation-new-years-eve/opengraph-image?f30f232fc873918e",
+    "imageType": "photo",
+    "imageAlt": "Imagen publicada para Sensation · New Year’s Eve",
+    "imageCredit": "Entraste",
+    "imageSourceUrl": "https://app.entraste.com/events/sensation-new-years-eve"
   }
 }
