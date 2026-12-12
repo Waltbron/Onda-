@@ -1,126 +1,9 @@
 {
-  "generadoEn": "2026-12-12T15:53:51.106Z",
+  "generadoEn": "2026-12-12T15:57:29.004Z",
   "hoy": "2026-12-12",
   "modo": "diagnostico",
   "nuevas": 41,
   "recolectores": [
-    {
-      "id": "ticketfacil",
-      "nombre": "TicketFácil",
-      "robots": "allow: /",
-      "encontradas": 0,
-      "fueraDeZona": 0,
-      "rechazadas": 0,
-      "errores": [],
-      "paginas": [
-        {
-          "url": "https://ticketfacil.uy/",
-          "status": 200,
-          "jsonLd": 1,
-          "pistas": 0,
-          "enlacesAFichas": 8,
-          "bytes": 16541,
-          "meta": {
-            "title": null,
-            "description": null,
-            "image": null
-          },
-          "muestraEnlaces": [
-            "https://ticketfacil.uy/eventos/?category=todos",
-            "https://ticketfacil.uy/eventos/?category=empresariales",
-            "https://ticketfacil.uy/eventos/?category=entretenimiento"
-          ]
-        },
-        {
-          "url": "https://ticketfacil.uy/eventos/?category=todos",
-          "status": 200,
-          "jsonLd": 1,
-          "pistas": 0,
-          "meta": {
-            "title": null,
-            "description": null,
-            "image": null
-          }
-        },
-        {
-          "url": "https://ticketfacil.uy/eventos/?category=empresariales",
-          "status": 200,
-          "jsonLd": 1,
-          "pistas": 0,
-          "meta": {
-            "title": null,
-            "description": null,
-            "image": null
-          }
-        },
-        {
-          "url": "https://ticketfacil.uy/eventos/?category=entretenimiento",
-          "status": 200,
-          "jsonLd": 1,
-          "pistas": 0,
-          "meta": {
-            "title": null,
-            "description": null,
-            "image": null
-          }
-        },
-        {
-          "url": "https://ticketfacil.uy/eventos/?category=deportes",
-          "status": 200,
-          "jsonLd": 1,
-          "pistas": 0,
-          "meta": {
-            "title": null,
-            "description": null,
-            "image": null
-          }
-        },
-        {
-          "url": "https://ticketfacil.uy/eventos/?category=socios",
-          "status": 200,
-          "jsonLd": 1,
-          "pistas": 0,
-          "meta": {
-            "title": null,
-            "description": null,
-            "image": null
-          }
-        },
-        {
-          "url": "https://ticketfacil.uy/eventos/?category=solidarios",
-          "status": 200,
-          "jsonLd": 1,
-          "pistas": 0,
-          "meta": {
-            "title": null,
-            "description": null,
-            "image": null
-          }
-        },
-        {
-          "url": "https://ticketfacil.uy/eventos/?category=otros",
-          "status": 200,
-          "jsonLd": 1,
-          "pistas": 0,
-          "meta": {
-            "title": null,
-            "description": null,
-            "image": null
-          }
-        },
-        {
-          "url": "https://ticketfacil.uy/eventos/faq.html",
-          "status": 200,
-          "jsonLd": 0,
-          "pistas": 0,
-          "meta": {
-            "title": null,
-            "description": null,
-            "image": null
-          }
-        }
-      ]
-    },
     {
       "id": "entraste",
       "nombre": "Entraste",
@@ -515,7 +398,7 @@
           "meta": {
             "title": "LIGA DE FUTBOL DE RIVERA 2026 - MI Entrada",
             "description": "Compre su entrada para el evento LIGA DE FUTBOL DE RIVERA 2026 en MI Entrada para el día 25/07/2026",
-            "image": "https://me-gestao-imagens.s3.amazonaws.com/minhaentrada/gestao/fotos/29872_banner5.jpg?X-Amz-Content-Sha256=UNSIGNED-PAYLOAD&amp;X-Amz-Algorithm=AWS4-HMAC-SHA256&amp;X-Amz-Credential=AKIAV6ZXJT6ELXYODK3Y%2F20261212%2Fus-east-1%2Fs3%2Faws4_request&amp;X-Amz-Date=20261212T155503Z&amp;X-Amz-SignedHeaders=host&amp;X-Amz-Expires=86400&amp;X-Amz-Signature=e323cb6528c31eb7b5c409d78028d39c93078fa156c7df1d3b41f8d92ed5eaa7"
+            "image": "https://me-gestao-imagens.s3.amazonaws.com/minhaentrada/gestao/fotos/29872_banner5.jpg?X-Amz-Content-Sha256=UNSIGNED-PAYLOAD&amp;X-Amz-Algorithm=AWS4-HMAC-SHA256&amp;X-Amz-Credential=AKIAV6ZXJT6ELXYODK3Y%2F20261212%2Fus-east-1%2Fs3%2Faws4_request&amp;X-Amz-Date=20261212T155826Z&amp;X-Amz-SignedHeaders=host&amp;X-Amz-Expires=86400&amp;X-Amz-Signature=cc6900f7452045afdcad2280ea4ea1ef5db8a5c288b32cf458337349c069aad8"
           }
         },
         {
@@ -526,7 +409,7 @@
           "meta": {
             "title": "CAMPEONATO DE SELECCIONES 2026 - MI Entrada",
             "description": "Compre su entrada para el evento CAMPEONATO DE SELECCIONES 2026 en MI Entrada para el día 20/08/2026",
-            "image": "https://me-gestao-imagens.s3.amazonaws.com/minhaentrada/gestao/fotos/30103_banner5.jpg?X-Amz-Content-Sha256=UNSIGNED-PAYLOAD&amp;X-Amz-Algorithm=AWS4-HMAC-SHA256&amp;X-Amz-Credential=AKIAV6ZXJT6ELXYODK3Y%2F20261212%2Fus-east-1%2Fs3%2Faws4_request&amp;X-Amz-Date=20261212T155505Z&amp;X-Amz-SignedHeaders=host&amp;X-Amz-Expires=86400&amp;X-Amz-Signature=386540b601bef8072b0f6a96d7a2e70a9de08e817c291078724cae11a044f74b"
+            "image": "https://me-gestao-imagens.s3.amazonaws.com/minhaentrada/gestao/fotos/30103_banner5.jpg?X-Amz-Content-Sha256=UNSIGNED-PAYLOAD&amp;X-Amz-Algorithm=AWS4-HMAC-SHA256&amp;X-Amz-Credential=AKIAV6ZXJT6ELXYODK3Y%2F20261212%2Fus-east-1%2Fs3%2Faws4_request&amp;X-Amz-Date=20261212T155828Z&amp;X-Amz-SignedHeaders=host&amp;X-Amz-Expires=86400&amp;X-Amz-Signature=1a533c3d301f5bf70bdea2a09398b3a28d99468c8030f08115f39801d0179297"
           }
         },
         {
@@ -537,7 +420,7 @@
           "meta": {
             "title": "AFTER ODISEA - MI Entrada",
             "description": "Compre su entrada para el evento AFTER ODISEA en MI Entrada para el día 12/12/2026",
-            "image": "https://me-gestao-imagens.s3.amazonaws.com/minhaentrada/gestao/fotos/30921_banner5.jpg?X-Amz-Content-Sha256=UNSIGNED-PAYLOAD&amp;X-Amz-Algorithm=AWS4-HMAC-SHA256&amp;X-Amz-Credential=AKIAV6ZXJT6ELXYODK3Y%2F20261212%2Fus-east-1%2Fs3%2Faws4_request&amp;X-Amz-Date=20261212T155507Z&amp;X-Amz-SignedHeaders=host&amp;X-Amz-Expires=86400&amp;X-Amz-Signature=8380a34d57f0f8f1f12db687a453350361d9ae7a726ed10020cd2bee7e8b085b"
+            "image": "https://me-gestao-imagens.s3.amazonaws.com/minhaentrada/gestao/fotos/30921_banner5.jpg?X-Amz-Content-Sha256=UNSIGNED-PAYLOAD&amp;X-Amz-Algorithm=AWS4-HMAC-SHA256&amp;X-Amz-Credential=AKIAV6ZXJT6ELXYODK3Y%2F20261212%2Fus-east-1%2Fs3%2Faws4_request&amp;X-Amz-Date=20261212T155830Z&amp;X-Amz-SignedHeaders=host&amp;X-Amz-Expires=86400&amp;X-Amz-Signature=8f735fb1905490739fa0a1ba19f5d634b1533fcff1933057b8601d2225bfd945"
           }
         },
         {
@@ -548,7 +431,7 @@
           "meta": {
             "title": "¿DÓNDE ESTÁ WENDY? DE REGRESO A LA TIERRA DE NUNCA JAMÁS.. - MI Entrada",
             "description": "Compre su entrada para el evento ¿DÓNDE ESTÁ WENDY? DE REGRESO A LA TIERRA DE NUNCA JAMÁS.. en MI Entrada para el día 12/12/2026",
-            "image": "https://me-gestao-imagens.s3.amazonaws.com/minhaentrada/gestao/fotos/30796_banner5.jpg?X-Amz-Content-Sha256=UNSIGNED-PAYLOAD&amp;X-Amz-Algorithm=AWS4-HMAC-SHA256&amp;X-Amz-Credential=AKIAV6ZXJT6ELXYODK3Y%2F20261212%2Fus-east-1%2Fs3%2Faws4_request&amp;X-Amz-Date=20261212T155509Z&amp;X-Amz-SignedHeaders=host&amp;X-Amz-Expires=86400&amp;X-Amz-Signature=be28080ee6574fcea4813fda98ab6c569099ddebdc096ca21d6a6de5f19b88cf"
+            "image": "https://me-gestao-imagens.s3.amazonaws.com/minhaentrada/gestao/fotos/30796_banner5.jpg?X-Amz-Content-Sha256=UNSIGNED-PAYLOAD&amp;X-Amz-Algorithm=AWS4-HMAC-SHA256&amp;X-Amz-Credential=AKIAV6ZXJT6ELXYODK3Y%2F20261212%2Fus-east-1%2Fs3%2Faws4_request&amp;X-Amz-Date=20261212T155831Z&amp;X-Amz-SignedHeaders=host&amp;X-Amz-Expires=86400&amp;X-Amz-Signature=371d6bcb76ffdd6d94e683aabf16e4c372792b4e9c352069840323864a67deeb"
           }
         },
         {
@@ -559,7 +442,7 @@
           "meta": {
             "title": "PROBLEMA DE RATAS - LA FLECHA FLETCHER - MI Entrada",
             "description": "Compre su entrada para el evento PROBLEMA DE RATAS - LA FLECHA FLETCHER en MI Entrada para el día 12/12/2026",
-            "image": "https://me-gestao-imagens.s3.amazonaws.com/minhaentrada/gestao/fotos/30951_banner5.jpg?X-Amz-Content-Sha256=UNSIGNED-PAYLOAD&amp;X-Amz-Algorithm=AWS4-HMAC-SHA256&amp;X-Amz-Credential=AKIAV6ZXJT6ELXYODK3Y%2F20261212%2Fus-east-1%2Fs3%2Faws4_request&amp;X-Amz-Date=20261212T155511Z&amp;X-Amz-SignedHeaders=host&amp;X-Amz-Expires=86400&amp;X-Amz-Signature=3de64fb83ce05f921559bc0a26f2af811683c6c794b9ba01ec1c6ee246a12092"
+            "image": "https://me-gestao-imagens.s3.amazonaws.com/minhaentrada/gestao/fotos/30951_banner5.jpg?X-Amz-Content-Sha256=UNSIGNED-PAYLOAD&amp;X-Amz-Algorithm=AWS4-HMAC-SHA256&amp;X-Amz-Credential=AKIAV6ZXJT6ELXYODK3Y%2F20261212%2Fus-east-1%2Fs3%2Faws4_request&amp;X-Amz-Date=20261212T155833Z&amp;X-Amz-SignedHeaders=host&amp;X-Amz-Expires=86400&amp;X-Amz-Signature=d5df467e601adfa70f45165a4808df92121562768a9b20909b1b8d57e75bd42e"
           }
         },
         {
@@ -570,7 +453,7 @@
           "meta": {
             "title": "FIESTA DE FIN DE AÑO CLUBE BRASILEIRO - MI Entrada",
             "description": "Compre su entrada para el evento FIESTA DE FIN DE AÑO CLUBE BRASILEIRO en MI Entrada para el día 12/12/2026",
-            "image": "https://me-gestao-imagens.s3.amazonaws.com/minhaentrada/gestao/fotos/30832_banner5.jpg?X-Amz-Content-Sha256=UNSIGNED-PAYLOAD&amp;X-Amz-Algorithm=AWS4-HMAC-SHA256&amp;X-Amz-Credential=AKIAV6ZXJT6ELXYODK3Y%2F20261212%2Fus-east-1%2Fs3%2Faws4_request&amp;X-Amz-Date=20261212T155513Z&amp;X-Amz-SignedHeaders=host&amp;X-Amz-Expires=86400&amp;X-Amz-Signature=d773668a21cb12c02369ae27af3d34f0b04b8b510be022c5ea67eec33d1eac2f"
+            "image": "https://me-gestao-imagens.s3.amazonaws.com/minhaentrada/gestao/fotos/30832_banner5.jpg?X-Amz-Content-Sha256=UNSIGNED-PAYLOAD&amp;X-Amz-Algorithm=AWS4-HMAC-SHA256&amp;X-Amz-Credential=AKIAV6ZXJT6ELXYODK3Y%2F20261212%2Fus-east-1%2Fs3%2Faws4_request&amp;X-Amz-Date=20261212T155835Z&amp;X-Amz-SignedHeaders=host&amp;X-Amz-Expires=86400&amp;X-Amz-Signature=c2e7198b891f14203c97d4a4e2cbeeec86711bbf852f7005d149853c5349be8d"
           }
         },
         {
@@ -581,7 +464,7 @@
           "meta": {
             "title": "BAILAZO DEL PARQUE - MI Entrada",
             "description": "Compre su entrada para el evento BAILAZO DEL PARQUE en MI Entrada para el día 12/12/2026",
-            "image": "https://me-gestao-imagens.s3.amazonaws.com/minhaentrada/gestao/fotos/30892_banner5.jpg?X-Amz-Content-Sha256=UNSIGNED-PAYLOAD&amp;X-Amz-Algorithm=AWS4-HMAC-SHA256&amp;X-Amz-Credential=AKIAV6ZXJT6ELXYODK3Y%2F20261212%2Fus-east-1%2Fs3%2Faws4_request&amp;X-Amz-Date=20261212T155515Z&amp;X-Amz-SignedHeaders=host&amp;X-Amz-Expires=86400&amp;X-Amz-Signature=0060b3233ddf07613ae1069de60446c00ae988e5969de26bf352d08ab3188c59"
+            "image": "https://me-gestao-imagens.s3.amazonaws.com/minhaentrada/gestao/fotos/30892_banner5.jpg?X-Amz-Content-Sha256=UNSIGNED-PAYLOAD&amp;X-Amz-Algorithm=AWS4-HMAC-SHA256&amp;X-Amz-Credential=AKIAV6ZXJT6ELXYODK3Y%2F20261212%2Fus-east-1%2Fs3%2Faws4_request&amp;X-Amz-Date=20261212T155836Z&amp;X-Amz-SignedHeaders=host&amp;X-Amz-Expires=86400&amp;X-Amz-Signature=f557c65e392bd59571cea24a5fb6c341339e77f83ec405e1c414772e88505521"
           }
         },
         {
@@ -592,7 +475,7 @@
           "meta": {
             "title": "THE LA PLANTA EN TRINIDAD 12.12 - MI Entrada",
             "description": "Compre su entrada para el evento THE LA PLANTA EN TRINIDAD 12.12 en MI Entrada para el día 12/12/2026",
-            "image": "https://me-gestao-imagens.s3.amazonaws.com/minhaentrada/gestao/fotos/30669_banner5.jpg?X-Amz-Content-Sha256=UNSIGNED-PAYLOAD&amp;X-Amz-Algorithm=AWS4-HMAC-SHA256&amp;X-Amz-Credential=AKIAV6ZXJT6ELXYODK3Y%2F20261212%2Fus-east-1%2Fs3%2Faws4_request&amp;X-Amz-Date=20261212T155517Z&amp;X-Amz-SignedHeaders=host&amp;X-Amz-Expires=86400&amp;X-Amz-Signature=392a85c2e5b186c91a0f5364e3e33455d6ecbc23846c6669030c1760684606a3"
+            "image": "https://me-gestao-imagens.s3.amazonaws.com/minhaentrada/gestao/fotos/30669_banner5.jpg?X-Amz-Content-Sha256=UNSIGNED-PAYLOAD&amp;X-Amz-Algorithm=AWS4-HMAC-SHA256&amp;X-Amz-Credential=AKIAV6ZXJT6ELXYODK3Y%2F20261212%2Fus-east-1%2Fs3%2Faws4_request&amp;X-Amz-Date=20261212T155838Z&amp;X-Amz-SignedHeaders=host&amp;X-Amz-Expires=86400&amp;X-Amz-Signature=ed3ce6630d31141cb8a4ba83698e69bbdf8a22b54767cebb12e12427f675ea81"
           }
         },
         {
@@ -603,7 +486,7 @@
           "meta": {
             "title": "XPRODUCCIONES - MI Entrada",
             "description": "Compre su entrada para el evento XPRODUCCIONES en MI Entrada para el día 12/12/2026",
-            "image": "https://me-gestao-imagens.s3.amazonaws.com/minhaentrada/gestao/fotos/30954_banner5.jpg?X-Amz-Content-Sha256=UNSIGNED-PAYLOAD&amp;X-Amz-Algorithm=AWS4-HMAC-SHA256&amp;X-Amz-Credential=AKIAV6ZXJT6ELXYODK3Y%2F20261212%2Fus-east-1%2Fs3%2Faws4_request&amp;X-Amz-Date=20261212T155519Z&amp;X-Amz-SignedHeaders=host&amp;X-Amz-Expires=86400&amp;X-Amz-Signature=e27623dac37f0eac636caa182a911612e5272aa45a2f12c0c1bf44940620b278"
+            "image": "https://me-gestao-imagens.s3.amazonaws.com/minhaentrada/gestao/fotos/30954_banner5.jpg?X-Amz-Content-Sha256=UNSIGNED-PAYLOAD&amp;X-Amz-Algorithm=AWS4-HMAC-SHA256&amp;X-Amz-Credential=AKIAV6ZXJT6ELXYODK3Y%2F20261212%2Fus-east-1%2Fs3%2Faws4_request&amp;X-Amz-Date=20261212T155840Z&amp;X-Amz-SignedHeaders=host&amp;X-Amz-Expires=86400&amp;X-Amz-Signature=b34ba180113fdb7787c05bce12b02ab40c4119aefd18b81b661f97d90af015f8"
           }
         },
         {
@@ -614,7 +497,7 @@
           "meta": {
             "title": "LA DOSIS EN FUEL OIL - MI Entrada",
             "description": "Compre su entrada para el evento LA DOSIS EN FUEL OIL en MI Entrada para el día 12/12/2026",
-            "image": "https://me-gestao-imagens.s3.amazonaws.com/minhaentrada/gestao/fotos/30979_banner5.jpg?X-Amz-Content-Sha256=UNSIGNED-PAYLOAD&amp;X-Amz-Algorithm=AWS4-HMAC-SHA256&amp;X-Amz-Credential=AKIAV6ZXJT6ELXYODK3Y%2F20261212%2Fus-east-1%2Fs3%2Faws4_request&amp;X-Amz-Date=20261212T155521Z&amp;X-Amz-SignedHeaders=host&amp;X-Amz-Expires=86400&amp;X-Amz-Signature=c0f1e41955d0d028dc8077707d184c2eff8e1a13ccb5d57f88e1ae89653c3fa4"
+            "image": "https://me-gestao-imagens.s3.amazonaws.com/minhaentrada/gestao/fotos/30979_banner5.jpg?X-Amz-Content-Sha256=UNSIGNED-PAYLOAD&amp;X-Amz-Algorithm=AWS4-HMAC-SHA256&amp;X-Amz-Credential=AKIAV6ZXJT6ELXYODK3Y%2F20261212%2Fus-east-1%2Fs3%2Faws4_request&amp;X-Amz-Date=20261212T155841Z&amp;X-Amz-SignedHeaders=host&amp;X-Amz-Expires=86400&amp;X-Amz-Signature=21258256c7672a5902de5f753ee09df67424d0f1a207189baed811bd22f4965b"
           }
         }
       ]
@@ -634,7 +517,7 @@
           "jsonLd": 6,
           "pistas": 0,
           "enlacesAFichas": 7,
-          "bytes": 70206,
+          "bytes": 70207,
           "meta": {
             "title": "Entradas · MACA — Museo de Arte Contemporáneo Atchugarry",
             "description": "Agenda y reserva de entradas del MACA: teatro, conciertos, cine, danza y talleres. Entrada libre y gratuita con reserva previa.",
@@ -1030,7 +913,7 @@
       "sourceUrl": "https://app.entraste.com/events/mitic-iara-fede-lijt-enzo",
       "verificationStatus": "descubierto",
       "publicationAllowed": false,
-      "notes": "23:59; hasta 2026-12-13; recolector entraste; consulta 2026-12-12 12:53 UYT"
+      "notes": "23:59; hasta 2026-12-13; recolector entraste; consulta 2026-12-12 12:57 UYT"
     },
     {
       "key": "entraste-padel-social-club-pre-summer-edition-2026-12-19",
@@ -1042,7 +925,7 @@
       "sourceUrl": "https://app.entraste.com/events/padel-social-club-pre-summer-edition",
       "verificationStatus": "descubierto",
       "publicationAllowed": false,
-      "notes": "14:30; recolector entraste; consulta 2026-12-12 12:53 UYT"
+      "notes": "14:30; recolector entraste; consulta 2026-12-12 12:57 UYT"
     },
     {
       "key": "entraste-navidat-2026-2026-12-25",
@@ -1054,7 +937,7 @@
       "sourceUrl": "https://app.entraste.com/events/navidat-2026",
       "verificationStatus": "descubierto",
       "publicationAllowed": false,
-      "notes": "01:00; recolector entraste; consulta 2026-12-12 12:53 UYT"
+      "notes": "01:00; recolector entraste; consulta 2026-12-12 12:57 UYT"
     },
     {
       "key": "entraste-roots-2026-12-27",
@@ -1066,7 +949,7 @@
       "sourceUrl": "https://app.entraste.com/events/roots",
       "verificationStatus": "descubierto",
       "publicationAllowed": false,
-      "notes": "23:59; recolector entraste; consulta 2026-12-12 12:53 UYT"
+      "notes": "23:59; recolector entraste; consulta 2026-12-12 12:57 UYT"
     },
     {
       "key": "entraste-blavicio-1st-chapter-at-open-park-2026-12-28",
@@ -1078,7 +961,7 @@
       "sourceUrl": "https://app.entraste.com/events/blavicio-1st-chapter-at-open-park",
       "verificationStatus": "descubierto",
       "publicationAllowed": false,
-      "notes": "23:59; hasta 2026-12-29; recolector entraste; consulta 2026-12-12 12:53 UYT"
+      "notes": "23:59; hasta 2026-12-29; recolector entraste; consulta 2026-12-12 12:57 UYT"
     },
     {
       "key": "entraste-solomun-pde-2026-2026-12-29",
@@ -1090,7 +973,7 @@
       "sourceUrl": "https://app.entraste.com/events/solomun-pde-2026",
       "verificationStatus": "descubierto",
       "publicationAllowed": false,
-      "notes": "23:00; hasta 2026-12-30; recolector entraste; consulta 2026-12-12 12:53 UYT"
+      "notes": "23:00; hasta 2026-12-30; recolector entraste; consulta 2026-12-12 12:57 UYT"
     },
     {
       "key": "entraste-palito-bombon-2026-12-29",
@@ -1102,7 +985,7 @@
       "sourceUrl": "https://app.entraste.com/events/palito-bombon",
       "verificationStatus": "descubierto",
       "publicationAllowed": false,
-      "notes": "23:59; recolector entraste; consulta 2026-12-12 12:53 UYT"
+      "notes": "23:59; recolector entraste; consulta 2026-12-12 12:57 UYT"
     },
     {
       "key": "entraste-corona-sunset-2026-12-30",
@@ -1114,7 +997,7 @@
       "sourceUrl": "https://app.entraste.com/events/corona-sunset",
       "verificationStatus": "descubierto",
       "publicationAllowed": false,
-      "notes": "18:00; recolector entraste; consulta 2026-12-12 12:53 UYT"
+      "notes": "18:00; recolector entraste; consulta 2026-12-12 12:57 UYT"
     },
     {
       "key": "maca-entradas-intimamente-amanda-de-isabel-lenoir-2026-12-12",
@@ -1126,7 +1009,7 @@
       "sourceUrl": "https://entradas.macamuseo.org/evento/intimamente-amanda-de-isabel-lenoir",
       "verificationStatus": "descubierto",
       "publicationAllowed": false,
-      "notes": "18:00; recolector maca-entradas; consulta 2026-12-12 12:53 UYT"
+      "notes": "18:00; recolector maca-entradas; consulta 2026-12-12 12:57 UYT"
     },
     {
       "key": "maca-entradas-presentacion-del-libro-a-partir-de-ce-qu-elle-m-a-dit-et-ce-2026-12-12",
@@ -1138,7 +1021,7 @@
       "sourceUrl": "https://entradas.macamuseo.org/evento/presentacion-del-libro-a-partir-de-ce-qu-elle-m-a-dit-et-ce-que-je-ressens-de-celeste-leeuwenburg",
       "verificationStatus": "descubierto",
       "publicationAllowed": false,
-      "notes": "18:00; recolector maca-entradas; consulta 2026-12-12 12:53 UYT"
+      "notes": "18:00; recolector maca-entradas; consulta 2026-12-12 12:57 UYT"
     },
     {
       "key": "maca-entradas-el-24-2026-12-13",
@@ -1150,7 +1033,7 @@
       "sourceUrl": "https://entradas.macamuseo.org/evento/el-24",
       "verificationStatus": "descubierto",
       "publicationAllowed": false,
-      "notes": "18:00; recolector maca-entradas; consulta 2026-12-12 12:53 UYT"
+      "notes": "18:00; recolector maca-entradas; consulta 2026-12-12 12:57 UYT"
     },
     {
       "key": "maca-entradas-tango-somos-che-papusa-2026-12-18",
@@ -1162,7 +1045,7 @@
       "sourceUrl": "https://entradas.macamuseo.org/evento/tango-somos-che-papusa",
       "verificationStatus": "descubierto",
       "publicationAllowed": false,
-      "notes": "19:30; recolector maca-entradas; consulta 2026-12-12 12:53 UYT"
+      "notes": "19:30; recolector maca-entradas; consulta 2026-12-12 12:57 UYT"
     },
     {
       "key": "maca-entradas-perpendiculares-2026-12-20",
@@ -1174,7 +1057,7 @@
       "sourceUrl": "https://entradas.macamuseo.org/evento/perpendiculares",
       "verificationStatus": "descubierto",
       "publicationAllowed": false,
-      "notes": "20:00; recolector maca-entradas; consulta 2026-12-12 12:53 UYT"
+      "notes": "20:00; recolector maca-entradas; consulta 2026-12-12 12:57 UYT"
     },
     {
       "key": "maca-entradas-ballet-nacional-sodre-2026-12-22",
@@ -1186,7 +1069,7 @@
       "sourceUrl": "https://entradas.macamuseo.org/evento/ballet-nacional-sodre",
       "verificationStatus": "descubierto",
       "publicationAllowed": false,
-      "notes": "20:30; recolector maca-entradas; consulta 2026-12-12 12:53 UYT"
+      "notes": "20:30; recolector maca-entradas; consulta 2026-12-12 12:57 UYT"
     },
     {
       "key": "agenda-del-este-27-paella-gigante-de-piriapolis-2026-12-12",
@@ -1198,7 +1081,7 @@
       "sourceUrl": "https://agendadeleste.com/evento/27a-paella-gigante-de-piriapolis-20261212-0000",
       "verificationStatus": "descubierto",
       "publicationAllowed": false,
-      "notes": "recolector agenda-del-este; consulta 2026-12-12 12:53 UYT"
+      "notes": "recolector agenda-del-este; consulta 2026-12-12 12:57 UYT"
     },
     {
       "key": "agenda-del-este-javier-malosetti-trio-en-pueblo-narakan-2026-12-12",
@@ -1210,7 +1093,7 @@
       "sourceUrl": "https://agendadeleste.com/evento/javier-malosetti-trio-en-pueblo-narakan-20261212-2130",
       "verificationStatus": "descubierto",
       "publicationAllowed": false,
-      "notes": "21:30; recolector agenda-del-este; consulta 2026-12-12 12:53 UYT"
+      "notes": "21:30; recolector agenda-del-este; consulta 2026-12-12 12:57 UYT"
     },
     {
       "key": "agenda-del-este-costa-en-movimiento-2026-5k-y-10k-2026-12-13",
@@ -1222,7 +1105,7 @@
       "sourceUrl": "https://agendadeleste.com/evento/costa-en-movimiento-2026-5k-y-10k-20261213-0900",
       "verificationStatus": "descubierto",
       "publicationAllowed": false,
-      "notes": "09:00; recolector agenda-del-este; consulta 2026-12-12 12:53 UYT"
+      "notes": "09:00; recolector agenda-del-este; consulta 2026-12-12 12:57 UYT"
     },
     {
       "key": "agenda-del-este-torneos-semanales-de-poker-2026-12-15",
@@ -1234,7 +1117,7 @@
       "sourceUrl": "https://agendadeleste.com/evento/torneos-semanales-de-poker-20261215-2000",
       "verificationStatus": "descubierto",
       "publicationAllowed": false,
-      "notes": "20:00; recolector agenda-del-este; consulta 2026-12-12 12:53 UYT"
+      "notes": "20:00; recolector agenda-del-este; consulta 2026-12-12 12:57 UYT"
     },
     {
       "key": "agenda-del-este-torneos-semanales-de-poker-2026-12-17",
@@ -1246,7 +1129,7 @@
       "sourceUrl": "https://agendadeleste.com/evento/torneos-semanales-de-poker-20261217-2000",
       "verificationStatus": "descubierto",
       "publicationAllowed": false,
-      "notes": "20:00; recolector agenda-del-este; consulta 2026-12-12 12:53 UYT"
+      "notes": "20:00; recolector agenda-del-este; consulta 2026-12-12 12:57 UYT"
     },
     {
       "key": "agenda-del-este-compenetrados-15-anos-en-piriapolis-2026-12-18",
@@ -1258,7 +1141,7 @@
       "sourceUrl": "https://agendadeleste.com/evento/compenetrados-15-anos-en-piriapolis-20261204-2100",
       "verificationStatus": "descubierto",
       "publicationAllowed": false,
-      "notes": "21:00; recolector agenda-del-este; consulta 2026-12-12 12:53 UYT"
+      "notes": "21:00; recolector agenda-del-este; consulta 2026-12-12 12:57 UYT"
     },
     {
       "key": "agenda-del-este-compenetrados-15-anos-en-piriapolis-2026-12-19",
@@ -1270,7 +1153,7 @@
       "sourceUrl": "https://agendadeleste.com/evento/compenetrados-15-anos-en-piriapolis-20261204-2100",
       "verificationStatus": "descubierto",
       "publicationAllowed": false,
-      "notes": "21:00; recolector agenda-del-este; consulta 2026-12-12 12:53 UYT"
+      "notes": "21:00; recolector agenda-del-este; consulta 2026-12-12 12:57 UYT"
     },
     {
       "key": "agenda-del-este-torneos-semanales-de-poker-2026-12-22",
@@ -1282,7 +1165,7 @@
       "sourceUrl": "https://agendadeleste.com/evento/torneos-semanales-de-poker-20261222-2000",
       "verificationStatus": "descubierto",
       "publicationAllowed": false,
-      "notes": "20:00; recolector agenda-del-este; consulta 2026-12-12 12:53 UYT"
+      "notes": "20:00; recolector agenda-del-este; consulta 2026-12-12 12:57 UYT"
     },
     {
       "key": "agenda-del-este-torneos-semanales-de-poker-2026-12-24",
@@ -1294,7 +1177,7 @@
       "sourceUrl": "https://agendadeleste.com/evento/torneos-semanales-de-poker-20261224-2000",
       "verificationStatus": "descubierto",
       "publicationAllowed": false,
-      "notes": "20:00; recolector agenda-del-este; consulta 2026-12-12 12:53 UYT"
+      "notes": "20:00; recolector agenda-del-este; consulta 2026-12-12 12:57 UYT"
     },
     {
       "key": "agenda-del-este-my-tribe-opening-you-are-my-tribe-2026-12-27",
@@ -1306,7 +1189,7 @@
       "sourceUrl": "https://agendadeleste.com/evento/my-tribe-opening-20261227-1900",
       "verificationStatus": "descubierto",
       "publicationAllowed": false,
-      "notes": "19:00; recolector agenda-del-este; consulta 2026-12-12 12:53 UYT"
+      "notes": "19:00; recolector agenda-del-este; consulta 2026-12-12 12:57 UYT"
     },
     {
       "key": "agenda-del-este-colyn-en-punta-del-este-flama-x-boomer-2026-12-27",
@@ -1318,7 +1201,7 @@
       "sourceUrl": "https://agendadeleste.com/evento/colyn-flama-x-boomer-20261227-2300",
       "verificationStatus": "descubierto",
       "publicationAllowed": false,
-      "notes": "23:00; recolector agenda-del-este; consulta 2026-12-12 12:53 UYT"
+      "notes": "23:00; recolector agenda-del-este; consulta 2026-12-12 12:57 UYT"
     },
     {
       "key": "agenda-del-este-hango-by-loka-sunset-en-punta-del-este-2026-12-28",
@@ -1330,7 +1213,7 @@
       "sourceUrl": "https://agendadeleste.com/evento/hango-by-loka-sunset-en-punta-del-este-20261228-1600",
       "verificationStatus": "descubierto",
       "publicationAllowed": false,
-      "notes": "16:00; recolector agenda-del-este; consulta 2026-12-12 12:53 UYT"
+      "notes": "16:00; recolector agenda-del-este; consulta 2026-12-12 12:57 UYT"
     },
     {
       "key": "agenda-del-este-welcome-punta-verano-paquete-de-eventos-2026-12-28",
@@ -1342,7 +1225,7 @@
       "sourceUrl": "https://agendadeleste.com/evento/welcome-punta-verano-package-20261228-0000",
       "verificationStatus": "descubierto",
       "publicationAllowed": false,
-      "notes": "17:00; recolector agenda-del-este; consulta 2026-12-12 12:53 UYT"
+      "notes": "17:00; recolector agenda-del-este; consulta 2026-12-12 12:57 UYT"
     },
     {
       "key": "agenda-del-este-welcome-punta-verano-paquete-de-eventos-2026-12-30",
@@ -1354,7 +1237,7 @@
       "sourceUrl": "https://agendadeleste.com/evento/welcome-punta-verano-package-20261228-0000",
       "verificationStatus": "descubierto",
       "publicationAllowed": false,
-      "notes": "16:00; recolector agenda-del-este; consulta 2026-12-12 12:53 UYT"
+      "notes": "16:00; recolector agenda-del-este; consulta 2026-12-12 12:57 UYT"
     },
     {
       "key": "agenda-del-este-welcome-punta-verano-paquete-de-eventos-2026-12-31",
@@ -1366,7 +1249,7 @@
       "sourceUrl": "https://agendadeleste.com/evento/welcome-punta-verano-package-20261228-0000",
       "verificationStatus": "descubierto",
       "publicationAllowed": false,
-      "notes": "23:00; recolector agenda-del-este; consulta 2026-12-12 12:53 UYT"
+      "notes": "23:00; recolector agenda-del-este; consulta 2026-12-12 12:57 UYT"
     },
     {
       "key": "agenda-del-este-welcome-punta-verano-paquete-de-eventos-2027-01-03",
@@ -1378,7 +1261,7 @@
       "sourceUrl": "https://agendadeleste.com/evento/welcome-punta-verano-package-20261228-0000",
       "verificationStatus": "descubierto",
       "publicationAllowed": false,
-      "notes": "17:00; recolector agenda-del-este; consulta 2026-12-12 12:53 UYT"
+      "notes": "17:00; recolector agenda-del-este; consulta 2026-12-12 12:57 UYT"
     },
     {
       "key": "agenda-del-este-blavicio-1st-chapter-at-open-park-2026-12-28",
@@ -1390,7 +1273,7 @@
       "sourceUrl": "https://agendadeleste.com/evento/blavicio-1st-chapter-at-open-park-20261228-2359",
       "verificationStatus": "descubierto",
       "publicationAllowed": false,
-      "notes": "23:59; hasta 2026-12-29; recolector agenda-del-este; consulta 2026-12-12 12:53 UYT"
+      "notes": "23:59; hasta 2026-12-29; recolector agenda-del-este; consulta 2026-12-12 12:57 UYT"
     },
     {
       "key": "agenda-del-este-torneos-semanales-de-poker-2026-12-29",
@@ -1402,7 +1285,7 @@
       "sourceUrl": "https://agendadeleste.com/evento/torneos-semanales-de-poker-20261229-2000",
       "verificationStatus": "descubierto",
       "publicationAllowed": false,
-      "notes": "20:00; recolector agenda-del-este; consulta 2026-12-12 12:53 UYT"
+      "notes": "20:00; recolector agenda-del-este; consulta 2026-12-12 12:57 UYT"
     },
     {
       "key": "agenda-del-este-solomun-pde-2026-2026-12-29",
@@ -1414,7 +1297,7 @@
       "sourceUrl": "https://agendadeleste.com/evento/solomun-pde-2026-20261229-2300",
       "verificationStatus": "descubierto",
       "publicationAllowed": false,
-      "notes": "23:00; hasta 2026-12-30; recolector agenda-del-este; consulta 2026-12-12 12:53 UYT"
+      "notes": "23:00; hasta 2026-12-30; recolector agenda-del-este; consulta 2026-12-12 12:57 UYT"
     },
     {
       "key": "agenda-del-este-custom-by-coco-club-punta-del-este-2026-12-29",
@@ -1426,7 +1309,7 @@
       "sourceUrl": "https://agendadeleste.com/evento/custom-by-coco-club-punta-del-este-20261229-2355",
       "verificationStatus": "descubierto",
       "publicationAllowed": false,
-      "notes": "23:55; recolector agenda-del-este; consulta 2026-12-12 12:53 UYT"
+      "notes": "23:55; recolector agenda-del-este; consulta 2026-12-12 12:57 UYT"
     },
     {
       "key": "agenda-del-este-palito-bombon-2026-12-29",
@@ -1438,7 +1321,7 @@
       "sourceUrl": "https://agendadeleste.com/evento/palito-bombon-20261229-2359",
       "verificationStatus": "descubierto",
       "publicationAllowed": false,
-      "notes": "23:59; recolector agenda-del-este; consulta 2026-12-12 12:53 UYT"
+      "notes": "23:59; recolector agenda-del-este; consulta 2026-12-12 12:57 UYT"
     },
     {
       "key": "agenda-del-este-punta-verano-2027-hedkandi-albarino-y-mar-2026-12-30",
@@ -1450,7 +1333,7 @@
       "sourceUrl": "https://agendadeleste.com/evento/punta-verano-2027-hedkandi-albarino-y-mar-20261230-1600",
       "verificationStatus": "descubierto",
       "publicationAllowed": false,
-      "notes": "16:00; recolector agenda-del-este; consulta 2026-12-12 12:53 UYT"
+      "notes": "16:00; recolector agenda-del-este; consulta 2026-12-12 12:57 UYT"
     },
     {
       "key": "agenda-del-este-corona-sunset-2026-12-30",
@@ -1462,7 +1345,7 @@
       "sourceUrl": "https://agendadeleste.com/evento/corona-sunset-20261230-1800",
       "verificationStatus": "descubierto",
       "publicationAllowed": false,
-      "notes": "18:00; recolector agenda-del-este; consulta 2026-12-12 12:53 UYT"
+      "notes": "18:00; recolector agenda-del-este; consulta 2026-12-12 12:57 UYT"
     },
     {
       "key": "agenda-del-este-ano-nuevo-en-el-mar-punta-del-este-2026-12-31",
@@ -1474,7 +1357,7 @@
       "sourceUrl": "https://agendadeleste.com/evento/ano-nuevo-en-el-mar-punta-del-este-20261231-1600",
       "verificationStatus": "descubierto",
       "publicationAllowed": false,
-      "notes": "16:00; recolector agenda-del-este; consulta 2026-12-12 12:53 UYT"
+      "notes": "16:00; recolector agenda-del-este; consulta 2026-12-12 12:57 UYT"
     },
     {
       "key": "agenda-del-este-ano-nuevo-en-el-mar-punta-del-este-2027-01-01",
@@ -1486,7 +1369,7 @@
       "sourceUrl": "https://agendadeleste.com/evento/ano-nuevo-en-el-mar-punta-del-este-20261231-1600",
       "verificationStatus": "descubierto",
       "publicationAllowed": false,
-      "notes": "16:00; recolector agenda-del-este; consulta 2026-12-12 12:53 UYT"
+      "notes": "16:00; recolector agenda-del-este; consulta 2026-12-12 12:57 UYT"
     },
     {
       "key": "agenda-del-este-torneos-semanales-de-poker-2026-12-31",
@@ -1498,7 +1381,7 @@
       "sourceUrl": "https://agendadeleste.com/evento/torneos-semanales-de-poker-20261231-2000",
       "verificationStatus": "descubierto",
       "publicationAllowed": false,
-      "notes": "20:00; recolector agenda-del-este; consulta 2026-12-12 12:53 UYT"
+      "notes": "20:00; recolector agenda-del-este; consulta 2026-12-12 12:57 UYT"
     },
     {
       "key": "agenda-del-este-reveillon-la-fiesta-punta-del-este-2027-2026-12-31",
@@ -1510,7 +1393,7 @@
       "sourceUrl": "https://agendadeleste.com/evento/reveillon-la-fiesta-punta-del-este-2027-20261231-2200",
       "verificationStatus": "descubierto",
       "publicationAllowed": false,
-      "notes": "22:00; hasta 2027-01-01; recolector agenda-del-este; consulta 2026-12-12 12:53 UYT"
+      "notes": "22:00; hasta 2027-01-01; recolector agenda-del-este; consulta 2026-12-12 12:57 UYT"
     }
   ]
 }
