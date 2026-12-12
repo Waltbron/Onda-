@@ -13,7 +13,7 @@ test('el enlace compartido abre la ficha en ONDA y no traslada parámetros publi
 });
 test('WhatsApp contiene evento, fecha, lugar, direcciones y enlace profundo',()=>{
  const u=new URL(share.whatsapp(e,'https://onda-lab-hormiga.netlify.app/'));
- assert.equal(u.hostname,'wa.me');const text=u.searchParams.get('text');
+ assert.equal(u.hostname,'api.whatsapp.com');assert.equal(u.pathname,'/send');const text=u.searchParams.get('text');
  assert.ok(text.includes('Jam del bosque'));assert.ok(text.includes('28/11/2026 a las 19:30 h'));
  assert.ok(text.includes('Cómo llegar: https://www.google.com/maps/search/'));
  assert.ok(text.includes('https://onda-lab-hormiga.netlify.app/e/onda-abc123/'));
@@ -44,11 +44,16 @@ test('la terna conserva hasta tres IDs en orden sin llevar filtros, publicidad n
 test('WhatsApp incluye un enlace directo para cada opción y no una pantalla intermedia',()=>{
  const rows=[{id:'uno',title:'Música',when:'Viernes · 20 h',where:'Maldonado'},{id:'dos',title:'Feria',when:'Sábado',where:'Punta del Este'}];
  const u=new URL(share.shortlistWhatsApp('https://enonda.app/?utm=x',rows)), body=u.searchParams.get('text');
- assert.equal(u.hostname,'wa.me');
+ assert.equal(u.hostname,'api.whatsapp.com');assert.equal(u.pathname,'/send');
  assert.match(body,/1\. Música\nViernes · 20 h · Maldonado\nhttps:\/\/enonda\.app\/e\/uno\//);
  assert.match(body,/2\. Feria\nSábado · Punta del Este\nhttps:\/\/enonda\.app\/e\/dos\//);
  assert.match(body,/Respondan 1 o 2/);
  assert.equal((body.match(/https:\/\//g)||[]).length,2);
  assert.doesNotMatch(body,/\?planes=|utm=/);
  assert.match(new URL(share.shortlistWhatsApp('https://enonda.app/',rows.slice(0,1))).searchParams.get('text'),/¿Te prendés\?/);
+});
+test('WhatsApp conserva los emojis del mensaje (sin pasar por wa.me)',()=>{
+ const text=new URL(share.whatsapp(e,'https://enonda.app/')).searchParams.get('text');
+ for(const emoji of ['✨','📅','📍','🔗','🗺️'])assert.ok(text.includes(emoji),'falta '+emoji);
+ assert.ok(!share.whatsapp(e,'https://enonda.app/').includes('wa.me'));
 });

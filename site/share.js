@@ -31,8 +31,10 @@
       'Confirmá horarios, entradas y cambios con el organizador.'
     ].filter(Boolean).join('\n');
   }
+  // api.whatsapp.com y no wa.me: al redirigir, wa.me rompe los emojis y en Android llegan como signos de pregunta.
+  const WA_SEND='https://api.whatsapp.com/send?text=';
   function whatsapp(e,pageUrl){
-    return 'https://wa.me/?text='+encodeURIComponent(message(e,pageUrl));
+    return WA_SEND+encodeURIComponent(message(e,pageUrl));
   }
   const PLAN_ID=/^[a-zA-Z0-9][a-zA-Z0-9_-]{1,159}$/;
   function shortlistIds(values){
@@ -62,7 +64,7 @@
     });
     const title=ids.length===1?'Un plan para compartir · ONDA':'Ideas para salir · ONDA';
     const finish=ids.length===1?'¿Te prendés?':'Respondan '+ids.map((_,i)=>i+1).join(' o ')+' en el grupo.';
-    return 'https://wa.me/?text='+encodeURIComponent([title,...lines,finish].join('\n\n'));
+    return WA_SEND+encodeURIComponent([title,...lines,finish].join('\n\n'));
   }
   root.ONDAShare=Object.freeze({permalink,directions,message,whatsapp,shortlistFromUrl,shortlistUrl,shortlistWhatsApp});
 })(globalThis);
