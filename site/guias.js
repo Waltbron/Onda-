@@ -45,6 +45,8 @@ function dayTitle(day,ref){
  const label=longDate(day);
  return day===ref?'Hoy, '+label:day===addDays(ref,1)?'Mañana, '+label:cap(label);
 }
+// Viernes del finde en curso (o del próximo, de lunes a jueves).
+function fridayOf(ref){const dow=toDate(ref).getUTCDay();return dow===0?addDays(ref,-2):dow===6?addDays(ref,-1):addDays(ref,5-dow)}
 // Secciones de una guía: [{title, items, group?}]. Lo que dura varios días va una sola vez, aparte.
 function sections(kind,events,ref=today()){
  const list=current(events,ref),out=[];
@@ -55,8 +57,7 @@ function sections(kind,events,ref=today()){
   const many=ongoing(list,ref,to);
   if(many.length)out.push({title:'Muestras y planes de varios días',items:many});
  }else if(kind==='finde'){
-  const dow=toDate(ref).getUTCDay();
-  const friday=dow===0?addDays(ref,-2):dow===6?addDays(ref,-1):addDays(ref,5-dow);
+  const friday=fridayOf(ref);
   [friday,addDays(friday,7)].forEach((fri,i)=>{
    const sun=addDays(fri,2),from=fri<ref?ref:fri;
    const group=`${i===0?'Este finde':'El finde siguiente'}: ${shortDate(fri)} al ${shortDate(sun)}`;
@@ -64,6 +65,14 @@ function sections(kind,events,ref=today()){
    const many=ongoing(list,from,sun);
    if(many.length)out.push({title:'Durante todo el finde',items:many,group});
   });
+ }else if(kind==='agenda'){
+  const many=list.filter(multiDay);
+  if(many.length)out.push({title:'Muestras y planes de varios días',items:many});
+  const singles=list.filter(e=>!multiDay(e));
+  for(const d of [...new Set(singles.map(e=>e.date))]){
+   const [y,mo]=d.split('-').map(Number);
+   out.push({title:dayTitle(d,ref),items:singles.filter(e=>e.date===d),group:`${cap(MONTHS[mo-1])} ${y}`});
+  }
  }else if(kind==='gratis'){
   const free=list.filter(e=>e.priceTier==='gratis');
   for(const m of [...new Set(free.map(e=>e.date.slice(0,7)))]){
@@ -91,8 +100,37 @@ function render(kind,events,ref=today()){
  return html;
 }
 const count=(kind,events,ref=today())=>sections(kind,events,ref).reduce((n,s)=>n+s.items.length,0);
+// Resumen en una frase, arriba de cada guía: la respuesta directa que buscan Google y los asistentes.
+const plural=(n,one,many)=>`${n} ${n===1?one:many}`;
+function summary(kind,events,ref=today()){
+ const list=current(events,ref);
+ const free=l=>l.filter(e=>e.priceTier==='gratis').length;
+ const withFree=l=>{const f=free(l);return f?` (${f} gratis)`:''};
+ const zone='en Maldonado, Punta del Este y alrededores';
+ if(kind==='hoy'){
+  const now=list.filter(e=>e.date<=ref&&end(e)>=ref);
+  const week=list.filter(e=>e.date<=addDays(ref,6));
+  return `${cap(longDate(ref))}: ${now.length?`hay ${plural(now.length,'plan','planes')} para hoy ${zone}${withFree(now)}`:`no hay planes cargados para hoy ${zone}`}. En los próximos 7 días hay ${plural(week.length,'plan','planes')}.`;
+ }
+ if(kind==='finde'){
+  const fri=fridayOf(ref),sun=addDays(fri,2),from=fri<ref?ref:fri;
+  const l=list.filter(e=>e.date<=sun&&end(e)>=from);
+  return `Este finde, del ${longDate(fri)} al ${longDate(sun)}, ${l.length?`hay ${plural(l.length,'plan','planes')} ${zone}${withFree(l)}`:`todavía no hay planes cargados ${zone}`}.`;
+ }
+ if(kind==='gratis'){
+  const l=list.filter(e=>e.priceTier==='gratis');
+  return l.length?`Hay ${plural(l.length,'plan gratis','planes gratis')} ${zone}, desde el ${longDate(ref)}. Algunos piden reserva previa.`:`Por ahora no hay planes gratis cargados ${zone}.`;
+ }
+ if(kind==='agenda'){
+  if(!list.length)return `Por ahora no hay planes cargados ${zone}.`;
+  const last=list.reduce((m,e)=>end(e)>m?end(e):m,ref);
+  const year=last.slice(0,4)!==ref.slice(0,4)?' de '+last.slice(0,4):'';
+  return `La agenda tiene ${plural(list.length,'plan vigente','planes vigentes')} ${zone}${withFree(list)}, desde el ${longDate(ref)} hasta el ${longDate(last)}${year}.`;
+ }
+ return '';
+}
 
-const api={ZONE,today,longDate,current,sections,render,count};
+const api={ZONE,today,longDate,current,sections,render,count,summary};
 root.ONDAGuias=Object.freeze(api);
 
 // En el navegador: mostrar al instante la agenda guardada en el dispositivo y, por detrás,
@@ -107,6 +145,7 @@ if(typeof document!=='undefined'){
    shown=html;box.innerHTML=html;
    const empty=document.getElementById('guia-vacia');if(empty)empty.hidden=count(kind,events,ref)>0;
    const stamp=document.getElementById('guia-fecha');if(stamp)stamp.textContent=longDate(ref);
+   const sum=document.getElementById('guia-resumen');if(sum)sum.textContent=summary(kind,events,ref);
   }).catch(()=>{/* Sin conexión: queda lo último que se mostró. */});
   load('default').then(()=>load('no-cache'));
   document.addEventListener('visibilitychange',()=>{if(!document.hidden)load('no-cache')});

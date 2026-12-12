@@ -1,0 +1,21 @@
+# ONDA
+
+> ONDA (enonda.app) es una agenda gratuita de eventos y planes en Punta del Este, Maldonado y alrededores (Uruguay): La Barra, José Ignacio, Manantiales, Punta Ballena, Piriápolis, San Carlos y más. Cada plan tiene fecha, hora, lugar, precio y el enlace a la fuente original. Se actualiza todos los días.
+
+Las páginas de abajo son HTML que se lee sin JavaScript. Cada ficha de evento lleva datos estructurados schema.org/Event.
+
+## Guías
+
+- [Qué hacer hoy en Punta del Este](https://enonda.app/que-hacer-hoy-punta-del-este/): planes de hoy y de los próximos 7 días.
+- [Qué hacer este finde en Maldonado y Punta del Este](https://enonda.app/que-hacer-este-finde-maldonado-punta-del-este/): de viernes a domingo, este finde y el siguiente.
+- [Planes gratis en Maldonado](https://enonda.app/planes-gratis-maldonado/): eventos y actividades gratis, por mes.
+- [Agenda de eventos en Punta del Este y Maldonado](https://enonda.app/agenda-punta-del-este-maldonado/): todos los planes vigentes, día por día.
+
+## Datos
+
+- [Mapa del sitio](https://enonda.app/sitemap.xml): portada, guías y una ficha por cada plan vigente (/e/<plan>/).
+- [Agenda en JSON](https://enonda.app/data/events.json): todos los planes con fecha, lugar, precio y fuente.
+
+## Notas
+
+- Horarios y precios pueden cambiar: cada ficha enlaza a la fuente original para confirmarlos.

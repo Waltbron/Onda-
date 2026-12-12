@@ -81,7 +81,9 @@ function page(e) {
   const hasCard = fs.existsSync(path.join(SITE, 'e', e.id, 'og.jpg'));
   const image = hasCard ? `${url}og.jpg` : `${ORIGIN}/assets/og-onda.jpg`;
   const when = [dateLabel(e), timeLabel(e)].filter(Boolean).join(' · ');
-  const desc = [when, placeLabel(e)].filter(Boolean).join(' · ') + '. Mirá el plan en ONDA, la agenda del Este.';
+  const about = String(e.description || '').replace(/\s+/g, ' ').trim();
+  const short = about.length > 110 ? about.slice(0, 110).replace(/\s+\S*$/, '') + '…' : about;
+  const desc = [when, placeLabel(e), /a confirmar/i.test(priceText(e)) ? '' : priceText(e)].filter(Boolean).join(' · ') + '. ' + (short || 'Mirá el plan en ONDA, la agenda del Este.');
   const title = `${e.title} · ${dateLabel(e)}${e.city ? ' · ' + e.city : ''} · ONDA`;
   const ld = upcoming(e) ? eventLd(e, url, image) : null;
   const src = httpsUrl(e.sourceUrl), tickets = httpsUrl(e.ticketUrl);
@@ -117,7 +119,7 @@ ${ld ? `<script type="application/ld+json">${ld}</script>\n` : ''}</head>
 <body>
 <header class="g-header">
 <a class="wordmark" href="/" aria-label="ONDA, inicio"><img src="/favicon.svg" alt="" width="34" height="34"><span aria-hidden="true">NDA</span></a>
-<nav aria-label="Guías"><a href="/que-hacer-hoy-punta-del-este/">Hoy</a><a href="/que-hacer-este-finde-maldonado-punta-del-este/">Este finde</a><a href="/planes-gratis-maldonado/">Gratis</a></nav>
+<nav aria-label="Guías"><a href="/que-hacer-hoy-punta-del-este/">Hoy</a><a href="/que-hacer-este-finde-maldonado-punta-del-este/">Este finde</a><a href="/planes-gratis-maldonado/">Gratis</a><a href="/agenda-punta-del-este-maldonado/">Agenda</a></nav>
 </header>
 <main class="g-main">
 <p class="crumbs"><a href="/">ONDA</a> › ${esc(e.category || 'Plan')}</p>

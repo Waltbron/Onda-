@@ -65,3 +65,19 @@ test('la agenda se lee de la copia del dispositivo y se refresca sola', () => {
   assert.match(sw, /startsWith\('\/data\/'\)/);
   assert.match(fs.readFileSync(new URL('../../site/index.html', import.meta.url), 'utf8'), /sw-register\.js/);
 });
+
+test('agenda: todo lo vigente de la zona, lo de varios días primero y después día por día agrupado por mes', () => {
+  const s = G.sections('agenda', events, '2026-12-16');
+  assert.equal(s[0].title, 'Muestras y planes de varios días');
+  assert.deepEqual(s.slice(1).flatMap(x => x.items.map(e => e.id)), ['hoy-1', '<script>', 'viernes', 'domingo', 'finde-siguiente']);
+  assert.ok(s.slice(1).every(x => x.group === 'Diciembre 2026'));
+});
+
+test('resumen: una frase con fecha y cantidades para cada guía', () => {
+  assert.equal(G0.summary('hoy', events, '2026-12-16'),
+    'Miércoles 16 de diciembre: hay 2 planes para hoy en Maldonado, Punta del Este y alrededores. En los próximos 7 días hay 5 planes.');
+  assert.match(G0.summary('finde', events, '2026-12-16'), /^Este finde, del viernes 18 de diciembre al domingo 20 de diciembre, hay 3 planes .* \(1 gratis\)\.$/);
+  assert.match(G0.summary('gratis', events, '2026-12-16'), /^Hay 1 plan gratis /);
+  assert.match(G0.summary('agenda', events, '2026-12-16'), /^La agenda tiene 6 planes vigentes .* hasta el domingo 10 de enero de 2027\.$/);
+  assert.match(G0.summary('hoy', [], '2026-12-16'), /no hay planes cargados para hoy/);
+});

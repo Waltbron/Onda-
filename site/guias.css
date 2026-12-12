@@ -13,6 +13,7 @@ a{color:var(--cobalto)}
 .crumbs{font-size:13px;color:var(--gris);margin:0 0 6px}
 h1{font:400 clamp(32px,7vw,48px)/1.05 "DM Serif Display","DM Serif Display",Georgia,serif;letter-spacing:-.02em;margin:6px 0 12px}
 .lead{font-size:18px;margin:0 0 8px}
+.resumen{font-size:16px;font-weight:600;margin:0 0 8px}
 .updated{font-size:14px;color:var(--gris);margin:0 0 24px}
 h2{font-size:20px;margin:28px 0 10px;padding-bottom:6px;border-bottom:2px solid var(--tinta)}
 .weekend-title{font:400 26px/1.15 "DM Serif Display",Georgia,serif;border:0;margin-top:36px;color:var(--cobalto)}

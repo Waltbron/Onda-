@@ -34,9 +34,13 @@ export const GUIDES = [
     title: 'Planes gratis en Maldonado y Punta del Este · ONDA',
     lead: 'Eventos y actividades gratis en el departamento de Maldonado: Punta del Este, Maldonado, San Carlos, Piriápolis y más. Algunos piden reserva; está indicado en la fuente.',
     empty: 'Ahora no tenemos planes gratis cargados. Mirá la agenda completa.'},
+  {slug: 'agenda-punta-del-este-maldonado', kind: 'agenda', nav: 'Agenda', h1: 'Agenda de eventos en Punta del Este y Maldonado',
+    title: 'Agenda de eventos en Punta del Este y Maldonado · ONDA',
+    lead: 'Todos los planes vigentes de la temporada en Punta del Este, Maldonado, La Barra, José Ignacio, Punta Ballena, Piriápolis y San Carlos, día por día, con lugar, precio y fuente.',
+    empty: 'Por ahora no hay planes cargados. Volvé pronto.'},
 ];
 
-export function shell(g, list, hasPlans) {
+export function shell(g, list, hasPlans, resumen = '', items = []) {
   const url = `${ORIGIN}/${g.slug}/`;
   const nav = GUIDES.map(x => `<a${x.slug === g.slug ? ' aria-current="page"' : ''} href="/${x.slug}/">${x.nav}</a>`).join('');
   const ld = {'@context': 'https://schema.org', '@type': 'WebPage', name: g.title, url, inLanguage: 'es-UY', dateModified: TODAY,
@@ -44,6 +48,9 @@ export function shell(g, list, hasPlans) {
     breadcrumb: {'@type': 'BreadcrumbList', itemListElement: [
       {'@type': 'ListItem', position: 1, name: 'ONDA', item: ORIGIN + '/'},
       {'@type': 'ListItem', position: 2, name: g.h1, item: url}]}};
+  // Lista de los planes de la guía, cada uno con su ficha (que lleva los datos completos del evento).
+  if (items.length) ld.mainEntity = {'@type': 'ItemList', numberOfItems: items.length,
+    itemListElement: items.map((e, i) => ({'@type': 'ListItem', position: i + 1, url: `${ORIGIN}/e/${e.id}/`, name: e.title}))};
   return `<!doctype html>
 <html lang="es-UY">
 <head>
@@ -78,6 +85,7 @@ export function shell(g, list, hasPlans) {
 <p class="crumbs"><a href="/">ONDA</a> › ${esc(g.h1)}</p>
 <h1>${esc(g.h1)}</h1>
 <p class="lead">${esc(g.lead)}</p>
+${resumen ? `<p class="resumen" id="guia-resumen">${esc(resumen)}</p>\n` : ''}
 <p class="updated">Lista al <span id="guia-fecha">${esc(G.longDate(TODAY))}</span>. Cada plan tiene su ficha y la fuente original; confirmá horario y precio ahí antes de salir.</p>
 <div id="guia-lista" data-kind="${g.kind}">
 ${list}</div>
@@ -97,12 +105,17 @@ if (import.meta.url === `file://${process.argv[1]}`) {
   const counts = [];
   for (const g of GUIDES) {
     const n = G.count(g.kind, events, TODAY);
+    const items = [...new Map(G.sections(g.kind, events, TODAY).flatMap(s => s.items).map(e => [e.id, e])).values()];
     fs.mkdirSync(path.join(SITE, g.slug), {recursive: true});
-    fs.writeFileSync(path.join(SITE, g.slug, 'index.html'), shell(g, G.render(g.kind, events, TODAY), n > 0));
+    fs.writeFileSync(path.join(SITE, g.slug, 'index.html'), shell(g, G.render(g.kind, events, TODAY), n > 0, G.summary(g.kind, events, TODAY), items));
     counts.push(`${g.kind} ${n}`);
   }
-  // Sitemap: portada, guías y fichas de planes vigentes.
-  const fichas = G.current(events, TODAY).filter(e => fs.existsSync(path.join(SITE, 'e', e.id, 'index.html')));
+  // Sitemap: portada, guías y todas las fichas que Google puede indexar (las de planes vigentes,
+  // con el mismo criterio que scripts/share-pages.mjs; también las de fuera de Maldonado, como La Paloma).
+  const vigente = e => ID.test(String(e.id || '')) && /^\d{4}-\d{2}-\d{2}$/.test(e.date || '') &&
+    (e.endDate || e.date) >= TODAY && !['cancelado', 'finalizado', 'retirado'].includes(e.status);
+  const fichas = events.filter(vigente).filter(e => fs.existsSync(path.join(SITE, 'e', e.id, 'index.html')))
+    .sort((a, b) => a.date.localeCompare(b.date) || a.id.localeCompare(b.id));
   const urls = [{loc: ORIGIN + '/', lastmod: TODAY, freq: 'daily'},
     ...GUIDES.map(g => ({loc: `${ORIGIN}/${g.slug}/`, lastmod: TODAY, freq: 'daily'})),
     ...fichas.map(e => ({loc: `${ORIGIN}/e/${e.id}/`, lastmod: /^\d{4}-\d{2}-\d{2}$/.test(e.checkedAt || '') ? e.checkedAt : TODAY, freq: 'weekly'}))];
