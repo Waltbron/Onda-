@@ -30,6 +30,7 @@
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=DM+Serif+Display&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="./styles.css" />
   <link rel="stylesheet" href="./identidad.css" />
+  <link rel="stylesheet" href="./calendario.css" media="print" onload="this.media='all'" />
   <!-- Google Tag Manager (contenedor GTM-59DDX8RT). La etiqueta de Google Analytics 4 (G-...) se configura dentro de GTM. -->
   <script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src='https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);})(window,document,'script','dataLayer','GTM-59DDX8RT');</script>
   <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());</script>
@@ -102,6 +103,8 @@
     <section class="agenda" id="agenda" aria-labelledby="agenda-title">
       <div class="section-intro"><div><div class="overline">PLANES REALES, FUENTES REALES</div><h2 id="agenda-title">La agenda, <em>sin vueltas.</em></h2></div><p>Para cuando preferís elegir por tu cuenta.</p></div>
       <div class="agenda-toolbar"><label class="agenda-search"><span aria-hidden="true">⌕</span><input id="searchInput" type="search" placeholder="Evento, lugar, etiqueta o ticketera…" aria-label="Buscar eventos" /></label><label class="agenda-filter" for="categorySelect">Tipo <select id="categorySelect"><option value="todos">Todos los planes</option></select></label><label class="agenda-free"><input type="checkbox" id="freeOnly"/> Gratis</label></div>
+      <div class="agenda-views" id="agendaViews"></div>
+      <div class="agenda-cal" id="calendario" hidden></div>
       <div class="agenda-results"><p id="resultCount" role="status">Cargando propuestas…</p><span class="source-label"><span class="source-dot"></span> Fichas con fuente</span></div>
       <div id="eventGrid" class="event-grid" aria-live="polite"></div>
       <div class="empty hidden" id="empty"><h3>Por acá, nada que coincida.</h3><p>Probá ampliando la búsqueda o cambiando los filtros.</p><button type="button" id="resetFilters" class="button-secondary">Ver todos los próximos →</button></div>
@@ -142,6 +145,7 @@
 <script src="./visual-selector.js" defer></script>
 <script src="./visuals.js" defer></script>
 <script src="./image-layout.js" defer></script>
+<script src="./calendario.js" defer></script>
 <script src="./app.js" defer></script>
 <script src="./sw-register.js" defer></script>
 </body>
