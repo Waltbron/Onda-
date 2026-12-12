@@ -1,6 +1,6 @@
 {
   "version": "3.0",
-  "at": "2026-12-11T16:07:01.288Z",
+  "at": "2026-12-12T04:25:35.808Z",
   "mode": "live",
   "status": "ok",
   "activeConnectors": 2,
@@ -46,12 +46,6 @@
     {
       "type": "pending-review",
       "sourceId": "idm-actividades",
-      "id": "onda-b30329f477da32a6",
-      "why": "publicación no autorizada"
-    },
-    {
-      "type": "pending-review",
-      "sourceId": "idm-actividades",
       "id": "onda-f9ceb42300a63b76",
       "why": "publicación no autorizada"
     },
@@ -59,6 +53,12 @@
       "type": "pending-review",
       "sourceId": "idm-actividades",
       "id": "onda-262672668c5a8886",
+      "why": "publicación no autorizada"
+    },
+    {
+      "type": "pending-review",
+      "sourceId": "idm-actividades",
+      "id": "onda-b30329f477da32a6",
       "why": "publicación no autorizada"
     },
     {
