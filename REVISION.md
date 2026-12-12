@@ -1,8 +1,8 @@
 # ONDA · Tablero de revisión
 
-Actualizado: 12/12/2026, 01:45 p. m. (hora de Uruguay). Se rehace solo cada vez que corren los buscadores (07:10 y 19:10).
+Actualizado: 12/12/2026, 13:46 (hora de Uruguay). Se rehace solo cada vez que corren los buscadores (07:10 y 19:10).
 
-Nada de esta lista está publicado en enonda.app. Para cargar algo, decile a Claude cuál (por ejemplo: «cargá del tablero el 20/12 de Perpendiculares»).
+Nada de esta lista está publicado en enonda.app. Para cargar algo, decile a Claude cuál (por ejemplo: «cargá del tablero el 27/12 de Colyn»).
 
 ## Con dudas (0)
 

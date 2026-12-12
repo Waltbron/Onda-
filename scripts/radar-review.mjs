@@ -19,7 +19,7 @@ if(report.invalid) process.exitCode=1;
 // Arriba lo que tiene dudas; abajo lo que espera revisión, por fecha. Lo vencido y lo que ya está en la agenda no aparece.
 {
   const hoy=new Intl.DateTimeFormat('en-CA',{timeZone:'America/Montevideo',year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date());
-  const hora=new Intl.DateTimeFormat('es-UY',{timeZone:'America/Montevideo',day:'2-digit',month:'2-digit',year:'numeric',hour:'2-digit',minute:'2-digit'}).format(new Date());
+  const hora=new Intl.DateTimeFormat('es-UY',{timeZone:'America/Montevideo',day:'2-digit',month:'2-digit',year:'numeric',hour:'2-digit',minute:'2-digit',hourCycle:'h23'}).format(new Date());
   const fecha=d=>d.slice(8,10)+'/'+d.slice(5,7);
   const limpio=t=>String(t).replace(/[\[\]|*_`<>]/g,' ').replace(/\s+/g,' ').trim();
   const linea=x=>`- **${fecha(x.date)} · ${limpio(x.title)}** · ${limpio(x.venue||x.city)} · [ver fuente](${x.sourceUrl})${x.duda?` · _${limpio(x.duda)}_`:''}`;
@@ -32,7 +32,7 @@ if(report.invalid) process.exitCode=1;
   const md=[
     '# ONDA · Tablero de revisión','',
     `Actualizado: ${hora} (hora de Uruguay). Se rehace solo cada vez que corren los buscadores (07:10 y 19:10).`,'',
-    'Nada de esta lista está publicado en enonda.app. Para cargar algo, decile a Claude cuál (por ejemplo: «cargá del tablero el 20/12 de Perpendiculares»).','',
+    'Nada de esta lista está publicado en enonda.app. Para cargar algo, decile a Claude cuál (por ejemplo: «cargá del tablero el 27/12 de Colyn»).','',
     `## Con dudas (${dudas.length})`,'',
     'Son del MACA, que se carga solo, pero algo no cerró (fecha rara, posible duplicado o sin hora). Por eso no salieron.','',
     ...(dudas.length?dudas.map(linea):['Nada con dudas por ahora.']),'',
