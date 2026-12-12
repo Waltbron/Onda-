@@ -5,6 +5,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import {runInNewContext} from 'node:vm';
+import {INDEXAR_EN_GOOGLE} from './indexacion.mjs';
 
 const ROOT = path.resolve(path.dirname(new URL(import.meta.url).pathname), '..');
 const SITE = path.join(ROOT, 'site');
@@ -51,7 +52,7 @@ export function shell(g, list, hasPlans) {
 <meta name="theme-color" content="#FAF7EF">
 <title>${esc(g.title)}</title>
 <meta name="description" content="${esc(g.lead)}">
-<meta name="robots" content="index, follow">
+<meta name="robots" content="${INDEXAR_EN_GOOGLE ? 'index, follow' : 'noindex, follow'}">
 <link rel="canonical" href="${url}">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="ONDA">

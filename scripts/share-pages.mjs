@@ -5,6 +5,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import {runInNewContext} from 'node:vm';
+import {INDEXAR_EN_GOOGLE} from './indexacion.mjs';
 
 const ROOT = path.resolve(path.dirname(new URL(import.meta.url).pathname), '..');
 const SITE = path.join(ROOT, 'site');
@@ -92,7 +93,7 @@ function page(e) {
 <meta name="theme-color" content="#FAF7EF">
 <title>${esc(title)}</title>
 <meta name="description" content="${esc(desc)}">
-<meta name="robots" content="${upcoming(e) ? 'index, follow' : 'noindex, follow'}">
+<meta name="robots" content="${INDEXAR_EN_GOOGLE && upcoming(e) ? 'index, follow' : 'noindex, follow'}">
 <link rel="canonical" href="${esc(url)}">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="ONDA">
