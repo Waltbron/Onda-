@@ -41,3 +41,6 @@ h2{font-size:20px;margin:28px 0 10px;padding-bottom:6px;border-bottom:2px solid 
 .faq{margin-top:36px}
 .faq h3{font-size:17px;margin:18px 0 4px}
 .faq p{margin:0}
+.g-header .lang-switch{display:flex;gap:2px;margin-left:auto}
+.g-header .lang-switch a{padding:6px 7px;font-size:12px;font-weight:700;color:var(--tinta);opacity:.7}
+.g-header .lang-switch a[aria-current]{opacity:1;background:#e3ecff;color:#1743b8}

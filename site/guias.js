@@ -7,13 +7,37 @@
 const ZONE=new Set(['Punta del Este','Maldonado','Punta Ballena','Piriápolis','La Barra','José Ignacio','Manantiales',
  'San Carlos','Pan de Azúcar','Garzón','Pueblo Garzón','Aiguá','Solís','Portezuelo','Punta Negra','Las Flores']);
 const CLOSED=new Set(['cancelado','finalizado','retirado']);
-const DAYS=['domingo','lunes','martes','miércoles','jueves','viernes','sábado'];
-const MONTHS=['enero','febrero','marzo','abril','mayo','junio','julio','agosto','setiembre','octubre','noviembre','diciembre'];
+// Textos en español. Las páginas en inglés y portugués traen su paquete (site/i18n/en.js, pt.js) en ONDA_I18N.guias;
+// lo que falte en el paquete sale en español.
+const ES={
+ days:['domingo','lunes','martes','miércoles','jueves','viernes','sábado'],
+ months:['enero','febrero','marzo','abril','mayo','junio','julio','agosto','setiembre','octubre','noviembre','diciembre'],
+ longDate:'{day} {d} de {month}',shortDate:'{day} {d} {month}',
+ today:'Hoy, {date}',tomorrow:'Mañana, {date}',
+ multi:'Muestras y planes de varios días',weekend:'Este finde',nextWeekend:'El finde siguiente',wholeWeekend:'Durante todo el finde',
+ range:'{a} al {b}',from:'Del {a} al {b}',hour:'{t} h',
+ free:'Gratis',ticket:'Con entrada',tbc:'Precio a confirmar',
+ source:'Fuente: {s}',checked:' · revisado el {d}',
+ plan:['plan','planes'],freePlan:['plan gratis','planes gratis'],currentPlan:['plan vigente','planes vigentes'],withFree:' ({n} gratis)',
+ zone:'en Maldonado, Punta del Este y alrededores',
+ hoyYes:'{Date}: hay {n} para hoy {zone}{free}. En los próximos 7 días hay {week}.',
+ hoyNo:'{Date}: no hay planes cargados para hoy {zone}. En los próximos 7 días hay {week}.',
+ findeYes:'Este finde, del {fri} al {sun}, hay {n} {zone}{free}.',
+ findeNo:'Este finde, del {fri} al {sun}, todavía no hay planes cargados {zone}.',
+ gratisYes:'Hay {n} {zone}, desde el {date}. Algunos piden reserva previa.',
+ gratisNo:'Por ahora no hay planes gratis cargados {zone}.',
+ agendaYes:'La agenda tiene {n} {zone}{free}, desde el {date} hasta el {last}{year}.',
+ agendaNo:'Por ahora no hay planes cargados {zone}.',year:' de {y}',
+ categories:{}
+};
+const TX=Object.assign({},ES,root.ONDA_I18N&&root.ONDA_I18N.guias||{});
+const fill=(s,v)=>String(s).replace(/\{(\w+)\}/g,(m,k)=>k in v?v[k]:m);
+const DAYS=TX.days,MONTHS=TX.months;
 
 const toDate=ymd=>new Date(ymd+'T12:00:00Z');
 const addDays=(ymd,n)=>{const d=toDate(ymd);d.setUTCDate(d.getUTCDate()+n);return d.toISOString().slice(0,10)};
-const longDate=ymd=>{const d=toDate(ymd);return `${DAYS[d.getUTCDay()]} ${d.getUTCDate()} de ${MONTHS[d.getUTCMonth()]}`};
-const shortDate=ymd=>{const d=toDate(ymd);return `${DAYS[d.getUTCDay()].slice(0,3)} ${d.getUTCDate()} ${MONTHS[d.getUTCMonth()].slice(0,3)}`};
+const longDate=ymd=>{const d=toDate(ymd);return fill(TX.longDate,{day:DAYS[d.getUTCDay()],d:d.getUTCDate(),month:MONTHS[d.getUTCMonth()]})};
+const shortDate=ymd=>{const d=toDate(ymd);return fill(TX.shortDate,{day:DAYS[d.getUTCDay()].slice(0,3),d:d.getUTCDate(),month:MONTHS[d.getUTCMonth()].slice(0,3)})};
 const cap=s=>s.charAt(0).toUpperCase()+s.slice(1);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const link=u=>typeof u==='string'&&/^https?:\/\/[^\s<>"']+$/i.test(u)?u:null;
@@ -22,13 +46,13 @@ const end=e=>e.endDate&&e.endDate>e.date?e.endDate:e.date;
 const multiDay=e=>end(e)>e.date;
 
 function price(e){
- if(e.priceTier==='gratis')return 'Gratis';
+ if(e.priceTier==='gratis')return TX.free;
  if((e.priceTier==='pago'||e.priceTier==='mixto')&&e.cost&&!/a confirmar|consultar/i.test(e.cost))return e.cost;
- return e.priceTier==='pago'?'Con entrada':'Precio a confirmar';
+ return e.priceTier==='pago'?TX.ticket:TX.tbc;
 }
 function when(e){
- if(multiDay(e))return `Del ${shortDate(e.date)} al ${shortDate(end(e))}`;
- return shortDate(e.date)+(/^([01]\d|2[0-3]):[0-5]\d$/.test(e.time||'')?` · ${e.time} h`:'');
+ if(multiDay(e))return fill(TX.from,{a:shortDate(e.date),b:shortDate(end(e))});
+ return shortDate(e.date)+(/^([01]\d|2[0-3]):[0-5]\d$/.test(e.time||'')?' · '+fill(TX.hour,{t:e.time}):'');
 }
 const place=e=>[e.place,e.city&&!String(e.place||'').includes(e.city)?e.city:''].filter(Boolean).join(', ');
 
@@ -43,7 +67,7 @@ const ongoing=(list,from,to)=>list.filter(e=>multiDay(e)&&e.date<=to&&end(e)>=fr
 
 function dayTitle(day,ref){
  const label=longDate(day);
- return day===ref?'Hoy, '+label:day===addDays(ref,1)?'Mañana, '+label:cap(label);
+ return day===ref?fill(TX.today,{date:label}):day===addDays(ref,1)?fill(TX.tomorrow,{date:label}):cap(label);
 }
 // Viernes del finde en curso (o del próximo, de lunes a jueves).
 function fridayOf(ref){const dow=toDate(ref).getUTCDay();return dow===0?addDays(ref,-2):dow===6?addDays(ref,-1):addDays(ref,5-dow)}
@@ -59,19 +83,19 @@ function sections(kind,events,ref=today()){
   const to=addDays(ref,6);
   days(ref,to);
   const many=ongoing(list,ref,to);
-  if(many.length)out.push({title:'Muestras y planes de varios días',items:many});
+  if(many.length)out.push({title:TX.multi,items:many});
  }else if(kind==='finde'){
   const friday=fridayOf(ref);
   [friday,addDays(friday,7)].forEach((fri,i)=>{
    const sun=addDays(fri,2),from=fri<ref?ref:fri;
-   const group=`${i===0?'Este finde':'El finde siguiente'}: ${shortDate(fri)} al ${shortDate(sun)}`;
+   const group=`${i===0?TX.weekend:TX.nextWeekend}: ${fill(TX.range,{a:shortDate(fri),b:shortDate(sun)})}`;
    days(from,sun,group);
    const many=ongoing(list,from,sun);
-   if(many.length)out.push({title:'Durante todo el finde',items:many,group});
+   if(many.length)out.push({title:TX.wholeWeekend,items:many,group});
   });
  }else if(kind==='agenda'){
   const many=list.filter(multiDay);
-  if(many.length)out.push({title:'Muestras y planes de varios días',items:many});
+  if(many.length)out.push({title:TX.multi,items:many});
   const singles=list.filter(e=>!multiDay(e));
   for(const d of [...new Set(singles.map(e=>e.date))]){
    const [y,mo]=d.split('-').map(Number);
@@ -103,8 +127,8 @@ function item(e){
  const src=link(e.sourceUrl);
  const source=e.sourceName?(src?`<a href="${esc(src)}" rel="nofollow noopener">${esc(e.sourceName)}</a>`:esc(e.sourceName)):'';
  return `<li class="plan"><a class="plan-title" href="/e/${encodeURIComponent(e.id)}/">${esc(e.title)}</a>
-<p class="plan-meta"><span>${esc(when(e))}</span><span>${esc(place(e))}</span><span>${esc(e.category||'')}</span><span>${esc(price(e))}</span></p>
-${source?`<p class="plan-source">Fuente: ${source}${e.checkedAt?` · revisado el ${esc(shortDate(e.checkedAt))}`:''}</p>`:''}</li>`;
+<p class="plan-meta"><span>${esc(when(e))}</span><span>${esc(place(e))}</span><span>${esc(TX.categories[e.category]||e.category||'')}</span><span>${esc(price(e))}</span></p>
+${source?`<p class="plan-source">${fill(esc(TX.source),{s:source})}${e.checkedAt?esc(fill(TX.checked,{d:shortDate(e.checkedAt)})):''}</p>`:''}</li>`;
 }
 // HTML de la lista. El mismo texto sale en el deploy y en el teléfono.
 function render(kind,events,ref=today()){
@@ -117,25 +141,25 @@ function render(kind,events,ref=today()){
 }
 const count=(kind,events,ref=today())=>sections(kind,events,ref).reduce((n,s)=>n+s.items.length,0);
 // Resumen en una frase, arriba de cada guía: la respuesta directa que buscan Google y los asistentes.
-const plural=(n,one,many)=>`${n} ${n===1?one:many}`;
+const plural=(n,[one,many])=>`${n} ${n===1?one:many}`;
 function summary(kind,events,ref=today()){
  const list=current(events,ref);
  const free=l=>l.filter(e=>e.priceTier==='gratis').length;
- const withFree=l=>{const f=free(l);return f?` (${f} gratis)`:''};
- const zone='en Maldonado, Punta del Este y alrededores';
+ const withFree=l=>{const f=free(l);return f?fill(TX.withFree,{n:f}):''};
+ const zone=TX.zone;
  if(kind==='hoy'){
   const now=list.filter(e=>e.date<=ref&&end(e)>=ref);
   const week=list.filter(e=>e.date<=addDays(ref,6));
-  return `${cap(longDate(ref))}: ${now.length?`hay ${plural(now.length,'plan','planes')} para hoy ${zone}${withFree(now)}`:`no hay planes cargados para hoy ${zone}`}. En los próximos 7 días hay ${plural(week.length,'plan','planes')}.`;
+  return fill(now.length?TX.hoyYes:TX.hoyNo,{Date:cap(longDate(ref)),n:plural(now.length,TX.plan),zone,free:withFree(now),week:plural(week.length,TX.plan)});
  }
  if(kind==='finde'){
   const fri=fridayOf(ref),sun=addDays(fri,2),from=fri<ref?ref:fri;
   const l=list.filter(e=>e.date<=sun&&end(e)>=from);
-  return `Este finde, del ${longDate(fri)} al ${longDate(sun)}, ${l.length?`hay ${plural(l.length,'plan','planes')} ${zone}${withFree(l)}`:`todavía no hay planes cargados ${zone}`}.`;
+  return fill(l.length?TX.findeYes:TX.findeNo,{fri:longDate(fri),sun:longDate(sun),n:plural(l.length,TX.plan),zone,free:withFree(l)});
  }
  if(kind==='gratis'){
   const l=list.filter(e=>e.priceTier==='gratis');
-  return l.length?`Hay ${plural(l.length,'plan gratis','planes gratis')} ${zone}, desde el ${longDate(ref)}. Algunos piden reserva previa.`:`Por ahora no hay planes gratis cargados ${zone}.`;
+  return fill(l.length?TX.gratisYes:TX.gratisNo,{n:plural(l.length,TX.freePlan),zone,date:longDate(ref)});
  }
  if(kind==='fin-de-ano'){
   const w=newYear(ref),from=ref>w.from?ref:w.from;
@@ -143,13 +167,13 @@ function summary(kind,events,ref=today()){
   const eve=all.filter(e=>nightOf(e,w)&&end(e)<=w.first).length;
   if(!all.length)return `Todavía no hay planes cargados para recibir el ${w.year} ${zone}. La lista se completa a medida que salen las entradas.`;
   const range=from===w.to?`el ${longDate(w.to)}`:`del ${longDate(from)} al ${longDate(w.to)}`;
-  return `Para ${ref<=w.eve?'recibir':'arrancar'} el ${w.year} hay ${plural(all.length,'plan cargado','planes cargados')} ${zone} ${range}${eve?`, ${eve===1?'uno':eve} para la noche del 31`:''}.`;
+  return `Para ${ref<=w.eve?'recibir':'arrancar'} el ${w.year} hay ${plural(all.length,['plan cargado','planes cargados'])} ${zone} ${range}${eve?`, ${eve===1?'uno':eve} para la noche del 31`:''}.`;
  }
  if(kind==='agenda'){
-  if(!list.length)return `Por ahora no hay planes cargados ${zone}.`;
+  if(!list.length)return fill(TX.agendaNo,{zone});
   const last=list.reduce((m,e)=>end(e)>m?end(e):m,ref);
-  const year=last.slice(0,4)!==ref.slice(0,4)?' de '+last.slice(0,4):'';
-  return `La agenda tiene ${plural(list.length,'plan vigente','planes vigentes')} ${zone}${withFree(list)}, desde el ${longDate(ref)} hasta el ${longDate(last)}${year}.`;
+  const year=last.slice(0,4)!==ref.slice(0,4)?fill(TX.year,{y:last.slice(0,4)}):'';
+  return fill(TX.agendaYes,{n:plural(list.length,TX.currentPlan),zone,free:withFree(list),date:longDate(ref),last:longDate(last),year});
  }
  return '';
 }

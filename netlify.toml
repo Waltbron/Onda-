@@ -1,7 +1,7 @@
 [build]
   publish = "site"
-  # Fichas, guías (hoy, finde, gratis) y sitemap se arman solas desde site/data/events.json en cada deploy.
-  command = "node scripts/share-pages.mjs && node scripts/seo-pages.mjs"
+  # Fichas, guías (hoy, finde, gratis, agenda) en español, inglés y portugués, portada /en/ y /pt/ y sitemap se arman solos en cada deploy.
+  command = "node scripts/share-pages.mjs && node scripts/seo-pages.mjs && node scripts/idiomas.mjs"
 
 [build.environment]
   NODE_VERSION = "22"

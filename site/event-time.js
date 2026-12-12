@@ -104,7 +104,9 @@
     const w=eventWindow(e);
     if (!w || !isCurrent(e,nowMs) || !validTime(e.time) || nowMs<w.start) return '';
     if (w.confirmedEnd) return '';
-    return `Comenzó a las ${e.time} h. La hora de finalización no está confirmada; consultá la fuente antes de salir.`;
+    const msg='Comenzó a las {t} h. La hora de finalización no está confirmada; consultá la fuente antes de salir.';
+    const i18n=typeof globalThis!=='undefined'&&globalThis.ONDA_I18N;
+    return String(i18n&&i18n.t&&i18n.t[msg]||msg).replace('{t}',e.time);
   }
   return {TIME_ZONE,CATEGORY_HOURS,validDate,validTime,addDays,uyInstant,uyDate,eventWindow,isCurrent,overlapsDate,overlapsRange,timingNote};
 });

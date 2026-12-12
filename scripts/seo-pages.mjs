@@ -6,6 +6,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import {runInNewContext} from 'node:vm';
 import {INDEXAR_EN_GOOGLE} from './indexacion.mjs';
+import {LANGS} from './idiomas-textos.mjs';
 
 const ROOT = path.resolve(path.dirname(new URL(import.meta.url).pathname), '..');
 const SITE = path.join(ROOT, 'site');
@@ -16,9 +17,16 @@ const arg = process.argv.find(a => a.startsWith('--today='));
 const TODAY = arg ? arg.slice(8) : new Intl.DateTimeFormat('en-CA', {timeZone: 'America/Montevideo'}).format(new Date());
 
 const events = JSON.parse(fs.readFileSync(path.join(SITE, 'data/events.json'), 'utf8'));
-const ctx = {}; ctx.globalThis = ctx;
-runInNewContext(fs.readFileSync(path.join(SITE, 'guias.js'), 'utf8'), ctx);
-const G = ctx.ONDAGuias;
+// Paquete de textos de cada idioma (site/i18n/en.js, pt.js): va copiado dentro de la página y arma la lista en ese idioma.
+const packSource = lang => lang === 'es' ? '' : fs.readFileSync(path.join(SITE, 'i18n', lang + '.js'), 'utf8')
+  .split('\n').filter(l => !l.startsWith('//')).join('\n').trim();
+const guiasFor = lang => {
+  const ctx = {}; ctx.globalThis = ctx;
+  if (lang !== 'es') runInNewContext(packSource(lang), ctx);
+  runInNewContext(fs.readFileSync(path.join(SITE, 'guias.js'), 'utf8'), ctx);
+  return ctx.ONDAGuias;
+};
+const G = guiasFor('es');
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'}[c]));
 
 export const GUIDES = [
@@ -62,13 +70,30 @@ function newYearGuide(y) {
     }};
 }
 
-export function shell(g, list, hasPlans, resumen = '', items = []) {
+// Guías de un idioma: en español, GUIDES; en inglés y portugués, los textos de scripts/idiomas-textos.mjs.
+// Una guía sin textos en ese idioma (por ahora, Fin de Año) sale solo en español.
+export const guidesFor = lang => lang === 'es' ? GUIDES : GUIDES.filter(g => LANGS[lang].guides[g.kind]).map(g => ({kind: g.kind, ...LANGS[lang].guides[g.kind]}));
+const PAGE_ES = {navLabel: 'Guías', homeLabel: 'ONDA, inicio', switchLabel: 'Idioma',
+  updated: 'Lista al {date}. Cada plan tiene su ficha y la fuente original; confirmá horario y precio ahí antes de salir.',
+  cta: 'Ver toda la agenda de ONDA', more: 'Más guías:',
+  footer: '<a href="/">ONDA</a>, la agenda de Punta del Este, Maldonado y alrededores. Una idea de Hormiga.'};
+// Las tres versiones de una guía (mismo tipo), para hreflang, el sitemap y el selector de idioma.
+export const guideAlternates = kind => Object.keys(LANGS).filter(lang => guidesFor(lang).some(g => g.kind === kind)).map(lang => ({lang, hreflang: LANGS[lang].hreflang, label: LANGS[lang].label,
+  htmlLang: LANGS[lang].htmlLang, url: `${ORIGIN}/${guidesFor(lang).find(g => g.kind === kind).slug}/`}));
+
+export function shell(g, list, hasPlans, resumen = '', items = [], lang = 'es') {
+  const L = LANGS[lang], P = lang === 'es' ? PAGE_ES : {...PAGE_ES, ...L.guidePage, switchLabel: L.switchLabel};
   const url = `${ORIGIN}/${g.slug}/`;
-  const nav = GUIDES.map(x => `<a${x.slug === g.slug ? ' aria-current="page"' : ''} href="/${x.slug}/">${x.nav}</a>`).join('');
-  const ld = {'@context': 'https://schema.org', '@type': 'WebPage', name: g.title, url, inLanguage: 'es-UY', dateModified: TODAY,
+  const nav = guidesFor(lang).map(x => `<a${x.slug === g.slug ? ' aria-current="page"' : ''} href="/${x.slug}/">${x.nav}</a>`).join('');
+  const alternates = guideAlternates(g.kind);
+  // Si la guía no existe en un idioma, el selector lleva a la portada de ese idioma.
+  const langNav = Object.keys(LANGS).map(k => {const a = alternates.find(x => x.lang === k), L2 = LANGS[k];
+    return `<a href="${a ? a.url.slice(ORIGIN.length) : L2.home}" hreflang="${L2.hreflang}" lang="${L2.htmlLang}"${k === lang ? ' aria-current="page"' : ''}>${L2.label}</a>`;}).join('');
+  const pack = packSource(lang);
+  const ld = {'@context': 'https://schema.org', '@type': 'WebPage', name: g.title, url, inLanguage: L.htmlLang, dateModified: TODAY,
     isPartOf: {'@type': 'WebSite', name: 'ONDA', url: ORIGIN + '/'},
     breadcrumb: {'@type': 'BreadcrumbList', itemListElement: [
-      {'@type': 'ListItem', position: 1, name: 'ONDA', item: ORIGIN + '/'},
+      {'@type': 'ListItem', position: 1, name: 'ONDA', item: ORIGIN + L.home},
       {'@type': 'ListItem', position: 2, name: g.h1, item: url}]}};
   // Lista de los planes de la guía, cada uno con su ficha (que lleva los datos completos del evento).
   const faq = g.faq ? g.faq(items) : [];
@@ -77,7 +102,7 @@ export function shell(g, list, hasPlans, resumen = '', items = []) {
   if (items.length) ld.mainEntity = {'@type': 'ItemList', numberOfItems: items.length,
     itemListElement: items.map((e, i) => ({'@type': 'ListItem', position: i + 1, url: `${ORIGIN}/e/${e.id}/`, name: e.title}))};
   return `<!doctype html>
-<html lang="es-UY">
+<html lang="${L.htmlLang}">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -86,9 +111,11 @@ export function shell(g, list, hasPlans, resumen = '', items = []) {
 <meta name="description" content="${esc(g.lead)}">
 <meta name="robots" content="${INDEXAR_EN_GOOGLE ? 'index, follow' : 'noindex, follow'}">
 <link rel="canonical" href="${url}">
+${alternates.map(a => `<link rel="alternate" hreflang="${a.hreflang}" href="${a.url}">`).join('\n')}
+<link rel="alternate" hreflang="x-default" href="${alternates[0].url}">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="ONDA">
-<meta property="og:locale" content="es_UY">
+<meta property="og:locale" content="${L.ogLocale}">
 <meta property="og:url" content="${url}">
 <meta property="og:title" content="${esc(g.h1)}">
 <meta property="og:description" content="${esc(g.lead)}">
@@ -99,29 +126,30 @@ export function shell(g, list, hasPlans, resumen = '', items = []) {
 <link rel="stylesheet" href="/guias.css">
 <script type="application/ld+json">${JSON.stringify(ld).replace(/</g, '\\u003c')}</script>
 ${faqLd ? `<script type="application/ld+json">${JSON.stringify(faqLd).replace(/</g, '\\u003c')}</script>\n` : ''}
-<script src="/guias.js" defer></script>
+${pack ? `<script>${pack}</script>\n` : ''}<script src="/guias.js" defer></script>
 <script src="/sw-register.js" defer></script>
 </head>
 <body>
 <header class="g-header">
-<a class="wordmark" href="/" aria-label="ONDA, inicio"><img src="/favicon.svg" alt="" width="34" height="34"><span aria-hidden="true">NDA</span></a>
-<nav aria-label="Guías">${nav}</nav>
+<a class="wordmark" href="${L.home}" aria-label="${esc(P.homeLabel)}"><img src="/favicon.svg" alt="" width="34" height="34"><span aria-hidden="true">NDA</span></a>
+<nav aria-label="${esc(P.navLabel)}">${nav}</nav>
+<nav class="lang-switch" aria-label="${esc(P.switchLabel)}">${langNav}</nav>
 </header>
 <main class="g-main">
-<p class="crumbs"><a href="/">ONDA</a> › ${esc(g.h1)}</p>
+<p class="crumbs"><a href="${L.home}">ONDA</a> › ${esc(g.h1)}</p>
 <h1>${esc(g.h1)}</h1>
 <p class="lead">${esc(g.lead)}</p>
 ${resumen ? `<p class="resumen" id="guia-resumen">${esc(resumen)}</p>\n` : ''}
-<p class="updated">Lista al <span id="guia-fecha">${esc(G.longDate(TODAY))}</span>. Cada plan tiene su ficha y la fuente original; confirmá horario y precio ahí antes de salir.</p>
+<p class="updated">${esc(P.updated).replace('{date}', `<span id="guia-fecha">${esc(guiasFor(lang).longDate(TODAY))}</span>`)}</p>
 <div id="guia-lista" data-kind="${g.kind}">
 ${list}</div>
 <p class="empty" id="guia-vacia"${hasPlans ? ' hidden' : ''}>${esc(g.empty)}</p>
 ${faq.length ? `<section class="faq"><h2>Antes de salir</h2>\n${faq.map(([q, a]) => `<h3>${esc(q)}</h3>\n<p>${esc(a)}</p>`).join('\n')}\n</section>\n` : ''}
-<p class="cta"><a href="/#agenda">Ver toda la agenda de ONDA</a></p>
+<p class="cta"><a href="${L.home}#agenda">${esc(P.cta)}</a></p>
 </main>
 <footer class="g-footer">
-<p>Más guías: ${GUIDES.filter(x => x.slug !== g.slug).map(x => `<a href="/${x.slug}/">${esc(x.h1)}</a>`).join(' · ')}</p>
-<p><a href="/">ONDA</a>, la agenda de Punta del Este, Maldonado y alrededores. Una idea de Hormiga.</p>
+<p>${esc(P.more)} ${guidesFor(lang).filter(x => x.slug !== g.slug).map(x => `<a href="/${x.slug}/">${esc(x.h1)}</a>`).join(' · ')}</p>
+<p>${P.footer}</p>
 </footer>
 </body>
 </html>
@@ -130,12 +158,15 @@ ${faq.length ? `<section class="faq"><h2>Antes de salir</h2>\n${faq.map(([q, a])
 
 if (import.meta.url === `file://${process.argv[1]}`) {
   const counts = [];
-  for (const g of GUIDES) {
-    const n = G.count(g.kind, events, TODAY);
-    const items = [...new Map(G.sections(g.kind, events, TODAY).flatMap(s => s.items).map(e => [e.id, e])).values()];
-    fs.mkdirSync(path.join(SITE, g.slug), {recursive: true});
-    fs.writeFileSync(path.join(SITE, g.slug, 'index.html'), shell(g, G.render(g.kind, events, TODAY), n > 0, G.summary(g.kind, events, TODAY), items));
-    counts.push(`${g.kind} ${n}`);
+  for (const lang of Object.keys(LANGS)) {
+    const GL = guiasFor(lang);
+    for (const g of guidesFor(lang)) {
+      const n = GL.count(g.kind, events, TODAY);
+      const items = [...new Map(GL.sections(g.kind, events, TODAY).flatMap(s => s.items).map(e => [e.id, e])).values()];
+      fs.mkdirSync(path.join(SITE, g.slug), {recursive: true});
+      fs.writeFileSync(path.join(SITE, g.slug, 'index.html'), shell(g, GL.render(g.kind, events, TODAY), n > 0, GL.summary(g.kind, events, TODAY), items, lang));
+      if (lang === 'es') counts.push(`${g.kind} ${n}`);
+    }
   }
   // Sitemap: portada, guías y todas las fichas que Google puede indexar (las de planes vigentes,
   // con el mismo criterio que scripts/share-pages.mjs; también las de fuera de Maldonado, como La Paloma).
@@ -143,12 +174,14 @@ if (import.meta.url === `file://${process.argv[1]}`) {
     (e.endDate || e.date) >= TODAY && !['cancelado', 'finalizado', 'retirado'].includes(e.status);
   const fichas = events.filter(vigente).filter(e => fs.existsSync(path.join(SITE, 'e', e.id, 'index.html')))
     .sort((a, b) => a.date.localeCompare(b.date) || a.id.localeCompare(b.id));
-  const urls = [{loc: ORIGIN + '/', lastmod: TODAY, freq: 'daily'},
-    ...GUIDES.map(g => ({loc: `${ORIGIN}/${g.slug}/`, lastmod: TODAY, freq: 'daily'})),
+  // Portada y guías van en los tres idiomas, cada una con sus versiones (hreflang); las fichas, en español.
+  const homeAlternates = Object.values(LANGS).map(l => ({hreflang: l.hreflang, url: ORIGIN + l.home}));
+  const urls = [...homeAlternates.map(a => ({loc: a.url, lastmod: TODAY, freq: 'daily', alternates: homeAlternates})),
+    ...GUIDES.flatMap(g => guideAlternates(g.kind).map(a => ({loc: a.url, lastmod: TODAY, freq: 'daily', alternates: guideAlternates(g.kind)}))),
     ...fichas.map(e => ({loc: `${ORIGIN}/e/${e.id}/`, lastmod: /^\d{4}-\d{2}-\d{2}$/.test(e.checkedAt || '') ? e.checkedAt : TODAY, freq: 'weekly'}))];
   fs.writeFileSync(path.join(SITE, 'sitemap.xml'), `<?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-${urls.map(u => `  <url><loc>${esc(u.loc)}</loc><lastmod>${u.lastmod}</lastmod><changefreq>${u.freq}</changefreq></url>`).join('\n')}
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
+${urls.map(u => `  <url><loc>${esc(u.loc)}</loc>${(u.alternates || []).map(a => `<xhtml:link rel="alternate" hreflang="${a.hreflang}" href="${esc(a.url)}"/>`).join('')}${u.alternates ? `<xhtml:link rel="alternate" hreflang="x-default" href="${esc(u.alternates[0].url)}"/>` : ''}<lastmod>${u.lastmod}</lastmod><changefreq>${u.freq}</changefreq></url>`).join('\n')}
 </urlset>
 `);
   console.log(`ONDA guías (${TODAY}): ${counts.join(', ')}; sitemap con ${urls.length} direcciones`);

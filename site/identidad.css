@@ -169,3 +169,17 @@
 .share-recommendations .wa-cta { background: var(--cobalt); color: white; }
 
 .share-recommendations-actions { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+
+/* Idiomas: ES · EN · PT. Links normales a /, /en/ y /pt/ (sin JavaScript). */
+.lang-switch { display: flex; gap: 2px; font-size: 11px; font-weight: 800; letter-spacing: .5px; }
+.lang-switch a { padding: 6px 7px; border-radius: 999px; text-decoration: none; color: var(--quiet); line-height: 1; }
+.lang-switch a:hover { color: var(--cobalt); }
+.lang-switch a[aria-current] { background: #e3ecff; color: #1743b8; }
+@media (max-width: 720px) {
+  .site-header .lang-switch { margin-left: auto; }
+  .site-header .lang-switch + .mobile-nav { margin-left: 0; }
+  .lang-switch a { padding: 7px 6px; font-size: 10px; }
+}
+@media (max-width: 430px) {
+  .site-header .location { display: none; }
+}

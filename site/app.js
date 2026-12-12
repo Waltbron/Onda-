@@ -9,6 +9,10 @@ if (!ET) throw new Error('ONDAEventTime no disponible: cargar event-time.js ante
 const ONDAShare = globalThis.ONDAShare;
 if (!ONDAShare) throw new Error('ONDAShare no disponible: cargar share.js antes de app.js');
 const state = {lastDataSync:null,events:[],imageIndex:{},when:'todos',mood:'todos',zone:'todos',category:'todos',free:false,query:'',shown:9,modal:null};
+// Idiomas: /en/ y /pt/ traen su paquete de textos (site/i18n/en.js, pt.js) en ONDA_I18N. Sin paquete, todo queda en español.
+const I18N=globalThis.ONDA_I18N||null;
+const LOCALE=I18N?.locale||'es-UY';
+const T=(s,v)=>{const r=I18N?.t?.[s]??s;return v?String(r).replace(/\{(\w+)\}/g,(m,k)=>k in v?v[k]:m):r};
 const escapeHtml = x=>String(x??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const safeUrl = x=>{try{const u=new URL(x);return u.protocol==='https:'?escapeHtml(u.href):'#'}catch{return '#'}};
 // El catálogo visual externo al JSON de eventos sobrevive a la ingesta diaria.
@@ -22,9 +26,9 @@ const uyToday=()=>ET.uyDate();
 const plusDays=ET.addDays;
 const current=e=>ET.isCurrent(e);
 const spans=(e,a,b)=>ET.overlapsRange(e,a,b);
-const fmtDate=s=>new Intl.DateTimeFormat('es-UY',{day:'numeric',month:'long',timeZone:'UTC'}).format(new Date(s+'T12:00:00Z'));
-const fmtCompact=s=>new Intl.DateTimeFormat('es-UY',{weekday:'short',day:'numeric',month:'short',timeZone:'UTC'}).format(new Date(s+'T12:00:00Z')).replace(/\./g,'');
-const month=s=>new Intl.DateTimeFormat('es-UY',{month:'short',timeZone:'UTC'}).format(new Date(s+'T12:00:00Z')).replace('.','').toUpperCase();
+const fmtDate=s=>new Intl.DateTimeFormat(LOCALE,{day:'numeric',month:'long',timeZone:'UTC'}).format(new Date(s+'T12:00:00Z'));
+const fmtCompact=s=>new Intl.DateTimeFormat(LOCALE,{weekday:'short',day:'numeric',month:'short',timeZone:'UTC'}).format(new Date(s+'T12:00:00Z')).replace(/\./g,'');
+const month=s=>new Intl.DateTimeFormat(LOCALE,{month:'short',timeZone:'UTC'}).format(new Date(s+'T12:00:00Z')).replace('.','').toUpperCase();
 function weekend(){const now=uyToday();const day=new Date(now+'T12:00:00Z').getUTCDay();const untilFriday=(5-day+7)%7;const first=(day===6||day===0)?plusDays(now,day===6?-1:-2):plusDays(now,untilFriday);return [first,plusDays(first,2)]}
 function matchTime(e,when){const t=uyToday();if(when==='hoy')return ET.overlapsDate(e,t);if(when==='manana')return ET.overlapsDate(e,plusDays(t,1));if(when==='finde'){const [a,b]=weekend();return spans(e,a,b)}return true}
 const COLORS={
@@ -41,17 +45,17 @@ if (!MEDIA_LAYOUT) throw new Error('ONDAImageLayout no disponible: cargar image-
 const EDITORIAL_STORIES=VISUALS.catalog.map(({title,category,place,src})=>({title,category:category+' · '+place,src}));
 function editorialArt(e){return VISUALS.forEvent(e).src}
 function colors(e){const a=COLORS[e.category]||['#eae3d8','#182436','#f86959'];return `--poster-bg:${a[0]};--poster-ink:${a[1]};--poster-shape:${a[2]}`}
-function dateLabel(e){return e.kind==='exposicion'&&e.endDate?`Hasta el ${fmtDate(e.endDate)}`:!e.endDate||e.date===e.endDate?fmtCompact(e.date):`${fmtCompact(e.date)} al ${fmtDate(e.endDate)}`}
+function dateLabel(e){return e.kind==='exposicion'&&e.endDate?T('Hasta el {d}',{d:fmtDate(e.endDate)}):!e.endDate||e.date===e.endDate?fmtCompact(e.date):T('{a} al {b}',{a:fmtCompact(e.date),b:fmtDate(e.endDate)})}
 function whereLabel(e){return `${e.place} · ${e.city}`}
-function priceLabel(e){return e.priceTier==='gratis'?'Gratis / con reserva si corresponde':e.cost||'Precio a consultar'}
-function freshnessLabel(e){if(!/^\d{4}-\d{2}-\d{2}$/.test(e.checkedAt||''))return 'Sin revisión fechada · confirmar en fuente';const days=Math.floor((Date.parse(uyToday()+'T12:00:00Z')-Date.parse(e.checkedAt+'T12:00:00Z'))/86400000);return days>7?'Revisión anterior a 7 días · confirmar en fuente':'Revisado '+e.checkedAt}
-function ticketLabel(e){return e.ticketera||e.ticketingPlatform||e.sourceName||'Fuente original'}
+function priceLabel(e){return e.priceTier==='gratis'?T('Gratis / con reserva si corresponde'):e.cost||T('Precio a consultar')}
+function freshnessLabel(e){if(!/^\d{4}-\d{2}-\d{2}$/.test(e.checkedAt||''))return T('Sin revisión fechada · confirmar en fuente');const days=Math.floor((Date.parse(uyToday()+'T12:00:00Z')-Date.parse(e.checkedAt+'T12:00:00Z'))/86400000);return days>7?T('Revisión anterior a 7 días · confirmar en fuente'):T('Revisado {d}',{d:e.checkedAt})}
+function ticketLabel(e){return e.ticketera||e.ticketingPlatform||e.sourceName||T('Fuente original')}
 const moodCategories={cultura:['Cultura','Encuentros'],musica:['Música'],gastro:['Gastronomía'],aire:['Aire libre','Deporte','Bienestar'],noche:['Fiestas','Música']};
 function matchMood(e){return state.mood==='todos'||(moodCategories[state.mood]||[]).includes(e.category)}
 function relevant(){return state.events.filter(e=>current(e)&&matchTime(e,state.when)&&(state.zone==='todos'||e.city===state.zone)&&matchMood(e))}
 function reason(e){
   const p={Cultura:'Una pausa cultural para salir de lo de siempre.',Música:'Para salir a escuchar algo, en vez de seguir buscando qué hacer.',Gastronomía:'Si el plan empieza por algo rico, mirá esta propuesta.',Fiestas:'Para cuando te pinta una salida con más movimiento.',Deporte:'Si preferís una actividad para moverte y hacer algo distinto.',Bienestar:'Una alternativa para cambiar de ritmo.',Encuentros:'Una buena excusa para encontrarte con algo nuevo.','Aire libre':'Si querés cambiar pantallas por aire libre.'};
-  return `${p[e.category]||'Una idea distinta para salir.'} ${e.city} · ${dateLabel(e)}.`;
+  return `${T(p[e.category]||'Una idea distinta para salir.')} ${e.city} · ${dateLabel(e)}.`;
 }
 function rankedRecs(){
  const list=relevant();const timeNow=uyToday();
@@ -104,7 +108,7 @@ function visualBackups(e,visual){
  return {curated,alternate,final};
 }
 function visualLabel(visual){
- return visual.scope==='foto'?(visual.imageType==='poster'?'Afiche completo del organizador':visual.imageType==='reference'?'Imagen de referencia':'Imagen del evento'):visual.scope==='identidad'?'Portada ONDA · no es el afiche oficial':'Imagen ilustrativa · no es fotografía del evento';
+ return T(visual.scope==='foto'?(visual.imageType==='poster'?'Afiche completo del organizador':visual.imageType==='reference'?'Imagen de referencia':'Imagen del evento'):visual.scope==='identidad'?'Portada ONDA · no es el afiche oficial':'Imagen ilustrativa · no es fotografía del evento');
 }
 function mediaClasses(visual){
  const isPhoto=visual.scope==='foto',poster=isPhoto&&visual.imageType==='poster';
@@ -124,30 +128,30 @@ function editorialCover(e,visual,sizes){
   const typeClass=visual.scope==='foto'?' onda-photo':visual.scope==='identidad'?' brand-fallback':'';
   return '<img class="editorial-art event-art-img'+typeClass+'" src="'+escapeHtml(visual.src)+'" data-fallback-src="'+escapeHtml(curated.src)+'" data-fallback-kind="'+escapeHtml(curated.scope)+'" data-fallback-caption="'+escapeHtml(visualLabel(curated))+'" data-image-type="'+escapeHtml(visual.imageType||'')+'" data-image-layout="'+escapeHtml(visual.imageLayout||'auto')+'" data-second-src="'+escapeHtml(alternate.src)+'" data-second-kind="'+escapeHtml(alternate.scope)+'" data-second-caption="'+escapeHtml(visualLabel(alternate))+'" data-final-src="'+escapeHtml(final.src)+'"'+artSizesAttr(visual.src,sizes)+' data-sizes="'+escapeHtml(sizes||'')+'" alt="'+escapeHtml(visual.caption)+'" loading="lazy" decoding="async">'+badge;
  }
- if(visual.scope==='identidad')return '<span class="editorial-cover brand-cover '+escapeHtml(visual.variant)+'" role="img" aria-label="Portada gráfica ONDA; no representa al evento"><span class="brand-echo" aria-hidden="true">ONDA ONDA ONDA</span><span class="brand-lettering" aria-hidden="true">ONDA</span><span class="brand-signature" aria-hidden="true">EL ESTE TE LLAMA</span></span>';
+ if(visual.scope==='identidad')return '<span class="editorial-cover brand-cover '+escapeHtml(visual.variant)+'" role="img" aria-label="'+escapeHtml(T('Portada gráfica ONDA; no representa al evento'))+'"><span class="brand-echo" aria-hidden="true">ONDA ONDA ONDA</span><span class="brand-lettering" aria-hidden="true">ONDA</span><span class="brand-signature" aria-hidden="true">EL ESTE TE LLAMA</span></span>';
  const symbol={'Cultura':'✳','Música':'♫','Deporte':'◉','Gastronomía':'✺','Fiestas':'✹','Aire libre':'❋','Bienestar':'☀','Encuentros':'✦'}[e.category]||'✦';
- return '<span class="editorial-cover" role="img" aria-label="Portada tipográfica editorial del evento: '+escapeHtml(e.title)+'"><span class="editorial-symbol" aria-hidden="true">'+escapeHtml(symbol)+'</span><span class="editorial-word">ONDA / '+escapeHtml(e.category)+'</span></span>';
+ return '<span class="editorial-cover" role="img" aria-label="'+escapeHtml(T('Portada tipográfica editorial del evento: {t}',{t:e.title}))+'"><span class="editorial-symbol" aria-hidden="true">'+escapeHtml(symbol)+'</span><span class="editorial-word">ONDA / '+escapeHtml(T(e.category))+'</span></span>';
 }
 function formatChip(e){
  const fmt=FMT?.classify(e);
- return fmt?'<span class="format-chip">'+escapeHtml(fmt.label)+'</span>':'';
+ return fmt?'<span class="format-chip">'+escapeHtml(T(fmt.label))+'</span>':'';
 }
 function ticketAction(e){
  const link=TIX.access(e);
  return link.hasDirectTicket?'<a class="card-action ticket-cta" target="_blank" rel="noopener noreferrer" href="'+safeUrl(link.url)+'" aria-label="'+escapeHtml(link.label+' para '+e.title)+'">'+escapeHtml(link.label)+'</a>':'';
 }
-function recCard(e,i,visualOverride){const title=escapeHtml(e.title);const index=String(i+1).padStart(2,'0');const t=e.category.toUpperCase();const visual=visualOverride||VISUALS.forEvent(e);const cover=editorialCover(e,visual,CARD_SIZES.rec);const classes=mediaClasses(visual);const visualClass=visual.src?('rec-poster has-art'+(visual.scope==='identidad'?' has-brand':classes.extra)):'rec-poster has-editorial';return `<article class="rec-card">
+function recCard(e,i,visualOverride){const title=escapeHtml(e.title);const index=String(i+1).padStart(2,'0');const t=T(e.category).toUpperCase();const visual=visualOverride||VISUALS.forEvent(e);const cover=editorialCover(e,visual,CARD_SIZES.rec);const classes=mediaClasses(visual);const visualClass=visual.src?('rec-poster has-art'+(visual.scope==='identidad'?' has-brand':classes.extra)):'rec-poster has-editorial';return `<article class="rec-card">
   <div class="${visualClass}" style="${colors(e)}">${cover}<span class="tag">${escapeHtml(t)}</span><span class="poster-head">${escapeHtml(e.city)}</span><span class="poster-index">ONDA / ${index}</span></div>
-  <div class="rec-body"><div class="rec-overline">SELECCIÓN ${index} · ${escapeHtml(dateLabel(e))}</div><h3>${title}</h3><div class="rec-meta">⌖ ${escapeHtml(whereLabel(e))} ${formatChip(e)}</div>
-  <div class="editor-note"><strong>LA MIRADA DE ONDA</strong>${escapeHtml(reason(e))}</div>
-  <div class="rec-buttons">${ticketAction(e)}<button class="card-action detail-btn" data-id="${escapeHtml(e.id)}" type="button">Ver el plan →</button><a class="card-action wa-cta" target="_blank" rel="noopener noreferrer" href="${safeUrl(ONDAShare.whatsapp(e,window.location.href))}" aria-label="Compartir ${title} por WhatsApp">WhatsApp ↗</a><a class="card-action link" target="_blank" rel="noopener noreferrer" href="${safeUrl(e.sourceUrl)}">Fuente ↗</a></div></div>
+  <div class="rec-body"><div class="rec-overline">${escapeHtml(T('SELECCIÓN {n}',{n:index}))} · ${escapeHtml(dateLabel(e))}</div><h3>${title}</h3><div class="rec-meta">⌖ ${escapeHtml(whereLabel(e))} ${formatChip(e)}</div>
+  <div class="editor-note"><strong>${escapeHtml(T('LA MIRADA DE ONDA'))}</strong>${escapeHtml(reason(e))}</div>
+  <div class="rec-buttons">${ticketAction(e)}<button class="card-action detail-btn" data-id="${escapeHtml(e.id)}" type="button">${escapeHtml(T('Ver el plan →'))}</button><a class="card-action wa-cta" target="_blank" rel="noopener noreferrer" href="${safeUrl(ONDAShare.whatsapp(e,window.location.href))}" aria-label="${escapeHtml(T('Compartir {t} por WhatsApp',{t:e.title}))}">WhatsApp ↗</a><a class="card-action link" target="_blank" rel="noopener noreferrer" href="${safeUrl(e.sourceUrl)}">${escapeHtml(T('Fuente ↗'))}</a></div></div>
   </article>`}
 function groupWhen(e){
  const time=/^([01]\d|2[0-3]):[0-5]\d$/.test(e.time||'')?' · '+e.time+' h':'';
  return dateLabel(e)+time;
 }
 function groupPrice(e){
- return e.priceTier==='gratis' && e.checkedAt===uyToday() ? 'Gratis · confirmá si requiere reserva' : '';
+ return e.priceTier==='gratis' && e.checkedAt===uyToday() ? T('Gratis · confirmá si requiere reserva') : '';
 }
 function groupShareRows(items){
  return items.map(e=>({id:e.id,title:e.title,where:whereLabel(e),when:groupWhen(e),price:groupPrice(e)}));
@@ -159,26 +163,26 @@ function updateGroupLink(items){
  panel.hidden=items.length===0;
  if(!items.length){a.removeAttribute('href');return}
  a.href=ONDAShare.shortlistWhatsApp(window.location.href,groupShareRows(items));
- a.textContent=items.length===3?'Mandá tres al grupo ↗':'Mandá al grupo ↗';
+ a.textContent=T(items.length===3?'Mandá tres al grupo ↗':'Mandá al grupo ↗');
 }
 function renderSharedPlans(){
  const section=$('plan-del-grupo'),list=$('shared-plan-items');
  if(!section||!list)return;
  const ids=ONDAShare.shortlistFromUrl(window.location.href);
- const hint=$('shared-plans-hint');if(hint)hint.textContent=ids.length>1?'Elegí una opción y respondé con su número en el chat.':'Podés responder en el chat si te prendés.';
+ const hint=$('shared-plans-hint');if(hint)hint.textContent=T(ids.length>1?'Elegí una opción y respondé con su número en el chat.':'Podés responder en el chat si te prendés.');
  section.hidden=!ids.length;
  if(!ids.length)return;
  list.replaceChildren(...ids.map(id=>{
   const li=document.createElement('li'),name=document.createElement('strong'),meta=document.createElement('span');
   const e=findEvent(id),available=e&&current(e);
-  name.textContent=e?.title||'Plan no disponible';
+  name.textContent=e?.title||T('Plan no disponible');
   meta.textContent=available?[groupWhen(e),whereLabel(e),groupPrice(e)].filter(Boolean).join(' · '):
-   'Este plan ya no está disponible en la agenda.';
+   T('Este plan ya no está disponible en la agenda.');
   li.append(name,meta);
   if(available){
    const a=document.createElement('a');
    a.href=ONDAShare.permalink(window.location.href,id);
-   a.textContent='Ver el plan →';
+   a.textContent=T('Ver el plan →');
    li.append(a);
   }
   return li;
@@ -186,30 +190,30 @@ function renderSharedPlans(){
 }
 function renderRecs(){const x=selectRecs();const area=$('recommendations');if(!area)return;
  updateGroupLink(x);
- $('recs-summary').textContent=x.length?`${x.length} ${x.length===1?'idea':'ideas'} reales para tu búsqueda. Elegidas por fecha, zona y categoría.`:'No encontramos propuestas confirmadas con estos filtros.';
+ $('recs-summary').textContent=x.length?T(x.length===1?'{n} idea real para tu búsqueda. Elegida por fecha, zona y categoría.':'{n} ideas reales para tu búsqueda. Elegidas por fecha, zona y categoría.',{n:x.length}):T('No encontramos propuestas confirmadas con estos filtros.');
  const assigned=activeVisualPlan('recommendations',x);
- area.innerHTML=x.length?x.map((e,i)=>recCard(e,i,assigned.get(e.id))).join(''):`<div class="loading"><strong>No encontramos una opción adecuada ahora.</strong><p>Probá «Próximos días» o «Sorprendeme». Nunca inventamos eventos para completar las tres recomendaciones.</p></div>`;
+ area.innerHTML=x.length?x.map((e,i)=>recCard(e,i,assigned.get(e.id))).join(''):`<div class="loading"><strong>${escapeHtml(T('No encontramos una opción adecuada ahora.'))}</strong><p>${escapeHtml(T('Probá «Próximos días» o «Sorprendeme». Nunca inventamos eventos para completar las tres recomendaciones.'))}</p></div>`;
 }
-function eventCard(e,visualOverride){const visual=visualOverride||VISUALS.forEvent(e);const cover=editorialCover(e,visual,CARD_SIZES.agenda);const classes=mediaClasses(visual);const visualClass=visual.src?('event-visual has-art'+(visual.scope==='identidad'?' has-brand':classes.extra)):'event-visual has-editorial';const day=e.kind==='exposicion'?'↗':new Date(e.date+'T12:00:00Z').getUTCDate();return `<article class="event-card${visual.scope==='foto'?' media-'+classes.layout:''}"><div class="${visualClass}" style="${colors(e)}">${cover}<div class="ev-category">${escapeHtml(e.category)}</div><div class="ev-date">${day}<small>${escapeHtml(month(e.kind==='exposicion'?e.endDate:e.date))}</small></div></div><div class="event-content"><h3>${escapeHtml(e.title)}</h3><div class="event-meta">⌖ ${escapeHtml(e.city)} · ${escapeHtml(dateLabel(e))} ${formatChip(e)}</div><p>${escapeHtml(e.description)}</p><div class="event-meta">${escapeHtml(priceLabel(e))} · ${escapeHtml(ticketLabel(e))}</div><div class="event-meta">${escapeHtml(freshnessLabel(e))}</div><div class="event-actions">${ticketAction(e)}<button type="button" class="card-action detail-btn" data-id="${escapeHtml(e.id)}">Ver detalles →</button><a class="card-action wa-cta" target="_blank" rel="noopener noreferrer" href="${safeUrl(ONDAShare.whatsapp(e,window.location.href))}" aria-label="Compartir ${escapeHtml(e.title)} por WhatsApp">WhatsApp ↗</a></div></div></article>`}
-function agendaItems(){return state.events.filter(e=>current(e)&&(state.category==='todos'||state.category===e.category)&&(!state.free||e.priceTier==='gratis')&&(!state.query||[e.title,e.city,e.place,e.description,e.category,e.sourceName,e.ticketera,e.cost,FMT?.classify(e)?.label||'',...(Array.isArray(e.tags)?e.tags:[])].join(' ').toLocaleLowerCase('es-UY').includes(state.query.toLocaleLowerCase('es-UY')))).sort((a,b)=>a.date.localeCompare(b.date)||String(a.time||'').localeCompare(String(b.time||'')))}
-function renderAgenda(){const all=agendaItems();$('resultCount').textContent=`${all.length} ${all.length===1?'propuesta':'propuestas'} próximas`; const assigned=activeVisualPlan('agenda');$('eventGrid').innerHTML=all.slice(0,state.shown).map(e=>eventCard(e,assigned.get(e.id))).join('');$('empty').classList.toggle('hidden',all.length!==0);$('loadMore').classList.toggle('hidden',all.length<=state.shown)}
+function eventCard(e,visualOverride){const visual=visualOverride||VISUALS.forEvent(e);const cover=editorialCover(e,visual,CARD_SIZES.agenda);const classes=mediaClasses(visual);const visualClass=visual.src?('event-visual has-art'+(visual.scope==='identidad'?' has-brand':classes.extra)):'event-visual has-editorial';const day=e.kind==='exposicion'?'↗':new Date(e.date+'T12:00:00Z').getUTCDate();return `<article class="event-card${visual.scope==='foto'?' media-'+classes.layout:''}"><div class="${visualClass}" style="${colors(e)}">${cover}<div class="ev-category">${escapeHtml(T(e.category))}</div><div class="ev-date">${day}<small>${escapeHtml(month(e.kind==='exposicion'?e.endDate:e.date))}</small></div></div><div class="event-content"><h3>${escapeHtml(e.title)}</h3><div class="event-meta">⌖ ${escapeHtml(e.city)} · ${escapeHtml(dateLabel(e))} ${formatChip(e)}</div><p>${escapeHtml(e.description)}</p><div class="event-meta">${escapeHtml(priceLabel(e))} · ${escapeHtml(ticketLabel(e))}</div><div class="event-meta">${escapeHtml(freshnessLabel(e))}</div><div class="event-actions">${ticketAction(e)}<button type="button" class="card-action detail-btn" data-id="${escapeHtml(e.id)}">${escapeHtml(T('Ver detalles →'))}</button><a class="card-action wa-cta" target="_blank" rel="noopener noreferrer" href="${safeUrl(ONDAShare.whatsapp(e,window.location.href))}" aria-label="${escapeHtml(T('Compartir {t} por WhatsApp',{t:e.title}))}">WhatsApp ↗</a></div></div></article>`}
+function agendaItems(){return state.events.filter(e=>current(e)&&(state.category==='todos'||state.category===e.category)&&(!state.free||e.priceTier==='gratis')&&(!state.query||[e.title,e.city,e.place,e.description,e.category,T(e.category),e.sourceName,e.ticketera,e.cost,FMT?.classify(e)?.label||'',...(Array.isArray(e.tags)?e.tags:[])].join(' ').toLocaleLowerCase('es-UY').includes(state.query.toLocaleLowerCase('es-UY')))).sort((a,b)=>a.date.localeCompare(b.date)||String(a.time||'').localeCompare(String(b.time||'')))}
+function renderAgenda(){const all=agendaItems();$('resultCount').textContent=T(all.length===1?'{n} propuesta próxima':'{n} propuestas próximas',{n:all.length}); const assigned=activeVisualPlan('agenda');$('eventGrid').innerHTML=all.slice(0,state.shown).map(e=>eventCard(e,assigned.get(e.id))).join('');$('empty').classList.toggle('hidden',all.length!==0);$('loadMore').classList.toggle('hidden',all.length<=state.shown)}
 function findEvent(id){return state.events.find(e=>e.id===id)}
 let focusBefore=null;
 // Agregar al calendario: el .ics publicado con la ficha (iPhone, Samsung, Outlook) y Google Calendar. En Android, Google va primero.
-function calendarLinks(e){try{const ics='<a class="cal-cta" data-id="'+escapeHtml(e.id)+'" data-cal="ics" rel="nofollow" href="'+escapeHtml(ONDAShare.calendarFile(window.location.href,e.id))+'">Agregar al calendario</a>';const g='<a class="cal-cta" data-id="'+escapeHtml(e.id)+'" data-cal="google" target="_blank" rel="noopener noreferrer" href="'+safeUrl(ONDAShare.calendarGoogle(e,window.location.href))+'">Google Calendar ↗</a>';return /Android/i.test(navigator.userAgent)?g+ics:ics+g}catch(_){return ''}}
+function calendarLinks(e){try{const ics='<a class="cal-cta" data-id="'+escapeHtml(e.id)+'" data-cal="ics" rel="nofollow" href="'+escapeHtml(ONDAShare.calendarFile(window.location.href,e.id))+'">'+escapeHtml(T('Agregar al calendario'))+'</a>';const g='<a class="cal-cta" data-id="'+escapeHtml(e.id)+'" data-cal="google" target="_blank" rel="noopener noreferrer" href="'+safeUrl(ONDAShare.calendarGoogle(e,window.location.href))+'">Google Calendar ↗</a>';return /Android/i.test(navigator.userAgent)?g+ics:ics+g}catch(_){return ''}}
 function openDetail(id){const e=findEvent(id);if(!e)return;focusBefore=document.activeElement;state.modal=id;const ticket=TIX.access(e);const t=ticket.hasDirectTicket?`<a href="${safeUrl(ticket.url)}" class="primary" target="_blank" rel="noopener noreferrer">${escapeHtml(ticket.label)}</a>`:'';
  const visual=activeVisualPlan('recommendations').get(e.id)||activeVisualPlan('agenda').get(e.id)||VISUALS.forEvent(e);
  const {curated,alternate,final}=visualBackups(e,visual);
- const photoCredit=visual.scope==='foto'?(visual.sourceUrl?'<a href="'+safeUrl(visual.sourceUrl)+'" target="_blank" rel="noopener noreferrer">Imagen: '+escapeHtml(visual.credit)+'</a>':'Imagen: '+escapeHtml(visual.credit)):escapeHtml(visualLabel(visual));
+ const photoCredit=visual.scope==='foto'?(visual.sourceUrl?'<a href="'+safeUrl(visual.sourceUrl)+'" target="_blank" rel="noopener noreferrer">'+escapeHtml(T('Imagen: {c}',{c:visual.credit}))+'</a>':escapeHtml(T('Imagen: {c}',{c:visual.credit}))):escapeHtml(visualLabel(visual));
  const modalCover=visual.src
   ?'<figure class="modal-visual'+(visual.scope==='foto'?(visual.imageType==='poster'?' has-photo has-poster':' has-photo'):'')+'"><img class="event-art-img'+(visual.scope==='foto'?' onda-photo':'')+'" src="'+escapeHtml(visual.src)+'" data-fallback-src="'+escapeHtml(curated.src)+'" data-fallback-kind="'+escapeHtml(curated.scope)+'" data-fallback-caption="'+escapeHtml(visualLabel(curated))+'" data-image-type="'+escapeHtml(visual.imageType||'')+'" data-image-layout="'+escapeHtml(visual.imageLayout||'auto')+'" data-second-src="'+escapeHtml(alternate.src)+'" data-second-kind="'+escapeHtml(alternate.scope)+'" data-second-caption="'+escapeHtml(visualLabel(alternate))+'" data-final-src="'+escapeHtml(final.src)+'" alt="'+escapeHtml(visual.caption)+'" decoding="async"><figcaption>'+photoCredit+'</figcaption></figure>'
-  :'<div class="modal-visual modal-editorial" style="'+colors(e)+'"><span>ONDA / '+escapeHtml(e.category)+'</span><strong>'+escapeHtml(e.title)+'</strong><small>Portada editorial · no es el afiche oficial</small></div>';
+  :'<div class="modal-visual modal-editorial" style="'+colors(e)+'"><span>ONDA / '+escapeHtml(T(e.category))+'</span><strong>'+escapeHtml(e.title)+'</strong><small>'+escapeHtml(T('Portada editorial · no es el afiche oficial'))+'</small></div>';
  const gmaps=ONDAShare.directions(e);
  const startedNote=ET.timingNote(e);
  const calendar=calendarLinks(e);
- $('modalBody').innerHTML=`${modalCover}<div class="overline">${escapeHtml(e.category)} · ${escapeHtml(e.city)}</div><h2 id="modalTitle">${escapeHtml(e.title)}</h2><p>${escapeHtml(e.description)}</p><div class="modal-grid"><div><strong>FECHA</strong>${escapeHtml(dateLabel(e))}</div><div><strong>HORA</strong>${escapeHtml(e.time?e.time+' h'+(e.endTime?' — '+e.endTime+' h':''):'Horario a confirmar')}</div><div><strong>LUGAR</strong>${escapeHtml(whereLabel(e))}</div><div><strong>PRECIO</strong>${escapeHtml(priceLabel(e))}</div></div>
- ${startedNote?`<div class="modal-note"><strong>Horario:</strong> ${escapeHtml(startedNote)}</div>`:''}<div class="modal-note"><strong>Antes de salir:</strong> ${escapeHtml(e.note||'Comprobá posibles cambios de horario y disponibilidad en la fuente.')}${e.weatherSensitive?' · Si es al aire libre, consultá el pronóstico.':''}</div>
- <div class="modal-links">${t}<a class="wa-share-link" target="_blank" rel="noopener noreferrer" href="${safeUrl(ONDAShare.whatsapp(e,window.location.href))}">Compartir por WhatsApp ↗</a>${calendar}<a target="_blank" rel="noopener noreferrer" href="${safeUrl(gmaps)}">Cómo llegar ↗</a><a target="_blank" rel="noopener noreferrer" href="${safeUrl(e.sourceUrl)}">Fuente original ↗</a></div><p>Fuente: ${escapeHtml(e.sourceName)} · Ticketera: ${escapeHtml(e.ticketera||e.ticketingPlatform||'no informada')} · ${escapeHtml(freshnessLabel(e))} · Estado: ${escapeHtml(e.status||'a confirmar')}.</p><p><small>La publicación original es la referencia para reprogramaciones, suspensión o cambios de precio. ONDA no vende entradas.</small></p>`;
+ $('modalBody').innerHTML=`${modalCover}<div class="overline">${escapeHtml(T(e.category))} · ${escapeHtml(e.city)}</div><h2 id="modalTitle">${escapeHtml(e.title)}</h2><p>${escapeHtml(e.description)}</p><div class="modal-grid"><div><strong>${escapeHtml(T('FECHA'))}</strong>${escapeHtml(dateLabel(e))}</div><div><strong>${escapeHtml(T('HORA'))}</strong>${escapeHtml(e.time?e.time+' h'+(e.endTime?' — '+e.endTime+' h':''):T('Horario a confirmar'))}</div><div><strong>${escapeHtml(T('LUGAR'))}</strong>${escapeHtml(whereLabel(e))}</div><div><strong>${escapeHtml(T('PRECIO'))}</strong>${escapeHtml(priceLabel(e))}</div></div>
+ ${startedNote?`<div class="modal-note"><strong>${escapeHtml(T('Horario:'))}</strong> ${escapeHtml(startedNote)}</div>`:''}<div class="modal-note"><strong>${escapeHtml(T('Antes de salir:'))}</strong> ${escapeHtml(e.note||T('Comprobá posibles cambios de horario y disponibilidad en la fuente.'))}${e.weatherSensitive?escapeHtml(T(' · Si es al aire libre, consultá el pronóstico.')):''}</div>
+ <div class="modal-links">${t}<a class="wa-share-link" target="_blank" rel="noopener noreferrer" href="${safeUrl(ONDAShare.whatsapp(e,window.location.href))}">${escapeHtml(T('Compartir por WhatsApp ↗'))}</a>${calendar}<a target="_blank" rel="noopener noreferrer" href="${safeUrl(gmaps)}">${escapeHtml(T('Cómo llegar ↗'))}</a><a target="_blank" rel="noopener noreferrer" href="${safeUrl(e.sourceUrl)}">${escapeHtml(T('Fuente original ↗'))}</a></div><p>${escapeHtml(T('Fuente: {s} · Ticketera: {t} · {f} · Estado: {e}.',{s:e.sourceName,t:e.ticketera||e.ticketingPlatform||T('no informada'),f:freshnessLabel(e),e:T(e.status||'a confirmar')}))}</p><p><small>${escapeHtml(T('La publicación original es la referencia para reprogramaciones, suspensión o cambios de precio. ONDA no vende entradas.'))}</small></p>`;
  const overlay=$('overlay');overlay.classList.remove('hidden');overlay.setAttribute('aria-hidden','false');document.body.style.overflow='hidden';$('closeModal').focus();
 }
 function closeDetail(){if(state.modal===null)return;state.modal=null;$('overlay').classList.add('hidden');$('overlay').setAttribute('aria-hidden','true');document.body.style.overflow='';if(focusBefore?.focus)focusBefore.focus()}
@@ -256,7 +260,7 @@ async function refreshCatalog() {
   const refreshOptions=(selectId,values)=>{
    const el=$(selectId),selected=el.value;
    [...el.options].slice(1).forEach(o=>o.remove());
-   for(const val of values){const opt=document.createElement('option');opt.value=val;opt.textContent=val;el.append(opt)}
+   for(const val of values){const opt=document.createElement('option');opt.value=val;opt.textContent=selectId==='categorySelect'?T(val):val;el.append(opt)}
    el.value=values.includes(selected)?selected:'todos';
   };
   refreshOptions('zoneSelect',[...new Set(items.map(e=>e.city).filter(Boolean))].sort((a,b)=>a.localeCompare(b,'es')));
@@ -274,7 +278,7 @@ async function start(){
    if(media&&typeof media==='object'&&!Array.isArray(media))state.imageIndex=media;
   }
  }catch(error){console.warn('ONDA: sin catálogo extra de fotos, se usa biblioteca visual',error)}
- try{const embedded=document.getElementById('embedded-events');let data;if(embedded){data=JSON.parse(embedded.textContent)}else{const res=await fetch('./data/events.json');if(!res.ok)throw Error('HTTP '+res.status);data=await res.json()};if(!Array.isArray(data))throw Error('Formato inesperado');state.events=attachImages(data);const cities=[...new Set(data.map(e=>e.city).filter(Boolean))].sort((a,b)=>a.localeCompare(b,'es'));for(const city of cities){const o=document.createElement('option');o.value=city;o.textContent=city;$('zoneSelect').append(o)}const cats=[...new Set(data.map(e=>e.category).filter(Boolean))].sort((a,b)=>a.localeCompare(b,'es'));for(const cat of cats){const o=document.createElement('option');o.value=cat;o.textContent=cat;$('categorySelect').append(o)}refreshTimeSensitiveUI();renderSharedPlans();if(window.location.hash==='#plan-del-grupo'&&!$('plan-del-grupo')?.hidden)$('plan-del-grupo').scrollIntoView();const linkedPlan=new URLSearchParams(window.location.search).get('plan');if(linkedPlan&&findEvent(linkedPlan))openDetail(linkedPlan);if(embedded){showDataStatus({automaticIngestionEnabled:false})}else{refreshCatalog()}}catch(err){renderSharedPlans();$('recommendations').innerHTML='<div class="loading">No pudimos cargar la agenda. Revisá la conexión e intentá de nuevo.</div>';$('eventGrid').innerHTML='';$('resultCount').textContent='Agenda no disponible';console.error('ONDA: error cargando agenda',err)}}
+ try{const embedded=document.getElementById('embedded-events');let data;if(embedded){data=JSON.parse(embedded.textContent)}else{const res=await fetch('./data/events.json');if(!res.ok)throw Error('HTTP '+res.status);data=await res.json()};if(!Array.isArray(data))throw Error('Formato inesperado');state.events=attachImages(data);const cities=[...new Set(data.map(e=>e.city).filter(Boolean))].sort((a,b)=>a.localeCompare(b,'es'));for(const city of cities){const o=document.createElement('option');o.value=city;o.textContent=city;$('zoneSelect').append(o)}const cats=[...new Set(data.map(e=>e.category).filter(Boolean))].sort((a,b)=>a.localeCompare(b,'es'));for(const cat of cats){const o=document.createElement('option');o.value=cat;o.textContent=T(cat);$('categorySelect').append(o)}refreshTimeSensitiveUI();renderSharedPlans();if(window.location.hash==='#plan-del-grupo'&&!$('plan-del-grupo')?.hidden)$('plan-del-grupo').scrollIntoView();const linkedPlan=new URLSearchParams(window.location.search).get('plan');if(linkedPlan&&findEvent(linkedPlan))openDetail(linkedPlan);if(embedded){showDataStatus({automaticIngestionEnabled:false})}else{refreshCatalog()}}catch(err){renderSharedPlans();$('recommendations').innerHTML='<div class="loading">'+escapeHtml(T('No pudimos cargar la agenda. Revisá la conexión e intentá de nuevo.'))+'</div>';$('eventGrid').innerHTML='';$('resultCount').textContent=T('Agenda no disponible');console.error('ONDA: error cargando agenda',err)}}
 // Recorte móvil/escritorio: si cambia la cantidad de columnas, se recalculan vecinos.
 let visualLayout=window.innerWidth<=720?1:window.innerWidth<=1050?2:3;
 window.addEventListener('resize',()=>{
@@ -303,7 +307,7 @@ document.addEventListener('error',ev=>{
  const choices=[
   {src:img.dataset.fallbackSrc,kind:img.dataset.fallbackKind,caption:img.dataset.fallbackCaption},
   {src:img.dataset.secondSrc,kind:img.dataset.secondKind,caption:img.dataset.secondCaption},
-  {src:img.dataset.finalSrc,kind:'identidad',caption:'Portada ONDA · no es el afiche oficial'}
+  {src:img.dataset.finalSrc,kind:'identidad',caption:T('Portada ONDA · no es el afiche oficial')}
  ];
  let step=Number(img.dataset.backupStage||0);
  while(step<choices.length){
@@ -316,7 +320,7 @@ document.addEventListener('error',ev=>{
   const set=img.dataset.sizes?artSrcset(next.src):'';
   if(set){img.srcset=set;img.sizes=img.dataset.sizes}else{img.removeAttribute('srcset');img.removeAttribute('sizes')}
   img.src=next.src;
-  img.alt=next.kind==='identidad'?'Identidad ONDA; no representa el evento.':'Imagen ilustrativa, no fotografía del evento.';
+  img.alt=T(next.kind==='identidad'?'Identidad ONDA; no representa el evento.':'Imagen ilustrativa, no fotografía del evento.');
   const badge=img.parentElement?.querySelector('.visual-disclaimer');
   if(badge)badge.remove();
   const caption=img.parentElement?.querySelector('figcaption');
@@ -325,7 +329,7 @@ document.addEventListener('error',ev=>{
  }
  const tile=document.createElement('span');
  tile.className='editorial-cover brand-cover fb-01';
- tile.setAttribute('role','img');tile.setAttribute('aria-label','Identidad ONDA; no representa el evento');
+ tile.setAttribute('role','img');tile.setAttribute('aria-label',T('Identidad ONDA; no representa el evento'));
  tile.innerHTML='<span class="brand-lettering" aria-hidden="true">ONDA</span>';
  img.replaceWith(tile);
 },true);

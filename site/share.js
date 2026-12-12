@@ -1,6 +1,7 @@
 // ONDA Lab · compartir cada plan por WhatsApp con link permanente a su ficha.
 (function(root){
   'use strict';
+  const T=(s,v)=>{const d=root.ONDA_I18N&&root.ONDA_I18N.t;const r=d&&d[s]!=null?d[s]:s;return v?String(r).replace(/\{(\w+)\}/g,(m,k)=>k in v?v[k]:m):r};
   function permalink(pageUrl,id){
     if(!/^[a-zA-Z0-9][a-zA-Z0-9_-]{1,159}$/.test(String(id||'')))throw Error('ID de plan inválido');
     const u=new URL(pageUrl);
@@ -17,18 +18,18 @@
     const date=String(e.date||'');
     if(!/^\d{4}-\d{2}-\d{2}$/.test(date))throw Error('Evento sin fecha concreta');
     const [year,month,day]=date.split('-');
-    const time=/^([01]\d|2[0-3]):[0-5]\d$/.test(e.time||'')?' a las '+e.time+' h':'';
+    const time=/^([01]\d|2[0-3]):[0-5]\d$/.test(e.time||'')?T(' a las {t} h',{t:e.time}):'';
     const place=[e.place||e.city||'',e.city&&e.place!==e.city?e.city:''].filter(Boolean).join(' · ');
     return [
-      '✨ Mirá este plan en ONDA',
-      '*'+String(e.title||'Plan en el Este').trim()+'*',
+      T('✨ Mirá este plan en ONDA'),
+      '*'+String(e.title||T('Plan en el Este')).trim()+'*',
       '📅 '+day+'/'+month+'/'+year+time,
       '📍 '+place,
       e.cost?'🎟️ '+String(e.cost).trim():'',
       // El enlace a ONDA va primero: WhatsApp arma la vista previa con el primer enlace del mensaje.
       '🔗 '+permalink(pageUrl,e.id),
-      '🗺️ Cómo llegar: '+directions(e),
-      'Confirmá horarios, entradas y cambios con el organizador.'
+      T('🗺️ Cómo llegar: ')+directions(e),
+      T('Confirmá horarios, entradas y cambios con el organizador.')
     ].filter(Boolean).join('\n');
   }
   // api.whatsapp.com y no wa.me: al redirigir, wa.me rompe los emojis y en Android llegan como signos de pregunta.
@@ -48,7 +49,8 @@
     if(!['https:','http:'].includes(base.protocol))throw Error('URL base inválida');
     const plans=shortlistIds(ids);
     if(!plans.length)throw Error('La selección necesita al menos un plan');
-    const u=new URL('/',base.origin);
+    // La selección vuelve a la portada en el idioma en que se armó (/en/, /pt/ o la de español).
+    const u=new URL((/^\/(en|pt)\//.exec(base.pathname)||['/'])[0],base.origin);
     u.searchParams.set('planes',plans.join(','));
     u.hash='plan-del-grupo';
     return u.href;
@@ -58,12 +60,12 @@
     const safeLine=x=>String(x??'').replace(/\s+/g,' ').trim();
     const lines=ids.map((id,i)=>{
       const row=rows.find(e=>e.id===id);
-      const title=(i+1)+'. '+safeLine(row.title||'Plan en el Este');
+      const title=(i+1)+'. '+safeLine(row.title||T('Plan en el Este'));
       const details=[row.when,row.where,row.price].map(safeLine).filter(Boolean).join(' · ');
       return [title,details,permalink(pageUrl,id)].filter(Boolean).join('\n');
     });
-    const title=ids.length===1?'Un plan para compartir · ONDA':'Ideas para salir · ONDA';
-    const finish=ids.length===1?'¿Te prendés?':'Respondan '+ids.map((_,i)=>i+1).join(' o ')+' en el grupo.';
+    const title=T(ids.length===1?'Un plan para compartir · ONDA':'Ideas para salir · ONDA');
+    const finish=ids.length===1?T('¿Te prendés?'):T('Respondan {n} en el grupo.',{n:ids.map((_,i)=>i+1).join(T(' o '))});
     return WA_SEND+encodeURIComponent([title,...lines,finish].join('\n\n'));
   }
 

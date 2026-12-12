@@ -12,6 +12,11 @@ Las páginas de abajo son HTML que se lee sin JavaScript. Cada ficha de evento l
 - [Agenda de eventos en Punta del Este y Maldonado](https://enonda.app/agenda-punta-del-este-maldonado/): todos los planes vigentes, día por día.
 - [Fin de Año y Año Nuevo en Punta del Este](https://enonda.app/ano-nuevo-punta-del-este/): fiestas, réveillons y planes del 30 de diciembre al 2 de enero, con precio, edad y fuente.
 
+## In English · Em português
+
+- [Things to do today in Punta del Este](https://enonda.app/en/things-to-do-today-punta-del-este/), [this weekend](https://enonda.app/en/things-to-do-this-weekend-punta-del-este/), [free](https://enonda.app/en/free-things-to-do-maldonado-punta-del-este/), [full calendar](https://enonda.app/en/events-punta-del-este-maldonado/). Plan pages (/e/) are in Spanish.
+- [O que fazer hoje em Punta del Este](https://enonda.app/pt/o-que-fazer-hoje-punta-del-este/), [no fim de semana](https://enonda.app/pt/o-que-fazer-no-fim-de-semana-punta-del-este/), [grátis](https://enonda.app/pt/programas-gratis-maldonado-punta-del-este/), [agenda completa](https://enonda.app/pt/agenda-de-eventos-punta-del-este-maldonado/). As fichas (/e/) estão em espanhol.
+
 ## Datos
 
 - [Mapa del sitio](https://enonda.app/sitemap.xml): portada, guías y una ficha por cada plan vigente (/e/<plan>/).
