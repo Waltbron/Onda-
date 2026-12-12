@@ -1,50 +1,9 @@
 {
-  "generadoEn": "2026-12-12T15:50:46.242Z",
+  "generadoEn": "2026-12-12T15:53:51.106Z",
   "hoy": "2026-12-12",
   "modo": "diagnostico",
-  "nuevas": 20,
+  "nuevas": 41,
   "recolectores": [
-    {
-      "id": "passline-maldonado",
-      "nombre": "Passline · sala Maldonado",
-      "robots": "no blocking rule",
-      "encontradas": 0,
-      "fueraDeZona": 0,
-      "rechazadas": 0,
-      "errores": [],
-      "paginas": [
-        {
-          "url": "https://www.passline.com/venue/sala-maldonado",
-          "status": 403,
-          "jsonLd": 0,
-          "pistas": 0,
-          "enlacesAFichas": 0,
-          "bytes": 5448,
-          "meta": {
-            "title": null,
-            "description": null,
-            "image": null
-          },
-          "muestraEnlaces": []
-        }
-      ]
-    },
-    {
-      "id": "passline-sitemap",
-      "nombre": "Passline · sitemap",
-      "robots": "no blocking rule",
-      "encontradas": 0,
-      "fueraDeZona": 0,
-      "rechazadas": 0,
-      "errores": [],
-      "paginas": [
-        {
-          "url": "https://www.passline.com/sitemap.xml",
-          "status": 200,
-          "fichasEnSitemap": 0
-        }
-      ]
-    },
     {
       "id": "ticketfacil",
       "nombre": "TicketFácil",
@@ -59,7 +18,7 @@
           "status": 200,
           "jsonLd": 1,
           "pistas": 0,
-          "enlacesAFichas": 11,
+          "enlacesAFichas": 8,
           "bytes": 16541,
           "meta": {
             "title": null,
@@ -67,43 +26,10 @@
             "image": null
           },
           "muestraEnlaces": [
-            "https://ticketfacil.uy/eventos/images/favicon/favicon-32x32.png",
-            "https://ticketfacil.uy/eventos/images/favicon/apple-touch-icon.png",
-            "https://ticketfacil.uy/eventos/css/ticketfacil.css?v=1.12"
+            "https://ticketfacil.uy/eventos/?category=todos",
+            "https://ticketfacil.uy/eventos/?category=empresariales",
+            "https://ticketfacil.uy/eventos/?category=entretenimiento"
           ]
-        },
-        {
-          "url": "https://ticketfacil.uy/eventos/images/favicon/favicon-32x32.png",
-          "status": 200,
-          "jsonLd": 0,
-          "pistas": 0,
-          "meta": {
-            "title": null,
-            "description": null,
-            "image": null
-          }
-        },
-        {
-          "url": "https://ticketfacil.uy/eventos/images/favicon/apple-touch-icon.png",
-          "status": 200,
-          "jsonLd": 0,
-          "pistas": 0,
-          "meta": {
-            "title": null,
-            "description": null,
-            "image": null
-          }
-        },
-        {
-          "url": "https://ticketfacil.uy/eventos/css/ticketfacil.css?v=1.12",
-          "status": 200,
-          "jsonLd": 0,
-          "pistas": 0,
-          "meta": {
-            "title": null,
-            "description": null,
-            "image": null
-          }
         },
         {
           "url": "https://ticketfacil.uy/eventos/?category=todos",
@@ -199,8 +125,8 @@
       "id": "entraste",
       "nombre": "Entraste",
       "robots": "allow: /",
-      "encontradas": 4,
-      "fueraDeZona": 5,
+      "encontradas": 13,
+      "fueraDeZona": 11,
       "rechazadas": 0,
       "errores": [],
       "paginas": [
@@ -209,7 +135,7 @@
           "status": 200,
           "jsonLd": 0,
           "pistas": 0,
-          "enlacesAFichas": 12,
+          "enlacesAFichas": 30,
           "bytes": 708745,
           "meta": {
             "title": "Entraste | Entradas para fiestas, shows y festivales",
@@ -353,166 +279,203 @@
             "description": "Comprá tus entradas para Navidad en el Yacht 2026 en Entraste.",
             "image": "https://app.entraste.com/events/navidad-en-el-yacht-2026/opengraph-image?f30f232fc873918e"
           }
-        }
-      ]
-    },
-    {
-      "id": "cobraticket",
-      "nombre": "CobraTicket",
-      "robots": "allow: /",
-      "encontradas": 0,
-      "fueraDeZona": 0,
-      "rechazadas": 0,
-      "errores": [],
-      "paginas": [
-        {
-          "url": "https://cobraticket.uy/",
-          "status": 200,
-          "jsonLd": 0,
-          "pistas": 0,
-          "enlacesAFichas": 12,
-          "bytes": 84382,
-          "meta": {
-            "title": "Comprá entradas online para eventos con CobraTicket",
-            "description": "Accedé a las mejores entradas para fiestas, boliches, shows, obras de teatro, deportes y eventos empresariales. ¡Compra rápida y segura con CobraTicket!",
-            "image": "https://cobraticket.uy/images/cobraticket-og.jpg"
-          },
-          "muestraEnlaces": [
-            "https://cobraticket.uy/e/gocc-xii-487474",
-            "https://cobraticket.uy/e/rock-al-campo-218027",
-            "https://cobraticket.uy/e/summit-and-after-party-tu-era-creator-123389"
-          ]
         },
         {
-          "url": "https://cobraticket.uy/e/gocc-xii-487474",
+          "url": "https://app.entraste.com/events/navidad-viejar2-x-nacht",
           "status": 200,
           "jsonLd": 0,
           "pistas": 0,
           "meta": {
-            "title": "GOCC XII",
-            "description": "Promoci&amp;oacute;n del 15% de descuento abonando con tarjetas de cr&amp;eacute;dito Visa Infinite de OCC, emitidas por Scotiabank Uruguay S.A., en la compra de entradas para la fiesta de fin de a&amp;ntilde;o del Club, organizada por OCC. El tope de descuento m&amp;aacute;ximo es de $1.000 por tarjeta de cr&amp;eacute;dito, durante el periodo de la Promoci&amp;oacute;n. Promoci&amp;oacute;n valida desde el 24 de noviembre del 2026, hasta 12 de diciembre 2026. Solo aplica para compras realizadas a trav&amp;eacute;s de la web de https://cobraticket.uy/&amp;rdquo;.",
-            "image": "https://img.cobraticket.uy/tBsu-OK04sT7_Oh58zsQK.jpg"
+            "title": "Navidad Viejar2 x Nacht | Entradas en Entraste",
+            "description": "Por segundo año consecutivo Viejar2 y Nacht se vuelven a unir para hacer la navidad mas grande del departamento. Mas de 1800 personas nos acompañaron el pa...",
+            "image": "https://app.entraste.com/events/navidad-viejar2-x-nacht/opengraph-image?f30f232fc873918e"
           }
         },
         {
-          "url": "https://cobraticket.uy/e/rock-al-campo-218027",
+          "url": "https://app.entraste.com/events/combos-dos-noches-navivicio-y-ano-nuevo",
           "status": 200,
-          "jsonLd": 0,
+          "jsonLd": 2,
           "pistas": 0,
           "meta": {
-            "title": "Rock al Campo ",
-            "description": "&amp;iexcl;Nuestra edici&amp;oacute;n m&amp;aacute;s grande hasta la fecha!\nLocomoci&amp;oacute;n continua ida y vuelta saliendo desde nuestro local.&amp;nbsp;Estricto derecho de admisi&amp;oacute;n. No se hacen devoluciones ante la negativa de ingreso.&amp;nbsp;",
-            "image": "https://img.cobraticket.uy/Pyr2vo56YlxTaRAjRL59q.jpg"
+            "title": "COMBOS DOS NOCHES - Navivicio y Año Nuevo | Entradas en Entraste",
+            "description": "Comprá tus entradas para COMBOS DOS NOCHES - Navivicio y Año Nuevo en Entraste.",
+            "image": "https://app.entraste.com/events/combos-dos-noches-navivicio-y-ano-nuevo/opengraph-image?f30f232fc873918e"
           }
         },
         {
-          "url": "https://cobraticket.uy/e/summit-and-after-party-tu-era-creator-123389",
+          "url": "https://app.entraste.com/events/navivicio-6ta-edicion",
           "status": 200,
-          "jsonLd": 0,
+          "jsonLd": 2,
           "pistas": 0,
           "meta": {
-            "title": "Summit &amp; After Party “Tu Era Creator”",
-            "description": "⚡ TU ERA CREATOR &amp;mdash; SUMMIT &amp;amp; AFTER PARTY (WTC MONTEVIDEO)El punto de encuentro anual donde creadores, marcas, influencers y agencias de Uruguay conectan para hacer negocios reales, aprender flujos virales y cerrar el a&amp;ntilde;o bailando dentro del World Trade Center.\n📍 LUGAR: Auditorio WTC (Torre 2) &amp;mdash; Buceo, Montevideo📅 FECHA: Viernes 18 de Diciembre de 2026 &amp;bull; 18:00 a 23:30 hs🚨 AFORO ESTRICTO: Cupos limitados por capacidad de sala. Sin sobreventa.\n━━━━━━━━━━━━━━━━━━━━\n1️⃣ EL SUMMIT (18:00 a 20:30 hs) &amp;bull; 7 Charlas al Hueso&amp;bull; Marca Personal Rentable: C&amp;oacute;mo monetizar y crear un negocio sostenible.&amp;bull; Edici&amp;oacute;n de Videos con IA: Retenci&amp;oacute;n en 2 segundos y flujos virales.&amp;bull; Creaci&amp;oacute;n de Comunidad: Audiencia leal que compre y defienda tu contenido.&amp;bull; Negociaci&amp;oacute;n con Marcas &amp;amp; Agencias: Tarifarios reales y m&amp;eacute;tricas clave.\n2️⃣ EL AFTER PARTY (20:30 a 23:30 hs) &amp;bull; La Fiesta en el WTC🍸 Bebidas y brindis oficial de fin de a&amp;ntilde;o.🍕 Catering finger food salado y dulce toda la noche.🎧 DJ set en vivo para despedir el a&amp;ntilde;o bailando.✨ Glitter Bar &amp;amp; Flash Tattoos en vivo.📸 Cabina de video 360&amp;deg; y espejos selfie para contenidos.🤝 Networking real con directores de agencias, marcas y creadores.\n━━━━━━━━━━━━━━━━━━━━\n🎟️ TU ENTRADA INCLUYE:Acreditaci&amp;oacute;n oficial &amp;bull; Back de prensa con fotos &amp;bull; Coffee &amp;bull; 7 Charlas del Summit &amp;bull; Bebidas y brindis &amp;bull; Catering finger food &amp;bull; Cabina 360&amp;deg; &amp;bull; Glitter &amp;amp; Tattoo &amp;bull; QR inmediato a tu WhatsApp y Mail.\n⚡ LOTES DE ENTRADAS:&amp;bull; Lote 1: $1.490 UYU&amp;bull; Lote 2: $1.990 UYU&amp;bull; Promo 50%: $ 995\n👔 DRESS CODE: Creator Chic / Street Style Elevado (&amp;iexcl;Cero trajes!).\n━━━━━━━━━━━━━━━━━━━━\n&amp;iquest;Vas a estar adentro cerrando el a&amp;ntilde;o en el WTC... o lo vas a mirar por las historias de todo Montevideo?\n🌐 Web: tueracreator.com &amp;bull; 📲 Instagram: @tueracreator",
-            "image": "https://img.cobraticket.uy/z1aTQVkE_AZmwUXVnj_am.jpg"
+            "title": "NAVIVICIO - 6ta Edición | Entradas en Entraste",
+            "description": "Cada 24 de diciembre volvemos a encontrarnos con los de siempre, con los que vemos todos los días y con los que esperamos todo el año para volver a cruzarn...",
+            "image": "https://app.entraste.com/events/navivicio-6ta-edicion/opengraph-image?f30f232fc873918e"
           }
         },
         {
-          "url": "https://cobraticket.uy/e/plagio-la-fiesta-final-385557",
+          "url": "https://app.entraste.com/events/una-loka-navidad-en-barbara",
           "status": 200,
-          "jsonLd": 0,
+          "jsonLd": 2,
           "pistas": 0,
           "meta": {
-            "title": "PLAGIO LA FIESTA FINAL",
-            "description": "Plagio cierra el a&amp;ntilde;o con una nueva gran fiesta . Agotadas en cada fecha realizada nos despedimos con una ultima rumbita en Maldonado . Ya hiciste vibrar El Defensor y compartiste con nosotros en cada show . Esta fecha es especial . Plagio en la Fiesta Final . Abre la noche Desintoxicados (tributo a Pity) + feria + barra de comida+ barra de bebidas.",
-            "image": "https://img.cobraticket.uy/dn-VVFJiPBiHVYbkw6QwG.jpg"
+            "title": "Una Loka navidad en barbara | Entradas en Entraste",
+            "description": "Comprá tus entradas para Una Loka navidad en barbara en Entraste.",
+            "image": "https://app.entraste.com/events/una-loka-navidad-en-barbara/opengraph-image?f30f232fc873918e"
           }
         },
         {
-          "url": "https://cobraticket.uy/e/graduacion-latin-models-funcion-1-923139",
+          "url": "https://app.entraste.com/events/navidat-2026",
           "status": 200,
-          "jsonLd": 0,
-          "pistas": 0,
+          "jsonLd": 2,
+          "pistas": 1,
           "meta": {
-            "title": "Graduación Latin Models - Función 1",
-            "description": "Accedé a las mejores entradas para fiestas, boliches, shows, obras de teatro, deportes y eventos empresariales. ¡Compra rápida y segura con CobraTicket!",
-            "image": "https://img.cobraticket.uy/FH3ZgwPVPa0UGD9BTrlo-.jpg"
+            "title": "Navidat 2026 | Entradas en Entraste",
+            "description": "Navidat 2026 General +18 | VIP +22 | VIP +26 Backstage Open Bar",
+            "image": "https://app.entraste.com/events/navidat-2026/opengraph-image?f30f232fc873918e"
           }
         },
         {
-          "url": "https://cobraticket.uy/e/piedra-lisa-navidad-465333",
+          "url": "https://app.entraste.com/events/hype-clous",
           "status": 200,
           "jsonLd": 0,
           "pistas": 0,
           "meta": {
-            "title": "PIEDRA LISA - NAVIDAD ",
-            "description": "Accedé a las mejores entradas para fiestas, boliches, shows, obras de teatro, deportes y eventos empresariales. ¡Compra rápida y segura con CobraTicket!",
-            "image": "https://img.cobraticket.uy/nXd0VEyYXujn6WlUqTiiH.jpg"
+            "title": "HYPE® CLOUS | Entradas en Entraste",
+            "description": "El Grinch intentó robarse la Navidad… pero se enteró de que había HYPE® CLOUS y terminó sacando entrada. 💚🎄 🎧 RAMA MAIDANA x HERNAN FRACUELLI 📅 Jueves ...",
+            "image": "https://app.entraste.com/events/hype-clous/opengraph-image?f30f232fc873918e"
           }
         },
         {
-          "url": "https://cobraticket.uy/e/navidad-contigo-924459",
+          "url": "https://app.entraste.com/events/sabado-26-de-diciembre-ultimo-sabado-del-ano-reggaeton-cumbia-vieja",
           "status": 200,
-          "jsonLd": 0,
+          "jsonLd": 2,
           "pistas": 0,
           "meta": {
-            "title": "Navidad Contigo",
-            "description": "Vuelve NAVIDAD CONTIGO\n24/12 en la Plaza Conaprole\nSector VIP +25\nSector General +21\nCLICK AC&amp;Aacute; PARA PROMOS ESPECIALES\nSe har&amp;aacute; control de identificaci&amp;oacute;n en el ingreso.\nNavidad Contigo reserva el derecho de admisi&amp;oacute;n.",
-            "image": "https://img.cobraticket.uy/KkiGJlfHKOt9CqwgoobDM.jpg"
+            "title": "SÁBADO 26 DE DICIEMBRE – ÚLTIMO SÁBADO DEL AÑO - REGGAETON &amp; CUMBIA VIEJA | Entradas en Entraste",
+            "description": "El último sábado del año en el club. Reggaeton viejo y cumbia vieja. Reservas y mesas: 098 814 543 *Al ingresar estás aceptando aparecer en material fotogr...",
+            "image": "https://app.entraste.com/events/sabado-26-de-diciembre-ultimo-sabado-del-ano-reggaeton-cumbia-vieja/opengraph-image?f30f232fc873918e"
           }
         },
         {
-          "url": "https://cobraticket.uy/e/picheo-808-131125",
+          "url": "https://app.entraste.com/events/roots",
           "status": 200,
-          "jsonLd": 0,
-          "pistas": 0,
+          "jsonLd": 2,
+          "pistas": 1,
           "meta": {
-            "title": "PICHEO 808 ",
-            "description": "Accedé a las mejores entradas para fiestas, boliches, shows, obras de teatro, deportes y eventos empresariales. ¡Compra rápida y segura con CobraTicket!",
-            "image": "https://img.cobraticket.uy/tizQZP5C0v-rHZu8P9Zg9.jpg"
+            "title": "ROOTS | Entradas en Entraste",
+            "description": "Comprá tus entradas para ROOTS en Entraste.",
+            "image": "https://app.entraste.com/events/roots/opengraph-image?f30f232fc873918e"
           }
         },
         {
-          "url": "https://cobraticket.uy/e/jazmin-710943",
+          "url": "https://app.entraste.com/events/blavicio-1st-chapter-at-open-park",
           "status": 200,
-          "jsonLd": 0,
-          "pistas": 0,
+          "jsonLd": 2,
+          "pistas": 1,
           "meta": {
-            "title": "Jazmin",
-            "description": "Powered by:Core Sound - Alegria - Clarita&amp;nbsp;La &amp;uacute;ltima fiesta del a&amp;ntilde;o en La Barra,PDE🇺🇾🇦🇷",
-            "image": "https://img.cobraticket.uy/L49sMvn4yFApSA5WhHtB4.jpg"
+            "title": "BLAVICIO 1ST CHAPTER - AT OPEN PARK | Entradas en Entraste",
+            "description": "BLAVICIO FIRST CHAPTER 28 DE DICIEMBRE OPEN PARK SECTORES: GENERAL +18 CAMPO VIP +21 VIP LATERAL +23 BACKSTAGE +25 Los tickets aumentan a medida que se van...",
+            "image": "https://app.entraste.com/events/blavicio-1st-chapter-at-open-park/opengraph-image?f30f232fc873918e"
           }
         },
         {
-          "url": "https://cobraticket.uy/e/piedra-lisa-nye-128507",
+          "url": "https://app.entraste.com/events/solomun-pde-2026",
           "status": 200,
-          "jsonLd": 0,
-          "pistas": 0,
+          "jsonLd": 2,
+          "pistas": 1,
           "meta": {
-            "title": "PIEDRA LISA - NYE ",
-            "description": "A&amp;Ntilde;O NUEVO 31.12&amp;nbsp;PIEDRA LISA 27",
-            "image": "https://img.cobraticket.uy/WWvT8Nsf1OOpNq5Yv2cig.jpg"
+            "title": "Solomun PDE 2026 | Entradas en Entraste",
+            "description": "Comprá tus entradas para Solomun PDE 2026 en Entraste.",
+            "image": "https://app.entraste.com/events/solomun-pde-2026/opengraph-image?f30f232fc873918e"
           }
         },
         {
-          "url": "https://cobraticket.uy/e/epic-nye-2027-612186",
+          "url": "https://app.entraste.com/events/palito-bombon",
           "status": 200,
-          "jsonLd": 0,
-          "pistas": 0,
+          "jsonLd": 2,
+          "pistas": 1,
           "meta": {
-            "title": "EPIC NYE 2027",
-            "description": "🚨 EPIC NEW YEAR | HOUSE OF EPIC 🛸\nESTE 2027, A LO EPIC!🚀\nNo pod&amp;iacute;amos arrancar el a&amp;ntilde;o sin un fiest&amp;oacute;n de 12 horas!\nNos encontramos en a&amp;ntilde;o nuevo en el mejor spot y como m&amp;aacute;s nos gusta: con el mejor ambiente, music&amp;oacute;n del bueno con el mejor talento internacional, gozando sin l&amp;iacute;mites y sin apuro por volver a casa... 🌪️\n🎧 LINE UPSHERARD (ARG) &amp;middot; MALEVO &amp;middot; ZAFIRA ARION &amp;middot; PICCOLINO\n+Artistas por confirmar\n📅 1&amp;deg; DE ENERO | 1:30 A 13:00 HS📍 PUNTA BALLENA Y ALREDEDORES &amp;middot; Ubicaci&amp;oacute;n exacta el d&amp;iacute;a del evento.🍾 TRA&amp;Eacute; TU BEBIDA!\nNOS VEMOS!!",
-            "image": "https://img.cobraticket.uy/IwqSLUd5B9BTBAl8bY70U.jpg"
+            "title": "Palito Bombón | Entradas en Entraste",
+            "description": "Comprá tus entradas para Palito Bombón en Entraste.",
+            "image": "https://app.entraste.com/events/palito-bombon/opengraph-image?f30f232fc873918e"
           }
         },
         {
-          "url": "https://cobraticket.uy/e/la-fiesta-del-verano-clarita-x-alegria-610676",
+          "url": "https://app.entraste.com/events/corona-sunset",
+          "status": 200,
+          "jsonLd": 2,
+          "pistas": 1,
+          "meta": {
+            "title": "Corona Sunset | Entradas en Entraste",
+            "description": "Comprá tus entradas para Corona Sunset en Entraste.",
+            "image": "https://app.entraste.com/events/corona-sunset/opengraph-image?f30f232fc873918e"
+          }
+        },
+        {
+          "url": "https://app.entraste.com/events/nye-viejar2-x-nacht",
           "status": 200,
           "jsonLd": 0,
           "pistas": 0,
           "meta": {
-            "title": "LA FIESTA DEL VERANO - Clarita x Alegria ",
-            "description": "El verano empieza en Punta del Este.\nEste 1 de enero, Clarita y Alegria se unen para recibir el 2027 en una noche que re&amp;uacute;ne a Uruguay y Argentina. Despu&amp;eacute;s de dos encuentros que dejaron grandes recuerdos, volvemos a encontrarnos en OAK &amp;mdash; Lotus La Barra.\nLa primera fiesta del 2027.La fiesta del verano.\n🎟️ Early Birds s&amp;uacute;per limitados, disponibles por Cobraticket.+15",
-            "image": "https://img.cobraticket.uy/myCfPSKkNbrrsRfLYcboe.jpg"
+            "title": "NYE VIEJAR2 x Nacht | Entradas en Entraste",
+            "description": "Comprá tus entradas para NYE VIEJAR2 x Nacht en Entraste.",
+            "image": "https://app.entraste.com/events/nye-viejar2-x-nacht/opengraph-image?f30f232fc873918e"
+          }
+        },
+        {
+          "url": "https://app.entraste.com/events/ano-nuevo-fiesta-de-blanco",
+          "status": 200,
+          "jsonLd": 2,
+          "pistas": 0,
+          "meta": {
+            "title": "AÑO NUEVO - Fiesta De Blanco | Entradas en Entraste",
+            "description": "Lanzamiento de tickets: Viernes 13 de noviembre 12:00hs.",
+            "image": "https://app.entraste.com/events/ano-nuevo-fiesta-de-blanco/opengraph-image?f30f232fc873918e"
+          }
+        },
+        {
+          "url": "https://app.entraste.com/events/el-templo-nye-2027",
+          "status": 200,
+          "jsonLd": 2,
+          "pistas": 1,
+          "meta": {
+            "title": "El Templo - NYE 2027 | Entradas en Entraste",
+            "description": "Comprá tus entradas para El Templo - NYE 2027 en Entraste.",
+            "image": "https://app.entraste.com/events/el-templo-nye-2027/opengraph-image?f30f232fc873918e"
+          }
+        },
+        {
+          "url": "https://app.entraste.com/events/sensation-new-years-eve",
+          "status": 200,
+          "jsonLd": 2,
+          "pistas": 1,
+          "meta": {
+            "title": "SENSATION - NEW YEARS EVE | Entradas en Entraste",
+            "description": "Comprá tus entradas para SENSATION - NEW YEARS EVE en Entraste.",
+            "image": "https://app.entraste.com/events/sensation-new-years-eve/opengraph-image?f30f232fc873918e"
+          }
+        },
+        {
+          "url": "https://app.entraste.com/events/box-nye-2027",
+          "status": 200,
+          "jsonLd": 2,
+          "pistas": 0,
+          "meta": {
+            "title": "Box NYE 2027 | Entradas en Entraste",
+            "description": "Comprá tus entradas para Box NYE 2027 en Entraste.",
+            "image": "https://app.entraste.com/events/box-nye-2027/opengraph-image?f30f232fc873918e"
+          }
+        },
+        {
+          "url": "https://app.entraste.com/events/fantasy-nye-2027",
+          "status": 200,
+          "jsonLd": 2,
+          "pistas": 1,
+          "meta": {
+            "title": "FANTASY NYE - 2027 | Entradas en Entraste",
+            "description": "Hay noches que quedan en la memoria. Y hay otras que nacen para crear nuevos recuerdos. Este verano, el pasado y el presente se encuentran en un mismo luga...",
+            "image": "https://app.entraste.com/events/fantasy-nye-2027/opengraph-image?f30f232fc873918e"
           }
         }
       ]
@@ -552,7 +515,7 @@
           "meta": {
             "title": "LIGA DE FUTBOL DE RIVERA 2026 - MI Entrada",
             "description": "Compre su entrada para el evento LIGA DE FUTBOL DE RIVERA 2026 en MI Entrada para el día 25/07/2026",
-            "image": "https://me-gestao-imagens.s3.amazonaws.com/minhaentrada/gestao/fotos/29872_banner5.jpg?X-Amz-Content-Sha256=UNSIGNED-PAYLOAD&amp;X-Amz-Algorithm=AWS4-HMAC-SHA256&amp;X-Amz-Credential=AKIAV6ZXJT6ELXYODK3Y%2F20261212%2Fus-east-1%2Fs3%2Faws4_request&amp;X-Amz-Date=20261212T155154Z&amp;X-Amz-SignedHeaders=host&amp;X-Amz-Expires=86400&amp;X-Amz-Signature=3a24a703b4a4b980edf13ab90242392b36a6c09adefbd977c842e8b54275ae06"
+            "image": "https://me-gestao-imagens.s3.amazonaws.com/minhaentrada/gestao/fotos/29872_banner5.jpg?X-Amz-Content-Sha256=UNSIGNED-PAYLOAD&amp;X-Amz-Algorithm=AWS4-HMAC-SHA256&amp;X-Amz-Credential=AKIAV6ZXJT6ELXYODK3Y%2F20261212%2Fus-east-1%2Fs3%2Faws4_request&amp;X-Amz-Date=20261212T155503Z&amp;X-Amz-SignedHeaders=host&amp;X-Amz-Expires=86400&amp;X-Amz-Signature=e323cb6528c31eb7b5c409d78028d39c93078fa156c7df1d3b41f8d92ed5eaa7"
           }
         },
         {
@@ -563,7 +526,7 @@
           "meta": {
             "title": "CAMPEONATO DE SELECCIONES 2026 - MI Entrada",
             "description": "Compre su entrada para el evento CAMPEONATO DE SELECCIONES 2026 en MI Entrada para el día 20/08/2026",
-            "image": "https://me-gestao-imagens.s3.amazonaws.com/minhaentrada/gestao/fotos/30103_banner5.jpg?X-Amz-Content-Sha256=UNSIGNED-PAYLOAD&amp;X-Amz-Algorithm=AWS4-HMAC-SHA256&amp;X-Amz-Credential=AKIAV6ZXJT6ELXYODK3Y%2F20261212%2Fus-east-1%2Fs3%2Faws4_request&amp;X-Amz-Date=20261212T155155Z&amp;X-Amz-SignedHeaders=host&amp;X-Amz-Expires=86400&amp;X-Amz-Signature=ffdf58120fe9215c7e89dde44f2bea57a9671ad289e8836cb9d541bc6b708cde"
+            "image": "https://me-gestao-imagens.s3.amazonaws.com/minhaentrada/gestao/fotos/30103_banner5.jpg?X-Amz-Content-Sha256=UNSIGNED-PAYLOAD&amp;X-Amz-Algorithm=AWS4-HMAC-SHA256&amp;X-Amz-Credential=AKIAV6ZXJT6ELXYODK3Y%2F20261212%2Fus-east-1%2Fs3%2Faws4_request&amp;X-Amz-Date=20261212T155505Z&amp;X-Amz-SignedHeaders=host&amp;X-Amz-Expires=86400&amp;X-Amz-Signature=386540b601bef8072b0f6a96d7a2e70a9de08e817c291078724cae11a044f74b"
           }
         },
         {
@@ -574,7 +537,7 @@
           "meta": {
             "title": "AFTER ODISEA - MI Entrada",
             "description": "Compre su entrada para el evento AFTER ODISEA en MI Entrada para el día 12/12/2026",
-            "image": "https://me-gestao-imagens.s3.amazonaws.com/minhaentrada/gestao/fotos/30921_banner5.jpg?X-Amz-Content-Sha256=UNSIGNED-PAYLOAD&amp;X-Amz-Algorithm=AWS4-HMAC-SHA256&amp;X-Amz-Credential=AKIAV6ZXJT6ELXYODK3Y%2F20261212%2Fus-east-1%2Fs3%2Faws4_request&amp;X-Amz-Date=20261212T155157Z&amp;X-Amz-SignedHeaders=host&amp;X-Amz-Expires=86400&amp;X-Amz-Signature=f5b2c412b157615e6fe14737bcb7cc0059558b097ecae6b1a7bbeaa59aed7bfb"
+            "image": "https://me-gestao-imagens.s3.amazonaws.com/minhaentrada/gestao/fotos/30921_banner5.jpg?X-Amz-Content-Sha256=UNSIGNED-PAYLOAD&amp;X-Amz-Algorithm=AWS4-HMAC-SHA256&amp;X-Amz-Credential=AKIAV6ZXJT6ELXYODK3Y%2F20261212%2Fus-east-1%2Fs3%2Faws4_request&amp;X-Amz-Date=20261212T155507Z&amp;X-Amz-SignedHeaders=host&amp;X-Amz-Expires=86400&amp;X-Amz-Signature=8380a34d57f0f8f1f12db687a453350361d9ae7a726ed10020cd2bee7e8b085b"
           }
         },
         {
@@ -585,7 +548,7 @@
           "meta": {
             "title": "¿DÓNDE ESTÁ WENDY? DE REGRESO A LA TIERRA DE NUNCA JAMÁS.. - MI Entrada",
             "description": "Compre su entrada para el evento ¿DÓNDE ESTÁ WENDY? DE REGRESO A LA TIERRA DE NUNCA JAMÁS.. en MI Entrada para el día 12/12/2026",
-            "image": "https://me-gestao-imagens.s3.amazonaws.com/minhaentrada/gestao/fotos/30796_banner5.jpg?X-Amz-Content-Sha256=UNSIGNED-PAYLOAD&amp;X-Amz-Algorithm=AWS4-HMAC-SHA256&amp;X-Amz-Credential=AKIAV6ZXJT6ELXYODK3Y%2F20261212%2Fus-east-1%2Fs3%2Faws4_request&amp;X-Amz-Date=20261212T155158Z&amp;X-Amz-SignedHeaders=host&amp;X-Amz-Expires=86400&amp;X-Amz-Signature=4465bd34df1c926f55e8bb5068cb386754b4ce1f99a1bf2b14f0472fe7c911f2"
+            "image": "https://me-gestao-imagens.s3.amazonaws.com/minhaentrada/gestao/fotos/30796_banner5.jpg?X-Amz-Content-Sha256=UNSIGNED-PAYLOAD&amp;X-Amz-Algorithm=AWS4-HMAC-SHA256&amp;X-Amz-Credential=AKIAV6ZXJT6ELXYODK3Y%2F20261212%2Fus-east-1%2Fs3%2Faws4_request&amp;X-Amz-Date=20261212T155509Z&amp;X-Amz-SignedHeaders=host&amp;X-Amz-Expires=86400&amp;X-Amz-Signature=be28080ee6574fcea4813fda98ab6c569099ddebdc096ca21d6a6de5f19b88cf"
           }
         },
         {
@@ -596,7 +559,7 @@
           "meta": {
             "title": "PROBLEMA DE RATAS - LA FLECHA FLETCHER - MI Entrada",
             "description": "Compre su entrada para el evento PROBLEMA DE RATAS - LA FLECHA FLETCHER en MI Entrada para el día 12/12/2026",
-            "image": "https://me-gestao-imagens.s3.amazonaws.com/minhaentrada/gestao/fotos/30951_banner5.jpg?X-Amz-Content-Sha256=UNSIGNED-PAYLOAD&amp;X-Amz-Algorithm=AWS4-HMAC-SHA256&amp;X-Amz-Credential=AKIAV6ZXJT6ELXYODK3Y%2F20261212%2Fus-east-1%2Fs3%2Faws4_request&amp;X-Amz-Date=20261212T155200Z&amp;X-Amz-SignedHeaders=host&amp;X-Amz-Expires=86400&amp;X-Amz-Signature=b82cdc45a8bd35b165e7af151bd92d825e32a57378e72d13184ab1c0ae7b6763"
+            "image": "https://me-gestao-imagens.s3.amazonaws.com/minhaentrada/gestao/fotos/30951_banner5.jpg?X-Amz-Content-Sha256=UNSIGNED-PAYLOAD&amp;X-Amz-Algorithm=AWS4-HMAC-SHA256&amp;X-Amz-Credential=AKIAV6ZXJT6ELXYODK3Y%2F20261212%2Fus-east-1%2Fs3%2Faws4_request&amp;X-Amz-Date=20261212T155511Z&amp;X-Amz-SignedHeaders=host&amp;X-Amz-Expires=86400&amp;X-Amz-Signature=3de64fb83ce05f921559bc0a26f2af811683c6c794b9ba01ec1c6ee246a12092"
           }
         },
         {
@@ -607,7 +570,7 @@
           "meta": {
             "title": "FIESTA DE FIN DE AÑO CLUBE BRASILEIRO - MI Entrada",
             "description": "Compre su entrada para el evento FIESTA DE FIN DE AÑO CLUBE BRASILEIRO en MI Entrada para el día 12/12/2026",
-            "image": "https://me-gestao-imagens.s3.amazonaws.com/minhaentrada/gestao/fotos/30832_banner5.jpg?X-Amz-Content-Sha256=UNSIGNED-PAYLOAD&amp;X-Amz-Algorithm=AWS4-HMAC-SHA256&amp;X-Amz-Credential=AKIAV6ZXJT6ELXYODK3Y%2F20261212%2Fus-east-1%2Fs3%2Faws4_request&amp;X-Amz-Date=20261212T155202Z&amp;X-Amz-SignedHeaders=host&amp;X-Amz-Expires=86400&amp;X-Amz-Signature=b1ef8e92c10756603098c7e3277b2157e934ba98ed6afa8122747a90f8f62e65"
+            "image": "https://me-gestao-imagens.s3.amazonaws.com/minhaentrada/gestao/fotos/30832_banner5.jpg?X-Amz-Content-Sha256=UNSIGNED-PAYLOAD&amp;X-Amz-Algorithm=AWS4-HMAC-SHA256&amp;X-Amz-Credential=AKIAV6ZXJT6ELXYODK3Y%2F20261212%2Fus-east-1%2Fs3%2Faws4_request&amp;X-Amz-Date=20261212T155513Z&amp;X-Amz-SignedHeaders=host&amp;X-Amz-Expires=86400&amp;X-Amz-Signature=d773668a21cb12c02369ae27af3d34f0b04b8b510be022c5ea67eec33d1eac2f"
           }
         },
         {
@@ -618,7 +581,7 @@
           "meta": {
             "title": "BAILAZO DEL PARQUE - MI Entrada",
             "description": "Compre su entrada para el evento BAILAZO DEL PARQUE en MI Entrada para el día 12/12/2026",
-            "image": "https://me-gestao-imagens.s3.amazonaws.com/minhaentrada/gestao/fotos/30892_banner5.jpg?X-Amz-Content-Sha256=UNSIGNED-PAYLOAD&amp;X-Amz-Algorithm=AWS4-HMAC-SHA256&amp;X-Amz-Credential=AKIAV6ZXJT6ELXYODK3Y%2F20261212%2Fus-east-1%2Fs3%2Faws4_request&amp;X-Amz-Date=20261212T155203Z&amp;X-Amz-SignedHeaders=host&amp;X-Amz-Expires=86400&amp;X-Amz-Signature=c32c09572136df5a976f4ddabc691876a10293bf399b41bc5728378690155979"
+            "image": "https://me-gestao-imagens.s3.amazonaws.com/minhaentrada/gestao/fotos/30892_banner5.jpg?X-Amz-Content-Sha256=UNSIGNED-PAYLOAD&amp;X-Amz-Algorithm=AWS4-HMAC-SHA256&amp;X-Amz-Credential=AKIAV6ZXJT6ELXYODK3Y%2F20261212%2Fus-east-1%2Fs3%2Faws4_request&amp;X-Amz-Date=20261212T155515Z&amp;X-Amz-SignedHeaders=host&amp;X-Amz-Expires=86400&amp;X-Amz-Signature=0060b3233ddf07613ae1069de60446c00ae988e5969de26bf352d08ab3188c59"
           }
         },
         {
@@ -629,7 +592,7 @@
           "meta": {
             "title": "THE LA PLANTA EN TRINIDAD 12.12 - MI Entrada",
             "description": "Compre su entrada para el evento THE LA PLANTA EN TRINIDAD 12.12 en MI Entrada para el día 12/12/2026",
-            "image": "https://me-gestao-imagens.s3.amazonaws.com/minhaentrada/gestao/fotos/30669_banner5.jpg?X-Amz-Content-Sha256=UNSIGNED-PAYLOAD&amp;X-Amz-Algorithm=AWS4-HMAC-SHA256&amp;X-Amz-Credential=AKIAV6ZXJT6ELXYODK3Y%2F20261212%2Fus-east-1%2Fs3%2Faws4_request&amp;X-Amz-Date=20261212T155205Z&amp;X-Amz-SignedHeaders=host&amp;X-Amz-Expires=86400&amp;X-Amz-Signature=7f40bd51099713e857e208cbfa8cf7f2e7cbd2328cca55e4990b5b65ae5a5360"
+            "image": "https://me-gestao-imagens.s3.amazonaws.com/minhaentrada/gestao/fotos/30669_banner5.jpg?X-Amz-Content-Sha256=UNSIGNED-PAYLOAD&amp;X-Amz-Algorithm=AWS4-HMAC-SHA256&amp;X-Amz-Credential=AKIAV6ZXJT6ELXYODK3Y%2F20261212%2Fus-east-1%2Fs3%2Faws4_request&amp;X-Amz-Date=20261212T155517Z&amp;X-Amz-SignedHeaders=host&amp;X-Amz-Expires=86400&amp;X-Amz-Signature=392a85c2e5b186c91a0f5364e3e33455d6ecbc23846c6669030c1760684606a3"
           }
         },
         {
@@ -640,7 +603,7 @@
           "meta": {
             "title": "XPRODUCCIONES - MI Entrada",
             "description": "Compre su entrada para el evento XPRODUCCIONES en MI Entrada para el día 12/12/2026",
-            "image": "https://me-gestao-imagens.s3.amazonaws.com/minhaentrada/gestao/fotos/30954_banner5.jpg?X-Amz-Content-Sha256=UNSIGNED-PAYLOAD&amp;X-Amz-Algorithm=AWS4-HMAC-SHA256&amp;X-Amz-Credential=AKIAV6ZXJT6ELXYODK3Y%2F20261212%2Fus-east-1%2Fs3%2Faws4_request&amp;X-Amz-Date=20261212T155206Z&amp;X-Amz-SignedHeaders=host&amp;X-Amz-Expires=86400&amp;X-Amz-Signature=6d2a180f47eb72df47f00334171212dab3ebdf93b3308d667a3f0cec6fb7e76c"
+            "image": "https://me-gestao-imagens.s3.amazonaws.com/minhaentrada/gestao/fotos/30954_banner5.jpg?X-Amz-Content-Sha256=UNSIGNED-PAYLOAD&amp;X-Amz-Algorithm=AWS4-HMAC-SHA256&amp;X-Amz-Credential=AKIAV6ZXJT6ELXYODK3Y%2F20261212%2Fus-east-1%2Fs3%2Faws4_request&amp;X-Amz-Date=20261212T155519Z&amp;X-Amz-SignedHeaders=host&amp;X-Amz-Expires=86400&amp;X-Amz-Signature=e27623dac37f0eac636caa182a911612e5272aa45a2f12c0c1bf44940620b278"
           }
         },
         {
@@ -651,33 +614,8 @@
           "meta": {
             "title": "LA DOSIS EN FUEL OIL - MI Entrada",
             "description": "Compre su entrada para el evento LA DOSIS EN FUEL OIL en MI Entrada para el día 12/12/2026",
-            "image": "https://me-gestao-imagens.s3.amazonaws.com/minhaentrada/gestao/fotos/30979_banner5.jpg?X-Amz-Content-Sha256=UNSIGNED-PAYLOAD&amp;X-Amz-Algorithm=AWS4-HMAC-SHA256&amp;X-Amz-Credential=AKIAV6ZXJT6ELXYODK3Y%2F20261212%2Fus-east-1%2Fs3%2Faws4_request&amp;X-Amz-Date=20261212T155208Z&amp;X-Amz-SignedHeaders=host&amp;X-Amz-Expires=86400&amp;X-Amz-Signature=8ce032101c7362d6fa3836e4c30c85b5f81cc05c482ee485f246fa260d2dde2d"
+            "image": "https://me-gestao-imagens.s3.amazonaws.com/minhaentrada/gestao/fotos/30979_banner5.jpg?X-Amz-Content-Sha256=UNSIGNED-PAYLOAD&amp;X-Amz-Algorithm=AWS4-HMAC-SHA256&amp;X-Amz-Credential=AKIAV6ZXJT6ELXYODK3Y%2F20261212%2Fus-east-1%2Fs3%2Faws4_request&amp;X-Amz-Date=20261212T155521Z&amp;X-Amz-SignedHeaders=host&amp;X-Amz-Expires=86400&amp;X-Amz-Signature=c0f1e41955d0d028dc8077707d184c2eff8e1a13ccb5d57f88e1ae89653c3fa4"
           }
-        }
-      ]
-    },
-    {
-      "id": "eventbrite-punta",
-      "nombre": "Eventbrite · Punta del Este",
-      "robots": "no blocking rule",
-      "encontradas": 0,
-      "fueraDeZona": 0,
-      "rechazadas": 0,
-      "errores": [],
-      "paginas": [
-        {
-          "url": "https://www.eventbrite.com/d/uruguay--punta-del-este/all-events/",
-          "status": 405,
-          "jsonLd": 0,
-          "pistas": 0,
-          "enlacesAFichas": 0,
-          "bytes": 2543,
-          "meta": {
-            "title": null,
-            "description": null,
-            "image": null
-          },
-          "muestraEnlaces": []
         }
       ]
     },
@@ -696,7 +634,7 @@
           "jsonLd": 6,
           "pistas": 0,
           "enlacesAFichas": 7,
-          "bytes": 70205,
+          "bytes": 70206,
           "meta": {
             "title": "Entradas · MACA — Museo de Arte Contemporáneo Atchugarry",
             "description": "Agenda y reserva de entradas del MACA: teatro, conciertos, cine, danza y talleres. Entrada libre y gratuita con reserva previa.",
@@ -788,85 +726,10 @@
       ]
     },
     {
-      "id": "maca-actividades",
-      "nombre": "MACA · actividades",
-      "robots": "no blocking rule",
-      "encontradas": 0,
-      "fueraDeZona": 0,
-      "rechazadas": 0,
-      "errores": [],
-      "paginas": [
-        {
-          "url": "https://macamuseo.org/eventosmaca",
-          "status": 200,
-          "jsonLd": 3,
-          "pistas": 0,
-          "enlacesAFichas": 0,
-          "bytes": 798642,
-          "meta": {
-            "title": "Eventos MACA &mdash; MACA",
-            "description": null,
-            "image": "http://static1.squarespace.com/static/5f300726e9068c441a5a2569/t/60b817901ffe09066b17cf7a/1623539113873/maca_atchugarry.jpg?format=1500w"
-          },
-          "muestraEnlaces": []
-        }
-      ]
-    },
-    {
-      "id": "medio-y-medio",
-      "nombre": "Medio y Medio",
-      "robots": "allow: /",
-      "encontradas": 0,
-      "fueraDeZona": 0,
-      "rechazadas": 0,
-      "errores": [],
-      "paginas": [
-        {
-          "url": "https://www.medioymedio.com/",
-          "status": 200,
-          "jsonLd": 2,
-          "pistas": 0,
-          "enlacesAFichas": 0,
-          "bytes": 1386148,
-          "meta": {
-            "title": "Medio y Medio",
-            "description": "Reconocido club de jazz y restaurante ubicado a 100 metros de Playa Portezuelo, en Punta Ballena, Departamento de Maldonado, Uruguay.",
-            "image": "https://static.wixstatic.com/media/19b13a_a978443920164babb5a7357134423405~mv2.jpg/v1/fill/w_1080,h_1080,al_c/19b13a_a978443920164babb5a7357134423405~mv2.jpg"
-          },
-          "muestraEnlaces": []
-        }
-      ]
-    },
-    {
-      "id": "enjoy-agenda",
-      "nombre": "Enjoy Punta del Este · agenda",
-      "robots": "allow: /",
-      "encontradas": 0,
-      "fueraDeZona": 0,
-      "rechazadas": 0,
-      "errores": [],
-      "paginas": [
-        {
-          "url": "https://enjoypuntadeleste.uy/agenda-host-enjoy-club/",
-          "status": 200,
-          "jsonLd": 1,
-          "pistas": 0,
-          "enlacesAFichas": 0,
-          "bytes": 382889,
-          "meta": {
-            "title": "Agenda Host Enjoy Club - Enjoy Punta Del Este",
-            "description": "Una agenda completa de eventos durante todo el año en Enjoy Punta del Este Casino &amp; Resort. Consultá el calendario para mantenerte informado.",
-            "image": "https://enjoypuntadeleste.uy/wp-content/uploads/2023/05/img-enjoyclub2.jpg"
-          },
-          "muestraEnlaces": []
-        }
-      ]
-    },
-    {
       "id": "agenda-del-este",
       "nombre": "Agenda del Este",
       "robots": "allow: /",
-      "encontradas": 12,
+      "encontradas": 28,
       "fueraDeZona": 2,
       "rechazadas": 0,
       "errores": [],
@@ -876,7 +739,7 @@
           "status": 200,
           "jsonLd": 2,
           "pistas": 0,
-          "enlacesAFichas": 12,
+          "enlacesAFichas": 24,
           "bytes": 250552,
           "meta": {
             "title": "Agenda completa | Agenda del Este",
@@ -1020,6 +883,138 @@
             "description": "Hango by Loka anuncia un sunset a bordo el 28 de diciembre desde las 16:00, con salida desde el puerto.",
             "image": "https://agendadeleste.com/backend/api/v1/events/hango-by-loka-sunset-en-punta-del-este-20261228-1600/social-card.jpg?v=2026-11-06T11%3A30%3A45.533664Z"
           }
+        },
+        {
+          "url": "https://agendadeleste.com/evento/welcome-punta-verano-package-20261228-0000",
+          "status": 200,
+          "jsonLd": 4,
+          "pistas": 4,
+          "meta": {
+            "title": "WELCOME PUNTA VERANO · PAQUETE DE EVENTOS en Punta del Este (2026)",
+            "description": "Paquete de cuatro eventos de Punta Verano entre el 28 de diciembre de 2026 y el 3 de enero de 2027. Cada fecha tiene una modalidad de acceso diferente; revisá e",
+            "image": "https://agendadeleste.com/backend/api/v1/events/welcome-punta-verano-package-20261228-0000/social-card.jpg?v=2026-09-24T14%3A09%3A22.004600Z"
+          }
+        },
+        {
+          "url": "https://agendadeleste.com/evento/blavicio-1st-chapter-at-open-park-20261228-2359",
+          "status": 200,
+          "jsonLd": 4,
+          "pistas": 1,
+          "meta": {
+            "title": "BLAVICIO 1ST CHAPTER - AT OPEN PARK en Punta del Este (2026)",
+            "description": "BLAVICIO 1ST CHAPTER - AT OPEN PARK: 28/12/2026 a las 23:59 (hora de Uruguay), en Open Park, Punta del Este.",
+            "image": "https://agendadeleste.com/backend/api/v1/events/blavicio-1st-chapter-at-open-park-20261228-2359/social-card.jpg?v=2026-10-15T22%3A22%3A34.785397Z"
+          }
+        },
+        {
+          "url": "https://agendadeleste.com/evento/my-tribe-pasan-cosas-20261229-1900",
+          "status": 200,
+          "jsonLd": 4,
+          "pistas": 1,
+          "meta": {
+            "title": "My Tribe · Pasan Cosas en Manantiales (2026)",
+            "description": "My Tribe · Pasan Cosas se celebra el martes 29 de diciembre de 2026 a las 19:00 en Narbona PDE, Manantiales. Acceso para mayores de 21 años.",
+            "image": "https://agendadeleste.com/backend/api/v1/events/my-tribe-pasan-cosas-20261229-1900/social-card.jpg?v=2026-09-25T00%3A47%3A27.894482Z"
+          }
+        },
+        {
+          "url": "https://agendadeleste.com/evento/torneos-semanales-de-poker-20261229-2000",
+          "status": 200,
+          "jsonLd": 4,
+          "pistas": 1,
+          "meta": {
+            "title": "Torneos semanales de poker en Punta del Este (2026)",
+            "description": "Viví el poker en el mejor poker club de latinoamerica Te esperamos todos los martes y jueves a partir de las 20 hs en el poker room de nuestro casino",
+            "image": "https://agendadeleste.com/backend/api/v1/events/torneos-semanales-de-poker-20261229-2000/social-card.jpg?v=2026-09-30T03%3A01%3A17.767821Z"
+          }
+        },
+        {
+          "url": "https://agendadeleste.com/evento/solomun-pde-2026-20261229-2300",
+          "status": 200,
+          "jsonLd": 4,
+          "pistas": 1,
+          "meta": {
+            "title": "Solomun PDE 2026 en Punta del Este",
+            "description": "Solomun PDE 2026: 29/12/2026 a las 23:00 (hora de Uruguay), en Open Park, Punta del Este.",
+            "image": "https://agendadeleste.com/backend/api/v1/events/solomun-pde-2026-20261229-2300/social-card.jpg?v=2026-10-15T22%3A22%3A33.810918Z"
+          }
+        },
+        {
+          "url": "https://agendadeleste.com/evento/custom-by-coco-club-punta-del-este-20261229-2355",
+          "status": 200,
+          "jsonLd": 4,
+          "pistas": 1,
+          "meta": {
+            "title": "Custom by Coco Club · Punta del Este (2026)",
+            "description": "Custom by Coco Club anuncia su fecha de temporada el 29 de diciembre a las 23:55 en Punta del Este.",
+            "image": "https://agendadeleste.com/backend/api/v1/events/custom-by-coco-club-punta-del-este-20261229-2355/social-card.jpg?v=2026-11-06T11%3A05%3A25.085373Z"
+          }
+        },
+        {
+          "url": "https://agendadeleste.com/evento/palito-bombon-20261229-2359",
+          "status": 200,
+          "jsonLd": 4,
+          "pistas": 1,
+          "meta": {
+            "title": "Palito Bombón en Punta del Este (2026)",
+            "description": "Palito Bombón: 29/12/2026 a las 23:59 (hora de Uruguay), en 104, Punta Del Este.",
+            "image": "https://agendadeleste.com/backend/api/v1/events/palito-bombon-20261229-2359/social-card.jpg?v=2026-10-15T22%3A22%3A34.798465Z"
+          }
+        },
+        {
+          "url": "https://agendadeleste.com/evento/punta-verano-2027-hedkandi-albarino-y-mar-20261230-1600",
+          "status": 200,
+          "jsonLd": 4,
+          "pistas": 1,
+          "meta": {
+            "title": "PUNTA VERANO 2027 | HEDKANDI &amp; ALBARIÑO Y MAR en Punta del Este (2026)",
+            "description": "Contáctanos a nuestro WhatsApp Oficial Reconocida como una de las fiestas más deseadas e increíbles de la programación de fin de año en Punta del Este, Hedkandi",
+            "image": "https://agendadeleste.com/backend/api/v1/events/punta-verano-2027-hedkandi-albarino-y-mar-20261230-1600/social-card.jpg?v=2026-10-10T04%3A54%3A59.586321Z"
+          }
+        },
+        {
+          "url": "https://agendadeleste.com/evento/corona-sunset-20261230-1800",
+          "status": 200,
+          "jsonLd": 4,
+          "pistas": 1,
+          "meta": {
+            "title": "Corona Sunset en Punta del Este (2026)",
+            "description": "Corona Sunset: 30/12/2026 a las 18:00 (hora de Uruguay), en 104, Punta del Este.",
+            "image": "https://agendadeleste.com/backend/api/v1/events/corona-sunset-20261230-1800/social-card.jpg?v=2026-10-15T22%3A22%3A34.749114Z"
+          }
+        },
+        {
+          "url": "https://agendadeleste.com/evento/ano-nuevo-en-el-mar-punta-del-este-20261231-1600",
+          "status": 200,
+          "jsonLd": 4,
+          "pistas": 2,
+          "meta": {
+            "title": "Año Nuevo en el Mar · Punta del Este (2026)",
+            "description": "Dos salidas independientes con música de DJs desde el Puerto de Punta del Este: 31 de diciembre de 2026 y 1 de enero de 2027, de 16:00 a 20:00. Embarque a las 1",
+            "image": "https://agendadeleste.com/backend/api/v1/events/ano-nuevo-en-el-mar-punta-del-este-20261231-1600/social-card.jpg?v=2026-10-15T18%3A15%3A02.245068Z"
+          }
+        },
+        {
+          "url": "https://agendadeleste.com/evento/torneos-semanales-de-poker-20261231-2000",
+          "status": 200,
+          "jsonLd": 4,
+          "pistas": 1,
+          "meta": {
+            "title": "Torneos semanales de poker en Punta del Este (2026)",
+            "description": "Viví el poker en el mejor poker club de latinoamerica Te esperamos todos los martes y jueves a partir de las 20 hs en el poker room de nuestro casino",
+            "image": "https://agendadeleste.com/backend/api/v1/events/torneos-semanales-de-poker-20261231-2000/social-card.jpg?v=2026-10-02T03%3A09%3A22.080306Z"
+          }
+        },
+        {
+          "url": "https://agendadeleste.com/evento/reveillon-la-fiesta-punta-del-este-2027-20261231-2200",
+          "status": 200,
+          "jsonLd": 4,
+          "pistas": 1,
+          "meta": {
+            "title": "Réveillon La Fiesta Punta del Este 2027 (2026)",
+            "description": "Celebración de Año Nuevo frente al mar con open bar premium, open food, fuegos artificiales y DJs internacionales. Dress code: esporte fino blanco.",
+            "image": "https://agendadeleste.com/backend/api/v1/events/reveillon-la-fiesta-punta-del-este-2027-20261231-2200/social-card.jpg?v=2026-10-10T02%3A24%3A20.500346Z"
+          }
         }
       ]
     }
@@ -1035,7 +1030,7 @@
       "sourceUrl": "https://app.entraste.com/events/mitic-iara-fede-lijt-enzo",
       "verificationStatus": "descubierto",
       "publicationAllowed": false,
-      "notes": "23:59; hasta 2026-12-13; recolector entraste; consulta 2026-12-12 12:50 UYT"
+      "notes": "23:59; hasta 2026-12-13; recolector entraste; consulta 2026-12-12 12:53 UYT"
     },
     {
       "key": "entraste-padel-social-club-pre-summer-edition-2026-12-19",
@@ -1047,7 +1042,79 @@
       "sourceUrl": "https://app.entraste.com/events/padel-social-club-pre-summer-edition",
       "verificationStatus": "descubierto",
       "publicationAllowed": false,
-      "notes": "14:30; recolector entraste; consulta 2026-12-12 12:50 UYT"
+      "notes": "14:30; recolector entraste; consulta 2026-12-12 12:53 UYT"
+    },
+    {
+      "key": "entraste-navidat-2026-2026-12-25",
+      "title": "Navidat 2026",
+      "date": "2026-12-25",
+      "venue": "Lobos Rugby Club",
+      "city": "Maldonado",
+      "category": "Cultura",
+      "sourceUrl": "https://app.entraste.com/events/navidat-2026",
+      "verificationStatus": "descubierto",
+      "publicationAllowed": false,
+      "notes": "01:00; recolector entraste; consulta 2026-12-12 12:53 UYT"
+    },
+    {
+      "key": "entraste-roots-2026-12-27",
+      "title": "ROOTS",
+      "date": "2026-12-27",
+      "venue": "Punta del Este",
+      "city": "Punta del Este",
+      "category": "Cultura",
+      "sourceUrl": "https://app.entraste.com/events/roots",
+      "verificationStatus": "descubierto",
+      "publicationAllowed": false,
+      "notes": "23:59; recolector entraste; consulta 2026-12-12 12:53 UYT"
+    },
+    {
+      "key": "entraste-blavicio-1st-chapter-at-open-park-2026-12-28",
+      "title": "BLAVICIO 1ST CHAPTER - AT OPEN PARK",
+      "date": "2026-12-28",
+      "venue": "",
+      "city": "Punta del Este",
+      "category": "Cultura",
+      "sourceUrl": "https://app.entraste.com/events/blavicio-1st-chapter-at-open-park",
+      "verificationStatus": "descubierto",
+      "publicationAllowed": false,
+      "notes": "23:59; hasta 2026-12-29; recolector entraste; consulta 2026-12-12 12:53 UYT"
+    },
+    {
+      "key": "entraste-solomun-pde-2026-2026-12-29",
+      "title": "Solomun PDE 2026",
+      "date": "2026-12-29",
+      "venue": "Open Park",
+      "city": "Punta del Este",
+      "category": "Cultura",
+      "sourceUrl": "https://app.entraste.com/events/solomun-pde-2026",
+      "verificationStatus": "descubierto",
+      "publicationAllowed": false,
+      "notes": "23:00; hasta 2026-12-30; recolector entraste; consulta 2026-12-12 12:53 UYT"
+    },
+    {
+      "key": "entraste-palito-bombon-2026-12-29",
+      "title": "Palito Bombón",
+      "date": "2026-12-29",
+      "venue": "104",
+      "city": "Punta del Este",
+      "category": "Cultura",
+      "sourceUrl": "https://app.entraste.com/events/palito-bombon",
+      "verificationStatus": "descubierto",
+      "publicationAllowed": false,
+      "notes": "23:59; recolector entraste; consulta 2026-12-12 12:53 UYT"
+    },
+    {
+      "key": "entraste-corona-sunset-2026-12-30",
+      "title": "Corona Sunset",
+      "date": "2026-12-30",
+      "venue": "104",
+      "city": "Punta del Este",
+      "category": "Cultura",
+      "sourceUrl": "https://app.entraste.com/events/corona-sunset",
+      "verificationStatus": "descubierto",
+      "publicationAllowed": false,
+      "notes": "18:00; recolector entraste; consulta 2026-12-12 12:53 UYT"
     },
     {
       "key": "maca-entradas-intimamente-amanda-de-isabel-lenoir-2026-12-12",
@@ -1059,7 +1126,7 @@
       "sourceUrl": "https://entradas.macamuseo.org/evento/intimamente-amanda-de-isabel-lenoir",
       "verificationStatus": "descubierto",
       "publicationAllowed": false,
-      "notes": "18:00; recolector maca-entradas; consulta 2026-12-12 12:50 UYT"
+      "notes": "18:00; recolector maca-entradas; consulta 2026-12-12 12:53 UYT"
     },
     {
       "key": "maca-entradas-presentacion-del-libro-a-partir-de-ce-qu-elle-m-a-dit-et-ce-2026-12-12",
@@ -1071,7 +1138,7 @@
       "sourceUrl": "https://entradas.macamuseo.org/evento/presentacion-del-libro-a-partir-de-ce-qu-elle-m-a-dit-et-ce-que-je-ressens-de-celeste-leeuwenburg",
       "verificationStatus": "descubierto",
       "publicationAllowed": false,
-      "notes": "18:00; recolector maca-entradas; consulta 2026-12-12 12:50 UYT"
+      "notes": "18:00; recolector maca-entradas; consulta 2026-12-12 12:53 UYT"
     },
     {
       "key": "maca-entradas-el-24-2026-12-13",
@@ -1083,7 +1150,7 @@
       "sourceUrl": "https://entradas.macamuseo.org/evento/el-24",
       "verificationStatus": "descubierto",
       "publicationAllowed": false,
-      "notes": "18:00; recolector maca-entradas; consulta 2026-12-12 12:50 UYT"
+      "notes": "18:00; recolector maca-entradas; consulta 2026-12-12 12:53 UYT"
     },
     {
       "key": "maca-entradas-tango-somos-che-papusa-2026-12-18",
@@ -1095,7 +1162,7 @@
       "sourceUrl": "https://entradas.macamuseo.org/evento/tango-somos-che-papusa",
       "verificationStatus": "descubierto",
       "publicationAllowed": false,
-      "notes": "19:30; recolector maca-entradas; consulta 2026-12-12 12:50 UYT"
+      "notes": "19:30; recolector maca-entradas; consulta 2026-12-12 12:53 UYT"
     },
     {
       "key": "maca-entradas-perpendiculares-2026-12-20",
@@ -1107,7 +1174,7 @@
       "sourceUrl": "https://entradas.macamuseo.org/evento/perpendiculares",
       "verificationStatus": "descubierto",
       "publicationAllowed": false,
-      "notes": "20:00; recolector maca-entradas; consulta 2026-12-12 12:50 UYT"
+      "notes": "20:00; recolector maca-entradas; consulta 2026-12-12 12:53 UYT"
     },
     {
       "key": "maca-entradas-ballet-nacional-sodre-2026-12-22",
@@ -1119,7 +1186,7 @@
       "sourceUrl": "https://entradas.macamuseo.org/evento/ballet-nacional-sodre",
       "verificationStatus": "descubierto",
       "publicationAllowed": false,
-      "notes": "20:30; recolector maca-entradas; consulta 2026-12-12 12:50 UYT"
+      "notes": "20:30; recolector maca-entradas; consulta 2026-12-12 12:53 UYT"
     },
     {
       "key": "agenda-del-este-27-paella-gigante-de-piriapolis-2026-12-12",
@@ -1131,7 +1198,7 @@
       "sourceUrl": "https://agendadeleste.com/evento/27a-paella-gigante-de-piriapolis-20261212-0000",
       "verificationStatus": "descubierto",
       "publicationAllowed": false,
-      "notes": "recolector agenda-del-este; consulta 2026-12-12 12:50 UYT"
+      "notes": "recolector agenda-del-este; consulta 2026-12-12 12:53 UYT"
     },
     {
       "key": "agenda-del-este-javier-malosetti-trio-en-pueblo-narakan-2026-12-12",
@@ -1143,7 +1210,7 @@
       "sourceUrl": "https://agendadeleste.com/evento/javier-malosetti-trio-en-pueblo-narakan-20261212-2130",
       "verificationStatus": "descubierto",
       "publicationAllowed": false,
-      "notes": "21:30; recolector agenda-del-este; consulta 2026-12-12 12:50 UYT"
+      "notes": "21:30; recolector agenda-del-este; consulta 2026-12-12 12:53 UYT"
     },
     {
       "key": "agenda-del-este-costa-en-movimiento-2026-5k-y-10k-2026-12-13",
@@ -1155,7 +1222,7 @@
       "sourceUrl": "https://agendadeleste.com/evento/costa-en-movimiento-2026-5k-y-10k-20261213-0900",
       "verificationStatus": "descubierto",
       "publicationAllowed": false,
-      "notes": "09:00; recolector agenda-del-este; consulta 2026-12-12 12:50 UYT"
+      "notes": "09:00; recolector agenda-del-este; consulta 2026-12-12 12:53 UYT"
     },
     {
       "key": "agenda-del-este-torneos-semanales-de-poker-2026-12-15",
@@ -1167,7 +1234,7 @@
       "sourceUrl": "https://agendadeleste.com/evento/torneos-semanales-de-poker-20261215-2000",
       "verificationStatus": "descubierto",
       "publicationAllowed": false,
-      "notes": "20:00; recolector agenda-del-este; consulta 2026-12-12 12:50 UYT"
+      "notes": "20:00; recolector agenda-del-este; consulta 2026-12-12 12:53 UYT"
     },
     {
       "key": "agenda-del-este-torneos-semanales-de-poker-2026-12-17",
@@ -1179,7 +1246,7 @@
       "sourceUrl": "https://agendadeleste.com/evento/torneos-semanales-de-poker-20261217-2000",
       "verificationStatus": "descubierto",
       "publicationAllowed": false,
-      "notes": "20:00; recolector agenda-del-este; consulta 2026-12-12 12:50 UYT"
+      "notes": "20:00; recolector agenda-del-este; consulta 2026-12-12 12:53 UYT"
     },
     {
       "key": "agenda-del-este-compenetrados-15-anos-en-piriapolis-2026-12-18",
@@ -1191,7 +1258,7 @@
       "sourceUrl": "https://agendadeleste.com/evento/compenetrados-15-anos-en-piriapolis-20261204-2100",
       "verificationStatus": "descubierto",
       "publicationAllowed": false,
-      "notes": "21:00; recolector agenda-del-este; consulta 2026-12-12 12:50 UYT"
+      "notes": "21:00; recolector agenda-del-este; consulta 2026-12-12 12:53 UYT"
     },
     {
       "key": "agenda-del-este-compenetrados-15-anos-en-piriapolis-2026-12-19",
@@ -1203,7 +1270,7 @@
       "sourceUrl": "https://agendadeleste.com/evento/compenetrados-15-anos-en-piriapolis-20261204-2100",
       "verificationStatus": "descubierto",
       "publicationAllowed": false,
-      "notes": "21:00; recolector agenda-del-este; consulta 2026-12-12 12:50 UYT"
+      "notes": "21:00; recolector agenda-del-este; consulta 2026-12-12 12:53 UYT"
     },
     {
       "key": "agenda-del-este-torneos-semanales-de-poker-2026-12-22",
@@ -1215,7 +1282,7 @@
       "sourceUrl": "https://agendadeleste.com/evento/torneos-semanales-de-poker-20261222-2000",
       "verificationStatus": "descubierto",
       "publicationAllowed": false,
-      "notes": "20:00; recolector agenda-del-este; consulta 2026-12-12 12:50 UYT"
+      "notes": "20:00; recolector agenda-del-este; consulta 2026-12-12 12:53 UYT"
     },
     {
       "key": "agenda-del-este-torneos-semanales-de-poker-2026-12-24",
@@ -1227,7 +1294,7 @@
       "sourceUrl": "https://agendadeleste.com/evento/torneos-semanales-de-poker-20261224-2000",
       "verificationStatus": "descubierto",
       "publicationAllowed": false,
-      "notes": "20:00; recolector agenda-del-este; consulta 2026-12-12 12:50 UYT"
+      "notes": "20:00; recolector agenda-del-este; consulta 2026-12-12 12:53 UYT"
     },
     {
       "key": "agenda-del-este-my-tribe-opening-you-are-my-tribe-2026-12-27",
@@ -1239,7 +1306,7 @@
       "sourceUrl": "https://agendadeleste.com/evento/my-tribe-opening-20261227-1900",
       "verificationStatus": "descubierto",
       "publicationAllowed": false,
-      "notes": "19:00; recolector agenda-del-este; consulta 2026-12-12 12:50 UYT"
+      "notes": "19:00; recolector agenda-del-este; consulta 2026-12-12 12:53 UYT"
     },
     {
       "key": "agenda-del-este-colyn-en-punta-del-este-flama-x-boomer-2026-12-27",
@@ -1251,7 +1318,7 @@
       "sourceUrl": "https://agendadeleste.com/evento/colyn-flama-x-boomer-20261227-2300",
       "verificationStatus": "descubierto",
       "publicationAllowed": false,
-      "notes": "23:00; recolector agenda-del-este; consulta 2026-12-12 12:50 UYT"
+      "notes": "23:00; recolector agenda-del-este; consulta 2026-12-12 12:53 UYT"
     },
     {
       "key": "agenda-del-este-hango-by-loka-sunset-en-punta-del-este-2026-12-28",
@@ -1263,7 +1330,187 @@
       "sourceUrl": "https://agendadeleste.com/evento/hango-by-loka-sunset-en-punta-del-este-20261228-1600",
       "verificationStatus": "descubierto",
       "publicationAllowed": false,
-      "notes": "16:00; recolector agenda-del-este; consulta 2026-12-12 12:50 UYT"
+      "notes": "16:00; recolector agenda-del-este; consulta 2026-12-12 12:53 UYT"
+    },
+    {
+      "key": "agenda-del-este-welcome-punta-verano-paquete-de-eventos-2026-12-28",
+      "title": "WELCOME PUNTA VERANO · PAQUETE DE EVENTOS",
+      "date": "2026-12-28",
+      "venue": "Punta del Este",
+      "city": "Punta del Este",
+      "category": "Cultura",
+      "sourceUrl": "https://agendadeleste.com/evento/welcome-punta-verano-package-20261228-0000",
+      "verificationStatus": "descubierto",
+      "publicationAllowed": false,
+      "notes": "17:00; recolector agenda-del-este; consulta 2026-12-12 12:53 UYT"
+    },
+    {
+      "key": "agenda-del-este-welcome-punta-verano-paquete-de-eventos-2026-12-30",
+      "title": "WELCOME PUNTA VERANO · PAQUETE DE EVENTOS",
+      "date": "2026-12-30",
+      "venue": "Punta del Este",
+      "city": "Punta del Este",
+      "category": "Cultura",
+      "sourceUrl": "https://agendadeleste.com/evento/welcome-punta-verano-package-20261228-0000",
+      "verificationStatus": "descubierto",
+      "publicationAllowed": false,
+      "notes": "16:00; recolector agenda-del-este; consulta 2026-12-12 12:53 UYT"
+    },
+    {
+      "key": "agenda-del-este-welcome-punta-verano-paquete-de-eventos-2026-12-31",
+      "title": "WELCOME PUNTA VERANO · PAQUETE DE EVENTOS",
+      "date": "2026-12-31",
+      "venue": "Punta del Este",
+      "city": "Punta del Este",
+      "category": "Cultura",
+      "sourceUrl": "https://agendadeleste.com/evento/welcome-punta-verano-package-20261228-0000",
+      "verificationStatus": "descubierto",
+      "publicationAllowed": false,
+      "notes": "23:00; recolector agenda-del-este; consulta 2026-12-12 12:53 UYT"
+    },
+    {
+      "key": "agenda-del-este-welcome-punta-verano-paquete-de-eventos-2027-01-03",
+      "title": "WELCOME PUNTA VERANO · PAQUETE DE EVENTOS",
+      "date": "2027-01-03",
+      "venue": "Punta del Este",
+      "city": "Punta del Este",
+      "category": "Cultura",
+      "sourceUrl": "https://agendadeleste.com/evento/welcome-punta-verano-package-20261228-0000",
+      "verificationStatus": "descubierto",
+      "publicationAllowed": false,
+      "notes": "17:00; recolector agenda-del-este; consulta 2026-12-12 12:53 UYT"
+    },
+    {
+      "key": "agenda-del-este-blavicio-1st-chapter-at-open-park-2026-12-28",
+      "title": "BLAVICIO 1ST CHAPTER - AT OPEN PARK",
+      "date": "2026-12-28",
+      "venue": "Open Park",
+      "city": "Punta del Este",
+      "category": "Cultura",
+      "sourceUrl": "https://agendadeleste.com/evento/blavicio-1st-chapter-at-open-park-20261228-2359",
+      "verificationStatus": "descubierto",
+      "publicationAllowed": false,
+      "notes": "23:59; hasta 2026-12-29; recolector agenda-del-este; consulta 2026-12-12 12:53 UYT"
+    },
+    {
+      "key": "agenda-del-este-torneos-semanales-de-poker-2026-12-29",
+      "title": "Torneos semanales de poker",
+      "date": "2026-12-29",
+      "venue": "Poker Room",
+      "city": "Punta del Este",
+      "category": "Cultura",
+      "sourceUrl": "https://agendadeleste.com/evento/torneos-semanales-de-poker-20261229-2000",
+      "verificationStatus": "descubierto",
+      "publicationAllowed": false,
+      "notes": "20:00; recolector agenda-del-este; consulta 2026-12-12 12:53 UYT"
+    },
+    {
+      "key": "agenda-del-este-solomun-pde-2026-2026-12-29",
+      "title": "Solomun PDE 2026",
+      "date": "2026-12-29",
+      "venue": "Open Park",
+      "city": "Punta del Este",
+      "category": "Cultura",
+      "sourceUrl": "https://agendadeleste.com/evento/solomun-pde-2026-20261229-2300",
+      "verificationStatus": "descubierto",
+      "publicationAllowed": false,
+      "notes": "23:00; hasta 2026-12-30; recolector agenda-del-este; consulta 2026-12-12 12:53 UYT"
+    },
+    {
+      "key": "agenda-del-este-custom-by-coco-club-punta-del-este-2026-12-29",
+      "title": "Custom by Coco Club · Punta del Este",
+      "date": "2026-12-29",
+      "venue": "Centro de Convenciones de Punta del Este",
+      "city": "Punta del Este",
+      "category": "Cultura",
+      "sourceUrl": "https://agendadeleste.com/evento/custom-by-coco-club-punta-del-este-20261229-2355",
+      "verificationStatus": "descubierto",
+      "publicationAllowed": false,
+      "notes": "23:55; recolector agenda-del-este; consulta 2026-12-12 12:53 UYT"
+    },
+    {
+      "key": "agenda-del-este-palito-bombon-2026-12-29",
+      "title": "Palito Bombón",
+      "date": "2026-12-29",
+      "venue": "104",
+      "city": "Punta del Este",
+      "category": "Cultura",
+      "sourceUrl": "https://agendadeleste.com/evento/palito-bombon-20261229-2359",
+      "verificationStatus": "descubierto",
+      "publicationAllowed": false,
+      "notes": "23:59; recolector agenda-del-este; consulta 2026-12-12 12:53 UYT"
+    },
+    {
+      "key": "agenda-del-este-punta-verano-2027-hedkandi-albarino-y-mar-2026-12-30",
+      "title": "PUNTA VERANO 2027 | HEDKANDI & ALBARIÑO Y MAR",
+      "date": "2026-12-30",
+      "venue": "Punta del Este",
+      "city": "Punta del Este",
+      "category": "Cultura",
+      "sourceUrl": "https://agendadeleste.com/evento/punta-verano-2027-hedkandi-albarino-y-mar-20261230-1600",
+      "verificationStatus": "descubierto",
+      "publicationAllowed": false,
+      "notes": "16:00; recolector agenda-del-este; consulta 2026-12-12 12:53 UYT"
+    },
+    {
+      "key": "agenda-del-este-corona-sunset-2026-12-30",
+      "title": "Corona Sunset",
+      "date": "2026-12-30",
+      "venue": "104",
+      "city": "Punta del Este",
+      "category": "Cultura",
+      "sourceUrl": "https://agendadeleste.com/evento/corona-sunset-20261230-1800",
+      "verificationStatus": "descubierto",
+      "publicationAllowed": false,
+      "notes": "18:00; recolector agenda-del-este; consulta 2026-12-12 12:53 UYT"
+    },
+    {
+      "key": "agenda-del-este-ano-nuevo-en-el-mar-punta-del-este-2026-12-31",
+      "title": "Año Nuevo en el Mar · Punta del Este",
+      "date": "2026-12-31",
+      "venue": "Puerto de Punta del Este",
+      "city": "Punta del Este",
+      "category": "Cultura",
+      "sourceUrl": "https://agendadeleste.com/evento/ano-nuevo-en-el-mar-punta-del-este-20261231-1600",
+      "verificationStatus": "descubierto",
+      "publicationAllowed": false,
+      "notes": "16:00; recolector agenda-del-este; consulta 2026-12-12 12:53 UYT"
+    },
+    {
+      "key": "agenda-del-este-ano-nuevo-en-el-mar-punta-del-este-2027-01-01",
+      "title": "Año Nuevo en el Mar · Punta del Este",
+      "date": "2027-01-01",
+      "venue": "Puerto de Punta del Este",
+      "city": "Punta del Este",
+      "category": "Cultura",
+      "sourceUrl": "https://agendadeleste.com/evento/ano-nuevo-en-el-mar-punta-del-este-20261231-1600",
+      "verificationStatus": "descubierto",
+      "publicationAllowed": false,
+      "notes": "16:00; recolector agenda-del-este; consulta 2026-12-12 12:53 UYT"
+    },
+    {
+      "key": "agenda-del-este-torneos-semanales-de-poker-2026-12-31",
+      "title": "Torneos semanales de poker",
+      "date": "2026-12-31",
+      "venue": "Poker Room",
+      "city": "Punta del Este",
+      "category": "Cultura",
+      "sourceUrl": "https://agendadeleste.com/evento/torneos-semanales-de-poker-20261231-2000",
+      "verificationStatus": "descubierto",
+      "publicationAllowed": false,
+      "notes": "20:00; recolector agenda-del-este; consulta 2026-12-12 12:53 UYT"
+    },
+    {
+      "key": "agenda-del-este-reveillon-la-fiesta-punta-del-este-2027-2026-12-31",
+      "title": "Réveillon La Fiesta Punta del Este 2027",
+      "date": "2026-12-31",
+      "venue": "Parador Tommy Bistró — Hotel Tio Tom",
+      "city": "Punta del Este",
+      "category": "Cultura",
+      "sourceUrl": "https://agendadeleste.com/evento/reveillon-la-fiesta-punta-del-este-2027-20261231-2200",
+      "verificationStatus": "descubierto",
+      "publicationAllowed": false,
+      "notes": "22:00; hasta 2027-01-01; recolector agenda-del-este; consulta 2026-12-12 12:53 UYT"
     }
   ]
 }
