@@ -1,0 +1,48 @@
+{
+  "generadoEn": "2026-12-12T16:00:18.296Z",
+  "hoy": "2026-12-12",
+  "modo": "recoleccion",
+  "nuevas": 41,
+  "recolectores": [
+    {
+      "id": "entraste",
+      "nombre": "Entraste",
+      "robots": "allow: /",
+      "encontradas": 13,
+      "fueraDeZona": 11,
+      "rechazadas": 0,
+      "errores": [],
+      "paginas": 31
+    },
+    {
+      "id": "mientrada",
+      "nombre": "MiEntrada",
+      "robots": "no blocking rule",
+      "encontradas": 0,
+      "fueraDeZona": 10,
+      "rechazadas": 0,
+      "errores": [],
+      "paginas": 11
+    },
+    {
+      "id": "maca-entradas",
+      "nombre": "MACA · entradas",
+      "robots": "allow: /",
+      "encontradas": 7,
+      "fueraDeZona": 0,
+      "rechazadas": 0,
+      "errores": [],
+      "paginas": 8
+    },
+    {
+      "id": "agenda-del-este",
+      "nombre": "Agenda del Este",
+      "robots": "allow: /",
+      "encontradas": 28,
+      "fueraDeZona": 2,
+      "rechazadas": 0,
+      "errores": [],
+      "paginas": 25
+    }
+  ]
+}
