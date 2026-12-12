@@ -6,7 +6,7 @@ Lee output/share-manifest.json (de scripts/share-pages.mjs --manifest) y escribe
   post.jpg   1080x1350  post de Instagram
   story.jpg  1080x1920  historia de Instagram / estado de WhatsApp
 Solo necesita Pillow. Si falta o falla, el sitio sigue igual (las páginas usan la imagen general de ONDA).
-Las tarjetas son tipográficas: un bloque de color con el día del plan y una onda dibujada.
+Las tarjetas son tipográficas: un bloque de color con el día del plan y una onda dibujada.\nLa historia usa la O de ONDA gigante sobre coral, con la fecha adentro.
 No usan ilustraciones ni fotos, así nada sugiere algo que el plan no es.
 """
 import hashlib, json, math, os, sys
@@ -16,7 +16,7 @@ from PIL import Image, ImageDraw, ImageFont, ImageOps
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), '..'))
 FONTS = os.path.join(ROOT, 'scripts', 'fonts')
 STAMPS = os.path.join(ROOT, 'data', 'share-cards.json')
-VERSION = 'cards-v2.1'
+VERSION = 'cards-v3'
 
 PAPER, INK, QUIET, CORAL, COBALT, WHITE = '#faf7ef', '#131b2c', '#526070', '#f76457', '#2559d9', '#ffffff'
 
@@ -85,12 +85,12 @@ def block(item, w, h):
         d.text((w / 2, h * 0.42), 'ONDA.', font=serif(int(min(w, h) * 0.3)), fill=fg, anchor='mm')
     return img
 
-def logo(draw, x, y, size, color=INK):
+def logo(draw, x, y, size, color=INK, dot=CORAL):
     f = serif(size)
     draw.text((x, y), 'ONDA', font=f, fill=color, anchor='ls')
     w = draw.textlength('ONDA', font=f)
     r = size * 0.09
-    draw.ellipse((x + w + r * 0.6, y - r * 2, x + w + r * 2.6, y), fill=CORAL)
+    draw.ellipse((x + w + r * 0.6, y - r * 2, x + w + r * 2.6, y), fill=dot)
 
 def chip(draw, x, y, text, size, fill=CORAL, color=WHITE):
     f = sans(size, 'Bold'); text = text.upper()
@@ -143,18 +143,49 @@ def post(item):
     panel(d, item, 72, ph + 48, W - 144, 1.25, 3, 66, H - 60)
     return img
 
+def big_o(size, ring=INK, inner=PAPER, wave=COBALT):
+    """La O de ONDA (la del favicon: aro, centro claro y una onda) dibujada al tamaño pedido."""
+    s = size * 2; k = s / 64
+    img = Image.new('RGBA', (s, s), (0, 0, 0, 0)); d = ImageDraw.Draw(img)
+    d.ellipse((2 * k, 2 * k, 62 * k, 62 * k), fill=ring)
+    d.ellipse((11 * k, 11 * k, 53 * k, 53 * k), fill=inner)
+    def bez(a, b, c, e, n=40):
+        return [((1-t)**3*a[0]+3*(1-t)**2*t*b[0]+3*(1-t)*t*t*c[0]+t**3*e[0],
+                 (1-t)**3*a[1]+3*(1-t)**2*t*b[1]+3*(1-t)*t*t*c[1]+t**3*e[1]) for t in (i / n for i in range(n + 1))]
+    pts = (bez((9, 33), (19, 23), (27, 24), (38, 31)) + bez((38, 31), (45, 36), (52, 36), (57, 29)) + [(57, 38)]
+           + bez((57, 38), (51, 44), (43, 45), (33, 39)) + bez((33, 39), (25, 34), (18, 32), (9, 40)))
+    layer = Image.new('RGBA', (s, s), (0, 0, 0, 0)); ImageDraw.Draw(layer).polygon([(x * k, y * k) for x, y in pts], fill=wave)
+    mask = Image.new('L', (s, s), 0); ImageDraw.Draw(mask).ellipse((11 * k, 11 * k, 53 * k, 53 * k), fill=255)
+    img.paste(layer, (0, 0), Image.composite(layer.getchannel('A'), mask, mask))
+    return img.resize((size, size), Image.LANCZOS)
+
 def story(item):
+    """Historia de Instagram: fondo coral, la O de ONDA gigante con la fecha adentro.
+    Arriba y abajo quedan libres las zonas que tapa Instagram; abajo entra el sticker de enlace."""
     W, H = 1080, 1920
-    img = Image.new('RGB', (W, H), PAPER)
-    top, ph = 230, 860
-    d = ImageDraw.Draw(img)
-    logo(d, 80, 150, 76)
-    d.text((W - 80, 150), 'Planes en el Este', font=sans(30, 'Medium'), fill=QUIET, anchor='rs')
-    pic = block(item, W - 160, ph); img.paste(pic, (80, top))
-    panel(d, item, 80, top + ph + 70, W - 160, 1.45, 3, 64, H - 130)
-    fm = sans(32, 'Bold'); msg = 'Mirá más planes en enonda.app'
-    d.text((W / 2, H - 50), msg, font=fm, fill=INK, anchor='ms')
-    return img
+    img = Image.new('RGBA', (W, H), CORAL); d = ImageDraw.Draw(img)
+    logo(d, 80, 290, 70, color=WHITE, dot=INK)
+    d.text((W - 80, 290), 'enonda.app', font=sans(34, 'Bold'), fill=WHITE, anchor='rs')
+    size, top = 1000, 350
+    img.alpha_composite(big_o(size), (int((W - size) / 2), top))
+    cx, cy = W / 2, top + size / 2
+    try: day = _date.fromisoformat(item.get('iso') or '')
+    except Exception: day = None
+    if day:
+        d.text((cx, cy - 205), DAYS[day.weekday()].upper(), font=sans(48, 'Bold'), fill=INK, anchor='mm')
+        d.text((cx, cy - 25), str(day.day), font=serif(280), fill=INK, anchor='mm')
+        d.text((cx, cy + 165), MONTHS[day.month - 1].upper(), font=sans(48, 'Bold'), fill=INK, anchor='mm')
+    else:
+        d.text((cx, cy), 'ONDA.', font=serif(150), fill=INK, anchor='mm')
+    f, lines = fit_title(d, item['title'], W - 160, 2, 104, 60)
+    lh = f.size * 1.02
+    y = top + size + 40 + f.size * 0.8
+    for i, l in enumerate(lines): d.text((cx, y + i * lh), l, font=f, fill=WHITE, anchor='ms')
+    y += (len(lines) - 1) * lh + 66
+    meta = ' · '.join(x for x in [item.get('time'), item.get('place'), 'Gratis' if item.get('free') else ''] if x)
+    fm = sans(34, 'Bold')
+    d.text((cx, y), ellipsize(d, meta, fm, W - 160), font=fm, fill=INK, anchor='ms')
+    return img.convert('RGB')
 
 def main():
     manifest = os.path.join(ROOT, 'output', 'share-manifest.json')
