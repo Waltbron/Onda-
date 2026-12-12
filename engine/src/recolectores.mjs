@@ -19,7 +19,7 @@ export function hoyUruguay(now=new Date()){
 export function enlacesDeFichas(html,baseUrl,patron,max=12){
   const base=new URL(baseUrl),re=new RegExp(patron,'i');const out=new Set();
   for(const m of html.matchAll(/href\s*=\s*["']([^"'#]+)["']/gi)){
-    try{const u=new URL(m[1].replace(/&amp;/g,'&'),baseUrl);if(u.protocol==='https:'&&u.hostname===base.hostname&&re.test(u.pathname+u.search))out.add(u.href)}catch{}
+    try{const u=new URL(m[1].replace(/&amp;/g,'&'),baseUrl);if(u.protocol==='https:'&&u.hostname===base.hostname&&re.test(u.pathname+u.search)&&!/\.(png|jpe?g|gif|svg|webp|ico|css|js|json|xml|pdf|woff2?)$/i.test(u.pathname)&&!/\/(images|img|css|js|assets|static)\//i.test(u.pathname))out.add(u.href)}catch{}
     if(out.size>=max)break;
   }
   return [...out];

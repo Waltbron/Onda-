@@ -1,20 +1,151 @@
 {
-  "nota": "Recolectores de ONDA. Cada uno lee UNA fuente pública y deja pistas en data/radar/ para revisar. Nada sale a enonda.app sin revisión. 'activo' lo prende para la corrida diaria; 'probar' sólo lo incluye en el diagnóstico. Se respeta robots.txt (si no se puede leer, no se lee la fuente).",
-  "agente": "ONDA-Hormiga/1.0 (+https://enonda.app)",
-  "pausaMs": 1500,
-  "recolectores": [
-    {"id":"passline-maldonado","nombre":"Passline · sala Maldonado","tipo":"listado","url":"https://www.passline.com/venue/sala-maldonado","fichas":"/eventos/","max":10,"activo":false,"probar":true},
-    {"id":"passline-sitemap","nombre":"Passline · sitemap","tipo":"sitemap","url":"https://www.passline.com/sitemap.xml","fichas":"/eventos/","max":15,"activo":false,"probar":true},
-    {"id":"ticketfacil","nombre":"TicketFácil","tipo":"listado","url":"https://ticketfacil.uy/","fichas":"/(evento|eventos|e)/","max":12,"activo":false,"probar":true},
-    {"id":"entraste","nombre":"Entraste","tipo":"listado","url":"https://app.entraste.com/","fichas":"/(evento|eventos|e|events)/","max":12,"activo":false,"probar":true},
-    {"id":"cobraticket","nombre":"CobraTicket","tipo":"listado","url":"https://cobraticket.uy/","fichas":"/(evento|eventos|e|events)/","max":12,"activo":false,"probar":true},
-    {"id":"mientrada","nombre":"MiEntrada","tipo":"listado","url":"https://www.mientrada.com.uy/","fichas":"/(evento|eventos|e|events|show)","max":12,"activo":false,"probar":true},
-    {"id":"eventbrite-punta","nombre":"Eventbrite · Punta del Este","tipo":"listado","url":"https://www.eventbrite.com/d/uruguay--punta-del-este/all-events/","fichas":"/e/","max":12,"activo":false,"probar":true},
-    {"id":"maca-entradas","nombre":"MACA · entradas","tipo":"listado","url":"https://entradas.macamuseo.org/","fichas":"/(evento|eventos|event|events|e)/","max":12,"ciudad":"Manantiales","activo":false,"probar":true},
-    {"id":"maca-actividades","nombre":"MACA · actividades","tipo":"listado","url":"https://macamuseo.org/eventosmaca","fichas":"/(evento|eventos|event|events)/","max":10,"ciudad":"Manantiales","activo":false,"probar":true},
-    {"id":"medio-y-medio","nombre":"Medio y Medio","tipo":"listado","url":"https://www.medioymedio.com/","fichas":"/(evento|eventos|agenda|show|shows)/","max":12,"ciudad":"Punta Ballena","activo":false,"probar":true},
-    {"id":"enjoy-agenda","nombre":"Enjoy Punta del Este · agenda","tipo":"listado","url":"https://enjoypuntadeleste.uy/agenda-host-enjoy-club/","fichas":"/(evento|eventos|agenda)/","max":12,"ciudad":"Punta del Este","activo":false,"probar":true},
-    {"id":"agenda-del-este","nombre":"Agenda del Este","tipo":"listado","url":"https://agendadeleste.com/agenda","fichas":"/(evento|eventos|agenda)/","max":12,"activo":false,"probar":true},
-    {"id":"instagram","nombre":"Instagram · cuentas profesionales (API oficial)","tipo":"instagram","version":"v25.0","cuentas":[],"porCuenta":12,"activo":false,"probar":false,"requiere":"Secretos IG_USER_ID e IG_TOKEN de la cuenta profesional de ONDA y la lista de cuentas a seguir."}
-  ]
+ "nota": "Recolectores de ONDA. Cada uno lee UNA fuente pública y deja pistas en data/radar/ para revisar. Nada sale a enonda.app sin revisión. 'activo' lo prende para la corrida diaria; 'probar' sólo lo incluye en el diagnóstico. Se respeta robots.txt (si no se puede leer, no se lee la fuente).",
+ "agente": "ONDA-Hormiga/1.0 (+https://enonda.app)",
+ "pausaMs": 1500,
+ "recolectores": [
+  {
+   "id": "passline-maldonado",
+   "nombre": "Passline · sala Maldonado",
+   "tipo": "listado",
+   "url": "https://www.passline.com/venue/sala-maldonado",
+   "fichas": "/eventos/",
+   "max": 10,
+   "activo": false,
+   "probar": false,
+   "nota": "Passline responde 403 a lectores automáticos (12/12/2026). Apagado."
+  },
+  {
+   "id": "passline-sitemap",
+   "nombre": "Passline · sitemap",
+   "tipo": "sitemap",
+   "url": "https://www.passline.com/sitemap.xml",
+   "fichas": "/eventos/",
+   "max": 15,
+   "activo": false,
+   "probar": false,
+   "nota": "El sitemap de Passline no lista fichas de eventos (12/12/2026). Apagado."
+  },
+  {
+   "id": "ticketfacil",
+   "nombre": "TicketFácil",
+   "tipo": "listado",
+   "url": "https://ticketfacil.uy/",
+   "fichas": "/eventos/",
+   "max": 25,
+   "activo": true,
+   "probar": true
+  },
+  {
+   "id": "entraste",
+   "nombre": "Entraste",
+   "tipo": "listado",
+   "url": "https://app.entraste.com/",
+   "fichas": "/(evento|eventos|e|events)/",
+   "max": 30,
+   "activo": true,
+   "probar": true
+  },
+  {
+   "id": "cobraticket",
+   "nombre": "CobraTicket",
+   "tipo": "listado",
+   "url": "https://cobraticket.uy/",
+   "fichas": "/(evento|eventos|e|events)/",
+   "max": 12,
+   "activo": false,
+   "probar": false,
+   "nota": "Las fichas no traen datos estructurados (sin fecha legible de forma confiable). Apagado; queda para el radar con búsqueda."
+  },
+  {
+   "id": "mientrada",
+   "nombre": "MiEntrada",
+   "tipo": "listado",
+   "url": "https://www.mientrada.com.uy/",
+   "fichas": "/(evento|eventos|e|events|show)",
+   "max": 25,
+   "activo": true,
+   "probar": true,
+   "nota": "Ticketera nacional: se queda sólo con lo que pasa en Maldonado."
+  },
+  {
+   "id": "eventbrite-punta",
+   "nombre": "Eventbrite · Punta del Este",
+   "tipo": "listado",
+   "url": "https://www.eventbrite.com/d/uruguay--punta-del-este/all-events/",
+   "fichas": "/e/",
+   "max": 12,
+   "activo": false,
+   "probar": false,
+   "nota": "Eventbrite rechaza lectores automáticos (405, 12/12/2026). Apagado."
+  },
+  {
+   "id": "maca-entradas",
+   "nombre": "MACA · entradas",
+   "tipo": "listado",
+   "url": "https://entradas.macamuseo.org/",
+   "fichas": "/(evento|eventos|event|events|e)/",
+   "max": 12,
+   "ciudad": "Manantiales",
+   "activo": true,
+   "probar": true
+  },
+  {
+   "id": "maca-actividades",
+   "nombre": "MACA · actividades",
+   "tipo": "listado",
+   "url": "https://macamuseo.org/eventosmaca",
+   "fichas": "/(evento|eventos|event|events)/",
+   "max": 10,
+   "ciudad": "Manantiales",
+   "activo": false,
+   "probar": false,
+   "nota": "Página de Squarespace sin fichas enlazadas; MACA entradas ya cubre la agenda. Apagado."
+  },
+  {
+   "id": "medio-y-medio",
+   "nombre": "Medio y Medio",
+   "tipo": "listado",
+   "url": "https://www.medioymedio.com/",
+   "fichas": "/(evento|eventos|agenda|show|shows)/",
+   "max": 12,
+   "ciudad": "Punta Ballena",
+   "activo": false,
+   "probar": false,
+   "nota": "Sitio Wix sin fichas enlazadas ni datos de eventos. Apagado; queda para el radar/Instagram."
+  },
+  {
+   "id": "enjoy-agenda",
+   "nombre": "Enjoy Punta del Este · agenda",
+   "tipo": "listado",
+   "url": "https://enjoypuntadeleste.uy/agenda-host-enjoy-club/",
+   "fichas": "/(evento|eventos|agenda)/",
+   "max": 12,
+   "ciudad": "Punta del Este",
+   "activo": false,
+   "probar": false,
+   "nota": "La agenda no enlaza fichas ni trae datos de eventos. Apagado; queda para el radar."
+  },
+  {
+   "id": "agenda-del-este",
+   "nombre": "Agenda del Este",
+   "tipo": "listado",
+   "url": "https://agendadeleste.com/agenda",
+   "fichas": "/(evento|eventos|agenda)/",
+   "max": 30,
+   "activo": true,
+   "probar": true,
+   "nota": "Agregador (otra agenda): sirve para detectar planes; cada pista se confirma en su fuente original antes de cargarla."
+  },
+  {
+   "id": "instagram",
+   "nombre": "Instagram · cuentas profesionales (API oficial)",
+   "tipo": "instagram",
+   "version": "v25.0",
+   "cuentas": [],
+   "porCuenta": 12,
+   "activo": false,
+   "probar": false,
+   "requiere": "Secretos IG_USER_ID e IG_TOKEN de la cuenta profesional de ONDA y la lista de cuentas a seguir."
+  }
+ ]
 }
