@@ -1,0 +1,80 @@
+name: ONDA · Recolectores de eventos
+
+# Lee fuentes públicas (respetando robots.txt) y deja PISTAS en data/radar/ para revisar.
+# No cambia la agenda ni publica enonda.app: los commits llevan [skip netlify].
+# Apagar: GitHub > Actions > "ONDA · Recolectores de eventos" > Disable workflow.
+on:
+  schedule:
+    # GitHub usa UTC: Uruguay 07:10 y 19:10 (antes de la actualización de 08:30 y 20:30).
+    - cron: '10 10,22 * * *'
+  workflow_dispatch:
+    inputs:
+      modo:
+        description: 'diagnostico (no escribe nada) o recoleccion (deja pistas en la bandeja)'
+        type: choice
+        default: diagnostico
+        options: [diagnostico, recoleccion]
+  push:
+    # Sólo para probar la rama de desarrollo: corre el diagnóstico y no escribe nada.
+    branches: [feat/recolectores]
+    paths: ['scripts/recolectar.mjs', 'engine/src/recolectores.mjs', 'data/recolectores.json', '.github/workflows/onda-recolectores.yml']
+
+permissions:
+  contents: write
+
+concurrency:
+  group: onda-recolectores
+  cancel-in-progress: false
+
+jobs:
+  recolectar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Código (rama que publica enonda.app, o la rama de prueba)
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event_name == 'push' && github.ref || 'chore/instalar-motor-v3-1' }}
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Diagnóstico (no escribe)
+        if: ${{ github.event_name == 'push' || inputs.modo == 'diagnostico' }}
+        run: node scripts/recolectar.mjs --diagnostico
+      - name: Guardar el diagnóstico en la rama de prueba
+        if: ${{ github.event_name == 'push' }}
+        run: |
+          git config user.name 'ONDA recolectores'
+          git config user.email 'github-actions[bot]@users.noreply.github.com'
+          git add -f data/reports/recolectores-diagnostico.json
+          git diff --cached --quiet || { git commit -m 'diagnóstico de recolectores [skip netlify]'; git push origin HEAD:${{ github.ref_name }}; }
+      - name: Recolección (deja pistas en la bandeja)
+        if: ${{ github.event_name == 'schedule' || inputs.modo == 'recoleccion' }}
+        env:
+          IG_USER_ID: ${{ secrets.IG_USER_ID }}
+          IG_TOKEN: ${{ secrets.IG_TOKEN }}
+        run: |
+          node scripts/recolectar.mjs
+          npm run radar:review
+      - name: Guardar pistas nuevas
+        if: ${{ github.event_name == 'schedule' || inputs.modo == 'recoleccion' }}
+        run: |
+          git config user.name 'ONDA recolectores'
+          git config user.email 'github-actions[bot]@users.noreply.github.com'
+          git add data/radar data/reports/recolectores.json data/reports/radar-review.json
+          if git diff --cached --quiet; then echo 'Sin pistas nuevas'; exit 0; fi
+          git commit -m "radar: pistas de los recolectores $(TZ=America/Montevideo date +%F) [skip netlify]"
+          for i in 1 2 3; do git pull --rebase origin chore/instalar-motor-v3-1 && git push origin HEAD:chore/instalar-motor-v3-1 && exit 0; sleep 10; done
+          exit 1
+      - name: Informe
+        if: always()
+        run: |
+          f=data/reports/recolectores-diagnostico.json; test -f "$f" || f=data/reports/recolectores.json
+          echo '### ONDA · Recolectores' >> "$GITHUB_STEP_SUMMARY"
+          test -f "$f" && node -e 'const r=require("./"+process.argv[1]);for(const x of r.recolectores)console.log(`- ${x.nombre}: ${x.encontradas} en zona, ${x.fueraDeZona} fuera, ${x.errores.length} errores ${x.errores.slice(0,1).join("")}`);console.log(`\nNuevas: ${r.nuevas}`)' "$f" >> "$GITHUB_STEP_SUMMARY" || true
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: onda-recolectores
+          path: data/reports/recolectores*.json
+          retention-days: 14
