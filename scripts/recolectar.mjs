@@ -49,7 +49,7 @@ async function correr(f){
       if(!id||!token||!f.cuentas?.length){inf.errores.push('sin configurar: '+(f.requiere||''));return inf}
       for(const c of f.cuentas){
         const cuenta=typeof c==='string'?c:c.usuario;const campos=`business_discovery.username(${cuenta}){media.limit(${f.porCuenta||12}){id,caption,permalink,timestamp}}`;
-        const url=`https://graph.facebook.com/${f.version||'v23.0'}/${encodeURIComponent(id)}?fields=${encodeURIComponent(campos)}&access_token=${encodeURIComponent(token)}`;
+        const url=`https://graph.facebook.com/${f.version||'v25.0'}/${encodeURIComponent(id)}?fields=${encodeURIComponent(campos)}&access_token=${encodeURIComponent(token)}`;
         try{const r=await fetch(url,{signal:AbortSignal.timeout(25000)});const j=await r.json();
           if(j.error){inf.errores.push(`@${cuenta}: ${j.error.message}`);continue}
           const posts=j.business_discovery?.media?.data||[];

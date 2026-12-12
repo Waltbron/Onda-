@@ -15,6 +15,6 @@
     {"id":"medio-y-medio","nombre":"Medio y Medio","tipo":"listado","url":"https://www.medioymedio.com/","fichas":"/(evento|eventos|agenda|show|shows)/","max":12,"ciudad":"Punta Ballena","activo":false,"probar":true},
     {"id":"enjoy-agenda","nombre":"Enjoy Punta del Este · agenda","tipo":"listado","url":"https://enjoypuntadeleste.uy/agenda-host-enjoy-club/","fichas":"/(evento|eventos|agenda)/","max":12,"ciudad":"Punta del Este","activo":false,"probar":true},
     {"id":"agenda-del-este","nombre":"Agenda del Este","tipo":"listado","url":"https://agendadeleste.com/agenda","fichas":"/(evento|eventos|agenda)/","max":12,"activo":false,"probar":true},
-    {"id":"instagram","nombre":"Instagram · cuentas profesionales (API oficial)","tipo":"instagram","version":"v23.0","cuentas":[],"porCuenta":12,"activo":false,"probar":false,"requiere":"Secretos IG_USER_ID e IG_TOKEN de la cuenta profesional de ONDA y la lista de cuentas a seguir."}
+    {"id":"instagram","nombre":"Instagram · cuentas profesionales (API oficial)","tipo":"instagram","version":"v25.0","cuentas":[],"porCuenta":12,"activo":false,"probar":false,"requiere":"Secretos IG_USER_ID e IG_TOKEN de la cuenta profesional de ONDA y la lista de cuentas a seguir."}
   ]
 }
