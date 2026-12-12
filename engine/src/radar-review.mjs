@@ -44,7 +44,7 @@ export function evaluateRadarInboxes({inboxes,manual=[],automatic=[],now=new Dat
       if(date<day)status='vencido';
       else if(existing.has(signature(c)) || existingUrls.has(dedupeKey) || seenKeys.has(key) || seenSignals.has(dedupeKey) || seenSignatures.has(signature(c)))status='posible-duplicado';
       seenKeys.add(key);seenSignals.add(dedupeKey);seenSignatures.add(signature(c));
-      leads.push({key,title,date,city,venue:text(c.venue),category:text(c.category),sourceUrl:url,status,sourceFile:file,...classifyRadarLead({...c,sourceUrl:url})});
+      leads.push({key,title,date,city,venue:text(c.venue),category:text(c.category),sourceUrl:url,status,sourceFile:file,...(text(c.duda)?{duda:text(c.duda).slice(0,200)}:{}),...classifyRadarLead({...c,sourceUrl:url})});
     }
   }
   return {

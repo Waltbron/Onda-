@@ -75,5 +75,47 @@
     "imageAlt": "Imagen publicada para Sensation · New Year’s Eve",
     "imageCredit": "Entraste",
     "imageSourceUrl": "https://app.entraste.com/events/sensation-new-years-eve"
+  },
+  "tocame-con-amor-ballet-nacional-del-sodre-2026-12-22": {
+    "imageUrl": "https://rpkaoge9ezlmn1ek.public.blob.vercel-storage.com/flyers/ballet-nacional-sodre-330-4x5-instagram-Lbr7OJ7w5uKlCCcK39DFnGjASGa7mn.png",
+    "imageType": "poster",
+    "imageAlt": "Afiche de «Tócame, con amor · Ballet Nacional del Sodre»",
+    "imageCredit": "MACA · agenda oficial",
+    "imageSourceUrl": "https://entradas.macamuseo.org/evento/ballet-nacional-sodre"
+  },
+  "maca-intimamente-amanda-isabel-lenoir-2026-12-12": {
+    "imageUrl": "https://rpkaoge9ezlmn1ek.public.blob.vercel-storage.com/flyers/intimamente-amanda-de-isabel-lenoir-386-4x5-instagram-K6fOX1nV1w98VlXGGJWvoP9N69KyX6.png",
+    "imageType": "poster",
+    "imageAlt": "Afiche de «Íntimamente Amanda · Isabel Lenoir»",
+    "imageCredit": "MACA · agenda oficial",
+    "imageSourceUrl": "https://entradas.macamuseo.org/evento/intimamente-amanda-de-isabel-lenoir"
+  },
+  "maca-presentacion-del-libro-a-partir-de-ce-qu-elle-m-a-2026-12-12": {
+    "imageUrl": "https://rpkaoge9ezlmn1ek.public.blob.vercel-storage.com/flyers/presentacion-del-libro-a-partir-de-ce-qu-elle-m-387-4x5-instagram-dUGMAqm9jFMR7cFJtopDYCIshC81T8.png",
+    "imageType": "poster",
+    "imageAlt": "Afiche de «Presentación del libro «À partir de ce qu’elle m’a dit et ce que je ressens» de Celeste Leeuwenburg»",
+    "imageCredit": "MACA · agenda oficial",
+    "imageSourceUrl": "https://entradas.macamuseo.org/evento/presentacion-del-libro-a-partir-de-ce-qu-elle-m-a-dit-et-ce-que-je-ressens-de-celeste-leeuwenburg"
+  },
+  "maca-el-24-2026-12-13": {
+    "imageUrl": "https://rpkaoge9ezlmn1ek.public.blob.vercel-storage.com/flyers/el-24-389-4x5-instagram-SYZox48d3qZcOTuFuazWqhd5FmVPpE.png",
+    "imageType": "poster",
+    "imageAlt": "Afiche de «El 24»",
+    "imageCredit": "MACA · agenda oficial",
+    "imageSourceUrl": "https://entradas.macamuseo.org/evento/el-24"
+  },
+  "maca-tango-somos-che-papusa-2026-12-18": {
+    "imageUrl": "https://rpkaoge9ezlmn1ek.public.blob.vercel-storage.com/flyers/tango-somos-che-papusa-357-4x5-instagram-5NANp3YyR0G4bqCgcWLq6T7UcSXHjC.png",
+    "imageType": "poster",
+    "imageAlt": "Afiche de «Tango Somos · Che Papusa»",
+    "imageCredit": "MACA · agenda oficial",
+    "imageSourceUrl": "https://entradas.macamuseo.org/evento/tango-somos-che-papusa"
+  },
+  "maca-perpendiculares-2026-12-20": {
+    "imageUrl": "https://rpkaoge9ezlmn1ek.public.blob.vercel-storage.com/flyers/perpendiculares-377-4x5-instagram-07KJ0gjiK8ocZtbLCPBW16YZE5wqc5.png",
+    "imageType": "poster",
+    "imageAlt": "Afiche de «Perpendiculares»",
+    "imageCredit": "MACA · agenda oficial",
+    "imageSourceUrl": "https://entradas.macamuseo.org/evento/perpendiculares"
   }
 }

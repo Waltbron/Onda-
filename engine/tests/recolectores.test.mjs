@@ -47,3 +47,27 @@ test('la bandeja de recolectores pasa la revisión del radar sin intentar public
   const rep=evaluateRadarInboxes({inboxes:[{file:'inbox-2026-12-12-recolectores.json',data:inbox}],manual:[],automatic:[],now:'2026-12-12T13:00:00Z'});
   assert.equal(rep.invalid,0);assert.equal(rep.pending,1);assert.equal(rep.published,false);
 });
+import {extrasDeFicha,dudasDe,agruparFunciones,fichaOnda,aficheDe} from '../src/recolectores.mjs';
+const pistaMaca=(title,date,time,url)=>{const p={key:'maca-entradas-x-'+date,title,date,venue:'Museo de Arte Contemporáneo Atchugarry — Teatro MACA',city:'Manantiales',category:'Cultura',sourceUrl:url,verificationStatus:'descubierto',publicationAllowed:false,notes:''};Object.defineProperty(p,'_ev',{value:{time,endTime:null}});return p};
+test('MACA: ficha gratis, con imagen y funciones juntas',()=>{
+  const x=extrasDeFicha('<meta property="og:image" content="https://cdn.uy/flyers/el-24.png"><meta property="og:description" content="Obra de teatro."><p>Entrada libre y gratuita. Reservar todavía no es la entrada.</p>');
+  assert.equal(x.gratis,true);assert.equal(x.reserva,true);assert.equal(x.imagen,'https://cdn.uy/flyers/el-24.png');
+  const g=agruparFunciones([pistaMaca('El 24','2026-12-13','20:00','https://entradas.macamuseo.org/evento/el-24'),pistaMaca('El 24','2026-12-13','18:00','https://entradas.macamuseo.org/evento/el-24')]);
+  assert.equal(g.length,1);for(const p of g[0])Object.defineProperty(p,'_extra',{value:x});
+  const f=fichaOnda(g[0],{hoy:'2026-12-12',fuente:{ciudad:'Manantiales'}});
+  assert.equal(f.time,'18:00');assert.equal(f.priceTier,'gratis');assert.equal(f.cost,'Gratis · requiere reserva');assert.equal(f.place,'Teatro MACA');assert.match(f.note,/18:00 y 20:00/);assert.equal(f.status,'verificado');
+  assert.equal(f.imageUrl,null);assert.equal(aficheDe(f,x).imageUrl,'https://cdn.uy/flyers/el-24.png');
+});
+test('MACA: sin precio se publica igual con «Precio a confirmar»',()=>{
+  const p=pistaMaca('Concierto de piano','2026-12-20','20:00','https://entradas.macamuseo.org/evento/piano');Object.defineProperty(p,'_extra',{value:extrasDeFicha('<p>Concierto.</p>')});
+  const f=fichaOnda([p],{hoy:'2026-12-12',fuente:{}});assert.equal(f.cost,'Precio a confirmar');assert.equal(f.priceTier,'sin-informar');
+  assert.deepEqual(dudasDe(p,{agenda:[],hoy:'2026-12-12'}),[]);
+});
+test('MACA: dudas por duplicado de otra fuente, fecha lejana o sin hora',()=>{
+  const agenda=[{title:'Tócame, con amor · Ballet Nacional del Sodre',date:'2026-12-22',time:'20:30',place:'Parque MACA',sourceUrl:'https://estilopunta.com/x'}];
+  assert.match(dudasDe(pistaMaca('Ballet Nacional SODRE','2026-12-22','20:30','https://entradas.macamuseo.org/evento/ballet'),{agenda,hoy:'2026-12-12'}).join(),/posible duplicado/);
+  assert.match(dudasDe(pistaMaca('Algo','2028-01-10','20:00','https://entradas.macamuseo.org/evento/a'),{agenda:[],hoy:'2026-12-12'}).join(),/lejana/);
+  assert.match(dudasDe(pistaMaca('Algo','2026-12-20',null,'https://entradas.macamuseo.org/evento/a'),{agenda:[],hoy:'2026-12-12'}).join(),/sin hora/);
+  // Dos actividades del MACA el mismo día, ambas de su web oficial, no son duplicado.
+  assert.deepEqual(dudasDe(pistaMaca('Presentación del libro','2026-12-12','18:00','https://entradas.macamuseo.org/evento/libro'),{agenda:[{title:'Íntimamente Amanda',date:'2026-12-12',time:'18:00',place:'Cine MACA',sourceUrl:'https://entradas.macamuseo.org/evento/amanda'}],hoy:'2026-12-12'}),[]);
+});

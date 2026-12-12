@@ -1,7 +1,9 @@
 name: ONDA · Recolectores de eventos
 
 # Lee fuentes públicas (respetando robots.txt) y deja PISTAS en data/radar/ para revisar.
-# No cambia la agenda ni publica enonda.app: los commits llevan [skip netlify].
+# Excepción: lo del MACA (fuente con publicarSolo) se carga solo en la agenda y publica enonda.app;
+# lo dudoso queda en la bandeja. El tablero para el celular es REVISION.md.
+# Si no se cargó nada, los commits llevan [skip netlify] y no gastan publicaciones.
 # Apagar: GitHub > Actions > "ONDA · Recolectores de eventos" > Disable workflow.
 on:
   schedule:
@@ -61,9 +63,14 @@ jobs:
         run: |
           git config user.name 'ONDA recolectores'
           git config user.email 'github-actions[bot]@users.noreply.github.com'
-          git add data/radar data/reports/recolectores.json data/reports/radar-review.json
+          git add data/radar data/reports/recolectores.json data/reports/radar-review.json REVISION.md data/manual.json site/data/events.json site/data/event-images.json
           if git diff --cached --quiet; then echo 'Sin pistas nuevas'; exit 0; fi
-          git commit -m "radar: pistas de los recolectores $(TZ=America/Montevideo date +%F) [skip netlify]"
+          if git diff --cached --quiet -- data/manual.json; then
+            git commit -m "radar: pistas de los recolectores $(TZ=America/Montevideo date +%F) [skip netlify]"
+          else
+            npm test && npm run check
+            git commit -m "ONDA: MACA cargado solo desde su agenda oficial $(TZ=America/Montevideo date +%F)"
+          fi
           for i in 1 2 3; do git pull --rebase origin chore/instalar-motor-v3-1 && git push origin HEAD:chore/instalar-motor-v3-1 && exit 0; sleep 10; done
           exit 1
       - name: Informe
@@ -71,7 +78,7 @@ jobs:
         run: |
           f=data/reports/recolectores-diagnostico.json; test -f "$f" || f=data/reports/recolectores.json
           echo '### ONDA · Recolectores' >> "$GITHUB_STEP_SUMMARY"
-          test -f "$f" && node -e 'const r=require("./"+process.argv[1]);for(const x of r.recolectores)console.log(`- ${x.nombre}: ${x.encontradas} en zona, ${x.fueraDeZona} fuera, ${x.errores.length} errores ${x.errores.slice(0,1).join("")}`);console.log(`\nNuevas: ${r.nuevas}`)' "$f" >> "$GITHUB_STEP_SUMMARY" || true
+          test -f "$f" && node -e 'const r=require("./"+process.argv[1]);for(const x of r.recolectores)console.log(`- ${x.nombre}: ${x.encontradas} en zona, ${x.fueraDeZona} fuera, ${x.errores.length} errores ${x.errores.slice(0,1).join("")}`);console.log(`\nNuevas para revisar: ${r.nuevas}`);for(const p of r.publicadas||[])console.log(`- Publicado solo: ${p.date} ${p.title}`)' "$f" >> "$GITHUB_STEP_SUMMARY" || true
       - uses: actions/upload-artifact@v4
         if: always()
         with:

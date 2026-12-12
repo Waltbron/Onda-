@@ -1,12 +1,15 @@
 #!/usr/bin/env node
 // ONDA · corre los recolectores y deja pistas nuevas en data/radar/inbox-AAAA-MM-DD-recolectores.json.
 // No publica: lo que encuentra pasa por revisión (npm run radar:review) antes de llegar a la agenda.
+// Excepción: las fuentes con "publicarSolo" (MACA, pedido de Javier del 12/12/2026) se cargan en la agenda
+// sin revisión, salvo que tengan dudas (fecha rara, posible duplicado, sin hora): esas van a la bandeja.
 // Uso: node scripts/recolectar.mjs [--diagnostico] [--solo=id1,id2] [--sin-escribir]
 import fs from 'node:fs';
 import path from 'node:path';
 import {fileURLToPath} from 'node:url';
 import {mayFetch} from '../engine/src/robots-policy.mjs';
-import {enlacesDeFichas,urlsDeSitemap,metaDe,lugarDeJsonLd,pistasDe,pistasDeInstagram,soloNuevas,hoyUruguay} from '../engine/src/recolectores.mjs';
+import {enlacesDeFichas,urlsDeSitemap,metaDe,lugarDeJsonLd,pistasDe,pistasDeInstagram,soloNuevas,hoyUruguay,extrasDeFicha,dudasDe,agruparFunciones,fichaOnda,aficheDe} from '../engine/src/recolectores.mjs';
+import {publicCatalog} from '../engine/src/pipeline.mjs';
 const root=path.resolve(path.dirname(fileURLToPath(import.meta.url)),'..');
 const leer=p=>JSON.parse(fs.readFileSync(path.join(root,p),'utf8'));
 const args=process.argv.slice(2),diag=args.includes('--diagnostico'),sinEscribir=args.includes('--sin-escribir')||diag;
@@ -39,6 +42,7 @@ async function correr(f){
     await dormir(pausa);
     try{const r=await bajar(u);const ld=(r.text.match(/application\/ld\+json/gi)||[]).length;
       const res=pistasDe(r.text,{tipo:'html',fuente:f,url:r.url,consultadoEn,ciudadFija,contexto:lugarDeJsonLd(r.text)});
+      const extra=extrasDeFicha(r.text);for(const p of res.pistas)Object.defineProperty(p,'_extra',{value:extra,enumerable:false});
       inf.pistas.push(...res.pistas);inf.fueraDeZona.push(...res.fueraDeZona);inf.rechazadas+=res.rechazadas;
       inf.paginas.push({url:u,status:r.status,jsonLd:ld,pistas:res.pistas.length,...(diag?{meta:metaDe(r.text)}:{})});
     }catch(e){inf.errores.push(u+': '+e.message)}
@@ -86,8 +90,25 @@ const dir=path.join(root,'data/radar');
 const yaVistas=new Set();
 for(const n of fs.readdirSync(dir).filter(n=>/^inbox-.*\.json$/.test(n))){try{for(const c of leer('data/radar/'+n).candidates||[])yaVistas.add(c.key)}catch{}}
 const agenda=[...leer('data/manual.json'),...leer('data/automatic.json'),...leer('site/data/events.json')];
-const nuevas=soloNuevas(informes.flatMap(i=>i.pistas),{hoy,yaVistas,agenda});
-const resumen={generadoEn:ahora.toISOString(),hoy,modo:diag?'diagnostico':'recoleccion',nuevas:nuevas.length,recolectores:informes.map(i=>({id:i.id,nombre:i.nombre,robots:i.robots,encontradas:i.pistas.length,fueraDeZona:i.fueraDeZona.length,rechazadas:i.rechazadas,errores:i.errores,paginas:diag?i.paginas:i.paginas.length}))};
+const solas=new Set(lista.filter(f=>f.publicarSolo).map(f=>f.id));
+const nuevas=soloNuevas(informes.filter(i=>!solas.has(i.id)).flatMap(i=>i.pistas),{hoy,yaVistas,agenda});
+// Fuentes que publican solas: todo lo próximo que no esté ya en la agenda (aunque haya pasado por la bandeja).
+const horaAhora=new Intl.DateTimeFormat('en-GB',{timeZone:'America/Montevideo',hour:'2-digit',minute:'2-digit',hour12:false}).format(ahora);
+const publicadas=[],conDudas=[];
+{
+  const idsUsados=new Set(agenda.map(e=>e.id));
+  for(const i of informes.filter(i=>solas.has(i.id))){
+    const f=lista.find(x=>x.id===i.id);
+    const propias=soloNuevas(i.pistas,{hoy,yaVistas:new Set(),agenda}).filter(p=>!(p.date===hoy&&p._ev?.time&&p._ev.time<=horaAhora));
+    for(const grupo of agruparFunciones(propias)){
+      const dudas=dudasDe(grupo[0],{agenda,hoy});
+      if(dudas.length){if(!yaVistas.has(grupo[0].key)){grupo[0].duda=dudas.join('; ');conDudas.push(grupo[0])}continue}
+      const ficha=fichaOnda(grupo,{hoy,fuente:f,idsUsados});Object.defineProperty(ficha,'_afiche',{value:aficheDe(ficha,grupo[0]._extra)});publicadas.push(ficha);
+    }
+  }
+}
+nuevas.push(...conDudas);
+const resumen={generadoEn:ahora.toISOString(),hoy,modo:diag?'diagnostico':'recoleccion',nuevas:nuevas.length,publicadas:publicadas.map(e=>({id:e.id,title:e.title,date:e.date,time:e.time})),conDudas:conDudas.map(p=>({title:p.title,date:p.date,duda:p.duda})),recolectores:informes.map(i=>({id:i.id,nombre:i.nombre,robots:i.robots,encontradas:i.pistas.length,fueraDeZona:i.fueraDeZona.length,rechazadas:i.rechazadas,errores:i.errores,paginas:diag?i.paginas:i.paginas.length}))};
 fs.mkdirSync(path.join(root,'data/reports'),{recursive:true});
 fs.writeFileSync(path.join(root,diag?'data/reports/recolectores-diagnostico.json':'data/reports/recolectores.json'),JSON.stringify({...resumen,...(diag?{pistas:nuevas}:{})},null,2)+'\n');
 if(!sinEscribir&&nuevas.length){
@@ -97,3 +118,13 @@ if(!sinEscribir&&nuevas.length){
   fs.writeFileSync(archivo,JSON.stringify(previo,null,2)+'\n');
   console.log(`Bandeja: ${nuevas.length} pistas nuevas en ${path.relative(root,archivo)}`);
 }else console.log(`Pistas nuevas: ${nuevas.length}${sinEscribir?' (sin escribir)':''}`);
+if(!sinEscribir&&publicadas.length){
+  const manual=leer('data/manual.json');manual.push(...publicadas);
+  const eventos=publicCatalog(manual,leer('data/automatic.json'),leer('data/overrides.json'));
+  fs.writeFileSync(path.join(root,'data/manual.json'),JSON.stringify(manual,null,2)+'\n');
+  fs.writeFileSync(path.join(root,'site/data/events.json'),JSON.stringify(eventos,null,2)+'\n');
+  const imagenes=leer('site/data/event-images.json');let conAfiche=0;
+  for(const e of publicadas)if(e._afiche&&!imagenes[e.id]){imagenes[e.id]=e._afiche;conAfiche++}
+  if(conAfiche)fs.writeFileSync(path.join(root,'site/data/event-images.json'),JSON.stringify(imagenes,null,2)+'\n');
+  console.log(`Publicadas sin revisión: ${publicadas.length} (${publicadas.map(e=>e.date+' '+e.title).join(' | ')})`);
+}else console.log(`Para publicar solas: ${publicadas.length}${sinEscribir&&publicadas.length?' (sin escribir)':''}`);

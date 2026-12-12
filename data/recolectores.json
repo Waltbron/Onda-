@@ -85,10 +85,12 @@
    "tipo": "listado",
    "url": "https://entradas.macamuseo.org/",
    "fichas": "/(evento|eventos|event|events|e)/",
-   "max": 12,
+   "max": 40,
    "ciudad": "Manantiales",
    "activo": true,
-   "probar": true
+   "probar": true,
+   "publicarSolo": true,
+   "nota": "Publica sola en la agenda (pedido de Javier, 12/12/2026). Lo dudoso (fecha rara, posible duplicado, sin hora) queda en la bandeja y en REVISION.md."
   },
   {
    "id": "maca-actividades",

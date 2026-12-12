@@ -1,13 +1,13 @@
 {
   "schemaVersion": "1.0",
-  "at": "2026-12-12T16:02:44.652Z",
+  "at": "2026-12-12T16:41:42.814Z",
   "mode": "review-only",
   "published": false,
   "sourceFiles": 22,
   "total": 204,
-  "pending": 107,
+  "pending": 101,
   "expired": 84,
-  "possibleDuplicates": 13,
+  "possibleDuplicates": 19,
   "invalid": 0,
   "leads": [
     {
@@ -2012,7 +2012,7 @@
       "venue": "Museo de Arte Contemporáneo Atchugarry — Cine MACA",
       "category": "Cultura",
       "sourceUrl": "https://entradas.macamuseo.org/evento/intimamente-amanda-de-isabel-lenoir",
-      "status": "pendiente-de-verificar",
+      "status": "posible-duplicado",
       "sourceFile": "inbox-2026-12-12-recolectores.json",
       "tags": [
         "cine"
@@ -2028,7 +2028,7 @@
       "venue": "Museo de Arte Contemporáneo Atchugarry — Espacio audiovisual",
       "category": "Cultura",
       "sourceUrl": "https://entradas.macamuseo.org/evento/presentacion-del-libro-a-partir-de-ce-qu-elle-m-a-dit-et-ce-que-je-ressens-de-celeste-leeuwenburg",
-      "status": "pendiente-de-verificar",
+      "status": "posible-duplicado",
       "sourceFile": "inbox-2026-12-12-recolectores.json",
       "tags": [],
       "sourceType": "otra-fuente",
@@ -2042,7 +2042,7 @@
       "venue": "Museo de Arte Contemporáneo Atchugarry — Teatro MACA",
       "category": "Cultura",
       "sourceUrl": "https://entradas.macamuseo.org/evento/el-24",
-      "status": "pendiente-de-verificar",
+      "status": "posible-duplicado",
       "sourceFile": "inbox-2026-12-12-recolectores.json",
       "tags": [
         "teatro"
@@ -2058,7 +2058,7 @@
       "venue": "Museo de Arte Contemporáneo Atchugarry — Teatro MACA",
       "category": "Cultura",
       "sourceUrl": "https://entradas.macamuseo.org/evento/tango-somos-che-papusa",
-      "status": "pendiente-de-verificar",
+      "status": "posible-duplicado",
       "sourceFile": "inbox-2026-12-12-recolectores.json",
       "tags": [
         "teatro"
@@ -2074,7 +2074,7 @@
       "venue": "Museo de Arte Contemporáneo Atchugarry — Teatro MACA",
       "category": "Cultura",
       "sourceUrl": "https://entradas.macamuseo.org/evento/perpendiculares",
-      "status": "pendiente-de-verificar",
+      "status": "posible-duplicado",
       "sourceFile": "inbox-2026-12-12-recolectores.json",
       "tags": [
         "teatro"
@@ -2090,7 +2090,7 @@
       "venue": "Museo de Arte Contemporáneo Atchugarry — Parque MACA",
       "category": "Cultura",
       "sourceUrl": "https://entradas.macamuseo.org/evento/ballet-nacional-sodre",
-      "status": "pendiente-de-verificar",
+      "status": "posible-duplicado",
       "sourceFile": "inbox-2026-12-12-recolectores.json",
       "tags": [
         "aire-libre"

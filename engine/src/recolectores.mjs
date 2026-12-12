@@ -50,7 +50,10 @@ export function aPista(ev,{recolector,consultadoEn,ciudadFija=null,contexto=''})
   const city=ciudadFija||zonaDe([ev.place,contexto].join(' '));
   if(!city)return null;
   const notas=[ev.time?ev.time:null,ev.endDate&&ev.endDate!==ev.date?`hasta ${ev.endDate}`:null,`recolector ${recolector}`,`consulta ${consultadoEn} UYT`].filter(Boolean).join('; ');
-  return {key:`${slug(recolector)}-${slug(ev.title).slice(0,60)}-${ev.date}`.replace(/-+/g,'-'),title:ev.title.trim().slice(0,200),date:ev.date,venue:String(ev.place||'').slice(0,120),city,category:ev.category||'Cultura',sourceUrl:ev.sourceUrl,verificationStatus:'descubierto',publicationAllowed:false,notes:notas};
+  const p={key:`${slug(recolector)}-${slug(ev.title).slice(0,60)}-${ev.date}`.replace(/-+/g,'-'),title:ev.title.trim().slice(0,200),date:ev.date,venue:String(ev.place||'').slice(0,120),city,category:ev.category||'Cultura',sourceUrl:ev.sourceUrl,verificationStatus:'descubierto',publicationAllowed:false,notes:notas};
+  // Datos para publicar solo (fuentes con publicarSolo); no se guardan en la bandeja.
+  Object.defineProperty(p,'_ev',{value:{time:ev.time||null,endTime:ev.endTime||null,recolector},enumerable:false,writable:true});
+  return p;
 }
 export function pistasDe(texto,{tipo,fuente,url,consultadoEn,ciudadFija,contexto}){
   const cfg={sourceId:fuente.id,baseUrl:url,sourceName:fuente.nombre,city:ciudadFija||''};
@@ -97,4 +100,67 @@ export function pistasDeInstagram(cuenta,posts,{consultadoEn,ciudadFija=null}){
     out.push({key:`ig-${slug(cuenta)}-${date}-${String(p.id||'').slice(-8)}`.replace(/[^a-z0-9-]/g,'').slice(0,110),title:primera.slice(0,140),date,venue:`@${cuenta}`,city,category:'Otra',sourceUrl:p.permalink,verificationStatus:'descubierto',publicationAllowed:false,notes:`Instagram @${cuenta}, publicado ${String(p.timestamp||'').slice(0,10)}; fecha leída del texto, confirmar; consulta ${consultadoEn} UYT`});
   }
   return out;
+}
+
+// ── Publicación sin revisión (sólo fuentes con "publicarSolo", hoy: MACA) ──
+// Javier pidió (12/12/2026) que todo lo del MACA se cargue sin preguntarle. Lo que tenga dudas
+// (fecha rara, posible duplicado, sin hora) no sale solo: queda en la bandeja y en REVISION.md.
+const SIN_ETIQUETAS=s=>String(s??'').replace(/<[^>]*>/g,' ').replace(/&nbsp;/g,' ').replace(/&amp;/g,'&').replace(/&quot;/g,'"').replace(/&#0?39;|&apos;/g,"'").replace(/\s+/g,' ').trim();
+export function extrasDeFicha(html){
+  const m=metaDe(html);const texto=fold(SIN_ETIQUETAS(html));
+  let imagen=m.image&&/^https:\/\//.test(m.image)?m.image.replace(/&amp;/g,'&'):null;
+  if(imagen&&/(?:^|[\/._-])(?:logo|favicon|placeholder|default)(?:[\/._-]|$)/i.test(new URL(imagen).pathname))imagen=null;
+  const gratis=/entrada libre|gratuit|gratis|sin costo/.test(texto);
+  const reserva=/reserva/.test(texto);
+  const precio=/(?:\$|uyu|usd|u\$s)\s?\d[\d.]*/i.exec(SIN_ETIQUETAS(html))?.[0]||null;
+  const descripcion=SIN_ETIQUETAS(m.description||'').slice(0,320)||null;
+  return {imagen,gratis,reserva,precio:gratis?null:precio,descripcion,aireLibre:/aire libre|en el parque/.test(texto)};
+}
+const PALABRAS_VACIAS=new Set(['de','del','la','el','los','las','en','con','por','para','y','un','una','al','maca','museo','teatro','cine','presentacion','concierto','funcion']);
+const palabras=t=>fold(t).split(' ').filter(w=>w.length>=4&&!PALABRAS_VACIAS.has(w));
+const esMaca=e=>/maca|atchugarry/.test(fold([e.place,e.address,e.venue,e.title].join(' ')));
+export function dudasDe(p,{agenda,hoy}){
+  const dudas=[];const ev=p._ev||{};
+  const dias=(Date.parse(p.date+'T12:00:00Z')-Date.parse(hoy+'T12:00:00Z'))/864e5;
+  if(dias>300)dudas.push('fecha muy lejana');
+  if(!ev.time)dudas.push('sin hora');
+  const mismas=agenda.filter(e=>e.date===p.date&&e.sourceUrl!==p.sourceUrl);
+  const pal=new Set(palabras(p.title));
+  for(const e of mismas){
+    const comunes=palabras(e.title).filter(w=>pal.has(w));
+    const otraFuenteMismoLugar=esMaca(e)&&!/macamuseo\.org/.test(String(e.sourceUrl))&&(!ev.time||!e.time||e.time===ev.time);
+    if(comunes.length||otraFuenteMismoLugar){dudas.push(`posible duplicado de «${e.title}»`);break}
+  }
+  return dudas;
+}
+// Junta funciones del mismo evento y día (p. ej. 18:00 y 20:00) en una sola ficha.
+export function agruparFunciones(pistas){
+  const g=new Map();
+  for(const p of pistas){const k=fold(p.title)+'|'+p.date;if(!g.has(k))g.set(k,[]);g.get(k).push(p)}
+  return [...g.values()].map(ps=>ps.sort((a,b)=>String(a._ev?.time).localeCompare(String(b._ev?.time))));
+}
+const fechaCorta=d=>d.slice(8,10)+'/'+d.slice(5,7)+'/'+d.slice(0,4);
+export function fichaOnda(grupo,{hoy,fuente,idsUsados=new Set()}){
+  const p=grupo[0],ev=p._ev||{},x=p._extra||{};
+  const horas=[...new Set(grupo.map(q=>q._ev?.time).filter(Boolean))];
+  const sala=String(p.venue||'').split(/\s+[—–-]\s+/).pop().trim();
+  const titulo=p.title.replace(/''|“|”/g,'"').replace(/\s+/g,' ').trim();
+  let id=`maca-${slug(titulo).slice(0,50)}-${p.date}`.replace(/-+/g,'-');
+  for(let i=2;idsUsados.has(id);i++)id=`maca-${slug(titulo).slice(0,46)}-${p.date}-${i}`;
+  idsUsados.add(id);
+  const aire=x.aireLibre||/parque/i.test(sala);
+  const notas=[horas.length>1?`Funciones a las ${horas.join(' y ')}.`:null,x.reserva?'La reserva no es la entrada: el código QR llega por correo al confirmar la asistencia.':null,`Cargado automáticamente desde la agenda oficial del MACA (consultada el ${fechaCorta(hoy)}).`].filter(Boolean).join(' ');
+  return {id,title:titulo,kind:'evento',category:p.category||'Cultura',emoji:null,date:p.date,endDate:p.date,time:horas[0]||null,endTime:horas.length>1?null:(ev.endTime||null),
+    city:fuente.ciudad||p.city||'Manantiales',place:sala&&sala.length<60?sala:'MACA',address:'MACA, Ruta 104 km 4,5, Manantiales, Maldonado, Uruguay',
+    cost:x.gratis?(x.reserva?'Gratis · requiere reserva':'Entrada libre y gratuita'):(x.precio?`Desde ${x.precio}`:'Precio a confirmar'),
+    priceTier:x.gratis?'gratis':(x.precio?'pago':'sin-informar'),
+    description:x.descripcion||'Actividad en el MACA, Museo de Arte Contemporáneo Atchugarry.',note:notas,
+    weatherSensitive:!!aire,rainNote:aire?'Es al aire libre: si llueve, confirmá en la fuente.':null,
+    tags:['cultura',...(x.gratis?['gratis']:[])],sourceName:'MACA · reservas oficiales',sourceUrl:p.sourceUrl,checkedAt:hoy,ticketUrl:p.sourceUrl,
+    confidence:'A',status:'verificado',imageUrl:null,timezone:'America/Montevideo',ageRestriction:null};
+}
+// El afiche va al índice de imágenes (site/data/event-images.json), que sobrevive a la ingesta.
+export function aficheDe(ficha,extra){
+  if(!extra?.imagen)return null;
+  return {imageUrl:extra.imagen,imageType:'poster',imageAlt:`Afiche de «${ficha.title}»`,imageCredit:'MACA · agenda oficial',imageSourceUrl:ficha.sourceUrl};
 }
