@@ -35,13 +35,34 @@ const timeLabel = e => (/^([01]\d|2[0-3]):[0-5]\d$/.test(e.time || '') ? e.time 
 const placeLabel = e => [e.place, e.city && e.place !== e.city && !String(e.place || '').includes(e.city) ? e.city : '']
   .filter(Boolean).join(', ');
 
+let selectVisual;
 function visualFor(e) {
   const ctx = {}; ctx.globalThis = ctx;
   for (const f of ['format-registry.js', 'visual-selector.js', 'visuals.js'])
     runInNewContext(fs.readFileSync(path.join(SITE, f), 'utf8'), ctx);
+  selectVisual = ev => ctx.ONDAVisual.select(ev);
   visualFor = ev => ctx.ONDAVisual.select({...ev, imageUrl: null}); // tarjetas: solo ilustraciones propias de ONDA
   return visualFor(e);
 }
+
+// La ficha muestra lo mismo que el detalle de la agenda: foto de la fuente con crédito si la hay; si no, ilustración de ONDA.
+const images = (() => { try { return JSON.parse(fs.readFileSync(path.join(SITE, 'data/event-images.json'), 'utf8')); } catch { return {}; } })();
+function cover(e) {
+  visualFor(e); // carga el selector una sola vez
+  const media = images[e.id];
+  const v = selectVisual(media && !e.imageUrl ? {...e, ...media} : e);
+  if (!v || !v.src) return '';
+  const photo = v.scope === 'foto';
+  const src = v.src.replace(/^\.\//, '/');
+  const label = photo ? `Imagen: ${v.credit}` : v.scope === 'identidad' ? 'Portada ONDA · no es el afiche oficial' : 'Imagen ilustrativa · no es fotografía del evento';
+  const link = photo && httpsUrl(v.sourceUrl);
+  return `<figure class="f-visual${photo && v.imageType === 'poster' ? ' poster' : ''}"><img${photo ? ' class="onda-photo"' : ''} src="${esc(src)}" alt="${esc(v.caption || e.title)}" onerror="this.parentNode.remove()"><figcaption>${link ? `<a href="${esc(link)}" rel="nofollow noopener" target="_blank">${esc(label)}</a>` : esc(label)}</figcaption></figure>`;
+}
+const tickets_ = (() => {
+  const ctx = {URL}; ctx.globalThis = ctx;
+  runInNewContext(fs.readFileSync(path.join(SITE, 'ticket-actions.js'), 'utf8'), ctx);
+  return ctx.ONDATickets;
+})();
 
 // Agregar al calendario: mismas funciones que usa la agenda (site/share.js), sin duplicar reglas.
 const share = (() => {
@@ -93,7 +114,12 @@ function page(e) {
   const desc = [when, placeLabel(e), /a confirmar/i.test(priceText(e)) ? '' : priceText(e)].filter(Boolean).join(' · ') + '. ' + (short || 'Mirá el plan en ONDA, la agenda del Este.');
   const title = `${e.title} · ${dateLabel(e)}${e.city ? ' · ' + e.city : ''} · ONDA`;
   const ld = upcoming(e) ? eventLd(e, url, image) : null;
-  const src = httpsUrl(e.sourceUrl), tickets = httpsUrl(e.ticketUrl);
+  const src = httpsUrl(e.sourceUrl);
+  const access = tickets_.access(e);
+  const out = (href, label, cls = '') => `<a${cls ? ` class="${cls}"` : ''} href="${esc(href)}" rel="nofollow noopener" target="_blank">${label}</a>`;
+  const price = e.priceTier === 'gratis' ? priceText(e) : e.cost || priceText(e);
+  const hour = timeLabel(e) ? timeLabel(e) + (isoTime(e.endTime) ? ` — ${e.endTime} h` : '') : 'Horario a confirmar';
+  const fact = (k, v) => `<div><strong>${k}</strong>${esc(v)}</div>`;
   return `<!doctype html>
 <html lang="es-UY">
 <head>
@@ -120,7 +146,7 @@ function page(e) {
 <meta name="twitter:image" content="${esc(image)}">
 <link rel="icon" type="image/svg+xml" href="/favicon.svg">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=DM+Serif+Display&display=swap">
 <link rel="stylesheet" href="/guias.css">
 ${ld ? `<script type="application/ld+json">${ld}</script>\n` : ''}</head>
 <body>
@@ -128,27 +154,30 @@ ${ld ? `<script type="application/ld+json">${ld}</script>\n` : ''}</head>
 <a class="wordmark" href="/" aria-label="ONDA, inicio"><img src="/favicon.svg" alt="" width="34" height="34"><span aria-hidden="true">NDA</span></a>
 <nav aria-label="Guías"><a href="/que-hacer-hoy-punta-del-este/">Hoy</a><a href="/que-hacer-este-finde-maldonado-punta-del-este/">Este finde</a><a href="/planes-gratis-maldonado/">Gratis</a><a href="/agenda-punta-del-este-maldonado/">Agenda</a></nav>
 </header>
-<main class="g-main">
-<p class="crumbs"><a href="/">ONDA</a> › ${esc(e.category || 'Plan')}</p>
+<main class="g-main g-ficha">
+${cover(e)}
+<p class="f-kicker">${esc([e.category || 'Plan', e.city].filter(Boolean).join(' · '))}</p>
 <h1>${esc(e.title)}</h1>
 ${e.description ? `<p class="lead">${esc(e.description)}</p>` : ''}
-<div class="ficha-facts">
-<p><b>Cuándo</b> ${esc(when)}</p>
-<p><b>Dónde</b> ${esc(placeLabel(e))}</p>
-<p><b>Precio</b> ${esc(priceText(e))}</p>
-${e.sourceName ? `<p><b>Fuente</b> ${src ? `<a href="${esc(src)}" rel="nofollow noopener">${esc(e.sourceName)}</a>` : esc(e.sourceName)}${e.checkedAt ? ` · revisado el ${esc(e.checkedAt.split('-').reverse().join('/'))}` : ''}</p>` : ''}
+<div class="f-grid">
+${fact('Fecha', dateLabel(e))}
+${fact('Hora', hour)}
+${fact('Lugar', placeLabel(e))}
+${fact('Precio', price)}
 </div>
 ${upcoming(e) ? '' : '<p class="empty">Este plan ya pasó. Mirá qué hay en la agenda.</p>'}
-<div class="ficha-actions">
-<a class="primary" href="${esc(app)}">Ver en la agenda de ONDA</a>
-${tickets ? `<a href="${esc(tickets)}" rel="nofollow noopener">Entradas</a>` : ''}
-</div>
-${upcoming(e) ? `<div class="ficha-actions ficha-calendario">
+<p class="f-note"><strong>Antes de salir:</strong> ${esc(e.note || 'Comprobá posibles cambios de horario y disponibilidad en la fuente.')}${e.weatherSensitive ? ' · Si es al aire libre, consultá el pronóstico.' : ''}</p>
+<div class="f-links">
+${access.hasDirectTicket && upcoming(e) ? out(access.url, esc(access.label), 'primary') : ''}
+${upcoming(e) ? `${out(share.whatsapp(e, ORIGIN + '/'), 'Compartir por WhatsApp ↗', 'wa')}
 <a href="calendario.ics" rel="nofollow">Agregar al calendario</a>
-<a href="${esc(share.calendarGoogle(e, ORIGIN + '/'))}" rel="nofollow noopener" target="_blank">Google Calendar</a>
+${out(share.calendarGoogle(e, ORIGIN + '/'), 'Google Calendar ↗')}` : ''}
+${out(share.directions(e), 'Cómo llegar ↗')}
+${src ? out(src, 'Fuente original ↗') : ''}
 </div>
-<p class="ficha-hint">En iPhone tocá «Agregar al calendario». En Android, «Google Calendar».</p>
-` : ''}${upcoming(e) && e.category === 'Fiestas' ? `<details class="vuelta"><summary>¿Cómo volvés?</summary><p>En temporada, a la salida de una fiesta los autos pueden demorar y salir caros. Conviene dejar la vuelta resuelta antes de ir.</p><p class="vuelta-acciones"><a href="https://wa.me/?text=${encodeURIComponent(`¿Cómo volvemos de ${e.title} (${placeLabel(e)})? ¿Quién maneja, quién pide auto y a qué hora salimos?`)}" rel="noopener" target="_blank">Coordinar con el grupo</a><a href="https://repartija.app/" rel="noopener" target="_blank">Dividir el viaje en Repartija</a></p></details>` : ''}${e.note ? `<p class="plan-source">${esc(e.note)}</p>` : ''}
+<p class="f-source">${esc(['Fuente: ' + (e.sourceName || 'no informada'), e.checkedAt ? 'revisado el ' + e.checkedAt.split('-').reverse().join('/') : ''].filter(Boolean).join(' · '))}. La publicación original es la referencia para reprogramaciones, suspensión o cambios de precio. ONDA no vende entradas.</p>
+<div class="f-links"><a class="more" href="${esc(app)}">Ver en la agenda de ONDA</a></div>
+${upcoming(e) && e.category === 'Fiestas' ? `<details class="vuelta"><summary>¿Cómo volvés?</summary><p>En temporada, a la salida de una fiesta los autos pueden demorar y salir caros. Conviene dejar la vuelta resuelta antes de ir.</p><p class="vuelta-acciones"><a href="https://wa.me/?text=${encodeURIComponent(`¿Cómo volvemos de ${e.title} (${placeLabel(e)})? ¿Quién maneja, quién pide auto y a qué hora salimos?`)}" rel="noopener" target="_blank">Coordinar con el grupo</a><a href="https://repartija.app/" rel="noopener" target="_blank">Dividir el viaje en Repartija</a></p></details>` : ''}
 </main>
 <footer class="g-footer"><p><a href="/">ONDA</a>, la agenda de Punta del Este, Maldonado y alrededores. Confirmá horario y precio en la fuente antes de salir.</p></footer>
 </body>
