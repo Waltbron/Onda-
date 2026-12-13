@@ -15,7 +15,7 @@ t:{
 "Una buena excusa para encontrarte con algo nuevo.":"A good excuse to discover something new.",
 "Si querés cambiar pantallas por aire libre.":"If you want to swap screens for fresh air.",
 "Una idea distinta para salir.":"A different idea for going out.",
-"Hasta el {d}":"Until {d}","{a} al {b}":"{a} to {b}",
+"Hasta":"Until","Hasta el {d}":"Until {d}","{a} al {b}":"{a} to {b}",
 "Gratis / con reserva si corresponde":"Free / booking may be required","Precio a consultar":"Price on request",
 "Sin revisión fechada · confirmar en fuente":"No dated check · confirm at the source",
 "Revisión anterior a 7 días · confirmar en fuente":"Checked over 7 days ago · confirm at the source",

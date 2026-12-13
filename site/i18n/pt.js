@@ -15,7 +15,7 @@ t:{
 "Una buena excusa para encontrarte con algo nuevo.":"Uma boa desculpa para descobrir algo novo.",
 "Si querés cambiar pantallas por aire libre.":"Se você quer trocar as telas pelo ar livre.",
 "Una idea distinta para salir.":"Uma ideia diferente para sair.",
-"Hasta el {d}":"Até {d}","{a} al {b}":"{a} a {b}",
+"Hasta":"Até","Hasta el {d}":"Até {d}","{a} al {b}":"{a} a {b}",
 "Gratis / con reserva si corresponde":"Grátis / pode pedir reserva","Precio a consultar":"Preço sob consulta",
 "Sin revisión fechada · confirmar en fuente":"Sem revisão datada · confirme na fonte",
 "Revisión anterior a 7 días · confirmar en fuente":"Revisado há mais de 7 dias · confirme na fonte",

@@ -299,3 +299,16 @@
  .event-visual.has-art:not(.has-photo){width:24%}
  .rec-poster.has-photo:not(.media-banner){height:210px}
 }
+/* ONDA Especiales v1: accesos de temporada en la portada (Año Nuevo, Medio y Medio) */
+.especiales{padding-top:44px}
+.especiales .overline{margin:0 0 14px}
+.especiales-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.especial{position:relative;display:flex;flex-direction:column;gap:6px;padding:22px 58px 22px 24px;border-radius:14px;text-decoration:none;background:var(--accent);color:var(--ink);border:1.5px solid var(--ink);box-shadow:6px 6px 0 #efebe2;transition:transform .15s}
+.especial+.especial{background:var(--cobalt);color:#fff}
+.especial:hover{transform:translateY(-2px)}
+.especial[hidden]{display:none}
+.especial-fecha{font-size:11px;font-weight:800;letter-spacing:1.5px;text-transform:uppercase}
+.especial strong{font:400 clamp(26px,3vw,38px)/1.05 var(--serif);letter-spacing:-.8px}
+.especial-texto{font-size:13px;font-weight:600}
+.especial-ir{position:absolute;right:22px;top:50%;transform:translateY(-50%);font-size:30px;line-height:1}
+@media(max-width:720px){.especiales{padding-top:30px}.especiales-grid{grid-template-columns:1fr;gap:10px}.especial{padding:18px 52px 18px 18px}}
