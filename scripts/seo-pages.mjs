@@ -236,13 +236,13 @@ ${g.hero?.img ? `<link rel="preload" as="image" href="${g.hero.img720}" imagesrc
 <link rel="icon" type="image/svg+xml" href="/favicon.svg">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&display=swap">
-<link rel="stylesheet" href="/guias.css${g.hero ? '?v=ny1' : ''}">
+<link rel="stylesheet" href="/guias.css?v=ag1">
 <script type="application/ld+json">${JSON.stringify(ld).replace(/</g, '\\u003c')}</script>
 ${faqLd ? `<script type="application/ld+json">${JSON.stringify(faqLd).replace(/</g, '\\u003c')}</script>\n` : ''}
 ${pack ? `<script>${pack}</script>\n` : ''}${g.hero ? '<script src="/share.js" defer></script>\n' : ''}<script src="/guias.js" defer></script>
 <script src="/sw-register.js" defer></script>
 </head>
-<body${g.hero ? ` class="${g.hero.theme === 'ny' ? 'g-ny' : 'g-fest'}"` : ''}>
+<body${g.hero ? ` class="${g.hero.theme === 'ny' ? 'g-ny' : 'g-fest'}"` : g.kind === 'agenda' ? ' class="g-agenda"' : ''}>
 <header class="g-header">
 <a class="wordmark" href="${L.home}" aria-label="${esc(P.homeLabel)}"><img src="/favicon.svg" alt="" width="34" height="34"><span aria-hidden="true">NDA</span></a>
 <nav aria-label="${esc(P.navLabel)}">${nav}</nav>
@@ -253,7 +253,7 @@ ${g.hero ? g.hero.theme === 'ny' ? newYearHero(g, items, guiasFor(lang).AREAS) :
 ${g.hero ? '' : `<h1>${esc(g.h1)}</h1>\n`}<p class="lead">${esc(g.lead)}</p>
 ${resumen ? `<p class="resumen" id="guia-resumen">${esc(resumen)}</p>\n` : ''}${g.links ? `<p class="g-links">${g.links.map(([t, u]) => `<a href="${esc(u)}" rel="noopener">${esc(t)}</a>`).join(' · ')}</p>\n` : ''}
 <p class="updated">${esc(P.updated).replace('{date}', `<span id="guia-fecha">${esc(guiasFor(lang).longDate(TODAY))}</span>`)}</p>
-${g.hero ? '<span id="grilla"></span>\n' : ''}${g.hero?.theme === 'ny' ? zoneChips(items, guiasFor(lang).AREAS) : ''}<div id="guia-lista" data-kind="${g.kind}"${g.hero && g.hero.theme !== 'ny' ? ' class="festival-lista"' : ''}>
+${g.hero ? '<span id="grilla"></span>\n' : ''}${g.hero?.theme === 'ny' ? zoneChips(items, guiasFor(lang).AREAS) : ''}${g.kind === 'agenda' ? guiasFor(lang).tools(events, TODAY) : ''}<div id="guia-lista" data-kind="${g.kind}"${g.hero && g.hero.theme !== 'ny' ? ' class="festival-lista"' : ''}>
 ${list}</div>
 <p class="empty" id="guia-vacia"${hasPlans ? ' hidden' : ''}>${esc(g.empty)}</p>
 ${faq.length ? `<section class="faq"><h2>${esc(P.faq)}</h2>\n${faq.map(([q, a]) => `<h3>${esc(q)}</h3>\n<p>${esc(a)}</p>`).join('\n')}\n</section>\n` : ''}

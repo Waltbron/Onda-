@@ -84,5 +84,8 @@ night:["night","nights"],on:"on {a}",fromTo:"from {a} to {b}",
 opens:"Opening: {x}",tickets:"Tickets",addCal:"Add to calendar",gcal:"Google Calendar",whatsapp:"WhatsApp",
 addCalLabel:"Add {x} to your calendar (iPhone, Android, Outlook)",gcalLabel:"Add {x} to Google Calendar",
 whatsappLabel:"Send {x} on WhatsApp",ticketsLabel:"Tickets for {x} on RedTickets",
+search:"Search event or venue",all:"All",allAreas:"All areas",onlyFree:"Free only",months_nav:"Jump to",
+area_este:"Punta del Este & Maldonado",area_barra:"La Barra & Manantiales",area_ignacio:"José Ignacio",area_piria:"Piriápolis & nearby",area_otros:"Other areas",
+showing:["plan shown","plans shown"],noMatch:"Nothing matches. Try fewer filters.",filterBy:"Filter by type and area",
 categories:{"Cultura":"Culture","Música":"Music","Fiestas":"Parties","Deporte":"Sports","Encuentros":"Meetups","Gastronomía":"Food & drink","Bienestar":"Wellness","Aire libre":"Outdoors"}
 }};

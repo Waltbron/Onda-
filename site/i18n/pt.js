@@ -84,5 +84,8 @@ night:["noite","noites"],on:"em {a}",fromTo:"de {a} a {b}",
 opens:"Abertura: {x}",tickets:"Ingressos",addCal:"Salvar na agenda",gcal:"Google Agenda",whatsapp:"WhatsApp",
 addCalLabel:"Salvar {x} na agenda (iPhone, Android, Outlook)",gcalLabel:"Salvar {x} no Google Agenda",
 whatsappLabel:"Mandar {x} pelo WhatsApp",ticketsLabel:"Ingressos para {x} na RedTickets",
+search:"Buscar evento ou lugar",all:"Tudo",allAreas:"Todas as zonas",onlyFree:"Só grátis",months_nav:"Ir para",
+area_este:"Punta del Este e Maldonado",area_barra:"La Barra e Manantiales",area_ignacio:"José Ignacio",area_piria:"Piriápolis e arredores",area_otros:"Outras zonas",
+showing:["programa na lista","programas na lista"],noMatch:"Nada com essa busca. Tente com menos filtros.",filterBy:"Filtrar por tipo e zona",
 categories:{"Cultura":"Cultura","Música":"Música","Fiestas":"Festas","Deporte":"Esportes","Encuentros":"Encontros","Gastronomía":"Gastronomia","Bienestar":"Bem-estar","Aire libre":"Ao ar livre"}
 }};

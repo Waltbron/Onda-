@@ -141,3 +141,15 @@ test('Año Nuevo: tarjetas con zona, datos clave y sin frases de relleno', () =>
   assert.match(html, /<span>\+18<\/span><span>Barra libre<\/span>/);
   assert.doesNotMatch(html, /Fiesta de la temporada/);
 });
+
+test('Agenda: filas con datos para filtrar, varios días plegados y herramientas', () => {
+  const list = [ev('uno', '2026-12-19', {time: '21:00', priceTier: 'gratis', place: 'Plaza Artigas'}), ev('muestra', '2026-12-01', {endDate: '2027-01-10', category: 'Cultura'})];
+  const html = G0.render('agenda', list, '2026-12-16');
+  assert.match(html, /<details class="varios">/);
+  assert.match(html, /data-cat="musica" data-zona="este" data-gratis="1" data-q="uno plaza artigas punta del este musica"/);
+  assert.match(html, /id="mes-2026-12"/);
+  const tools = G0.tools(list, '2026-12-16');
+  assert.match(tools, /data-g="cat" data-v="musica"/);
+  assert.match(tools, /href="#mes-2026-12"/);
+  assert.equal(G0.tools([], '2026-12-16'), '');
+});

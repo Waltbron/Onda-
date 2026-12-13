@@ -37,6 +37,10 @@ const ES={
  opens:'Abre: {x}',tickets:'Entradas',addCal:'Agendar',gcal:'Google Calendar',whatsapp:'WhatsApp',
  addCalLabel:'Agregar {x} al calendario (iPhone, Android, Outlook)',gcalLabel:'Agregar {x} a Google Calendar',
  whatsappLabel:'Mandar {x} por WhatsApp',ticketsLabel:'Entradas para {x} en RedTickets',
+ // Agenda: buscador y filtros.
+ search:'Buscar evento o lugar',all:'Todo',allAreas:'Todas las zonas',onlyFree:'Solo gratis',months_nav:'Ir a',
+ area_este:'Punta del Este y Maldonado',area_barra:'La Barra y Manantiales',area_ignacio:'José Ignacio',area_piria:'Piriápolis y alrededores',area_otros:'Otras zonas',
+ showing:['plan a la vista','planes a la vista'],noMatch:'No hay planes con esa búsqueda. Probá con menos filtros.',filterBy:'Filtrar por tipo y zona',
  categories:{}
 };
 const TX=Object.assign({},ES,root.ONDA_I18N&&root.ONDA_I18N.guias||{});
@@ -196,6 +200,51 @@ ${source?`<p class="card-fuente">${fill(esc(TX.source),{s:source})}${e.checkedAt
 function renderNewYear(list){
  return list.map(s=>`<section class="tramo"><h2>${esc(s.title)}</h2>\n<ul class="cards">\n${s.items.map(party).join('\n')}\n</ul></section>\n`).join('');
 }
+// Agenda completa: día por día, con lo justo para elegir. Los filtros leen los data-* de cada fila.
+const fold=s=>String(s||'').normalize('NFD').replace(/[̀-ͯ]/g,'').toLowerCase();
+const CATS={'Música':'musica','Fiestas':'fiestas','Cultura':'cultura','Deporte':'deporte','Gastronomía':'gastro','Encuentros':'encuentros','Bienestar':'bienestar','Aire libre':'aire'};
+const catLabel=c=>TX.categories[c]||c;
+function row(e){
+ const cost=price(e),hm=/^([01]\d|2[0-3]):[0-5]\d$/.test(e.time||'')?e.time:'';
+ const cls=e.priceTier==='gratis'?'p-gratis':cost===TX.tbc?'p-nose':'p-pago';
+ const src=link(e.sourceUrl);
+ const source=e.sourceName?(src?`<a href="${esc(src)}" rel="nofollow noopener">${esc(e.sourceName)}</a>`:esc(e.sourceName)):'';
+ return `<li class="fila" data-cat="${CATS[e.category]||'otros'}" data-zona="${areaOf(e.city)}" data-gratis="${e.priceTier==='gratis'?1:0}" data-q="${esc(fold([e.title,e.place,e.city,catLabel(e.category)].join(' ')))}">
+<p class="fila-hora">${multiDay(e)?esc(shortDate(end(e)).replace(/^\S+ /,'→ ')):hm?esc(hm):'·'}</p>
+<div><a class="fila-titulo" href="/e/${encodeURIComponent(e.id)}/">${esc(e.title)}</a>
+<p class="fila-lugar">${multiDay(e)?esc(when(e))+' · ':''}${esc(place(e))}</p>
+<p class="fila-datos"><span class="tag">${esc(catLabel(e.category)||'')}</span><span class="${cls}">${esc(cost)}</span>${source?`<span class="fila-fuente">${source}</span>`:''}</p></div></li>`;
+}
+function renderAgenda(list){
+ let html='',month=null;
+ for(const s of list){
+  const rows=`<ul class="filas">\n${s.items.map(row).join('\n')}\n</ul>`;
+  if(!s.group){html+=`<details class="varios"><summary>${esc(s.title)} <b>${s.items.length}</b></summary>\n${rows}</details>\n`;continue}
+  if(s.group!==month){month=s.group;html+=`<h2 class="mes" id="mes-${s.items[0].date.slice(0,7)}">${esc(month)}</h2>\n`}
+  html+=`<section class="dia"><h3>${esc(s.title)}</h3>\n${rows}</section>\n`;
+ }
+ return html;
+}
+// Buscador, tipo, zona y meses: solo con lo que hay cargado.
+function tools(events,ref=today()){
+ const items=sections('agenda',events,ref).flatMap(s=>s.items);
+ if(!items.length)return '';
+ const chip=(group,value,label,on)=>`<button type="button" data-g="${group}" data-v="${value}" aria-pressed="${on?'true':'false'}">${esc(label)}</button>`;
+ const cats=Object.keys(CATS).map(c=>[c,items.filter(e=>e.category===c).length]).filter(x=>x[1]).sort((a,b)=>b[1]-a[1]);
+ const areas=[...AREAS.map(a=>a[0]),'otros'].filter(a=>items.some(e=>areaOf(e.city)===a));
+ const months=[...new Set(items.filter(e=>!multiDay(e)).map(e=>e.date.slice(0,7)))];
+ return `<div class="ag-tools" id="ag-tools">
+<div class="ag-js" hidden>
+<input type="search" id="ag-q" placeholder="${esc(TX.search)}" aria-label="${esc(TX.search)}" autocomplete="off">
+<div class="ag-chips" role="group" aria-label="${esc(TX.filterBy)}">${chip('cat','',TX.all,true)}${chip('gratis','1',TX.onlyFree)}${cats.map(([c])=>chip('cat',CATS[c],catLabel(c))).join('')}</div>
+<div class="ag-chips" role="group" aria-label="${esc(TX.filterBy)}">${chip('zona','',TX.allAreas,true)}${areas.map(a=>chip('zona',a,TX['area_'+a])).join('')}</div>
+<p class="ag-count" id="ag-count" role="status" data-uno="${esc(TX.showing[0])}" data-muchos="${esc(TX.showing[1])}"></p>
+</div>
+<nav class="ag-meses" aria-label="${esc(TX.months_nav)}">${months.map(m=>`<a href="#mes-${m}">${esc(cap(MONTHS[+m.slice(5)-1]).slice(0,3))}${m.slice(0,4)!==ref.slice(0,4)?' '+m.slice(2,4):''}</a>`).join('')}</nav>
+<p class="empty" id="ag-nada" hidden>${esc(TX.noMatch)}</p>
+</div>
+`;
+}
 function renderFestival(list){
  let html='',month=null;
  for(const s of list){
@@ -211,6 +260,7 @@ function renderFestival(list){
 function render(kind,events,ref=today()){
  if(kind==='medio-y-medio')return renderFestival(sections(kind,events,ref));
  if(kind==='fin-de-ano')return renderNewYear(sections(kind,events,ref));
+ if(kind==='agenda')return renderAgenda(sections(kind,events,ref));
  let html='',group=null;
  for(const s of sections(kind,events,ref)){
   if(s.group&&s.group!==group){group=s.group;html+=`<h2 class="weekend-title">${esc(group)}</h2>\n`}
@@ -263,7 +313,7 @@ function summary(kind,events,ref=today()){
  return '';
 }
 
-const api={AREAS,areaOf,ZONE,today,longDate,newYear,current,sections,render,count,summary,lineup};
+const api={tools,AREAS,areaOf,ZONE,today,longDate,newYear,current,sections,render,count,summary,lineup};
 root.ONDAGuias=Object.freeze(api);
 
 // En el navegador: mostrar al instante la agenda guardada en el dispositivo y, por detrás,
@@ -282,13 +332,35 @@ if(typeof document!=='undefined'){
   for(const b of chips.querySelectorAll('button'))b.setAttribute('aria-pressed',String(b.dataset.zona===area));
  };
  if(chips){chips.hidden=false;chips.addEventListener('click',ev=>{const b=ev.target.closest('button');if(b){area=b.dataset.zona;filter()}})}
+ // Agenda: buscar y filtrar sin salir de la página.
+ const bar=document.getElementById('ag-tools'),pick={cat:'',zona:'',gratis:''};
+ const sift=()=>{
+  if(!bar)return;
+  const q=fold(bar.querySelector('#ag-q').value).trim(),on=!!(q||pick.cat||pick.zona||pick.gratis);
+  let n=0;
+  for(const f of document.querySelectorAll('.fila')){
+   const ok=(!q||f.dataset.q.includes(q))&&(!pick.cat||f.dataset.cat===pick.cat)&&(!pick.zona||f.dataset.zona===pick.zona)&&(!pick.gratis||f.dataset.gratis==='1');
+   f.hidden=!ok;if(ok)n++;
+  }
+  for(const d of document.querySelectorAll('.dia,.varios'))d.hidden=!d.querySelector('.fila:not([hidden])');
+  const many=document.querySelector('.varios');if(many&&on)many.open=true;
+  for(const h of document.querySelectorAll('h2.mes')){let x=h.nextElementSibling,any=false;while(x&&x.tagName!=='H2'){if(!x.hidden)any=true;x=x.nextElementSibling}h.hidden=!any}
+  const c=bar.querySelector('#ag-count');c.textContent=on?`${n} ${c.dataset[n===1?'uno':'muchos']}`:'';
+  bar.querySelector('#ag-nada').hidden=n>0;
+  for(const b of bar.querySelectorAll('button'))b.setAttribute('aria-pressed',String(pick[b.dataset.g]===b.dataset.v));
+ };
+ if(bar){
+  bar.querySelector('.ag-js').hidden=false;
+  bar.querySelector('#ag-q').addEventListener('input',sift);
+  bar.addEventListener('click',ev=>{const b=ev.target.closest('button');if(!b)return;const g=b.dataset.g;pick[g]=g==='gratis'&&pick[g]?'':b.dataset.v;sift()});
+ }
  const box=document.getElementById('guia-lista');
  if(box&&box.dataset.kind&&typeof fetch==='function'){
   let shown='';
   const load=cache=>fetch('/data/events.json',{cache}).then(r=>r.ok?r.json():Promise.reject(r.status)).then(events=>{
    const kind=box.dataset.kind,ref=today(),html=render(kind,events,ref);
    if(html===shown)return;
-   shown=html;box.innerHTML=html;filter();
+   shown=html;box.innerHTML=html;filter();sift();
    const empty=document.getElementById('guia-vacia');if(empty)empty.hidden=count(kind,events,ref)>0;
    const stamp=document.getElementById('guia-fecha');if(stamp)stamp.textContent=longDate(ref);
    const sum=document.getElementById('guia-resumen');if(sum)sum.textContent=summary(kind,events,ref);
