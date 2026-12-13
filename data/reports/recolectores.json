@@ -1,8 +1,8 @@
 {
-  "generadoEn": "2026-12-12T16:43:25.358Z",
-  "hoy": "2026-12-12",
+  "generadoEn": "2026-12-13T09:35:33.891Z",
+  "hoy": "2026-12-13",
   "modo": "recoleccion",
-  "nuevas": 0,
+  "nuevas": 3,
   "publicadas": [],
   "conDudas": [],
   "recolectores": [
@@ -30,18 +30,18 @@
       "id": "maca-entradas",
       "nombre": "MACA · entradas",
       "robots": "allow: /",
-      "encontradas": 7,
+      "encontradas": 5,
       "fueraDeZona": 0,
       "rechazadas": 0,
       "errores": [],
-      "paginas": 8
+      "paginas": 6
     },
     {
       "id": "agenda-del-este",
       "nombre": "Agenda del Este",
       "robots": "allow: /",
       "encontradas": 28,
-      "fueraDeZona": 2,
+      "fueraDeZona": 1,
       "rechazadas": 0,
       "errores": [],
       "paginas": 25

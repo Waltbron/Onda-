@@ -1,0 +1,46 @@
+{
+  "schemaVersion": "1.0",
+  "project": "ONDA",
+  "generatedAt": "2026-12-13T09:35:33.891Z",
+  "generatedFrom": "recolectores-onda",
+  "ingestionStatus": "review-only",
+  "published": false,
+  "candidates": [
+    {
+      "key": "entraste-2-fiestas-en-una-sola-noche-2026-12-31",
+      "title": "2 Fiestas En Una Sola Noche",
+      "date": "2026-12-31",
+      "venue": "",
+      "city": "Punta del Este",
+      "category": "Cultura",
+      "sourceUrl": "https://app.entraste.com/events/2-fiestas-en-una-sola-noche",
+      "verificationStatus": "descubierto",
+      "publicationAllowed": false,
+      "notes": "23:59; recolector entraste; consulta 2026-12-13 06:35 UYT"
+    },
+    {
+      "key": "agenda-del-este-punta-verano-2027-reveillon-unique-2026-12-31",
+      "title": "PUNTA VERANO 2027 | REVEILLON UNIQUE",
+      "date": "2026-12-31",
+      "venue": "Punta del Este",
+      "city": "Punta del Este",
+      "category": "Cultura",
+      "sourceUrl": "https://agendadeleste.com/evento/punta-verano-2027-reveillon-unique-20261231-2300",
+      "verificationStatus": "descubierto",
+      "publicationAllowed": false,
+      "notes": "23:00; hasta 2027-01-01; recolector agenda-del-este; consulta 2026-12-13 06:35 UYT"
+    },
+    {
+      "key": "agenda-del-este-la-tm-ano-nuevo-en-narbona-pde-horario-y-edad-a-confirmar-2026-12-31",
+      "title": "La TM · Año Nuevo en Narbona PDE · Horario y edad a confirmar",
+      "date": "2026-12-31",
+      "venue": "Narbona PDE",
+      "city": "Manantiales",
+      "category": "Cultura",
+      "sourceUrl": "https://agendadeleste.com/evento/la-tm-new-year-s-eve-punta-del-este-20261231-2200",
+      "verificationStatus": "descubierto",
+      "publicationAllowed": false,
+      "notes": "23:55; recolector agenda-del-este; consulta 2026-12-13 06:35 UYT"
+    }
+  ]
+}

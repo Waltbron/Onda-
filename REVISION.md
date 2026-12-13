@@ -1,6 +1,6 @@
 # ONDA · Tablero de revisión
 
-Actualizado: 12/12/2026, 13:46 (hora de Uruguay). Se rehace solo cada vez que corren los buscadores (07:10 y 19:10).
+Actualizado: 13/12/2026, 06:37 (hora de Uruguay). Se rehace solo cada vez que corren los buscadores (07:10 y 19:10).
 
 Nada de esta lista está publicado en enonda.app. Para cargar algo, decile a Claude cuál (por ejemplo: «cargá del tablero el 27/12 de Colyn»).
 
@@ -10,13 +10,10 @@ Son del MACA, que se carga solo, pero algo no cerró (fecha rara, posible duplic
 
 Nada con dudas por ahora.
 
-## Para revisar (71)
+## Para revisar (69)
 
 Planes que encontraron los buscadores y el radar en otras fuentes. Esperan tu visto bueno.
 
-- **12/12 · Categorización departamental de murgas** · Teatro de Verano Cayetano Silva · [ver fuente](https://maldonado.gub.uy/noticias/finaliza-inscripcion-murgas-concurso-del-interior-2027)
-- **12/12 · Encendido del árbol de Navidad en San Carlos** · Plaza Artigas · [ver fuente](https://maldonado.gub.uy/actividades)
-- **12/12 · Mitic - Iara Fede Lijt Enzo** · Punta del Este · [ver fuente](https://app.entraste.com/events/mitic-iara-fede-lijt-enzo)
 - **13/12 · Costa en Movimiento 2026 - 5K y 10K** · Asociación de Fomento y Turismo de Sauce de Portezuelo · [ver fuente](https://agendadeleste.com/evento/costa-en-movimiento-2026-5k-y-10k-20261213-0900)
 - **13/12 · Encendido del árbol de Navidad en San Carlos** · Plaza 19 de Abril · [ver fuente](https://maldonado.gub.uy/actividades)
 - **15/12 · Torneos semanales de poker** · Poker Room · [ver fuente](https://agendadeleste.com/evento/torneos-semanales-de-poker-20261215-2000)
@@ -41,6 +38,7 @@ Planes que encontraron los buscadores y el radar en otras fuentes. Esperan tu vi
 - **29/12 · Solomun PDE 2026** · Open Park · [ver fuente](https://app.entraste.com/events/solomun-pde-2026)
 - **29/12 · Torneos semanales de poker** · Poker Room · [ver fuente](https://agendadeleste.com/evento/torneos-semanales-de-poker-20261229-2000)
 - **30/12 · Corona Sunset** · 104 · [ver fuente](https://app.entraste.com/events/corona-sunset)
+- **31/12 · 2 Fiestas En Una Sola Noche** · Punta del Este · [ver fuente](https://app.entraste.com/events/2-fiestas-en-una-sola-noche)
 - **31/12 · Año Nuevo en el Mar · Punta del Este** · Puerto de Punta del Este · [ver fuente](https://agendadeleste.com/evento/ano-nuevo-en-el-mar-punta-del-este-20261231-1600)
 - **31/12 · Año Nuevo en The Grand Hotel** · The Grand Center - The Grand Hotel · [ver fuente](https://www.passline.com/eventos/ano-nuevo-en-the-grand-hotel)
 - **31/12 · LA TM - NEW YEARS EVE - PDE NARBONA 31.12** · Narbona PDE · [ver fuente](https://www.passline.com/eventos/la-tm-new-years-eve-pde-narbona-3112)

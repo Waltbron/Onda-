@@ -1,13 +1,13 @@
 {
   "schemaVersion": "1.0",
-  "at": "2026-12-12T16:46:30.179Z",
+  "at": "2026-12-13T09:37:53.492Z",
   "mode": "review-only",
   "published": false,
-  "sourceFiles": 22,
-  "total": 204,
-  "pending": 101,
-  "expired": 84,
-  "possibleDuplicates": 19,
+  "sourceFiles": 23,
+  "total": 207,
+  "pending": 98,
+  "expired": 95,
+  "possibleDuplicates": 14,
   "invalid": 0,
   "leads": [
     {
@@ -1726,7 +1726,7 @@
       "venue": "Puerto de Piriápolis",
       "category": "Gastronomía",
       "sourceUrl": "https://maldonado.gub.uy/noticias/paella-gigante-sera-puerto",
-      "status": "pendiente-de-verificar",
+      "status": "vencido",
       "sourceFile": "inbox-2026-11-28.json",
       "tags": [
         "gastronomia"
@@ -1834,7 +1834,7 @@
       "venue": "Plaza Artigas",
       "category": "Familiar",
       "sourceUrl": "https://maldonado.gub.uy/actividades",
-      "status": "pendiente-de-verificar",
+      "status": "vencido",
       "sourceFile": "inbox-2026-12-09.json",
       "tags": [
         "aire-libre"
@@ -1866,7 +1866,7 @@
       "venue": "Playa accesible Solís Grande",
       "category": "Comunidad",
       "sourceUrl": "https://maldonado.gub.uy/actividades",
-      "status": "posible-duplicado",
+      "status": "vencido",
       "sourceFile": "inbox-2026-12-09.json",
       "tags": [
         "aire-libre"
@@ -1898,7 +1898,7 @@
       "venue": "",
       "category": "Cultura",
       "sourceUrl": "https://app.entraste.com/events/mitic-iara-fede-lijt-enzo",
-      "status": "pendiente-de-verificar",
+      "status": "vencido",
       "sourceFile": "inbox-2026-12-12-recolectores.json",
       "tags": [],
       "sourceType": "otra-fuente",
@@ -2012,7 +2012,7 @@
       "venue": "Museo de Arte Contemporáneo Atchugarry — Cine MACA",
       "category": "Cultura",
       "sourceUrl": "https://entradas.macamuseo.org/evento/intimamente-amanda-de-isabel-lenoir",
-      "status": "posible-duplicado",
+      "status": "vencido",
       "sourceFile": "inbox-2026-12-12-recolectores.json",
       "tags": [
         "cine"
@@ -2028,7 +2028,7 @@
       "venue": "Museo de Arte Contemporáneo Atchugarry — Espacio audiovisual",
       "category": "Cultura",
       "sourceUrl": "https://entradas.macamuseo.org/evento/presentacion-del-libro-a-partir-de-ce-qu-elle-m-a-dit-et-ce-que-je-ressens-de-celeste-leeuwenburg",
-      "status": "posible-duplicado",
+      "status": "vencido",
       "sourceFile": "inbox-2026-12-12-recolectores.json",
       "tags": [],
       "sourceType": "otra-fuente",
@@ -2106,7 +2106,7 @@
       "venue": "Explanada del Puerto de Piriápolis",
       "category": "Cultura",
       "sourceUrl": "https://agendadeleste.com/evento/27a-paella-gigante-de-piriapolis-20261212-0000",
-      "status": "posible-duplicado",
+      "status": "vencido",
       "sourceFile": "inbox-2026-12-12-recolectores.json",
       "tags": [
         "gastronomia"
@@ -2122,7 +2122,7 @@
       "venue": "Pueblo Narakan",
       "category": "Cultura",
       "sourceUrl": "https://agendadeleste.com/evento/javier-malosetti-trio-en-pueblo-narakan-20261212-2130",
-      "status": "pendiente-de-verificar",
+      "status": "vencido",
       "sourceFile": "inbox-2026-12-12-recolectores.json",
       "tags": [],
       "sourceType": "otra-fuente",
@@ -2492,7 +2492,7 @@
       "venue": "Cine MACA",
       "category": "Música",
       "sourceUrl": "https://entradas.macamuseo.org/",
-      "status": "pendiente-de-verificar",
+      "status": "vencido",
       "sourceFile": "inbox-2026-12-12.json",
       "tags": [
         "cine"
@@ -2508,7 +2508,7 @@
       "venue": "Espacio audiovisual MACA",
       "category": "Cultura",
       "sourceUrl": "https://entradas.macamuseo.org/",
-      "status": "posible-duplicado",
+      "status": "vencido",
       "sourceFile": "inbox-2026-12-12.json",
       "tags": [],
       "sourceType": "otra-fuente",
@@ -2980,7 +2980,7 @@
       "venue": "Teatro de Verano Cayetano Silva",
       "category": "Cultura",
       "sourceUrl": "https://maldonado.gub.uy/noticias/finaliza-inscripcion-murgas-concurso-del-interior-2027",
-      "status": "pendiente-de-verificar",
+      "status": "vencido",
       "sourceFile": "inbox-2026-12-12.json",
       "tags": [
         "teatro"
@@ -3164,6 +3164,48 @@
         "aire-libre"
       ],
       "sourceType": "institucional",
+      "ticketera": null
+    },
+    {
+      "key": "entraste-2-fiestas-en-una-sola-noche-2026-12-31",
+      "title": "2 Fiestas En Una Sola Noche",
+      "date": "2026-12-31",
+      "city": "Punta del Este",
+      "venue": "",
+      "category": "Cultura",
+      "sourceUrl": "https://app.entraste.com/events/2-fiestas-en-una-sola-noche",
+      "status": "pendiente-de-verificar",
+      "sourceFile": "inbox-2026-12-13-recolectores.json",
+      "tags": [],
+      "sourceType": "otra-fuente",
+      "ticketera": null
+    },
+    {
+      "key": "agenda-del-este-punta-verano-2027-reveillon-unique-2026-12-31",
+      "title": "PUNTA VERANO 2027 | REVEILLON UNIQUE",
+      "date": "2026-12-31",
+      "city": "Punta del Este",
+      "venue": "Punta del Este",
+      "category": "Cultura",
+      "sourceUrl": "https://agendadeleste.com/evento/punta-verano-2027-reveillon-unique-20261231-2300",
+      "status": "pendiente-de-verificar",
+      "sourceFile": "inbox-2026-12-13-recolectores.json",
+      "tags": [],
+      "sourceType": "otra-fuente",
+      "ticketera": null
+    },
+    {
+      "key": "agenda-del-este-la-tm-ano-nuevo-en-narbona-pde-horario-y-edad-a-confirmar-2026-12-31",
+      "title": "La TM · Año Nuevo en Narbona PDE · Horario y edad a confirmar",
+      "date": "2026-12-31",
+      "city": "Manantiales",
+      "venue": "Narbona PDE",
+      "category": "Cultura",
+      "sourceUrl": "https://agendadeleste.com/evento/la-tm-new-year-s-eve-punta-del-este-20261231-2200",
+      "status": "pendiente-de-verificar",
+      "sourceFile": "inbox-2026-12-13-recolectores.json",
+      "tags": [],
+      "sourceType": "otra-fuente",
       "ticketera": null
     }
   ],
