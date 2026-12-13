@@ -1,0 +1,46 @@
+{
+  "schemaVersion": "1.0",
+  "project": "ONDA",
+  "generatedAt": "2026-12-13T10:24:00-03:00",
+  "generatedFrom": "radar-onda",
+  "ingestionStatus": "review-only",
+  "published": false,
+  "candidates": [
+    {
+      "key": "festivalona-2027-01-07",
+      "title": "Festivalona",
+      "date": "2027-01-07",
+      "venue": "Predio Ferona",
+      "city": "La Juanita",
+      "category": "Música",
+      "sourceUrl": "https://venti.live/evento/festivalona",
+      "verificationStatus": "descubierto",
+      "publicationAllowed": false,
+      "notes": "17:00–00:00. Line-up: Abril Olivera, La Grecia, Hugo Fattoruso, Daltonica, El Crimen del Siglo y GRELA; dos escenarios, DJs de vinilos, food trucks y barra. Ticketera: Venti; precio publicado desde USD 40. La ficha de Venti contiene un placeholder sin resolver en la restricción de edad, por lo que ese dato requiere revisión editorial. Consulta 2026-12-13 10:24 UYT."
+    },
+    {
+      "key": "lama-montevideo-23-aniversario-piriapolis-2027-01-23",
+      "title": "23 aniversario de L.A.M.A. capítulo Montevideo",
+      "date": "2027-01-23",
+      "venue": "Castillo de Piria",
+      "city": "Piriápolis",
+      "category": "Encuentros",
+      "sourceUrl": "https://maldonado.gub.uy/noticias/piriapolis-recibira-encuentro-internacional-motociclismo-mototurismo",
+      "verificationStatus": "descubierto",
+      "publicationAllowed": false,
+      "notes": "Evento internacional de motociclismo y mototurismo los días 23 y 24 de enero de 2027, Ruta 37. Anuncia bandas en vivo, plaza de comidas, zona de acampe gratuita, caravanas, juegos y sorteos. Fuente primaria: Intendencia de Maldonado / Municipio de Piriápolis. Consulta 2026-12-13 10:24 UYT."
+    },
+    {
+      "key": "cena-de-famosos-punta-del-este-2027-01-10",
+      "title": "50.ª edición de la Cena de Famosos Punta del Este 2027",
+      "date": "2027-01-10",
+      "venue": "Narbona Punta del Este",
+      "city": "Manantiales",
+      "category": "Encuentros",
+      "sourceUrl": "https://uy.linkedin.com/in/juan-herrera-vidiella-47b35a198",
+      "verificationStatus": "descubierto",
+      "publicationAllowed": false,
+      "notes": "21:30. Gala solidaria de Juan Herrera Producciones a beneficio de Fundación SES, con cena, shows, homenajes y fiesta. La publicación del organizador anuncia tickets/reservas; la Junta Departamental también confirmó y declaró de interés la fecha 10/01/2027. Ubicación del recinto Narbona: Camino de la Vid, zona Manantiales/Punta del Este. Consulta 2026-12-13 10:24 UYT."
+    }
+  ]
+}
