@@ -123,3 +123,12 @@ test('Medio y Medio: solo los shows de ese lugar, por mes y por noche, con resum
     'El Festival Medio y Medio tiene 4 noches de shows en Punta Ballena del domingo 27 de diciembre al domingo 10 de enero de 2027.');
   assert.match(G0.summary('medio-y-medio', [], '2026-12-13'), /^Por ahora no hay shows/);
 });
+
+test('Medio y Medio: separa quién toca de quién abre y pone los botones de cada noche', () => {
+  assert.deepEqual(plain(G0.lineup({title: 'Medio y Medio: la banda, abre Invitado'})), {head: 'La banda', opener: 'Invitado'});
+  assert.deepEqual(plain(G0.lineup({title: 'Medio y Medio: Solista'})), {head: 'Solista', opener: ''});
+  const html = G0.render('medio-y-medio', [ev('noche', '2027-01-09', {place: 'Medio y Medio', city: 'Punta Ballena', title: 'Medio y Medio: Solista', ticketUrl: 'https://redtickets.uy/evento/1'})], '2026-12-13');
+  assert.match(html, /id="mes-2027-01"/);
+  assert.match(html, /class="b-entradas" href="https:\/\/redtickets\.uy\/evento\/1"/);
+  assert.match(html, /href="\/e\/noche\/calendario\.ics"/);
+});

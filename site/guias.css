@@ -45,3 +45,68 @@ h2{font-size:20px;margin:28px 0 10px;padding-bottom:6px;border-bottom:2px solid 
 .g-header .lang-switch{display:flex;gap:2px;margin-left:auto}
 .g-header .lang-switch a{padding:6px 7px;font-size:12px;font-weight:700;color:var(--tinta);opacity:.7}
 .g-header .lang-switch a[aria-current]{opacity:1;background:#e3ecff;color:#1743b8}
+
+/* ——— Festival Medio y Medio: noche de verano. Tinta de ONDA, marfil, ámbar de escenario y coral. ——— */
+.g-fest{--ambar:#F5B82E;--noche:#131B2C;--noche-2:#1C2740;--borde:#2E3B5C;--suave:#B9C3D8;
+ background:var(--noche);color:var(--marfil)}
+.g-fest a{color:#A9C4FF}
+.g-fest .g-header{background:var(--marfil)}
+.g-fest .g-header a{color:var(--tinta)}
+.g-fest .g-header nav a[aria-current]{color:#1743b8}
+.fest-hero{position:relative;isolation:isolate;display:flex;align-items:flex-end;min-height:clamp(380px,68vh,600px);overflow:hidden}
+.fest-hero::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,rgba(19,27,44,.15) 0%,rgba(19,27,44,.45) 45%,rgba(19,27,44,.96) 100%),radial-gradient(90% 60% at 12% 100%,rgba(247,100,87,.38),transparent 70%),radial-gradient(70% 55% at 92% 0%,rgba(245,184,46,.28),transparent 70%)}
+.fest-foto{position:absolute;inset:0;z-index:-2;width:100%;height:100%;object-fit:cover;filter:sepia(.12) saturate(.84) contrast(1.12) brightness(.97)}
+.fest-copy{width:100%;max-width:760px;margin:0 auto;padding:80px 20px 38px}
+.fest-kicker{margin:0;font-size:12px;font-weight:800;letter-spacing:.18em;text-transform:uppercase;color:var(--ambar)}
+.fest-hero h1{margin:8px 0 18px;font-size:clamp(40px,10vw,76px);line-height:.98;color:var(--marfil);text-shadow:0 2px 22px rgba(0,0,0,.45);text-wrap:balance}
+.fest-cta{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin:0}
+.g-fest .b-amber{display:inline-flex;align-items:center;min-height:46px;padding:0 22px;border-radius:999px;background:var(--ambar);color:var(--noche);font-weight:800;text-decoration:none;box-shadow:0 0 28px rgba(245,184,46,.4)}
+.fest-meses{display:flex;flex-wrap:wrap;gap:8px}
+.g-fest .fest-meses a{display:inline-flex;align-items:center;min-height:40px;padding:0 14px;border:1px solid rgba(250,247,239,.55);border-radius:999px;background:rgba(19,27,44,.45);color:var(--marfil);font-size:14px;font-weight:700;text-decoration:none}
+.fest-credito{position:absolute;right:10px;bottom:4px;margin:0;font-size:11px}
+.g-fest .fest-credito a{color:var(--suave);text-decoration:none}
+.fest-ondas{display:block;width:100%;height:44px}
+.fest-valor{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;max-width:760px;margin:10px auto 0;padding:0 20px;list-style:none}
+.fest-valor li{padding:7px 14px;border:1px solid var(--borde);border-radius:999px;font-size:13px;font-weight:700}
+.fest-valor li::before{content:"✦ ";color:var(--ambar)}
+.g-fest .crumbs,.g-fest .updated,.g-fest .g-footer{color:var(--suave)}
+.g-fest .crumbs a{color:var(--suave)}
+.g-fest .g-footer{border-color:var(--borde)}
+.g-fest .empty{background:var(--noche-2)}
+.g-fest h2{border-color:var(--borde)}
+.g-fest h2.mes{margin:34px 0 14px;border:0;font:400 34px/1.1 "DM Serif Display",Georgia,serif;color:var(--ambar);scroll-margin-top:110px}
+#grilla{display:block;scroll-margin-top:120px}
+.shows{list-style:none;margin:0;padding:0;display:grid;gap:12px}
+.show{display:grid;grid-template-columns:74px minmax(0,1fr);gap:16px;padding:16px;border:1px solid var(--borde);border-radius:18px;background:linear-gradient(135deg,var(--noche-2),#172036)}
+.show:nth-child(5n+1){--luz:#F76457}.show:nth-child(5n+2){--luz:#F5B82E}.show:nth-child(5n+3){--luz:#2BB3A3}.show:nth-child(5n+4){--luz:#7FC8F8}.show:nth-child(5n){--luz:#8EA8FF}
+.show-fecha{margin:0;padding-right:12px;border-right:3px solid var(--luz);text-align:center}
+.show-dia{display:block;font:400 46px/1 "DM Serif Display",Georgia,serif;color:var(--luz)}
+.show-mes{display:block;margin-top:4px;font-size:11px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--suave)}
+.show-info{min-width:0}
+.g-fest .show-titulo{font:400 24px/1.15 "DM Serif Display",Georgia,serif;color:var(--marfil);text-decoration:none;overflow-wrap:anywhere}
+.g-fest .show-titulo:hover,.g-fest .show-titulo:focus{text-decoration:underline}
+.show-abre{margin:4px 0 0;font-size:14px;color:var(--suave)}
+.show-meta{display:flex;flex-wrap:wrap;gap:2px 14px;margin:6px 0 12px;font-size:14px;font-weight:700}
+.show-meta span:empty{display:none}
+.show-meta span:last-child{color:var(--ambar)}
+.show-acciones{display:flex;flex-wrap:wrap;gap:8px;margin:0}
+.g-fest .show-acciones a{display:inline-flex;align-items:center;justify-content:center;min-height:42px;padding:0 14px;border:1px solid var(--borde);border-radius:999px;color:var(--marfil);font-size:13px;font-weight:700;text-decoration:none}
+.g-fest .show-acciones a.b-entradas{background:var(--coral);border-color:var(--coral);color:var(--noche);font-size:14px;padding:0 22px}
+.g-fest .show-acciones a.b-wa{border-color:#2BB3A3}
+.g-fest a:focus-visible{outline:3px solid var(--ambar);outline-offset:2px}
+.g-fest .faq h3{color:var(--ambar)}
+.g-fest .cta a{background:var(--marfil);color:var(--noche)}
+.lang-off{padding:6px 7px;font-size:12px;font-weight:700;opacity:.3;cursor:not-allowed;color:var(--tinta)}
+.g-header .lang-switch{align-items:center}
+@media (max-width:640px){
+ .g-fest .g-header{flex-wrap:wrap;row-gap:8px;padding:10px 14px}
+ .g-fest .g-header nav:not(.lang-switch){order:3;width:100%;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}
+ .g-fest .g-header nav:not(.lang-switch)::-webkit-scrollbar{display:none}
+ .g-fest .g-header nav a{white-space:nowrap}
+ .show{grid-template-columns:58px minmax(0,1fr);gap:12px;padding:14px 12px}
+ .show-fecha{padding-right:8px}
+ .show-dia{font-size:36px}
+ .show-acciones{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+ .g-fest .show-acciones a{padding:0 4px;text-align:center;font-size:12px;line-height:1.15;border-radius:14px}
+ .g-fest .show-acciones a.b-entradas{grid-column:1/-1}
+}

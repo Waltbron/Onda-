@@ -78,5 +78,11 @@ gratisYes:"{n} {zone}, a partir de {date}. Alguns pedem reserva antes.",
 gratisNo:"Por enquanto não há programas grátis {zone}.",
 agendaYes:"A agenda tem {n} {zone}{free}, de {date} até {last}{year}.",
 agendaNo:"Por enquanto não há programas {zone}.",year:" de {y}",
+festYes:"O Festival Medio y Medio tem {n} de shows em Punta Ballena {range}{year}.",
+festNo:"Por enquanto não há shows do Festival Medio y Medio. A programação se completa conforme saem as datas.",
+night:["noite","noites"],on:"em {a}",fromTo:"de {a} a {b}",
+opens:"Abertura: {x}",tickets:"Ingressos",addCal:"Salvar na agenda",gcal:"Google Agenda",whatsapp:"WhatsApp",
+addCalLabel:"Salvar {x} na agenda (iPhone, Android, Outlook)",gcalLabel:"Salvar {x} no Google Agenda",
+whatsappLabel:"Mandar {x} pelo WhatsApp",ticketsLabel:"Ingressos para {x} na RedTickets",
 categories:{"Cultura":"Cultura","Música":"Música","Fiestas":"Festas","Deporte":"Esportes","Encuentros":"Encontros","Gastronomía":"Gastronomia","Bienestar":"Bem-estar","Aire libre":"Ao ar livre"}
 }};
