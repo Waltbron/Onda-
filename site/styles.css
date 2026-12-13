@@ -312,3 +312,14 @@
 .especial-texto{font-size:13px;font-weight:600}
 .especial-ir{position:absolute;right:22px;top:50%;transform:translateY(-50%);font-size:30px;line-height:1}
 @media(max-width:720px){.especiales{padding-top:30px}.especiales-grid{grid-template-columns:1fr;gap:10px}.especial{padding:18px 52px 18px 18px}}
+/* ONDA Menú celular v1: el ícono abre una lista con accesos (agenda, especiales) */
+.mobile-menu{display:none;position:relative;margin-left:auto}
+.mobile-menu>summary{list-style:none;cursor:pointer}
+.mobile-menu>summary::-webkit-details-marker{display:none}
+.mobile-menu[open]>summary{background:#e3ecff;color:#1743b8}
+.mobile-menu-list{position:absolute;right:0;top:calc(100% + 8px);z-index:30;display:flex;flex-direction:column;min-width:240px;padding:8px;background:var(--paper);border:1.5px solid var(--ink);border-radius:14px;box-shadow:6px 6px 0 #efebe2}
+.mobile-menu-list a{padding:13px 14px;min-height:44px;border-radius:9px;text-decoration:none;font-weight:800;font-size:15px}
+.mobile-menu-list a:hover,.mobile-menu-list a:focus-visible{background:#e3ecff;color:#1743b8}
+.mobile-menu-list a.mobile-menu-especial{color:#1743b8}
+.mobile-menu-list a[hidden]{display:none}
+@media(max-width:720px){.mobile-menu{display:block}.lang-switch+.mobile-menu{margin-left:0}}

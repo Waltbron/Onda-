@@ -357,4 +357,6 @@ document.addEventListener('click',ev=>{
  const cal=t.closest('.cal-cta');if(cal){push({event:'onda_agregar_calendario',event_id:idOf(cal),destino:cal.dataset.cal||''})}
 });
 // Especiales de temporada en la portada: cada acceso se oculta solo después de su fecha (data-hasta, hora de Uruguay).
-(function(){const hoy=uyToday();let quedan=0;document.querySelectorAll('.especial[data-hasta]').forEach(a=>{if(a.dataset.hasta<hoy)a.hidden=true;else quedan++});const s=$('especiales');if(s&&!quedan)s.hidden=true})();
+(function(){const hoy=uyToday();let quedan=0;document.querySelectorAll('.especial[data-hasta]').forEach(a=>{if(a.dataset.hasta<hoy)a.hidden=true;else quedan++});document.querySelectorAll('.mobile-menu-especial[data-hasta]').forEach(a=>{if(a.dataset.hasta<hoy)a.hidden=true});const s=$('especiales');if(s&&!quedan)s.hidden=true;
+// Menú del celular: se cierra al elegir una opción o al tocar fuera.
+const m=document.querySelector('.mobile-menu');if(m){m.addEventListener('click',e=>{if(e.target.closest('a'))m.open=false});document.addEventListener('click',e=>{if(m.open&&!m.contains(e.target))m.open=false})}})();
