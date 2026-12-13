@@ -1,0 +1,21 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//ONDA//Agenda del Este//ES
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:redtickets-rodri-suarez-una-madre-insoportable-2027-01-17@enonda.app
+DTSTAMP:20261211T120000Z
+DTSTART:20270118T000000Z
+DTEND:20270118T020000Z
+SUMMARY:Rodri Suárez · Una madre insoportable
+LOCATION:Cine Teatro Cantegril\, Punta del Este\, Maldonado\, Uruguay
+DESCRIPTION:Espectáculo con entradas a la venta en RedTickets.\nPrecio: Pr
+ ecio en la ticketera\nFicha en ONDA: https://enonda.app/e/redtickets-rodri
+ -suarez-una-madre-insoportable-2027-01-17/\nConfirmá horario y entradas c
+ on el organizador antes de salir.
+URL:https://enonda.app/e/redtickets-rodri-suarez-una-madre-insoportable-202
+ 7-01-17/
+STATUS:CONFIRMED
+END:VEVENT
+END:VCALENDAR

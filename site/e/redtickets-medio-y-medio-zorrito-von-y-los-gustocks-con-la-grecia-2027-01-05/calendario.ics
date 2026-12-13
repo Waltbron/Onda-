@@ -1,0 +1,22 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//ONDA//Agenda del Este//ES
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:redtickets-medio-y-medio-zorrito-von-y-los-gustocks-con-la-grecia-2027-
+ 01-05@enonda.app
+DTSTAMP:20261211T120000Z
+DTSTART:20270106T003000Z
+DTEND:20270106T023000Z
+SUMMARY:Medio y Medio: Zorrito Von y Los Gustocks con La Grecia
+LOCATION:Medio y Medio\, Punta Ballena\, Maldonado\, Uruguay
+DESCRIPTION:Show en vivo con entradas a la venta en RedTickets.\nPrecio: Pr
+ ecio en la ticketera\nFicha en ONDA: https://enonda.app/e/redtickets-medio
+ -y-medio-zorrito-von-y-los-gustocks-con-la-grecia-2027-01-05/\nConfirmá h
+ orario y entradas con el organizador antes de salir.
+URL:https://enonda.app/e/redtickets-medio-y-medio-zorrito-von-y-los-gustock
+ s-con-la-grecia-2027-01-05/
+STATUS:CONFIRMED
+END:VEVENT
+END:VCALENDAR

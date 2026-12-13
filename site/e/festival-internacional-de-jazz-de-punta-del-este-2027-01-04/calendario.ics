@@ -1,0 +1,22 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//ONDA//Agenda del Este//ES
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:festival-internacional-de-jazz-de-punta-del-este-2027-01-04@enonda.app
+DTSTAMP:20261211T120000Z
+DTSTART;VALUE=DATE:20270104
+DTEND;VALUE=DATE:20270112
+SUMMARY:Festival Internacional de Jazz de Punta del Este
+LOCATION:Finca El Sosiego\, Punta Ballena\, Maldonado\, Uruguay
+DESCRIPTION:31.ª edición del festival de jazz en Finca El Sosiego. La fue
+ nte muestra también 6 al 10 de enero: confirmá fechas.\nHorario a confir
+ mar\nPrecio: Consultar precio en la fuente\nFicha en ONDA: https://enonda.
+ app/e/festival-internacional-de-jazz-de-punta-del-este-2027-01-04/\nConfir
+ má horario y entradas con el organizador antes de salir.
+URL:https://enonda.app/e/festival-internacional-de-jazz-de-punta-del-este-2
+ 027-01-04/
+STATUS:CONFIRMED
+END:VEVENT
+END:VCALENDAR

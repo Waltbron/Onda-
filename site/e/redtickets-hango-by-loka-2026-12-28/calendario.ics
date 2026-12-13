@@ -1,0 +1,20 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//ONDA//Agenda del Este//ES
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:redtickets-hango-by-loka-2026-12-28@enonda.app
+DTSTAMP:20261211T120000Z
+DTSTART:20261228T190000Z
+DTEND:20261228T210000Z
+SUMMARY:Hango by Loka
+LOCATION:Puerto de Punta del Este\, Punta del Este\, Maldonado\, Uruguay
+DESCRIPTION:Fiesta de la temporada con entradas a la venta en RedTickets.\n
+ Precio: Precio en la ticketera\nFicha en ONDA: https://enonda.app/e/redtic
+ kets-hango-by-loka-2026-12-28/\nConfirmá horario y entradas con el organi
+ zador antes de salir.
+URL:https://enonda.app/e/redtickets-hango-by-loka-2026-12-28/
+STATUS:CONFIRMED
+END:VEVENT
+END:VCALENDAR

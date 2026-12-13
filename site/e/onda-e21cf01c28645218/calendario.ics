@@ -1,0 +1,20 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//ONDA//Agenda del Este//ES
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:onda-e21cf01c28645218@enonda.app
+DTSTAMP:20261213T120000Z
+DTSTART;VALUE=DATE:20270501
+DTEND;VALUE=DATE:20270502
+SUMMARY:Brevets 200\, 300\, 400 y 600 km Punta del Este
+LOCATION:Punta del Este\, Uruguay
+DESCRIPTION:Modalidades/distancias: 200 km\, 300 km\, 400 km\, 600 km. Orga
+ niza: Randonneurs Uruguay.\nHorario a confirmar\nPrecio: Consultar en fuen
+ te\nFicha en ONDA: https://enonda.app/e/onda-e21cf01c28645218/\nConfirmá 
+ horario y entradas con el organizador antes de salir.
+URL:https://enonda.app/e/onda-e21cf01c28645218/
+STATUS:CONFIRMED
+END:VEVENT
+END:VCALENDAR

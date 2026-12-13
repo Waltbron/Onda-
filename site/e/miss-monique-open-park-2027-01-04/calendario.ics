@@ -1,0 +1,20 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//ONDA//Agenda del Este//ES
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:miss-monique-open-park-2027-01-04@enonda.app
+DTSTAMP:20261123T120000Z
+DTSTART;VALUE=DATE:20270104
+DTEND;VALUE=DATE:20270105
+SUMMARY:Miss Monique con Juan Hansen y JP Posada
+LOCATION:Open Park\, Punta del Este\, Maldonado\, Uruguay
+DESCRIPTION:La DJ ucraniana Miss Monique vuelve a Open Park acompañada por
+  Juan Hansen y JP Posada.\nHorario a confirmar\nPrecio: Consultar precio e
+ n la fuente\nFicha en ONDA: https://enonda.app/e/miss-monique-open-park-20
+ 27-01-04/\nConfirmá horario y entradas con el organizador antes de salir.
+URL:https://enonda.app/e/miss-monique-open-park-2027-01-04/
+STATUS:CONFIRMED
+END:VEVENT
+END:VCALENDAR

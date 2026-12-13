@@ -1,0 +1,21 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//ONDA//Agenda del Este//ES
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:redtickets-narakan-jam-session-27-de-diciembre-2026-12-27@enonda.app
+DTSTAMP:20261211T120000Z
+DTSTART:20261228T000000Z
+DTEND:20261228T020000Z
+SUMMARY:Narakan Jam Session · 27 de diciembre
+LOCATION:Pueblo Narakan\, Punta del Este\, Maldonado\, Uruguay
+DESCRIPTION:Show en vivo con entradas a la venta en RedTickets.\nPrecio: Pr
+ ecio en la ticketera\nFicha en ONDA: https://enonda.app/e/redtickets-narak
+ an-jam-session-27-de-diciembre-2026-12-27/\nConfirmá horario y entradas c
+ on el organizador antes de salir.
+URL:https://enonda.app/e/redtickets-narakan-jam-session-27-de-diciembre-202
+ 6-12-27/
+STATUS:CONFIRMED
+END:VEVENT
+END:VCALENDAR

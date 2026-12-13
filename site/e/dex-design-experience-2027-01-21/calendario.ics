@@ -1,0 +1,21 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//ONDA//Agenda del Este//ES
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:dex-design-experience-2027-01-21@enonda.app
+DTSTAMP:20261123T120000Z
+DTSTART:20270121T213000Z
+DTEND:20270121T233000Z
+SUMMARY:DEX Design Experience
+LOCATION:Centro de Convenciones de Punta del Este\, Punta del Este\, Maldon
+ ado\, Uruguay
+DESCRIPTION:Encuentro de diseño en el Centro de Convenciones de Punta del 
+ Este.\nPrecio: Consultar precio en la fuente\nFicha en ONDA: https://enond
+ a.app/e/dex-design-experience-2027-01-21/\nConfirmá horario y entradas co
+ n el organizador antes de salir.
+URL:https://enonda.app/e/dex-design-experience-2027-01-21/
+STATUS:CONFIRMED
+END:VEVENT
+END:VCALENDAR

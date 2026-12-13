@@ -1,0 +1,21 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//ONDA//Agenda del Este//ES
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:redtickets-medio-y-medio-lenine-presenta-eita-2027-02-13@enonda.app
+DTSTAMP:20261211T120000Z
+DTSTART:20270214T003000Z
+DTEND:20270214T023000Z
+SUMMARY:Medio y Medio: Lenine presenta Eita
+LOCATION:Medio y Medio\, Punta Ballena\, Maldonado\, Uruguay
+DESCRIPTION:Show en vivo con entradas a la venta en RedTickets.\nPrecio: Pr
+ ecio en la ticketera\nFicha en ONDA: https://enonda.app/e/redtickets-medio
+ -y-medio-lenine-presenta-eita-2027-02-13/\nConfirmá horario y entradas co
+ n el organizador antes de salir.
+URL:https://enonda.app/e/redtickets-medio-y-medio-lenine-presenta-eita-2027
+ -02-13/
+STATUS:CONFIRMED
+END:VEVENT
+END:VCALENDAR

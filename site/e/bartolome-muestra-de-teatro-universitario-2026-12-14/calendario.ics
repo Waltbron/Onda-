@@ -1,0 +1,22 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//ONDA//Agenda del Este//ES
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:bartolome-muestra-de-teatro-universitario-2026-12-14@enonda.app
+DTSTAMP:20261211T120000Z
+DTSTART:20261214T223000Z
+DTEND:20261215T003000Z
+SUMMARY:Bartolomé · muestra de teatro universitario
+LOCATION:Liga de Fomento de Punta del Este\, Punta del Este\, Maldonado\, U
+ ruguay
+DESCRIPTION:Muestra de teatro universitario.\nPrecio: Consultar precio en l
+ a fuente\nFicha en ONDA: https://enonda.app/e/bartolome-muestra-de-teatro-
+ universitario-2026-12-14/\nConfirmá horario y entradas con el organizador
+  antes de salir.
+URL:https://enonda.app/e/bartolome-muestra-de-teatro-universitario-2026-12-
+ 14/
+STATUS:CONFIRMED
+END:VEVENT
+END:VCALENDAR

@@ -1,0 +1,22 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//ONDA//Agenda del Este//ES
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:redtickets-medio-y-medio-el-mato-a-un-policia-motorizado-boom-boom-kid-
+ 2027-02-19@enonda.app
+DTSTAMP:20261211T120000Z
+DTSTART:20270220T003000Z
+DTEND:20270220T023000Z
+SUMMARY:Medio y Medio: Él Mató a un Policía Motorizado + Boom Boom Kid
+LOCATION:Medio y Medio\, Punta Ballena\, Maldonado\, Uruguay
+DESCRIPTION:Show en vivo con entradas a la venta en RedTickets.\nPrecio: Pr
+ ecio en la ticketera\nFicha en ONDA: https://enonda.app/e/redtickets-medio
+ -y-medio-el-mato-a-un-policia-motorizado-boom-boom-kid-2027-02-19/\nConfir
+ má horario y entradas con el organizador antes de salir.
+URL:https://enonda.app/e/redtickets-medio-y-medio-el-mato-a-un-policia-moto
+ rizado-boom-boom-kid-2027-02-19/
+STATUS:CONFIRMED
+END:VEVENT
+END:VCALENDAR

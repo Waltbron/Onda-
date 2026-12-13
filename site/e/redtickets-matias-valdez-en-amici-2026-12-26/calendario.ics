@@ -1,0 +1,20 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//ONDA//Agenda del Este//ES
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:redtickets-matias-valdez-en-amici-2026-12-26@enonda.app
+DTSTAMP:20261211T120000Z
+DTSTART:20261227T000000Z
+DTEND:20261227T020000Z
+SUMMARY:Matías Valdez en Amici
+LOCATION:Amici Punta Ballena\, Punta Ballena\, Maldonado\, Uruguay
+DESCRIPTION:Show en vivo con entradas a la venta en RedTickets.\nPrecio: Pr
+ ecio en la ticketera\nFicha en ONDA: https://enonda.app/e/redtickets-matia
+ s-valdez-en-amici-2026-12-26/\nConfirmá horario y entradas con el organiz
+ ador antes de salir.
+URL:https://enonda.app/e/redtickets-matias-valdez-en-amici-2026-12-26/
+STATUS:CONFIRMED
+END:VEVENT
+END:VCALENDAR

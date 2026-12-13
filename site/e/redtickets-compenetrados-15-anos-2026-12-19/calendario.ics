@@ -1,0 +1,21 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//ONDA//Agenda del Este//ES
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:redtickets-compenetrados-15-anos-2026-12-19@enonda.app
+DTSTAMP:20261211T120000Z
+DTSTART:20261220T000000Z
+DTEND:20261220T020000Z
+SUMMARY:Compenetrados · 15 años
+LOCATION:Centro Cultural Espacio Miramar\, Piriápolis\, Maldonado\, Urugua
+ y
+DESCRIPTION:Espectáculo con entradas a la venta en RedTickets.\nPrecio: Pr
+ ecio en la ticketera\nFicha en ONDA: https://enonda.app/e/redtickets-compe
+ netrados-15-anos-2026-12-19/\nConfirmá horario y entradas con el organiza
+ dor antes de salir.
+URL:https://enonda.app/e/redtickets-compenetrados-15-anos-2026-12-19/
+STATUS:CONFIRMED
+END:VEVENT
+END:VCALENDAR

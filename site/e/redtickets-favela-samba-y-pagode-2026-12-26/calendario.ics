@@ -1,0 +1,20 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//ONDA//Agenda del Este//ES
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:redtickets-favela-samba-y-pagode-2026-12-26@enonda.app
+DTSTAMP:20261211T120000Z
+DTSTART:20261227T003000Z
+DTEND:20261227T023000Z
+SUMMARY:FAVELA · samba y pagode
+LOCATION:Pueblo Narakan\, Punta del Este\, Maldonado\, Uruguay
+DESCRIPTION:Show en vivo con entradas a la venta en RedTickets.\nPrecio: Pr
+ ecio en la ticketera\nFicha en ONDA: https://enonda.app/e/redtickets-favel
+ a-samba-y-pagode-2026-12-26/\nConfirmá horario y entradas con el organiza
+ dor antes de salir.
+URL:https://enonda.app/e/redtickets-favela-samba-y-pagode-2026-12-26/
+STATUS:CONFIRMED
+END:VEVENT
+END:VCALENDAR

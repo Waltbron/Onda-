@@ -1,0 +1,22 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//ONDA//Agenda del Este//ES
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:redtickets-pablo-vares-y-valeria-galan-flamenco-y-handpan-2026-12-29@en
+ onda.app
+DTSTAMP:20261211T120000Z
+DTSTART:20261230T010000Z
+DTEND:20261230T030000Z
+SUMMARY:Pablo Vares y Valeria Galán · flamenco y handpan
+LOCATION:Pueblo Narakan\, Punta del Este\, Maldonado\, Uruguay
+DESCRIPTION:Show en vivo con entradas a la venta en RedTickets.\nPrecio: Pr
+ ecio en la ticketera\nFicha en ONDA: https://enonda.app/e/redtickets-pablo
+ -vares-y-valeria-galan-flamenco-y-handpan-2026-12-29/\nConfirmá horario y
+  entradas con el organizador antes de salir.
+URL:https://enonda.app/e/redtickets-pablo-vares-y-valeria-galan-flamenco-y-
+ handpan-2026-12-29/
+STATUS:CONFIRMED
+END:VEVENT
+END:VCALENDAR

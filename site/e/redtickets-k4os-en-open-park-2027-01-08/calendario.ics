@@ -1,0 +1,20 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//ONDA//Agenda del Este//ES
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:redtickets-k4os-en-open-park-2027-01-08@enonda.app
+DTSTAMP:20261211T120000Z
+DTSTART:20270109T000000Z
+DTEND:20270109T020000Z
+SUMMARY:K4OS en Open Park
+LOCATION:Open Park\, Punta del Este\, Maldonado\, Uruguay
+DESCRIPTION:Fiesta de la temporada con entradas a la venta en RedTickets.\n
+ Precio: Precio en la ticketera\nFicha en ONDA: https://enonda.app/e/redtic
+ kets-k4os-en-open-park-2027-01-08/\nConfirmá horario y entradas con el or
+ ganizador antes de salir.
+URL:https://enonda.app/e/redtickets-k4os-en-open-park-2027-01-08/
+STATUS:CONFIRMED
+END:VEVENT
+END:VCALENDAR

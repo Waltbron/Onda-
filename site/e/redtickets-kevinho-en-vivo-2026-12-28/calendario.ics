@@ -1,0 +1,21 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//ONDA//Agenda del Este//ES
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:redtickets-kevinho-en-vivo-2026-12-28@enonda.app
+DTSTAMP:20261211T120000Z
+DTSTART:20261229T025500Z
+DTEND:20261229T045500Z
+SUMMARY:Kevinho en vivo
+LOCATION:Centro de Convenciones de Punta del Este\, Punta del Este\, Maldon
+ ado\, Uruguay
+DESCRIPTION:Show en vivo con entradas a la venta en RedTickets.\nPrecio: Pr
+ ecio en la ticketera\nFicha en ONDA: https://enonda.app/e/redtickets-kevin
+ ho-en-vivo-2026-12-28/\nConfirmá horario y entradas con el organizador an
+ tes de salir.
+URL:https://enonda.app/e/redtickets-kevinho-en-vivo-2026-12-28/
+STATUS:CONFIRMED
+END:VEVENT
+END:VCALENDAR

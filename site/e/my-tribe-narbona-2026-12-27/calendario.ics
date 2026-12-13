@@ -1,0 +1,20 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//ONDA//Agenda del Este//ES
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:my-tribe-narbona-2026-12-27@enonda.app
+DTSTAMP:20261123T120000Z
+DTSTART;VALUE=DATE:20261227
+DTEND;VALUE=DATE:20261228
+SUMMARY:My Tribe con Nick Warren y Sébastien Léger
+LOCATION:Narbona\, Punta del Este\, Maldonado\, Uruguay
+DESCRIPTION:My Tribe abre la temporada en Narbona con Nick Warren y Sébast
+ ien Léger.\nHorario a confirmar\nPrecio: Consultar precio en la fuente\nF
+ icha en ONDA: https://enonda.app/e/my-tribe-narbona-2026-12-27/\nConfirmá
+  horario y entradas con el organizador antes de salir.
+URL:https://enonda.app/e/my-tribe-narbona-2026-12-27/
+STATUS:CONFIRMED
+END:VEVENT
+END:VCALENDAR

@@ -1,0 +1,20 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//ONDA//Agenda del Este//ES
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:onda-10df1fdc7203c9ab@enonda.app
+DTSTAMP:20261213T120000Z
+DTSTART;VALUE=DATE:20270228
+DTEND;VALUE=DATE:20270301
+SUMMARY:Campeonato Nacional de Triatlón\, fecha Piriápolis
+LOCATION:Piriápolis\, Uruguay
+DESCRIPTION:Modalidades/distancias: Sprint\, Promocional.\nHorario a confir
+ mar\nPrecio: Consultar en fuente\nFicha en ONDA: https://enonda.app/e/onda
+ -10df1fdc7203c9ab/\nConfirmá horario y entradas con el organizador antes 
+ de salir.
+URL:https://enonda.app/e/onda-10df1fdc7203c9ab/
+STATUS:CONFIRMED
+END:VEVENT
+END:VCALENDAR

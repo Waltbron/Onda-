@@ -1,0 +1,22 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//ONDA//Agenda del Este//ES
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:redtickets-cordon-beer-la-k-onga-y-dj-sanata-2027-01-05@enonda.app
+DTSTAMP:20261211T120000Z
+DTSTART:20270106T025500Z
+DTEND:20270106T045500Z
+SUMMARY:Cordon Beer: La K'onga y DJ Sanata
+LOCATION:Centro de Convenciones de Punta del Este\, Punta del Este\, Maldon
+ ado\, Uruguay
+DESCRIPTION:Fiesta de la temporada con entradas a la venta en RedTickets.\n
+ Precio: Precio en la ticketera\nFicha en ONDA: https://enonda.app/e/redtic
+ kets-cordon-beer-la-k-onga-y-dj-sanata-2027-01-05/\nConfirmá horario y en
+ tradas con el organizador antes de salir.
+URL:https://enonda.app/e/redtickets-cordon-beer-la-k-onga-y-dj-sanata-2027-
+ 01-05/
+STATUS:CONFIRMED
+END:VEVENT
+END:VCALENDAR

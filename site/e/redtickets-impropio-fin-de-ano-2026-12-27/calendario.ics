@@ -1,0 +1,20 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//ONDA//Agenda del Este//ES
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:redtickets-impropio-fin-de-ano-2026-12-27@enonda.app
+DTSTAMP:20261211T120000Z
+DTSTART:20261228T000000Z
+DTEND:20261228T020000Z
+SUMMARY:Impropio · fin de año
+LOCATION:Casa Trompo Club de Teatro\, Maldonado\, Maldonado\, Uruguay
+DESCRIPTION:Espectáculo con entradas a la venta en RedTickets.\nPrecio: Pr
+ ecio en la ticketera\nFicha en ONDA: https://enonda.app/e/redtickets-impro
+ pio-fin-de-ano-2026-12-27/\nConfirmá horario y entradas con el organizado
+ r antes de salir.
+URL:https://enonda.app/e/redtickets-impropio-fin-de-ano-2026-12-27/
+STATUS:CONFIRMED
+END:VEVENT
+END:VCALENDAR

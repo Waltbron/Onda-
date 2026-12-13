@@ -1,0 +1,21 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//ONDA//Agenda del Este//ES
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:onda-79d5821e92f23bd3@enonda.app
+DTSTAMP:20261213T120000Z
+DTSTART:20270110T100000Z
+DTEND:20270110T120000Z
+SUMMARY:Gran Fondo Punta del Este
+LOCATION:Museo de Arte Contemporáneo Atchugarry (MACA)\, Ruta 104 km 4\,5\
+ , Manantiales\, Uruguay
+DESCRIPTION:Modalidades/distancias: 115 km\, 62 km. Organiza: Gran Fondo Ar
+ gentina.\nPrecio: Consultar en fuente\nFicha en ONDA: https://enonda.app/e
+ /onda-79d5821e92f23bd3/\nConfirmá horario y entradas con el organizador a
+ ntes de salir.
+URL:https://enonda.app/e/onda-79d5821e92f23bd3/
+STATUS:CONFIRMED
+END:VEVENT
+END:VCALENDAR

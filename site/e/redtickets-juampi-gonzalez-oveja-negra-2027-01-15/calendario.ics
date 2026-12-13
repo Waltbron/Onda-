@@ -1,0 +1,20 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//ONDA//Agenda del Este//ES
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:redtickets-juampi-gonzalez-oveja-negra-2027-01-15@enonda.app
+DTSTAMP:20261211T120000Z
+DTSTART:20270116T000000Z
+DTEND:20270116T020000Z
+SUMMARY:Juampi González · Oveja negra
+LOCATION:Cine Teatro Cantegril\, Punta del Este\, Maldonado\, Uruguay
+DESCRIPTION:Espectáculo con entradas a la venta en RedTickets.\nPrecio: Pr
+ ecio en la ticketera\nFicha en ONDA: https://enonda.app/e/redtickets-juamp
+ i-gonzalez-oveja-negra-2027-01-15/\nConfirmá horario y entradas con el or
+ ganizador antes de salir.
+URL:https://enonda.app/e/redtickets-juampi-gonzalez-oveja-negra-2027-01-15/
+STATUS:CONFIRMED
+END:VEVENT
+END:VCALENDAR

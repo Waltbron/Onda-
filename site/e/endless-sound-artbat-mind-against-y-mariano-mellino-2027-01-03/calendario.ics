@@ -1,0 +1,22 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//ONDA//Agenda del Este//ES
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:endless-sound-artbat-mind-against-y-mariano-mellino-2027-01-03@enonda.a
+ pp
+DTSTAMP:20261211T120000Z
+DTSTART:20270103T200000Z
+DTEND:20270103T220000Z
+SUMMARY:Endless Sound: ARTBAT\, Mind Against y Mariano Mellino
+LOCATION:Narbona\, La Barra\, Maldonado\, Uruguay
+DESCRIPTION:Tarde y noche electrónica en Narbona. Mayores de 18.\nPrecio: 
+ Consultar precio en la fuente\nFicha en ONDA: https://enonda.app/e/endless
+ -sound-artbat-mind-against-y-mariano-mellino-2027-01-03/\nConfirmá horari
+ o y entradas con el organizador antes de salir.
+URL:https://enonda.app/e/endless-sound-artbat-mind-against-y-mariano-mellin
+ o-2027-01-03/
+STATUS:CONFIRMED
+END:VEVENT
+END:VCALENDAR

@@ -1,0 +1,23 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//ONDA//Agenda del Este//ES
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:reveillon-punta-maca-2026-12-31@enonda.app
+DTSTAMP:20261212T120000Z
+DTSTART:20270101T010000Z
+DTEND:20270101T030000Z
+SUMMARY:Réveillon Punta en el MACA · noche del 31
+LOCATION:MACA\, Fundación Pablo Atchugarry\, MACA\, Ruta 104 km 4\,5\, Man
+ antiales\, Maldonado\, Uruguay
+DESCRIPTION:Noche de Año Nuevo del ciclo Réveillon Punta en el museo MACA
+ \, que también tiene fechas el 27 y 29 de diciembre y el 2 de enero. En e
+ l line-up de la temporada figuran Jamie Jones\, Franky Rizardo\, Kerri Cha
+ ndler y Adam Port\, entre otros.\nPrecio: Desde USD 560\nFicha en ONDA: ht
+ tps://enonda.app/e/reveillon-punta-maca-2026-12-31/\nConfirmá horario y e
+ ntradas con el organizador antes de salir.
+URL:https://enonda.app/e/reveillon-punta-maca-2026-12-31/
+STATUS:CONFIRMED
+END:VEVENT
+END:VCALENDAR

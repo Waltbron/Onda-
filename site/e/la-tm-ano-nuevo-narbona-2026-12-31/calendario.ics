@@ -1,0 +1,21 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//ONDA//Agenda del Este//ES
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:la-tm-ano-nuevo-narbona-2026-12-31@enonda.app
+DTSTAMP:20261212T120000Z
+DTSTART:20270101T010000Z
+DTEND:20270101T030000Z
+SUMMARY:LA TM · Año Nuevo en Narbona
+LOCATION:Narbona\, Camino de la Vid s/n\, La Barra\, Maldonado\, Uruguay
+DESCRIPTION:Fiesta de fin de año de LA TM con Tommy Muñoz\, Puli Demaría
+  y Ale Schultz. Entrada general con barra libre. Solo mayores de 30.\nPrec
+ io: Precio en Passline\nFicha en ONDA: https://enonda.app/e/la-tm-ano-nuev
+ o-narbona-2026-12-31/\nConfirmá horario y entradas con el organizador ant
+ es de salir.
+URL:https://enonda.app/e/la-tm-ano-nuevo-narbona-2026-12-31/
+STATUS:CONFIRMED
+END:VEVENT
+END:VCALENDAR

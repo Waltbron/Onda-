@@ -1,0 +1,20 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//ONDA//Agenda del Este//ES
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:redtickets-ave-fenix-piriapolis-2027-01-23@enonda.app
+DTSTAMP:20261211T120000Z
+DTSTART:20270124T000000Z
+DTEND:20270124T020000Z
+SUMMARY:Ave Fénix · Piriápolis
+LOCATION:Argentino Hotel\, Piriápolis\, Maldonado\, Uruguay
+DESCRIPTION:Espectáculo con entradas a la venta en RedTickets.\nPrecio: Pr
+ ecio en la ticketera\nFicha en ONDA: https://enonda.app/e/redtickets-ave-f
+ enix-piriapolis-2027-01-23/\nConfirmá horario y entradas con el organizad
+ or antes de salir.
+URL:https://enonda.app/e/redtickets-ave-fenix-piriapolis-2027-01-23/
+STATUS:CONFIRMED
+END:VEVENT
+END:VCALENDAR

@@ -1,0 +1,22 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//ONDA//Agenda del Este//ES
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:franky-rizardo-pm-presenta-listen-to-flow-2027-01-03@enonda.app
+DTSTAMP:20261211T120000Z
+DTSTART:20270104T010000Z
+DTEND:20270104T030000Z
+SUMMARY:Franky Rizardo · PM presenta Listen to Flow
+LOCATION:Medellín Polo Club\, Ruta 10 km 176\, Punta del Este\, Maldonado\
+ , Uruguay
+DESCRIPTION:Franky Rizardo en Medellín Polo Club. Mayores de 18.\nPrecio: 
+ Consultar precio en la fuente\nFicha en ONDA: https://enonda.app/e/franky-
+ rizardo-pm-presenta-listen-to-flow-2027-01-03/\nConfirmá horario y entrad
+ as con el organizador antes de salir.
+URL:https://enonda.app/e/franky-rizardo-pm-presenta-listen-to-flow-2027-01-
+ 03/
+STATUS:CONFIRMED
+END:VEVENT
+END:VCALENDAR

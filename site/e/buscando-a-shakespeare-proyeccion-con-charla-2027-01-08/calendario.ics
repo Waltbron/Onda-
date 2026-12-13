@@ -1,0 +1,22 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//ONDA//Agenda del Este//ES
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:buscando-a-shakespeare-proyeccion-con-charla-2027-01-08@enonda.app
+DTSTAMP:20261211T120000Z
+DTSTART:20270108T230000Z
+DTEND:20270109T010000Z
+SUMMARY:Buscando a Shakespeare · proyección con charla
+LOCATION:Liga de Fomento de Punta del Este\, Punta del Este\, Maldonado\, U
+ ruguay
+DESCRIPTION:Proyección con preguntas al final.\nPrecio: Consultar precio e
+ n la fuente\nFicha en ONDA: https://enonda.app/e/buscando-a-shakespeare-pr
+ oyeccion-con-charla-2027-01-08/\nConfirmá horario y entradas con el organ
+ izador antes de salir.
+URL:https://enonda.app/e/buscando-a-shakespeare-proyeccion-con-charla-2027-
+ 01-08/
+STATUS:CONFIRMED
+END:VEVENT
+END:VCALENDAR

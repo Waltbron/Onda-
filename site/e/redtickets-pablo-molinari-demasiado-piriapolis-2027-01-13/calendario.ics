@@ -1,0 +1,21 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//ONDA//Agenda del Este//ES
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:redtickets-pablo-molinari-demasiado-piriapolis-2027-01-13@enonda.app
+DTSTAMP:20261211T120000Z
+DTSTART:20270114T000000Z
+DTEND:20270114T020000Z
+SUMMARY:Pablo Molinari · Demasiado (Piriápolis)
+LOCATION:Argentino Hotel\, Piriápolis\, Maldonado\, Uruguay
+DESCRIPTION:Espectáculo con entradas a la venta en RedTickets.\nPrecio: Pr
+ ecio en la ticketera\nFicha en ONDA: https://enonda.app/e/redtickets-pablo
+ -molinari-demasiado-piriapolis-2027-01-13/\nConfirmá horario y entradas c
+ on el organizador antes de salir.
+URL:https://enonda.app/e/redtickets-pablo-molinari-demasiado-piriapolis-202
+ 7-01-13/
+STATUS:CONFIRMED
+END:VEVENT
+END:VCALENDAR

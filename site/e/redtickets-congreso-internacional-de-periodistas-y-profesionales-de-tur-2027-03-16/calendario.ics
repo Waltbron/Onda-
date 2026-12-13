@@ -1,0 +1,22 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//ONDA//Agenda del Este//ES
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:redtickets-congreso-internacional-de-periodistas-y-profesionales-de-tur
+ -2027-03-16@enonda.app
+DTSTAMP:20261211T120000Z
+DTSTART:20270316T113000Z
+DTEND:20270316T133000Z
+SUMMARY:Congreso Internacional de Periodistas y Profesionales de Turismo
+LOCATION:Parador Pedro Figari\, Punta del Este\, Maldonado\, Uruguay
+DESCRIPTION:Encuentro con entradas o inscripción en RedTickets.\nPrecio: P
+ recio en la ticketera\nFicha en ONDA: https://enonda.app/e/redtickets-cong
+ reso-internacional-de-periodistas-y-profesionales-de-tur-2027-03-16/\nConf
+ irmá horario y entradas con el organizador antes de salir.
+URL:https://enonda.app/e/redtickets-congreso-internacional-de-periodistas-y
+ -profesionales-de-tur-2027-03-16/
+STATUS:CONFIRMED
+END:VEVENT
+END:VCALENDAR

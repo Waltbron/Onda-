@@ -1,0 +1,19 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//ONDA//Agenda del Este//ES
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:onda-ca4ceb9d731bce49@enonda.app
+DTSTAMP:20261213T120000Z
+DTSTART;VALUE=DATE:20270124
+DTEND;VALUE=DATE:20270125
+SUMMARY:101k San Carlos
+LOCATION:San Carlos\, Uruguay
+DESCRIPTION:Organiza: Club Ciclistas Carolinos.\nHorario a confirmar\nPreci
+ o: Consultar en fuente\nFicha en ONDA: https://enonda.app/e/onda-ca4ceb9d7
+ 31bce49/\nConfirmá horario y entradas con el organizador antes de salir.
+URL:https://enonda.app/e/onda-ca4ceb9d731bce49/
+STATUS:CONFIRMED
+END:VEVENT
+END:VCALENDAR

@@ -1,0 +1,21 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//ONDA//Agenda del Este//ES
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:expo-moto-show-punta-del-este-2027-2027-02-19@enonda.app
+DTSTAMP:20261211T120000Z
+DTSTART;VALUE=DATE:20270219
+DTEND;VALUE=DATE:20270222
+SUMMARY:Expo Moto Show Punta del Este 2027
+LOCATION:Centro de Convenciones de Punta del Este\, Punta del Este\, Maldon
+ ado\, Uruguay
+DESCRIPTION:Exposición de motos.\nHorario: 10:00 h\nPrecio: Consultar prec
+ io en la fuente\nFicha en ONDA: https://enonda.app/e/expo-moto-show-punta-
+ del-este-2027-2027-02-19/\nConfirmá horario y entradas con el organizador
+  antes de salir.
+URL:https://enonda.app/e/expo-moto-show-punta-del-este-2027-2027-02-19/
+STATUS:CONFIRMED
+END:VEVENT
+END:VCALENDAR

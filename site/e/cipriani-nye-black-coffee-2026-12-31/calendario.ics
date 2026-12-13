@@ -1,0 +1,20 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//ONDA//Agenda del Este//ES
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:cipriani-nye-black-coffee-2026-12-31@enonda.app
+DTSTAMP:20261211T120000Z
+DTSTART:20270101T020000Z
+DTEND:20270101T040000Z
+SUMMARY:Cipriani NYE: Black Coffee
+LOCATION:Cipriani\, Punta del Este\, Maldonado\, Uruguay
+DESCRIPTION:Fin de año con Black Coffee en Cipriani. Mayores de 18.\nPreci
+ o: Consultar precio en la fuente\nFicha en ONDA: https://enonda.app/e/cipr
+ iani-nye-black-coffee-2026-12-31/\nConfirmá horario y entradas con el org
+ anizador antes de salir.
+URL:https://enonda.app/e/cipriani-nye-black-coffee-2026-12-31/
+STATUS:CONFIRMED
+END:VEVENT
+END:VCALENDAR

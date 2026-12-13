@@ -1,0 +1,20 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//ONDA//Agenda del Este//ES
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:redtickets-mood-open-summer-2027-2026-12-30@enonda.app
+DTSTAMP:20261211T120000Z
+DTSTART:20261230T220000Z
+DTEND:20261231T000000Z
+SUMMARY:MOOD · Open Summer 2027
+LOCATION:Lotus Club\, La Barra\, Maldonado\, Uruguay
+DESCRIPTION:Fiesta de la temporada con entradas a la venta en RedTickets.\n
+ Precio: Precio en la ticketera\nFicha en ONDA: https://enonda.app/e/redtic
+ kets-mood-open-summer-2027-2026-12-30/\nConfirmá horario y entradas con e
+ l organizador antes de salir.
+URL:https://enonda.app/e/redtickets-mood-open-summer-2027-2026-12-30/
+STATUS:CONFIRMED
+END:VEVENT
+END:VCALENDAR

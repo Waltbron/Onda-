@@ -1,0 +1,21 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//ONDA//Agenda del Este//ES
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:redtickets-noelia-pace-la-medium-punta-del-este-2027-01-05@enonda.app
+DTSTAMP:20261211T120000Z
+DTSTART:20270105T230000Z
+DTEND:20270106T010000Z
+SUMMARY:Noelia Pace\, La Medium · Punta del Este
+LOCATION:Cine Teatro Cantegril\, Punta del Este\, Maldonado\, Uruguay
+DESCRIPTION:Espectáculo con entradas a la venta en RedTickets.\nPrecio: Pr
+ ecio en la ticketera\nFicha en ONDA: https://enonda.app/e/redtickets-noeli
+ a-pace-la-medium-punta-del-este-2027-01-05/\nConfirmá horario y entradas 
+ con el organizador antes de salir.
+URL:https://enonda.app/e/redtickets-noelia-pace-la-medium-punta-del-este-20
+ 27-01-05/
+STATUS:CONFIRMED
+END:VEVENT
+END:VCALENDAR

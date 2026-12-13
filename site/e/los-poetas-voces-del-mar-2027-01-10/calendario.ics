@@ -1,0 +1,20 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//ONDA//Agenda del Este//ES
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:los-poetas-voces-del-mar-2027-01-10@enonda.app
+DTSTAMP:20261211T120000Z
+DTSTART:20270110T213000Z
+DTEND:20270110T233000Z
+SUMMARY:Los poetas\, voces del mar
+LOCATION:Arboretum Lussich\, Punta Ballena\, Maldonado\, Uruguay
+DESCRIPTION:Encuentro de poesía en el Arboretum Lussich.\nPrecio: Consulta
+ r precio en la fuente\nFicha en ONDA: https://enonda.app/e/los-poetas-voce
+ s-del-mar-2027-01-10/\nConfirmá horario y entradas con el organizador ant
+ es de salir.
+URL:https://enonda.app/e/los-poetas-voces-del-mar-2027-01-10/
+STATUS:CONFIRMED
+END:VEVENT
+END:VCALENDAR

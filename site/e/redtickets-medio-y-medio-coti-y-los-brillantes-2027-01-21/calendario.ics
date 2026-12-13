@@ -1,0 +1,21 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//ONDA//Agenda del Este//ES
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:redtickets-medio-y-medio-coti-y-los-brillantes-2027-01-21@enonda.app
+DTSTAMP:20261211T120000Z
+DTSTART:20270122T003000Z
+DTEND:20270122T023000Z
+SUMMARY:Medio y Medio: Coti y Los Brillantes
+LOCATION:Medio y Medio\, Punta Ballena\, Maldonado\, Uruguay
+DESCRIPTION:Show en vivo con entradas a la venta en RedTickets.\nPrecio: Pr
+ ecio en la ticketera\nFicha en ONDA: https://enonda.app/e/redtickets-medio
+ -y-medio-coti-y-los-brillantes-2027-01-21/\nConfirmá horario y entradas c
+ on el organizador antes de salir.
+URL:https://enonda.app/e/redtickets-medio-y-medio-coti-y-los-brillantes-202
+ 7-01-21/
+STATUS:CONFIRMED
+END:VEVENT
+END:VCALENDAR

@@ -1,0 +1,20 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//ONDA//Agenda del Este//ES
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:my-tribe-pasan-cosas-2026-12-29@enonda.app
+DTSTAMP:20261211T120000Z
+DTSTART;VALUE=DATE:20261229
+DTEND;VALUE=DATE:20261230
+SUMMARY:My Tribe: Pasan Cosas
+LOCATION:Narbona\, La Barra\, Maldonado\, Uruguay
+DESCRIPTION:Fecha de My Tribe en Narbona. Mayores de 18.\nHorario a confirm
+ ar\nPrecio: Consultar precio en la fuente\nFicha en ONDA: https://enonda.a
+ pp/e/my-tribe-pasan-cosas-2026-12-29/\nConfirmá horario y entradas con el
+  organizador antes de salir.
+URL:https://enonda.app/e/my-tribe-pasan-cosas-2026-12-29/
+STATUS:CONFIRMED
+END:VEVENT
+END:VCALENDAR

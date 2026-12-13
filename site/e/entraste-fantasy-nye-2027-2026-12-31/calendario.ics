@@ -1,0 +1,20 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//ONDA//Agenda del Este//ES
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:entraste-fantasy-nye-2027-2026-12-31@enonda.app
+DTSTAMP:20261212T120000Z
+DTSTART:20270101T025900Z
+DTEND:20270101T045900Z
+SUMMARY:Fantasy NYE 2027
+LOCATION:Open Park\, Punta del Este\, Maldonado\, Uruguay
+DESCRIPTION:Fiesta de Año Nuevo en Open Park con Brothers\, Kabul\, Be Bla
+ ckout y About.\nPrecio: Desde USD 120\nFicha en ONDA: https://enonda.app/e
+ /entraste-fantasy-nye-2027-2026-12-31/\nConfirmá horario y entradas con e
+ l organizador antes de salir.
+URL:https://enonda.app/e/entraste-fantasy-nye-2027-2026-12-31/
+STATUS:CONFIRMED
+END:VEVENT
+END:VCALENDAR

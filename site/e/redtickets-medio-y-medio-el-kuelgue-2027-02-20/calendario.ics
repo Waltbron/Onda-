@@ -1,0 +1,20 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//ONDA//Agenda del Este//ES
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:redtickets-medio-y-medio-el-kuelgue-2027-02-20@enonda.app
+DTSTAMP:20261211T120000Z
+DTSTART:20270221T003000Z
+DTEND:20270221T023000Z
+SUMMARY:Medio y Medio: El Kuelgue
+LOCATION:Medio y Medio\, Punta Ballena\, Maldonado\, Uruguay
+DESCRIPTION:Show en vivo con entradas a la venta en RedTickets.\nPrecio: Pr
+ ecio en la ticketera\nFicha en ONDA: https://enonda.app/e/redtickets-medio
+ -y-medio-el-kuelgue-2027-02-20/\nConfirmá horario y entradas con el organ
+ izador antes de salir.
+URL:https://enonda.app/e/redtickets-medio-y-medio-el-kuelgue-2027-02-20/
+STATUS:CONFIRMED
+END:VEVENT
+END:VCALENDAR

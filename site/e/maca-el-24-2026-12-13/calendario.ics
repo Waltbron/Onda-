@@ -1,0 +1,21 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//ONDA//Agenda del Este//ES
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:maca-el-24-2026-12-13@enonda.app
+DTSTAMP:20261212T120000Z
+DTSTART:20261213T210000Z
+DTEND:20261213T230000Z
+SUMMARY:El 24
+LOCATION:Teatro MACA\, MACA\, Ruta 104 km 4\,5\, Manantiales\, Maldonado\, 
+ Uruguay
+DESCRIPTION:Actividad en el MACA\, Museo de Arte Contemporáneo Atchugarry.
+ \nPrecio: Gratis · requiere reserva\nFicha en ONDA: https://enonda.app/e/
+ maca-el-24-2026-12-13/\nConfirmá horario y entradas con el organizador an
+ tes de salir.
+URL:https://enonda.app/e/maca-el-24-2026-12-13/
+STATUS:CONFIRMED
+END:VEVENT
+END:VCALENDAR

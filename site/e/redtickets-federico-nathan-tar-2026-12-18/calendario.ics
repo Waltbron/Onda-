@@ -1,0 +1,22 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//ONDA//Agenda del Este//ES
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:redtickets-federico-nathan-tar-2026-12-18@enonda.app
+DTSTAMP:20261211T120000Z
+DTSTART:20261219T003000Z
+DTEND:20261219T023000Z
+SUMMARY:Federico Nathan · TAR
+LOCATION:Juan Díaz de Solís 678\, Pueblo Narakan\, Punta del Este\, Maldo
+ nado\, Uruguay
+DESCRIPTION:El violinista Federico Nathan presenta su disco TAR con banda\,
+  en formato jazz. Lugares en banqueta de barra o mesa compartida.\nPrecio:
+  Desde UYU 660\nFicha en ONDA: https://enonda.app/e/redtickets-federico-na
+ than-tar-2026-12-18/\nConfirmá horario y entradas con el organizador ante
+ s de salir.
+URL:https://enonda.app/e/redtickets-federico-nathan-tar-2026-12-18/
+STATUS:CONFIRMED
+END:VEVENT
+END:VCALENDAR

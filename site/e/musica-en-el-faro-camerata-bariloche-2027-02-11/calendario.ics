@@ -1,0 +1,19 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//ONDA//Agenda del Este//ES
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:musica-en-el-faro-camerata-bariloche-2027-02-11@enonda.app
+DTSTAMP:20261211T120000Z
+DTSTART:20270211T230000Z
+DTEND:20270212T010000Z
+SUMMARY:Música en el Faro: Camerata Bariloche
+LOCATION:Pavilion VIK\, José Ignacio\, Maldonado\, Uruguay
+DESCRIPTION:Camerata Bariloche en José Ignacio.\nPrecio: Entrada libre\nFi
+ cha en ONDA: https://enonda.app/e/musica-en-el-faro-camerata-bariloche-202
+ 7-02-11/\nConfirmá horario y entradas con el organizador antes de salir.
+URL:https://enonda.app/e/musica-en-el-faro-camerata-bariloche-2027-02-11/
+STATUS:CONFIRMED
+END:VEVENT
+END:VCALENDAR

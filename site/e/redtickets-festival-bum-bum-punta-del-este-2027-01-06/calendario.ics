@@ -1,0 +1,22 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//ONDA//Agenda del Este//ES
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:redtickets-festival-bum-bum-punta-del-este-2027-01-06@enonda.app
+DTSTAMP:20261211T120000Z
+DTSTART:20270107T000000Z
+DTEND:20270107T020000Z
+SUMMARY:Festival Bum Bum Punta del Este
+LOCATION:Centro de Convenciones de Punta del Este\, Punta del Este\, Maldon
+ ado\, Uruguay
+DESCRIPTION:Show en vivo con entradas a la venta en RedTickets.\nPrecio: Pr
+ ecio en la ticketera\nFicha en ONDA: https://enonda.app/e/redtickets-festi
+ val-bum-bum-punta-del-este-2027-01-06/\nConfirmá horario y entradas con e
+ l organizador antes de salir.
+URL:https://enonda.app/e/redtickets-festival-bum-bum-punta-del-este-2027-01
+ -06/
+STATUS:CONFIRMED
+END:VEVENT
+END:VCALENDAR

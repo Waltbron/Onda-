@@ -1,0 +1,20 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//ONDA//Agenda del Este//ES
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:anotr-cipriani-2026-12-28@enonda.app
+DTSTAMP:20261123T120000Z
+DTSTART:20261229T020000Z
+DTEND:20261229T040000Z
+SUMMARY:ANOTR en Cipriani
+LOCATION:Cipriani\, Punta del Este\, Maldonado\, Uruguay
+DESCRIPTION:ANOTR se suma a la temporada 2026/2027 con una fecha en Ciprian
+ i.\nPrecio: Consultar precio en la fuente\nFicha en ONDA: https://enonda.a
+ pp/e/anotr-cipriani-2026-12-28/\nConfirmá horario y entradas con el organ
+ izador antes de salir.
+URL:https://enonda.app/e/anotr-cipriani-2026-12-28/
+STATUS:CONFIRMED
+END:VEVENT
+END:VCALENDAR

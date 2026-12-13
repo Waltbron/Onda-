@@ -1,0 +1,22 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//ONDA//Agenda del Este//ES
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:redtickets-medio-y-medio-ete-y-los-problems-nina-lobo-2027-02-11@enonda
+ .app
+DTSTAMP:20261211T120000Z
+DTSTART:20270212T003000Z
+DTEND:20270212T023000Z
+SUMMARY:Medio y Medio: Eté y Los Problems + Niña Lobo
+LOCATION:Medio y Medio\, Punta Ballena\, Maldonado\, Uruguay
+DESCRIPTION:Show en vivo con entradas a la venta en RedTickets.\nPrecio: Pr
+ ecio en la ticketera\nFicha en ONDA: https://enonda.app/e/redtickets-medio
+ -y-medio-ete-y-los-problems-nina-lobo-2027-02-11/\nConfirmá horario y ent
+ radas con el organizador antes de salir.
+URL:https://enonda.app/e/redtickets-medio-y-medio-ete-y-los-problems-nina-l
+ obo-2027-02-11/
+STATUS:CONFIRMED
+END:VEVENT
+END:VCALENDAR

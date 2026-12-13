@@ -1,0 +1,20 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//ONDA//Agenda del Este//ES
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:redtickets-dia-de-la-danza-2027-04-01@enonda.app
+DTSTAMP:20261211T120000Z
+DTSTART;VALUE=DATE:20270401
+DTEND;VALUE=DATE:20270402
+SUMMARY:Día de la Danza
+LOCATION:José Dodera 868\, Maldonado\, Maldonado\, Uruguay
+DESCRIPTION:Espectáculo con entradas a la venta en RedTickets.\nHorario a 
+ confirmar\nPrecio: Precio en la ticketera\nFicha en ONDA: https://enonda.a
+ pp/e/redtickets-dia-de-la-danza-2027-04-01/\nConfirmá horario y entradas 
+ con el organizador antes de salir.
+URL:https://enonda.app/e/redtickets-dia-de-la-danza-2027-04-01/
+STATUS:CONFIRMED
+END:VEVENT
+END:VCALENDAR

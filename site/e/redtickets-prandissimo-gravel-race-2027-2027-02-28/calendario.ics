@@ -1,0 +1,21 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//ONDA//Agenda del Este//ES
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:redtickets-prandissimo-gravel-race-2027-2027-02-28@enonda.app
+DTSTAMP:20261211T120000Z
+DTSTART:20270228T103000Z
+DTEND:20270228T123000Z
+SUMMARY:Prandissimo Gravel Race 2027
+LOCATION:La Barra\, La Barra\, Maldonado\, Uruguay
+DESCRIPTION:Competencia deportiva con inscripción o entradas en RedTickets
+ .\nPrecio: Precio en la ticketera\nFicha en ONDA: https://enonda.app/e/red
+ tickets-prandissimo-gravel-race-2027-2027-02-28/\nConfirmá horario y entr
+ adas con el organizador antes de salir.
+URL:https://enonda.app/e/redtickets-prandissimo-gravel-race-2027-2027-02-28
+ /
+STATUS:CONFIRMED
+END:VEVENT
+END:VCALENDAR

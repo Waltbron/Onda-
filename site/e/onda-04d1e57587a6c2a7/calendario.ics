@@ -1,0 +1,20 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//ONDA//Agenda del Este//ES
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:onda-04d1e57587a6c2a7@enonda.app
+DTSTAMP:20261213T120000Z
+DTSTART;VALUE=DATE:20270206
+DTEND;VALUE=DATE:20270207
+SUMMARY:Rocha Corre\, etapa La Paloma
+LOCATION:La Paloma\, Uruguay
+DESCRIPTION:Modalidades/distancias: 10K\, 5K. Organiza: Intendencia de Roch
+ a.\nHorario a confirmar\nPrecio: Consultar en fuente\nFicha en ONDA: https
+ ://enonda.app/e/onda-04d1e57587a6c2a7/\nConfirmá horario y entradas con e
+ l organizador antes de salir.
+URL:https://enonda.app/e/onda-04d1e57587a6c2a7/
+STATUS:CONFIRMED
+END:VEVENT
+END:VCALENDAR

@@ -1,0 +1,20 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//ONDA//Agenda del Este//ES
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:onda-bbe3311eda18b646@enonda.app
+DTSTAMP:20261213T120000Z
+DTSTART;VALUE=DATE:20270109
+DTEND;VALUE=DATE:20270111
+SUMMARY:Brevets y Randos Punta del Este
+LOCATION:Campus de Maldonado\, Maldonado\, Uruguay
+DESCRIPTION:Modalidades/distancias: 300 km\, 200 km\, 120 km\, 100 km. Orga
+ niza: Randonneurs Uruguay.\nHorario: 06:00 h\nPrecio: Consultar en fuente\
+ nFicha en ONDA: https://enonda.app/e/onda-bbe3311eda18b646/\nConfirmá hor
+ ario y entradas con el organizador antes de salir.
+URL:https://enonda.app/e/onda-bbe3311eda18b646/
+STATUS:CONFIRMED
+END:VEVENT
+END:VCALENDAR

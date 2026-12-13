@@ -1,0 +1,22 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//ONDA//Agenda del Este//ES
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:redtickets-medio-y-medio-chacho-ramos-y-los-amos-del-swing-2027-02-10@e
+ nonda.app
+DTSTAMP:20261211T120000Z
+DTSTART:20270211T003000Z
+DTEND:20270211T023000Z
+SUMMARY:Medio y Medio: Chacho Ramos y Los Amos del Swing
+LOCATION:Medio y Medio\, Punta Ballena\, Maldonado\, Uruguay
+DESCRIPTION:Show en vivo con entradas a la venta en RedTickets.\nPrecio: Pr
+ ecio en la ticketera\nFicha en ONDA: https://enonda.app/e/redtickets-medio
+ -y-medio-chacho-ramos-y-los-amos-del-swing-2027-02-10/\nConfirmá horario 
+ y entradas con el organizador antes de salir.
+URL:https://enonda.app/e/redtickets-medio-y-medio-chacho-ramos-y-los-amos-d
+ el-swing-2027-02-10/
+STATUS:CONFIRMED
+END:VEVENT
+END:VCALENDAR

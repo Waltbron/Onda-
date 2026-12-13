@@ -1,0 +1,20 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//ONDA//Agenda del Este//ES
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:candlelight-queen-vs-abba-2027-02-06@enonda.app
+DTSTAMP:20261211T120000Z
+DTSTART;VALUE=DATE:20270206
+DTEND;VALUE=DATE:20270207
+SUMMARY:Candlelight: Queen vs. ABBA
+LOCATION:Jean Clevers Parque Hotel\, Punta del Este\, Maldonado\, Uruguay
+DESCRIPTION:Concierto a la luz de las velas. Desde UYU 1.645 según la fuen
+ te.\nHorario a confirmar\nPrecio: Desde UYU 1.645\nFicha en ONDA: https://
+ enonda.app/e/candlelight-queen-vs-abba-2027-02-06/\nConfirmá horario y en
+ tradas con el organizador antes de salir.
+URL:https://enonda.app/e/candlelight-queen-vs-abba-2027-02-06/
+STATUS:CONFIRMED
+END:VEVENT
+END:VCALENDAR

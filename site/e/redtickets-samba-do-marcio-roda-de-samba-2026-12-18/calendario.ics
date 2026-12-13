@@ -1,0 +1,23 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//ONDA//Agenda del Este//ES
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:redtickets-samba-do-marcio-roda-de-samba-2026-12-18@enonda.app
+DTSTAMP:20261211T120000Z
+DTSTART:20261218T230000Z
+DTEND:20261219T010000Z
+SUMMARY:Samba do Marcio · roda de samba
+LOCATION:Amici Punta Ballena\, Amici\, Local 3\, Strip Center Mirá\, El Ma
+ droño\, Punta Ballena\, Maldonado\, Uruguay
+DESCRIPTION:Roda de samba con escenario 360 en medio de la pista. Abre a la
+ s 20:00 para cenar y el show empieza a las 22:00. Apto para todo público.
+ \nPrecio: Desde UYU 600 · mesas desde UYU 1600\nFicha en ONDA: https://en
+ onda.app/e/redtickets-samba-do-marcio-roda-de-samba-2026-12-18/\nConfirmá
+  horario y entradas con el organizador antes de salir.
+URL:https://enonda.app/e/redtickets-samba-do-marcio-roda-de-samba-2026-12-1
+ 8/
+STATUS:CONFIRMED
+END:VEVENT
+END:VCALENDAR

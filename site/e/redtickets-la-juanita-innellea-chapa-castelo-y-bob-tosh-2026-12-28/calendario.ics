@@ -1,0 +1,23 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//ONDA//Agenda del Este//ES
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:redtickets-la-juanita-innellea-chapa-castelo-y-bob-tosh-2026-12-28@enon
+ da.app
+DTSTAMP:20261211T120000Z
+DTSTART:20261229T025900Z
+DTEND:20261229T045900Z
+SUMMARY:La Juanita: Innellea\, Chapa & Castelo y Bob Tosh
+LOCATION:La Pista · Medellín Polo Club\, Punta del Este\, Maldonado\, Uru
+ guay
+DESCRIPTION:Fiesta de la temporada con entradas a la venta en RedTickets.\n
+ Precio: Precio en la ticketera\nFicha en ONDA: https://enonda.app/e/redtic
+ kets-la-juanita-innellea-chapa-castelo-y-bob-tosh-2026-12-28/\nConfirmá h
+ orario y entradas con el organizador antes de salir.
+URL:https://enonda.app/e/redtickets-la-juanita-innellea-chapa-castelo-y-bob
+ -tosh-2026-12-28/
+STATUS:CONFIRMED
+END:VEVENT
+END:VCALENDAR

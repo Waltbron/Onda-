@@ -1,0 +1,21 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//ONDA//Agenda del Este//ES
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:adam-ten-b2b-mita-gami-2026-12-26@enonda.app
+DTSTAMP:20261211T120000Z
+DTSTART:20261227T025900Z
+DTEND:20261227T045900Z
+SUMMARY:Adam Ten b2b Mita Gami
+LOCATION:Medellín Polo Club\, Ruta 10 km 176\, Punta del Este\, Maldonado\
+ , Uruguay
+DESCRIPTION:Fiesta electrónica en Medellín Polo Club. Mayores de 18.\nPre
+ cio: Consultar precio en la fuente\nFicha en ONDA: https://enonda.app/e/ad
+ am-ten-b2b-mita-gami-2026-12-26/\nConfirmá horario y entradas con el orga
+ nizador antes de salir.
+URL:https://enonda.app/e/adam-ten-b2b-mita-gami-2026-12-26/
+STATUS:CONFIRMED
+END:VEVENT
+END:VCALENDAR
