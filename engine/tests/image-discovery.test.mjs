@@ -32,5 +32,6 @@ test('respeta las reglas para robots de cada sitio',()=>{
 test('acepta páginas de evento de ticketeras sumadas',()=>{
  assert.equal(eligiblePage('https://entraste.com/evento/music-on-pde-2027'),true);
  assert.equal(eligiblePage('https://ticketfacil.uy/event/Travesia-Internacional-de-Aguas-Abiertas-La-Barra'),true);
- assert.equal(eligiblePage('https://redtickets.uy/evento/Jorge-Drexler--Taraca--Open-Park/34875/'),false);
+ // RedTickets: decisión de Javier del 13/12/2026; con crédito y link a la página de compra.
+ assert.equal(eligiblePage('https://redtickets.uy/evento/Jorge-Drexler--Taraca--Open-Park/34875/'),true);
 });
