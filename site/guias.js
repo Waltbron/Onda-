@@ -34,9 +34,9 @@ const ES={
  festYes:'El Festival Medio y Medio tiene {n} de shows en Punta Ballena {range}{year}.',
  festNo:'Por ahora no hay shows del Festival Medio y Medio cargados. La grilla se completa a medida que salen las fechas.',
  night:['noche','noches'],on:'el {a}',fromTo:'del {a} al {b}',
- opens:'Abre: {x}',tickets:'Entradas',addCal:'Agendar',gcal:'Google Calendar',whatsapp:'WhatsApp',
+ opens:'Abre: {x}',tickets:'Entradas',addCal:'Agendar',gcal:'Google Calendar',whatsapp:'Compartir por WhatsApp',
  addCalLabel:'Agregar {x} al calendario (iPhone, Android, Outlook)',gcalLabel:'Agregar {x} a Google Calendar',
- whatsappLabel:'Mandar {x} por WhatsApp',ticketsLabel:'Entradas para {x} en RedTickets',
+ whatsappLabel:'Compartir {x} por WhatsApp',ticketsLabel:'Entradas para {x} en RedTickets',
  // Agenda: buscador y filtros.
  search:'Buscar evento o lugar',all:'Todo',allAreas:'Todas las zonas',onlyFree:'Solo gratis',months_nav:'Ir a',
  area_este:'Punta del Este y Maldonado',area_barra:'La Barra y Manantiales',area_ignacio:'José Ignacio',area_piria:'Piriápolis y alrededores',area_otros:'Otras zonas',

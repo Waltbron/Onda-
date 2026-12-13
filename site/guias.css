@@ -214,3 +214,7 @@ h2{font-size:20px;margin:28px 0 10px;padding-bottom:6px;border-bottom:2px solid 
 .fila-fuente a{color:var(--gris)}
 @media (max-width:640px){.g-agenda .lead,.g-agenda .crumbs{display:none}}
 @media (min-width:641px){.ag-chips{flex-wrap:wrap}}
+/* «Compartir por WhatsApp» va en su propio renglón para leerse entero. */
+.g-ny .card-acciones{grid-template-columns:repeat(2,minmax(0,1fr))}
+.g-ny .card-acciones a.b-wa{grid-column:1/-1}
+@media (max-width:640px){.g-fest .show-acciones{grid-template-columns:repeat(2,minmax(0,1fr))}.g-fest .show-acciones a.b-wa{grid-column:1/-1}}
