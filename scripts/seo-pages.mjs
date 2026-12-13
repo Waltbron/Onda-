@@ -21,7 +21,7 @@ const events = JSON.parse(fs.readFileSync(path.join(SITE, 'data/events.json'), '
 const packSource = lang => lang === 'es' ? '' : fs.readFileSync(path.join(SITE, 'i18n', lang + '.js'), 'utf8')
   .split('\n').filter(l => !l.startsWith('//')).join('\n').trim();
 const guiasFor = lang => {
-  const ctx = {}; ctx.globalThis = ctx;
+  const ctx = {URL, URLSearchParams}; ctx.globalThis = ctx; // share.js usa URL para armar los enlaces
   if (lang !== 'es') runInNewContext(packSource(lang), ctx);
   // site/share.js arma el enlace de Google Calendar y el mensaje de WhatsApp de cada show del festival.
   runInNewContext(fs.readFileSync(path.join(SITE, 'share.js'), 'utf8'), ctx);
