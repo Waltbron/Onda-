@@ -11,6 +11,7 @@ Las páginas de abajo son HTML que se lee sin JavaScript. Cada ficha de evento l
 - [Planes gratis en Maldonado](https://enonda.app/planes-gratis-maldonado/): eventos y actividades gratis, por mes.
 - [Agenda de eventos en Punta del Este y Maldonado](https://enonda.app/agenda-punta-del-este-maldonado/): todos los planes vigentes, día por día.
 - [Fin de Año y Año Nuevo en Punta del Este](https://enonda.app/ano-nuevo-punta-del-este/): fiestas, réveillons y planes del 30 de diciembre al 2 de enero, con precio, edad y fuente.
+- [Festival Medio y Medio 2027 en Punta Ballena](https://enonda.app/festival-medio-y-medio-punta-ballena/): grilla día por día (27 de diciembre al 27 de febrero), bandas y teloneros, horarios, entradas e info para ir.
 
 ## In English · Em português
 

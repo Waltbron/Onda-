@@ -105,3 +105,21 @@ test('Año Nuevo: del 30/12 al 2/1, la noche del 31 junta lo que arranca pasada 
   assert.equal(G0.newYear('2027-01-03').year, 2028);
   assert.deepEqual(G.sections('fin-de-ano', ny, '2027-01-03'), []);
 });
+
+test('Medio y Medio: solo los shows de ese lugar, por mes y por noche, con resumen de la temporada', () => {
+  const mym = (id, date, extra = {}) => ev(id, date, {place: 'Medio y Medio', city: 'Punta Ballena', time: '21:30', ...extra});
+  const list = [
+    mym('fattoruso', '2026-12-27'),
+    mym('polenta', '2026-12-31', {time: '23:55'}),
+    mym('ratones-1', '2027-01-09'),
+    mym('ratones-2', '2027-01-10'),
+    mym('pasado', '2026-12-10'),
+    ev('otro-lugar', '2027-01-09', {city: 'Punta Ballena', place: 'Casapueblo'}),
+  ];
+  const s = G.sections('medio-y-medio', list, '2026-12-13');
+  assert.deepEqual(s.map(x => x.group), ['Diciembre 2026', 'Diciembre 2026', 'Enero 2027', 'Enero 2027']);
+  assert.deepEqual(s.flatMap(x => x.items.map(e => e.id)), ['fattoruso', 'polenta', 'ratones-1', 'ratones-2']);
+  assert.equal(G0.summary('medio-y-medio', list, '2026-12-13'),
+    'El Festival Medio y Medio tiene 4 noches de shows en Punta Ballena del domingo 27 de diciembre al domingo 10 de enero de 2027.');
+  assert.match(G0.summary('medio-y-medio', [], '2026-12-13'), /^Por ahora no hay shows/);
+});

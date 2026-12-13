@@ -7,6 +7,8 @@
 const ZONE=new Set(['Punta del Este','Maldonado','Punta Ballena','Piriápolis','La Barra','José Ignacio','Manantiales',
  'San Carlos','Pan de Azúcar','Garzón','Pueblo Garzón','Aiguá','Solís','Portezuelo','Punta Negra','Las Flores']);
 const CLOSED=new Set(['cancelado','finalizado','retirado']);
+// Festival Medio y Medio (Punta Ballena): sus shows son los planes cargados con este lugar.
+const MYM='Medio y Medio';
 // Textos en español. Las páginas en inglés y portugués traen su paquete (site/i18n/en.js, pt.js) en ONDA_I18N.guias;
 // lo que falte en el paquete sale en español.
 const ES={
@@ -113,6 +115,12 @@ function sections(kind,events,ref=today()){
   add(`${cap(longDate(w.first))} · el primer día del año`,rest.filter(e=>!multiDay(e)&&e.date===w.first));
   add(`${cap(longDate(w.to))} · el primer finde`,rest.filter(e=>!multiDay(e)&&e.date===w.to));
   add('Durante esos días',rest.filter(multiDay));
+ }else if(kind==='medio-y-medio'){
+  const shows=list.filter(e=>e.place===MYM);
+  for(const d of [...new Set(shows.map(e=>e.date))]){
+   const [y,mo]=d.split('-').map(Number);
+   out.push({title:dayTitle(d,ref),items:shows.filter(e=>e.date===d),group:`${cap(MONTHS[mo-1])} ${y}`});
+  }
  }else if(kind==='gratis'){
   const free=list.filter(e=>e.priceTier==='gratis');
   for(const m of [...new Set(free.map(e=>e.date.slice(0,7)))]){
@@ -168,6 +176,12 @@ function summary(kind,events,ref=today()){
   if(!all.length)return `Todavía no hay planes cargados para recibir el ${w.year} ${zone}. La lista se completa a medida que salen las entradas.`;
   const range=from===w.to?`el ${longDate(w.to)}`:`del ${longDate(from)} al ${longDate(w.to)}`;
   return `Para ${ref<=w.eve?'recibir':'arrancar'} el ${w.year} hay ${plural(all.length,['plan cargado','planes cargados'])} ${zone} ${range}${eve?`, ${eve===1?'uno':eve} para la noche del 31`:''}.`;
+ }
+ if(kind==='medio-y-medio'){
+  const shows=list.filter(e=>e.place===MYM);
+  if(!shows.length)return 'Por ahora no hay shows del Festival Medio y Medio cargados. La grilla se completa a medida que salen las fechas.';
+  const nights=new Set(shows.map(e=>e.date)).size,first=shows[0].date,last=shows.reduce((m,e)=>e.date>m?e.date:m,first);
+  return `El Festival Medio y Medio tiene ${plural(nights,['noche','noches'])} de shows en Punta Ballena ${first===last?`el ${longDate(first)}`:`del ${longDate(first)} al ${longDate(last)}`}${last.slice(0,4)!==first.slice(0,4)?fill(TX.year,{y:last.slice(0,4)}):''}.`;
  }
  if(kind==='agenda'){
   if(!list.length)return fill(TX.agendaNo,{zone});

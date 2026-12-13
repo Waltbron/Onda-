@@ -47,7 +47,41 @@ export const GUIDES = [
     lead: 'Todos los planes vigentes de la temporada en Punta del Este, Maldonado, La Barra, José Ignacio, Punta Ballena, Piriápolis y San Carlos, día por día, con lugar, precio y fuente.',
     empty: 'Por ahora no hay planes cargados. Volvé pronto.'},
   newYearGuide(G.newYear(TODAY).year),
+  festivalGuide(),
 ];
+
+// Festival Medio y Medio, temporada 2027 (27/12/2026 al 27/2/2027). La grilla sale de los planes con lugar
+// "Medio y Medio" (site/guias.js). Para la temporada siguiente: cambiar SEASON y revisar los textos fijos de acá.
+// Fuentes (13/12/2026): grilla y dirección en medioymedio.com; escenarios en Montevideo Portal (23/11/2026);
+// entradas, descuentos, menores y condiciones en las páginas de cada show en RedTickets.
+function festivalGuide() {
+  const SEASON = 2027;
+  return {slug: 'festival-medio-y-medio-punta-ballena', kind: 'medio-y-medio', nav: 'Medio y Medio',
+    h1: `Festival Medio y Medio ${SEASON} en Punta Ballena`,
+    title: `Festival Medio y Medio ${SEASON}: grilla, bandas y entradas · ONDA`,
+    lead: `La grilla día por día de la temporada ${SEASON} del Festival Medio y Medio en Punta Ballena: quién toca cada noche, quién abre, a qué hora, dónde comprar entradas y qué tener en cuenta para ir.`,
+    empty: 'Por ahora no hay shows del Festival Medio y Medio cargados. Mirá la agenda completa.',
+    links: [['Grilla oficial en medioymedio.com', 'https://www.medioymedio.com/shows'], ['Entradas en RedTickets', 'https://redtickets.uy/']],
+    faq: items => {
+      const times = items.map(e => e.time).filter(Boolean);
+      const usual = [...new Set(times)].sort((a, b) => times.filter(t => t === b).length - times.filter(t => t === a).length)[0];
+      const other = items.filter(e => e.time && e.time !== usual);
+      const acts = [...new Set(items.map(e => e.title.replace(/^Medio y Medio:\s*/, '')))];
+      return [
+        ...(acts.length ? [[`¿Quiénes tocan en el Medio y Medio ${SEASON}?`, acts.join('; ') + '.']] : []),
+        ['¿Dónde queda el Medio y Medio?',
+          'En Av. del Parador Viejo y Brisas del Mar, Portezuelo, Punta Ballena (Maldonado), a unos 100 metros de la playa Portezuelo. Tiene dos escenarios: el Parque, un anfiteatro al aire libre que inauguró Luis Alberto Spinetta en 2007, y el Fattoruso, una sala cerrada. También es restaurante: la reserva para comer se hace aparte, en su sitio.'],
+        ...(usual ? [['¿A qué hora empiezan los shows?',
+          `Los shows arrancan a las ${usual} h${other.length ? `, salvo ${other.map(e => `${e.title.replace(/^Medio y Medio:\s*/, '')} (${G.longDate(e.date)}, ${e.time} h)`).join(' y ')}` : ''}. La hora de cada noche está en su ficha y en RedTickets.`]] : []),
+        ['¿Dónde se compran las entradas?',
+          'En RedTickets: cada show de la lista lleva a su ficha y de ahí a la compra. Hay mesas, que pueden ser compartidas, y general de pie. El precio se ve al elegir la ubicación. Con tarjeta de crédito BBVA hay 20% de descuento, y el Club de Beneficios de El País ofrece 2x1 con cupos limitados. Las entradas son nominativas: el nombre tiene que coincidir con el de la cédula.'],
+        ['¿Pueden ir niños?',
+          'Sí, los shows son aptos para todo público. Según RedTickets, en general de pie los menores de 5 años no pagan entrada.'],
+        ['¿Qué no se puede entrar y qué pasa si se suspende?',
+          'No se puede entrar con comida ni bebida, cámaras profesionales sin autorización ni objetos cortantes. Si un show se reprograma por fuerza mayor dentro de los 5 días siguientes, la entrada sigue valiendo con la misma ubicación; no hay cambio ni devolución.'],
+      ];
+    }};
+}
 
 // Fin de Año y Año Nuevo: del 30/12 al 2/1. El año del título cambia solo el 3 de enero.
 function newYearGuide(y) {
@@ -139,7 +173,7 @@ ${pack ? `<script>${pack}</script>\n` : ''}<script src="/guias.js" defer></scrip
 <p class="crumbs"><a href="${L.home}">ONDA</a> › ${esc(g.h1)}</p>
 <h1>${esc(g.h1)}</h1>
 <p class="lead">${esc(g.lead)}</p>
-${resumen ? `<p class="resumen" id="guia-resumen">${esc(resumen)}</p>\n` : ''}
+${resumen ? `<p class="resumen" id="guia-resumen">${esc(resumen)}</p>\n` : ''}${g.links ? `<p class="g-links">${g.links.map(([t, u]) => `<a href="${esc(u)}" rel="noopener">${esc(t)}</a>`).join(' · ')}</p>\n` : ''}
 <p class="updated">${esc(P.updated).replace('{date}', `<span id="guia-fecha">${esc(guiasFor(lang).longDate(TODAY))}</span>`)}</p>
 <div id="guia-lista" data-kind="${g.kind}">
 ${list}</div>
