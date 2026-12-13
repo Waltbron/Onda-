@@ -55,7 +55,7 @@ const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&': '&amp;', '<': '
 const isoTime = t => (/^([01]\d|2[0-3]):[0-5]\d$/.test(t || '') ? t : '');
 const httpsUrl = u => (typeof u === 'string' && /^https?:\/\/[^\s<>"']+$/i.test(u) ? u : null);
 function priceText(e) {
-  if (e.priceTier === 'gratis') return 'Gratis';
+  if (e.priceTier === 'gratis') return /reserva/i.test(e.cost || '') ? 'Gratis · requiere reserva' : 'Gratis';
   if ((e.priceTier === 'pago' || e.priceTier === 'mixto') && e.cost && !/a confirmar|consultar/i.test(e.cost)) return e.cost;
   return e.priceTier === 'pago' ? 'Con entrada' : 'A confirmar en la fuente';
 }
