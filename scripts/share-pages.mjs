@@ -148,7 +148,7 @@ ${upcoming(e) ? `<div class="ficha-actions ficha-calendario">
 <a href="${esc(share.calendarGoogle(e, ORIGIN + '/'))}" rel="nofollow noopener" target="_blank">Google Calendar</a>
 </div>
 <p class="ficha-hint">En iPhone tocá «Agregar al calendario». En Android, «Google Calendar».</p>
-` : ''}${e.note ? `<p class="plan-source">${esc(e.note)}</p>` : ''}
+` : ''}${upcoming(e) && e.category === 'Fiestas' ? `<details class="vuelta"><summary>¿Cómo volvés?</summary><p>En temporada, a la salida de una fiesta los autos pueden demorar y salir caros. Conviene dejar la vuelta resuelta antes de ir.</p><p class="vuelta-acciones"><a href="https://wa.me/?text=${encodeURIComponent(`¿Cómo volvemos de ${e.title} (${placeLabel(e)})? ¿Quién maneja, quién pide auto y a qué hora salimos?`)}" rel="noopener" target="_blank">Coordinar con el grupo</a><a href="https://repartija.app/" rel="noopener" target="_blank">Dividir el viaje en Repartija</a></p></details>` : ''}${e.note ? `<p class="plan-source">${esc(e.note)}</p>` : ''}
 </main>
 <footer class="g-footer"><p><a href="/">ONDA</a>, la agenda de Punta del Este, Maldonado y alrededores. Confirmá horario y precio en la fuente antes de salir.</p></footer>
 </body>

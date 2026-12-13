@@ -173,3 +173,16 @@ h2{font-size:20px;margin:28px 0 10px;padding-bottom:6px;border-bottom:2px solid 
 .g-ny .card-acciones{grid-template-columns:repeat(2,minmax(0,1fr))}
 .g-ny .card-acciones a.b-wa{grid-column:1/-1}
 @media (max-width:640px){.g-fest .show-acciones{grid-template-columns:repeat(2,minmax(0,1fr))}.g-fest .show-acciones a.b-wa{grid-column:1/-1}}
+/* Prueba: «¿Cómo volvés?» y tabla del 31. */
+.vuelta{margin:10px 0 0;border:1px dashed #1E9E8F;border-radius:14px;background:#F1FBF8;color:#131B2C}
+.vuelta summary,.tabla31 summary{cursor:pointer;font-weight:800;padding:12px 14px}
+.vuelta p{margin:0;padding:0 14px 10px;font-size:13px}
+.vuelta-acciones{display:grid;gap:6px}
+.vuelta-acciones a{display:block;padding:10px;border-radius:999px;background:#fff;border:1px solid #1E9E8F;color:#0F6B45;text-align:center;font-weight:700;text-decoration:none}
+.tabla31{margin:16px 0;border-radius:14px;background:#fff;color:#131B2C;border:2px solid #131B2C}
+.tabla-caja{overflow-x:auto;padding:0 8px}
+.tabla31 table{width:100%;border-collapse:collapse;font-size:12px}
+.tabla31 th,.tabla31 td{padding:8px 5px;border-top:1px solid #ddd;text-align:left;vertical-align:top;color:#131B2C}
+.tabla31 th a{color:#131B2C;font-weight:700;text-decoration:none}
+.tabla31 small{display:block;font-weight:500;color:#5a6275}
+.tabla31>p{font-size:12px;padding:8px 14px 12px;margin:0;color:#5a6275}
