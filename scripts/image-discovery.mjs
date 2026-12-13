@@ -8,7 +8,7 @@ const load=path=>JSON.parse(readFileSync(new URL(path,root),'utf8'));
 const clean=s=>String(s??'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[^a-z0-9]+/g,' ').trim();
 const STOP=new Set('de del la las los el en un una por y para concierto evento festival internacional musica teatro cine maca punta este maldonado 2026 2027'.split(' '));
 const providers=['maldonado.gub.uy','macamuseo.org','passline.com','rseventosdeportivos.com','ironman.com','gfny.com','toururuguay.uy','rochacorre.uy','lolograste.uy','granfondoargentina.com','puntadeleste.gfny.com',
- 'entraste.com','ticketfacil.uy','elevenflow.app'];
+ 'entraste.com','ticketfacil.uy','elevenflow.app','redtickets.uy'];
 const safeUrl=s=>{try{const u=new URL(s);return u.protocol==='https:'&&!u.username&&!u.password?u:null}catch{return null}};
 export function validImageUrl(s){
  const u=safeUrl(s);
@@ -102,7 +102,9 @@ async function main(){
  const today=new Intl.DateTimeFormat('en-CA',{timeZone:'America/Montevideo',year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date());
  const pages=e=>[e.sourceUrl,e.ticketUrl,e.organizerUrl].filter((u,j,arr)=>u&&arr.indexOf(u)===j&&eligiblePage(u));
  // Primero se filtra por página específica y después se limita, para que las fichas sin página propia no ocupen el cupo.
- const eligible=events.filter(e=>(e.endDate||e.date)>=today&&!e.imageUrl&&!prior[e.id]&&pages(e).length).slice(0,42);
+ // Una foto de sede es provisoria: se reemplaza cuando aparece la imagen propia del evento.
+ const replaceable=x=>!x||String(x.imageCredit||'').startsWith('de referencia');
+ const eligible=events.filter(e=>(e.endDate||e.date)>=today&&!e.imageUrl&&replaceable(prior[e.id])&&pages(e).length).slice(0,42);
  const result=Object.fromEntries(Object.entries(prior).filter(([,x])=>x&&validImageUrl(x.imageUrl)));
  const removed=Object.keys(prior).length-Object.keys(result).length;
  let checked=0,added=0;
