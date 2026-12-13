@@ -169,3 +169,7 @@ h2{font-size:20px;margin:28px 0 10px;padding-bottom:6px;border-bottom:2px solid 
  .ny-zonas button{white-space:nowrap;flex:none}
  .ny-tips li{padding:12px 14px}
 }
+/* «Compartir por WhatsApp» va en su propio renglón para leerse entero. */
+.g-ny .card-acciones{grid-template-columns:repeat(2,minmax(0,1fr))}
+.g-ny .card-acciones a.b-wa{grid-column:1/-1}
+@media (max-width:640px){.g-fest .show-acciones{grid-template-columns:repeat(2,minmax(0,1fr))}.g-fest .show-acciones a.b-wa{grid-column:1/-1}}
