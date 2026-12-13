@@ -1,12 +1,16 @@
 # ONDA · Guía de operación (runbook)
 
 Para quien mantenga ONDA, incluido Javier un domingo a la noche. Cada caso: síntoma → qué hacer → cuánto lleva.
-Regla general: **nada se publica por fuera de un PR**. Los eventos manuales (`data/manual.json`) nunca los toca el motor.
+Regla general: **nada se publica sin revisión**, salvo lo que Javier autorizó a salir solo: las fuentes de `data/sources.json` con `publicationPolicy: automatic` y los recolectores con `publicarSolo` en `data/recolectores.json` (hoy, MACA). Los recolectores pueden **agregar** fichas a `data/manual.json`; el motor (`npm run ingest`) no toca ese archivo.
 
 ## 0. Chequeo de 10 minutos (una vez por semana)
 1. Abrir https://enonda.app y mirar que cargue y que la fecha de "actualizado" sea de las últimas 24 h.
-2. GitHub → Actions → última corrida de `onda-lab-catalogo`: debe estar en verde.
-3. GitHub → Pull requests: revisar el PR de revisión pendiente (si hay) y mergear o cerrar.
+2. GitHub → Actions: las últimas corridas deben estar en verde:
+   - `onda-lab-catalogo` (fuente deportiva abierta, imágenes y páginas para compartir).
+   - `onda-actualizar` (fuentes de `data/sources.json`).
+   - `onda-recolectores` (07:10 y 19:10; deja lo encontrado en `REVISION.md`).
+   - `onda-publicacion-diaria` (00:10; vuelve a publicar el sitio con la fecha del día).
+3. Revisar `REVISION.md` (pistas que esperan visto bueno) y los PR abiertos.
 4. Notion → informe semanal de auditoría: leer solo las alertas rojas.
 5. `npm run check` en local si se cambió algo: debe decir "VALIDACIÓN OK".
 
