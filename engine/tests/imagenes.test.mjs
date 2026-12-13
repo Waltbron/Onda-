@@ -48,6 +48,6 @@ test('las tarjetas piden la miniatura y la ficha la imagen grande',()=>{
  assert.match(app,/img\.removeAttribute\('srcset'\)/);
  // La miniatura usa la misma ruta que la ilustración, dentro de 480/.
  const fn=new Function(app.match(/function artSrcset\(src\)\{[^\n]*?\}(?=\n)/)[0]+';return artSrcset;')();
- assert.equal(fn('./assets/editorial/onda_naturaleza_01.webp'),'./assets/editorial/480/onda_naturaleza_01.webp 480w, ./assets/editorial/onda_naturaleza_01.webp 1000w');
+ assert.equal(fn('./assets/editorial/onda_naturaleza_01.webp'),'./assets/editorial/480/onda_naturaleza_01.webp 480w, ./assets/editorial/onda_naturaleza_01.webp 840w');
  assert.equal(fn('https://ejemplo.com/foto.jpg'),'');
 });

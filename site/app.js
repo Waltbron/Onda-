@@ -119,7 +119,7 @@ function mediaClasses(visual){
 }
 // Ilustraciones propias: miniatura de 480 px en las tarjetas y la de 1000 px en la ficha. Las fotos externas quedan como vienen.
 const CARD_SIZES={rec:'(max-width:720px) 83vw, 31vw',agenda:'(max-width:720px) 28vw, 10vw'};
-function artSrcset(src){const m=/^\.\/assets\/editorial\/([\w.-]+\.webp)$/.exec(src||'');return m?'./assets/editorial/480/'+m[1]+' 480w, '+src+' 1000w':''}
+function artSrcset(src){const m=/^\.\/assets\/editorial\/([\w.-]+\.webp)$/.exec(src||'');return m?'./assets/editorial/480/'+m[1]+' 480w, '+src+' 840w':''}
 function artSizesAttr(src,sizes){const set=artSrcset(src);return set&&sizes?' srcset="'+escapeHtml(set)+'" sizes="'+escapeHtml(sizes)+'"':''}
 function editorialCover(e,visual,sizes){
  const {curated,alternate,final}=visualBackups(e,visual);
@@ -273,14 +273,17 @@ async function refreshCatalog() {
 }
 async function start(){
  init();
+ // Fotos y agenda se piden a la vez: en el celular es una espera menos antes de ver los planes.
+ const mediaRequest=fetch('./data/event-images.json');mediaRequest.catch(()=>{});
+ const feedRequest=document.getElementById('embedded-events')?null:fetch('./data/events.json');feedRequest?.catch(()=>{});
  try{
-  const mediaResponse=await fetch('./data/event-images.json');
+  const mediaResponse=await mediaRequest;
   if(mediaResponse.ok){
    const media=await mediaResponse.json();
    if(media&&typeof media==='object'&&!Array.isArray(media))state.imageIndex=media;
   }
  }catch(error){console.warn('ONDA: sin catálogo extra de fotos, se usa biblioteca visual',error)}
- try{const embedded=document.getElementById('embedded-events');let data;if(embedded){data=JSON.parse(embedded.textContent)}else{const res=await fetch('./data/events.json');if(!res.ok)throw Error('HTTP '+res.status);data=await res.json()};if(!Array.isArray(data))throw Error('Formato inesperado');state.events=attachImages(data);const cities=[...new Set(data.map(e=>e.city).filter(Boolean))].sort((a,b)=>a.localeCompare(b,'es'));for(const city of cities){const o=document.createElement('option');o.value=city;o.textContent=city;$('zoneSelect').append(o)}const cats=[...new Set(data.map(e=>e.category).filter(Boolean))].sort((a,b)=>a.localeCompare(b,'es'));for(const cat of cats){const o=document.createElement('option');o.value=cat;o.textContent=T(cat);$('categorySelect').append(o)}refreshTimeSensitiveUI();renderSharedPlans();if(window.location.hash==='#plan-del-grupo'&&!$('plan-del-grupo')?.hidden)$('plan-del-grupo').scrollIntoView();const linkedPlan=new URLSearchParams(window.location.search).get('plan');if(linkedPlan&&findEvent(linkedPlan))openDetail(linkedPlan);if(embedded){showDataStatus({automaticIngestionEnabled:false})}else{refreshCatalog()}}catch(err){renderSharedPlans();$('recommendations').innerHTML='<div class="loading">'+escapeHtml(T('No pudimos cargar la agenda. Revisá la conexión e intentá de nuevo.'))+'</div>';$('eventGrid').innerHTML='';$('resultCount').textContent=T('Agenda no disponible');console.error('ONDA: error cargando agenda',err)}}
+ try{const embedded=document.getElementById('embedded-events');let data;if(embedded){data=JSON.parse(embedded.textContent)}else{const res=await feedRequest;if(!res.ok)throw Error('HTTP '+res.status);data=await res.json()};if(!Array.isArray(data))throw Error('Formato inesperado');state.events=attachImages(data);const cities=[...new Set(data.map(e=>e.city).filter(Boolean))].sort((a,b)=>a.localeCompare(b,'es'));for(const city of cities){const o=document.createElement('option');o.value=city;o.textContent=city;$('zoneSelect').append(o)}const cats=[...new Set(data.map(e=>e.category).filter(Boolean))].sort((a,b)=>a.localeCompare(b,'es'));for(const cat of cats){const o=document.createElement('option');o.value=cat;o.textContent=T(cat);$('categorySelect').append(o)}refreshTimeSensitiveUI();renderSharedPlans();if(window.location.hash==='#plan-del-grupo'&&!$('plan-del-grupo')?.hidden)$('plan-del-grupo').scrollIntoView();const linkedPlan=new URLSearchParams(window.location.search).get('plan');if(linkedPlan&&findEvent(linkedPlan))openDetail(linkedPlan);if(embedded){showDataStatus({automaticIngestionEnabled:false})}else{refreshCatalog()}}catch(err){renderSharedPlans();$('recommendations').innerHTML='<div class="loading">'+escapeHtml(T('No pudimos cargar la agenda. Revisá la conexión e intentá de nuevo.'))+'</div>';$('eventGrid').innerHTML='';$('resultCount').textContent=T('Agenda no disponible');console.error('ONDA: error cargando agenda',err)}}
 // Recorte móvil/escritorio: si cambia la cantidad de columnas, se recalculan vecinos.
 let visualLayout=window.innerWidth<=720?1:window.innerWidth<=1050?2:3;
 window.addEventListener('resize',()=>{
