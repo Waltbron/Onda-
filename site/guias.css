@@ -110,3 +110,62 @@ h2{font-size:20px;margin:28px 0 10px;padding-bottom:6px;border-bottom:2px solid 
  .g-fest .show-acciones a{padding:0 4px;text-align:center;font-size:12px;line-height:1.15;border-radius:14px}
  .g-fest .show-acciones a.b-entradas{grid-column:1/-1}
 }
+
+/* ——— Fin de Año: noche de fiesta arriba, marfil para leer los planes. ——— */
+.g-ny{--oro:#FFD166}
+.g-ny .g-header nav a{white-space:nowrap}
+.ny-hero{position:relative;isolation:isolate;display:flex;align-items:flex-end;min-height:clamp(440px,72vh,620px);overflow:hidden;color:var(--marfil)}
+.ny-cielo{position:absolute;inset:0;width:100%;height:100%;z-index:-2}
+.ny-hero::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,rgba(14,20,48,.62),rgba(14,20,48,0) 75%)}
+.fuego{animation:ny-brillo 3.4s ease-in-out infinite}
+@keyframes ny-brillo{50%{opacity:.4}}
+@media (prefers-reduced-motion:reduce){.fuego{animation:none}}
+.ny-copy{width:100%;max-width:760px;margin:0 auto;padding:110px 20px 72px}
+.ny-kicker{margin:0;font-size:12px;font-weight:800;letter-spacing:.16em;text-transform:uppercase;color:var(--oro)}
+.ny-hero h1{margin:8px 0 10px;font-size:clamp(46px,12vw,86px);line-height:.96;text-wrap:balance;text-shadow:0 3px 24px rgba(14,20,48,.6)}
+.ny-sub{margin:0 0 18px;max-width:30ch;font-size:18px;font-weight:600;text-shadow:0 1px 10px rgba(14,20,48,.8)}
+.g-ny .ny-go{display:inline-flex;align-items:center;min-height:48px;padding:0 24px;border-radius:999px;background:var(--oro);color:var(--tinta);font-weight:800;text-decoration:none;box-shadow:0 6px 24px rgba(14,20,48,.35)}
+.ny-stats{display:flex;justify-content:center;margin:0;padding:16px 12px;list-style:none;background:var(--tinta);color:var(--marfil)}
+.ny-stats li{flex:1;max-width:220px;text-align:center;padding:0 8px}
+.ny-stats li+li{border-left:1px solid #33405f}
+.ny-stats b{display:block;font:400 30px/1.1 "DM Serif Display",Georgia,serif;color:var(--oro)}
+.ny-stats span{font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:#B9C3D8}
+.ny-tips{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:10px;max-width:760px;margin:22px auto 0;padding:0 20px;list-style:none}
+.ny-tips li{padding:14px 16px;border-radius:16px;background:#FFF1CF}
+.ny-tips li:nth-child(2){background:#FFE1DC}.ny-tips li:nth-child(3){background:#E3ECFF}
+.ny-tips b{display:block;font:400 20px/1.2 "DM Serif Display",Georgia,serif}
+.ny-tips span{font-size:14px;line-height:1.45}
+.ny-zonas{display:flex;flex-wrap:wrap;gap:8px;margin:0}
+.ny-zonas button{min-height:42px;padding:0 16px;border:1.5px solid var(--tinta);border-radius:999px;background:transparent;color:var(--tinta);font:700 14px/1 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;cursor:pointer}
+.ny-zonas button[aria-pressed="true"]{background:var(--tinta);color:var(--marfil)}
+#grilla{display:block;scroll-margin-top:120px}
+.tramo h2{margin:34px 0 14px;border:0;padding:0;font:400 clamp(26px,6vw,34px)/1.15 "DM Serif Display",Georgia,serif}
+.tramo h2::after{content:"";display:block;width:74px;height:5px;margin-top:8px;border-radius:9px;background:linear-gradient(90deg,var(--coral),var(--oro))}
+.cards{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:14px}
+.plan-card{--luz:#F76457;display:flex;flex-direction:column;padding:16px;border-radius:20px;background:#fff;border-top:6px solid var(--luz);box-shadow:0 6px 22px rgba(19,27,44,.08)}
+.plan-card[data-zona="barra"]{--luz:#2559D9}.plan-card[data-zona="ignacio"]{--luz:#2BB3A3}.plan-card[data-zona="piria"]{--luz:#F5B82E}
+.card-hora{margin:0 0 4px;font-size:13px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--gris)}
+.g-ny .card-titulo{font:400 24px/1.15 "DM Serif Display",Georgia,serif;color:var(--tinta);text-decoration:none;overflow-wrap:anywhere}
+.g-ny .card-titulo:hover,.g-ny .card-titulo:focus{text-decoration:underline}
+.card-lugar{margin:4px 0 0;font-size:14px;color:var(--gris)}
+.card-desc{margin:10px 0 0;font-size:14px}
+.card-datos{display:flex;flex-wrap:wrap;gap:6px;margin:12px 0;font-size:13px;font-weight:700}
+.card-datos span{padding:5px 10px;border-radius:999px;background:var(--marfil);border:1px solid var(--linea)}
+.card-datos .dato-precio{background:var(--tinta);border-color:var(--tinta);color:var(--oro)}
+.card-datos .sin-precio{background:var(--marfil);border-color:var(--linea);color:var(--gris)}
+.card-acciones{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin:auto 0 0}
+.g-ny .card-acciones a{display:flex;align-items:center;justify-content:center;min-height:42px;padding:0 4px;border:1px solid var(--linea);border-radius:14px;color:var(--tinta);font-size:12px;line-height:1.15;font-weight:700;text-align:center;text-decoration:none}
+.g-ny .card-acciones a.b-entradas{grid-column:1/-1;background:var(--coral);border-color:var(--coral);font-size:14px;border-radius:999px}
+.g-ny .card-acciones a.b-wa{border-color:#2BB3A3}
+.card-fuente{margin:10px 0 0;font-size:12px;color:var(--gris)}
+.g-ny a:focus-visible,.g-ny button:focus-visible{outline:3px solid var(--cobalto);outline-offset:2px}
+@media (max-width:640px){
+ .g-ny .g-header{flex-wrap:wrap;row-gap:8px;padding:10px 14px}
+ .g-ny .g-header nav:not(.lang-switch){order:3;width:100%;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}
+ .g-ny .g-header nav:not(.lang-switch)::-webkit-scrollbar{display:none}
+ .cards{grid-template-columns:minmax(0,1fr)}
+ .ny-tips{grid-template-columns:minmax(0,1fr)}
+ .ny-zonas{flex-wrap:nowrap;overflow-x:auto;margin:0 -20px;padding:4px 20px;scrollbar-width:none}
+ .ny-zonas button{white-space:nowrap;flex:none}
+ .ny-tips li{padding:12px 14px}
+}

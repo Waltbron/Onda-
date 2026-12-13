@@ -166,6 +166,36 @@ function show(e){
 ${opener?`<p class="show-abre">${esc(fill(TX.opens,{x:opener}))}</p>`:''}<p class="show-meta"><span class="show-hora">${esc(hour)}</span><span>${esc(price(e))}</span></p>
 <p class="show-acciones">${ticket?btn(ticket,'b-entradas',TX.tickets,TX.ticketsLabel,true):''}${btn(ficha+'calendario.ics','b-cal',TX.addCal,TX.addCalLabel)}${gcal?btn(gcal,'b-cal',TX.gcal,TX.gcalLabel,true):''}${wa?btn(wa,'b-wa',TX.whatsapp,TX.whatsappLabel,true):''}</p></div></li>`;
 }
+// Fin de Año: cada plan es una tarjeta con la hora grande, lo que hay que saber antes de comprar y los mismos botones.
+// Las frases de relleno de las ticketeras no dicen nada del plan: no se muestran.
+const GENERIC=/^(Fiesta de la temporada|Espectáculo|Show del Festival)\b.*entradas/i;
+const AREAS=[['este','Punta del Este y Maldonado',['Punta del Este','Maldonado','Punta Ballena']],
+ ['barra','La Barra y Manantiales',['La Barra','Manantiales']],['ignacio','José Ignacio',['José Ignacio','Garzón','Pueblo Garzón']],
+ ['piria','Piriápolis y alrededores',['Piriápolis','Punta Negra','Las Flores','Solís','Portezuelo','Pan de Azúcar']]];
+const areaOf=city=>(AREAS.find(a=>a[2].includes(city))||['otros'])[0];
+function party(e){
+ const ficha=`/e/${encodeURIComponent(e.id)}/`,S=root.ONDAShare,ticket=link(e.ticketUrl)||link(e.sourceUrl),src=link(e.sourceUrl);
+ const safe=f=>{try{return S?f():null}catch{return null}};
+ const gcal=safe(()=>S.calendarGoogle(e,ORIGIN)),wa=safe(()=>S.whatsapp(e,ORIGIN));
+ const desc=e.description&&!GENERIC.test(e.description)?e.description:'';
+ const age=/^\d{2}\+$/.test(e.ageRestriction||'')?'+'+e.ageRestriction.slice(0,2):'';
+ const bar=/barra libre|open bar/i.test(e.description||'');
+ const hm=t=>/^([01]\d|2[0-3]):[0-5]\d$/.test(t||'')?t:'';
+ const hour=multiDay(e)?`${shortDate(e.date)} – ${shortDate(end(e))}`:hm(e.time)?fill(TX.hour,{t:e.time})+(hm(e.endTime)?` a ${e.endTime}`:''):'Hora a confirmar';
+ const cost=price(e),known=cost!==TX.tbc;
+ const x=esc(e.title);
+ const btn=(href,cls,label,aria,ext)=>`<a class="${cls}" href="${esc(href)}" aria-label="${esc(fill(aria,{x:e.title}))}"${ext?' rel="noopener" target="_blank"':''}>${esc(label)}</a>`;
+ const source=e.sourceName?(src?`<a href="${esc(src)}" rel="nofollow noopener">${esc(e.sourceName)}</a>`:esc(e.sourceName)):'';
+ return `<li class="plan-card" data-zona="${areaOf(e.city)}"><p class="card-hora">${esc(hour)}</p>
+<a class="card-titulo" href="${ficha}">${x}</a>
+<p class="card-lugar">${esc(place(e))}</p>
+${desc?`<p class="card-desc">${esc(desc)}</p>\n`:''}<p class="card-datos"><span class="dato-precio${known?'':' sin-precio'}">${esc(cost)}</span>${age?`<span>${age}</span>`:''}${bar?'<span>Barra libre</span>':''}</p>
+<p class="card-acciones">${ticket?btn(ticket,'b-entradas',e.category==='Deporte'?'Ver info':TX.tickets,e.category==='Deporte'?'Información de {x}':'Entradas para {x}',true):''}${btn(ficha+'calendario.ics','b-cal',TX.addCal,TX.addCalLabel)}${gcal?btn(gcal,'b-cal',TX.gcal,TX.gcalLabel,true):''}${wa?btn(wa,'b-wa',TX.whatsapp,TX.whatsappLabel,true):''}</p>
+${source?`<p class="card-fuente">${fill(esc(TX.source),{s:source})}${e.checkedAt?esc(fill(TX.checked,{d:shortDate(e.checkedAt)})):''}</p>`:''}</li>`;
+}
+function renderNewYear(list){
+ return list.map(s=>`<section class="tramo"><h2>${esc(s.title)}</h2>\n<ul class="cards">\n${s.items.map(party).join('\n')}\n</ul></section>\n`).join('');
+}
 function renderFestival(list){
  let html='',month=null;
  for(const s of list){
@@ -180,6 +210,7 @@ function renderFestival(list){
 // HTML de la lista. El mismo texto sale en el deploy y en el teléfono.
 function render(kind,events,ref=today()){
  if(kind==='medio-y-medio')return renderFestival(sections(kind,events,ref));
+ if(kind==='fin-de-ano')return renderNewYear(sections(kind,events,ref));
  let html='',group=null;
  for(const s of sections(kind,events,ref)){
   if(s.group&&s.group!==group){group=s.group;html+=`<h2 class="weekend-title">${esc(group)}</h2>\n`}
@@ -232,7 +263,7 @@ function summary(kind,events,ref=today()){
  return '';
 }
 
-const api={ZONE,today,longDate,newYear,current,sections,render,count,summary,lineup};
+const api={AREAS,areaOf,ZONE,today,longDate,newYear,current,sections,render,count,summary,lineup};
 root.ONDAGuias=Object.freeze(api);
 
 // En el navegador: mostrar al instante la agenda guardada en el dispositivo y, por detrás,
@@ -241,13 +272,23 @@ if(typeof document!=='undefined'){
  // En el teléfono el menú de guías es una fila que se desliza: arranca mostrando la guía en la que estás.
  const here=document.querySelector('.g-header nav a[aria-current]');
  if(here&&here.parentElement&&here.parentElement.scrollWidth>here.parentElement.clientWidth)here.parentElement.scrollLeft=here.offsetLeft-16;
+ // Fin de Año: elegir la zona deja a la vista solo los planes de ahí.
+ let area='todas';
+ const chips=document.getElementById('zonas');
+ const filter=()=>{
+  if(!chips)return;
+  for(const c of document.querySelectorAll('.plan-card'))c.hidden=area!=='todas'&&c.dataset.zona!==area;
+  for(const t of document.querySelectorAll('.tramo'))t.hidden=!t.querySelector('.plan-card:not([hidden])');
+  for(const b of chips.querySelectorAll('button'))b.setAttribute('aria-pressed',String(b.dataset.zona===area));
+ };
+ if(chips){chips.hidden=false;chips.addEventListener('click',ev=>{const b=ev.target.closest('button');if(b){area=b.dataset.zona;filter()}})}
  const box=document.getElementById('guia-lista');
  if(box&&box.dataset.kind&&typeof fetch==='function'){
   let shown='';
   const load=cache=>fetch('/data/events.json',{cache}).then(r=>r.ok?r.json():Promise.reject(r.status)).then(events=>{
    const kind=box.dataset.kind,ref=today(),html=render(kind,events,ref);
    if(html===shown)return;
-   shown=html;box.innerHTML=html;
+   shown=html;box.innerHTML=html;filter();
    const empty=document.getElementById('guia-vacia');if(empty)empty.hidden=count(kind,events,ref)>0;
    const stamp=document.getElementById('guia-fecha');if(stamp)stamp.textContent=longDate(ref);
    const sum=document.getElementById('guia-resumen');if(sum)sum.textContent=summary(kind,events,ref);

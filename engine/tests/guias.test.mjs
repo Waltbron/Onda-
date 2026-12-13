@@ -132,3 +132,12 @@ test('Medio y Medio: separa quién toca de quién abre y pone los botones de cad
   assert.match(html, /class="b-entradas" href="https:\/\/redtickets\.uy\/evento\/1"/);
   assert.match(html, /href="\/e\/noche\/calendario\.ics"/);
 });
+
+test('Año Nuevo: tarjetas con zona, datos clave y sin frases de relleno', () => {
+  const html = G0.render('fin-de-ano', [ev('fiesta', '2026-12-31', {city: 'La Barra', time: '23:00', endTime: '06:00', ageRestriction: '18+', description: 'Con barra libre.'}),
+    ev('relleno', '2026-12-31', {description: 'Fiesta de la temporada con entradas a la venta en RedTickets.'})], '2026-12-13');
+  assert.match(html, /data-zona="barra"/);
+  assert.match(html, /23:00 h a 06:00/);
+  assert.match(html, /<span>\+18<\/span><span>Barra libre<\/span>/);
+  assert.doesNotMatch(html, /Fiesta de la temporada/);
+});

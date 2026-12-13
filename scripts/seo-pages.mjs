@@ -102,6 +102,12 @@ function newYearGuide(y) {
     title: `Año Nuevo ${y} en Punta del Este: fiestas del 31 y planes · ONDA`,
     lead: `Fiestas, réveillons y planes para despedir el año y recibir el ${y} en Punta del Este, La Barra, Manantiales, José Ignacio, Punta Ballena y Piriápolis, del 30 de diciembre al 2 de enero, con precio, edad y fuente.`,
     empty: 'Todavía no hay planes cargados para Año Nuevo. Mirá la agenda completa.',
+    // Portada dibujada (sin fotos de terceros): noche sobre el mar con fuegos artificiales.
+    hero: {theme: 'ny', kicker: 'Guía ONDA · Del 30 de diciembre al 2 de enero', h1: `Fin de Año ${y} en el Este`,
+      sub: 'Fiestas, sunsets y el primer finde del año, con lo que hay que saber antes de comprar.', go: 'Ver los planes',
+      tips: [['Reservá el traslado', 'El 31 los ómnibus cortan temprano y el 1 normalmente no hay. Después de las 12 cuesta conseguir taxi.'],
+        ['Comprá con tiempo', 'Muchas fiestas venden por lotes y suben de precio a medida que se agotan.'],
+        ['Mirá la edad', 'Varias piden 19, 21, 24 o 30 años. Está marcado en cada plan cuando se sabe.']]},
     faq: items => {
       const usd = items.map(e => [...String(e.cost || '').matchAll(/USD\s?([\d.]+)/g)].map(m => +m[1].replace(/\./g, ''))).flat().filter(n => n > 0);
       return [
@@ -136,6 +142,40 @@ const months = items => [...new Set(items.map(e => e.date.slice(0, 7)))];
 // Ondas de colores de la portada del festival: la ola de ONDA con los tonos de las luces del escenario.
 const WAVES = ['#2BB3A3', '#F76457', '#F5B82E', '#2559D9', '#7FC8F8'].map((c, i) =>
   `<path d="M0 ${14 + i * 9} C 120 ${2 + i * 9}, 240 ${26 + i * 9}, 360 ${14 + i * 9} S 600 ${2 + i * 9}, 720 ${14 + i * 9} S 960 ${26 + i * 9}, 1080 ${14 + i * 9} S 1320 ${2 + i * 9}, 1440 ${14 + i * 9}" stroke="${c}"/>`).join('');
+// Fuegos artificiales: rayos y chispas desde un centro.
+const burst = (x, y, r, color, delay) => `<g class="fuego" style="animation-delay:${delay}s" transform="translate(${x} ${y})" stroke="${color}" stroke-width="2.4" stroke-linecap="round">${Array.from({length: 14}, (_, i) => {
+  const a = i * Math.PI / 7, p = k => `${(Math.cos(a) * r * k).toFixed(1)} ${(Math.sin(a) * r * k).toFixed(1)}`;
+  return `<path d="M${p(.38)} L${p(i % 2 ? .72 : 1)}"/><circle cx="${p(1.16).split(' ')[0]}" cy="${p(1.16).split(' ')[1]}" r="${i % 2 ? 1 : 1.8}" fill="${color}" stroke="none"/>`;
+}).join('')}</g>`;
+const SKY = `<svg class="ny-cielo" viewBox="0 0 800 420" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false">
+<defs><linearGradient id="ny-g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0E1430"/><stop offset=".55" stop-color="#2A2F6B"/><stop offset=".8" stop-color="#B4527A"/><stop offset=".9" stop-color="#F76457"/><stop offset="1" stop-color="#FFC46B"/></linearGradient></defs>
+<rect width="800" height="420" fill="url(#ny-g)"/>
+${burst(560, 105, 70, '#FFD166', 0)}${burst(690, 205, 44, '#7FE0D0', 1.1)}${burst(430, 62, 36, '#FF9BB3', 2.2)}${burst(120, 58, 30, '#A9C4FF', .6)}
+<rect y="372" width="800" height="48" fill="#131B2C"/>
+<g fill="none" stroke-linecap="round" stroke-width="3"><path d="M0 376 q50 -10 100 0 t100 0 t100 0 t100 0 t100 0 t100 0 t100 0 t100 0" stroke="#FFC46B"/><path d="M0 392 q50 -10 100 0 t100 0 t100 0 t100 0 t100 0 t100 0 t100 0 t100 0" stroke="#2559D9"/></g></svg>`;
+function newYearHero(g, items, areas) {
+  const H = g.hero;
+  const usd = items.flatMap(e => [...String(e.cost || '').matchAll(/USD\s?([\d.]+)/g)].map(m => +m[1].replace(/\./g, ''))).filter(n => n > 0);
+  const stats = [[items.length, 'planes'], ...(usd.length ? [[`USD ${Math.min(...usd)}`, 'entradas desde']] : []), [new Set(items.map(e => e.city)).size, 'localidades']];
+  return `<section class="ny-hero">
+${SKY}
+<div class="ny-copy">
+<p class="ny-kicker">${esc(H.kicker)}</p>
+<h1>${esc(H.h1)}</h1>
+<p class="ny-sub">${esc(H.sub)}</p>
+<p><a class="ny-go" href="#grilla">${esc(H.go)}</a></p>
+</div>
+</section>
+<ul class="ny-stats">${stats.map(([n, t]) => `<li><b>${esc(n)}</b> <span>${esc(t)}</span></li>`).join('')}</ul>
+<ul class="ny-tips">${H.tips.map(([t, d]) => `<li><b>${esc(t)}</b> <span>${esc(d)}</span></li>`).join('')}</ul>
+`;
+}
+// Botones de zona: van justo arriba de la lista. Sin JavaScript quedan ocultos.
+function zoneChips(items, areas) {
+  const present = areas.filter(a => items.some(e => a[2].includes(e.city)));
+  return `<div class="ny-zonas" id="zonas" role="group" aria-label="Filtrar por zona" hidden><button type="button" data-zona="todas" aria-pressed="true">Todas las zonas</button>${present.map(a => `<button type="button" data-zona="${a[0]}" aria-pressed="false">${esc(a[1])}</button>`).join('')}</div>
+`;
+}
 function hero(g, ms) {
   const H = g.hero;
   return `<section class="fest-hero">
@@ -191,29 +231,29 @@ ${alternates.map(a => `<link rel="alternate" hreflang="${a.hreflang}" href="${a.
 <meta property="og:url" content="${url}">
 <meta property="og:title" content="${esc(g.h1)}">
 <meta property="og:description" content="${esc(g.lead)}">
-<meta property="og:image" content="${ORIGIN}${g.hero ? g.hero.img : '/assets/og-onda.jpg'}">
-${g.hero ? `<link rel="preload" as="image" href="${g.hero.img720}" imagesrcset="${g.hero.img720} 720w, ${g.hero.img} ${g.hero.width}w" imagesizes="100vw">\n` : ''}
+<meta property="og:image" content="${ORIGIN}${g.hero?.img || '/assets/og-onda.jpg'}">
+${g.hero?.img ? `<link rel="preload" as="image" href="${g.hero.img720}" imagesrcset="${g.hero.img720} 720w, ${g.hero.img} ${g.hero.width}w" imagesizes="100vw">\n` : ''}
 <link rel="icon" type="image/svg+xml" href="/favicon.svg">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&display=swap">
-<link rel="stylesheet" href="/guias.css${g.hero ? '?v=fest1' : ''}">
+<link rel="stylesheet" href="/guias.css${g.hero ? '?v=ny1' : ''}">
 <script type="application/ld+json">${JSON.stringify(ld).replace(/</g, '\\u003c')}</script>
 ${faqLd ? `<script type="application/ld+json">${JSON.stringify(faqLd).replace(/</g, '\\u003c')}</script>\n` : ''}
 ${pack ? `<script>${pack}</script>\n` : ''}${g.hero ? '<script src="/share.js" defer></script>\n' : ''}<script src="/guias.js" defer></script>
 <script src="/sw-register.js" defer></script>
 </head>
-<body${g.hero ? ' class="g-fest"' : ''}>
+<body${g.hero ? ` class="${g.hero.theme === 'ny' ? 'g-ny' : 'g-fest'}"` : ''}>
 <header class="g-header">
 <a class="wordmark" href="${L.home}" aria-label="${esc(P.homeLabel)}"><img src="/favicon.svg" alt="" width="34" height="34"><span aria-hidden="true">NDA</span></a>
 <nav aria-label="${esc(P.navLabel)}">${nav}</nav>
 <nav class="lang-switch" aria-label="${esc(P.switchLabel)}">${langNav}</nav>
 </header>
-${g.hero ? hero(g, months(items)) : ''}<main class="g-main">
+${g.hero ? g.hero.theme === 'ny' ? newYearHero(g, items, guiasFor(lang).AREAS) : hero(g, months(items)) : ''}<main class="g-main">
 <p class="crumbs"><a href="${L.home}">ONDA</a> › ${esc(g.h1)}</p>
 ${g.hero ? '' : `<h1>${esc(g.h1)}</h1>\n`}<p class="lead">${esc(g.lead)}</p>
 ${resumen ? `<p class="resumen" id="guia-resumen">${esc(resumen)}</p>\n` : ''}${g.links ? `<p class="g-links">${g.links.map(([t, u]) => `<a href="${esc(u)}" rel="noopener">${esc(t)}</a>`).join(' · ')}</p>\n` : ''}
 <p class="updated">${esc(P.updated).replace('{date}', `<span id="guia-fecha">${esc(guiasFor(lang).longDate(TODAY))}</span>`)}</p>
-${g.hero ? '<span id="grilla"></span>\n' : ''}<div id="guia-lista" data-kind="${g.kind}"${g.hero ? ' class="festival-lista"' : ''}>
+${g.hero ? '<span id="grilla"></span>\n' : ''}${g.hero?.theme === 'ny' ? zoneChips(items, guiasFor(lang).AREAS) : ''}<div id="guia-lista" data-kind="${g.kind}"${g.hero && g.hero.theme !== 'ny' ? ' class="festival-lista"' : ''}>
 ${list}</div>
 <p class="empty" id="guia-vacia"${hasPlans ? ' hidden' : ''}>${esc(g.empty)}</p>
 ${faq.length ? `<section class="faq"><h2>${esc(P.faq)}</h2>\n${faq.map(([q, a]) => `<h3>${esc(q)}</h3>\n<p>${esc(a)}</p>`).join('\n')}\n</section>\n` : ''}
