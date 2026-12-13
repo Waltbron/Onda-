@@ -190,7 +190,13 @@ function renderSharedPlans(){
   return li;
  }));
 }
-function renderRecs(){const x=selectRecs();const area=$('recommendations');if(!area)return;
+// Destacados: los elige el equipo en data/destacados.json; los que ya pasaron se ocultan solos.
+function renderDestacados(){const box=$('destacados'),tira=$('destacadosTira');if(!box||!tira)return;
+ const list=(state.destacados||[]).map(findEvent).filter(e=>e&&current(e)).sort((a,b)=>a.date.localeCompare(b.date));
+ box.hidden=!list.length;
+ tira.innerHTML=list.map(e=>{const v=VISUALS.forEvent(e);return '<button type="button" class="destacado detail-btn" data-id="'+escapeHtml(e.id)+'">'+(v.src?'<img src="'+escapeHtml(v.src)+'" alt="" loading="lazy" decoding="async">':'')+'<span class="destacado-fecha">'+escapeHtml(dateLabel(e))+'</span><strong>'+escapeHtml(e.title)+'</strong><span class="destacado-lugar">'+escapeHtml(e.city)+'</span></button>'}).join('');
+}
+function renderRecs(){renderDestacados();const x=selectRecs();const area=$('recommendations');if(!area)return;
  updateGroupLink(x);
  $('recs-summary').textContent=x.length?T(x.length===1?'{n} idea real para tu búsqueda. Elegida por fecha, zona y categoría.':'{n} ideas reales para tu búsqueda. Elegidas por fecha, zona y categoría.',{n:x.length}):T('No encontramos propuestas confirmadas con estos filtros.');
  const assigned=activeVisualPlan('recommendations',x);
@@ -280,6 +286,7 @@ async function start(){
    if(media&&typeof media==='object'&&!Array.isArray(media))state.imageIndex=media;
   }
  }catch(error){console.warn('ONDA: sin catálogo extra de fotos, se usa biblioteca visual',error)}
+ try{const r=await fetch('./data/destacados.json');if(r.ok)state.destacados=await r.json()}catch{}
  try{const embedded=document.getElementById('embedded-events');let data;if(embedded){data=JSON.parse(embedded.textContent)}else{const res=await fetch('./data/events.json');if(!res.ok)throw Error('HTTP '+res.status);data=await res.json()};if(!Array.isArray(data))throw Error('Formato inesperado');state.events=attachImages(data);const cities=[...new Set(data.map(e=>e.city).filter(Boolean))].sort((a,b)=>a.localeCompare(b,'es'));for(const city of cities){const o=document.createElement('option');o.value=city;o.textContent=city;$('zoneSelect').append(o)}const cats=[...new Set(data.map(e=>e.category).filter(Boolean))].sort((a,b)=>a.localeCompare(b,'es'));for(const cat of cats){const o=document.createElement('option');o.value=cat;o.textContent=T(cat);$('categorySelect').append(o)}refreshTimeSensitiveUI();renderSharedPlans();if(window.location.hash==='#plan-del-grupo'&&!$('plan-del-grupo')?.hidden)$('plan-del-grupo').scrollIntoView();const linkedPlan=new URLSearchParams(window.location.search).get('plan');if(linkedPlan&&findEvent(linkedPlan))openDetail(linkedPlan);if(embedded){showDataStatus({automaticIngestionEnabled:false})}else{refreshCatalog()}}catch(err){renderSharedPlans();$('recommendations').innerHTML='<div class="loading">'+escapeHtml(T('No pudimos cargar la agenda. Revisá la conexión e intentá de nuevo.'))+'</div>';$('eventGrid').innerHTML='';$('resultCount').textContent=T('Agenda no disponible');console.error('ONDA: error cargando agenda',err)}}
 // Recorte móvil/escritorio: si cambia la cantidad de columnas, se recalculan vecinos.
 let visualLayout=window.innerWidth<=720?1:window.innerWidth<=1050?2:3;

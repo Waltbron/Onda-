@@ -324,3 +324,14 @@
 .mobile-menu-list a.mobile-menu-especial{color:#1743b8}
 .mobile-menu-list a[hidden]{display:none}
 @media(max-width:720px){.mobile-menu{display:block}.lang-switch+.mobile-menu{margin-left:0}}
+
+/* Destacados: tira deslizable, sin avance automático */
+.destacados{padding:36px var(--borde,20px) 0;max-width:1180px;margin:0 auto}
+.destacados .overline{margin:0 0 14px}
+.destacados-tira{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:10px}
+.destacado{flex:0 0 min(74vw,270px);scroll-snap-align:start;display:flex;flex-direction:column;gap:5px;text-align:left;background:#fbf8f0;border:1px solid rgba(20,25,60,.12);border-radius:18px;padding:0 0 14px;overflow:hidden;cursor:pointer;font:inherit;color:inherit}
+.destacado img{width:100%;aspect-ratio:16/10;object-fit:cover;margin-bottom:8px}
+.destacado span,.destacado strong{padding:0 14px}
+.destacado-fecha{font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.06em}
+.destacado strong{font-family:var(--serif);font-size:20px;line-height:1.15;font-weight:500}
+.destacado-lugar{font-size:13px;opacity:.7}
