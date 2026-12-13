@@ -6,6 +6,26 @@
 
 export const ORIGIN = 'https://enonda.app';
 
+// Preguntas frecuentes del festival en inglés y portugués (las mismas que en español, en scripts/seo-pages.mjs).
+const FAQ_EN = {who: 'Who plays at Medio y Medio 2027?', where: ['Where is Medio y Medio?',
+  'At Av. del Parador Viejo and Brisas del Mar, Portezuelo, Punta Ballena (Maldonado), about 100 meters from Portezuelo beach. It has two stages: el Parque, an open-air amphitheater opened by Luis Alberto Spinetta in 2007, and el Fattoruso, an indoor hall. It is also a restaurant: dinner bookings are made separately on its website.'],
+  time: t => ['What time do the shows start?', `Most shows start at ${t}. Each night's time is on its page and on RedTickets.`],
+  tickets: ['Where do I buy tickets?', "On RedTickets: each show on the list links to its page and from there to checkout. There are tables, which may be shared, and general standing. You see the price when you choose where to sit or stand. BBVA credit cards get 20% off, and El País's benefits club offers 2-for-1 with limited spots. Tickets carry your name, which must match your ID."],
+  kids: ['Can kids go?', 'Yes, the shows are for all ages. According to RedTickets, children under 5 enter general standing for free.'],
+  rules: ["What can't I bring, and what if a show is called off?", "No food or drinks, professional cameras without permission or sharp objects. If a show is moved because of force majeure within the next 5 days, your ticket stays valid with the same seat; there are no exchanges or refunds."]};
+const FAQ_PT = {who: 'Quem toca no Medio y Medio 2027?', where: ['Onde fica o Medio y Medio?',
+  'Na Av. del Parador Viejo com Brisas del Mar, Portezuelo, Punta Ballena (Maldonado), a uns 100 metros da praia Portezuelo. Tem dois palcos: o Parque, um anfiteatro ao ar livre inaugurado por Luis Alberto Spinetta em 2007, e o Fattoruso, uma sala fechada. Também é restaurante: a reserva para jantar é feita à parte, no site deles.'],
+  time: t => ['A que horas começam os shows?', `A maioria dos shows começa às ${t}. O horário de cada noite está na ficha e na RedTickets.`],
+  tickets: ['Onde comprar ingressos?', 'Na RedTickets: cada show da lista leva à sua ficha e dali à compra. Há mesas, que podem ser compartilhadas, e pista em pé. O preço aparece ao escolher o lugar. Com cartão de crédito BBVA há 20% de desconto, e o clube de benefícios do El País oferece 2x1 com vagas limitadas. Os ingressos são nominais: o nome tem que coincidir com o do documento.'],
+  kids: ['Crianças podem ir?', 'Sim, os shows são para todas as idades. Segundo a RedTickets, na pista em pé menores de 5 anos não pagam.'],
+  rules: ['O que não pode entrar e o que acontece se for cancelado?', 'Não pode entrar com comida nem bebida, câmeras profissionais sem autorização nem objetos cortantes. Se um show for remarcado por força maior dentro dos 5 dias seguintes, o ingresso continua valendo com o mesmo lugar; não há troca nem devolução.']};
+function festivalFaq(items, F) {
+  const times = items.map(e => e.time).filter(Boolean);
+  const usual = [...new Set(times)].sort((a, b) => times.filter(t => t === b).length - times.filter(t => t === a).length)[0];
+  const acts = [...new Set(items.map(e => e.title.replace(/^Medio y Medio:\s*/, '')))];
+  return [...(acts.length ? [[F.who, acts.join('; ') + '.']] : []), F.where, ...(usual ? [F.time(usual)] : []), F.tickets, F.kids, F.rules];
+}
+
 // Guías: mismo tipo (kind) en los tres idiomas; el slug en español es el de scripts/seo-pages.mjs.
 export const LANGS = {
   es: {code: 'es', hreflang: 'es', htmlLang: 'es-UY', ogLocale: 'es_UY', home: '/', label: 'ES', name: 'Español'},
@@ -28,11 +48,21 @@ export const LANGS = {
         title: 'Events in Punta del Este and Maldonado: full calendar · ONDA',
         lead: 'Every upcoming plan this season in Punta del Este, Maldonado, La Barra, José Ignacio, Punta Ballena, Piriápolis and San Carlos, day by day, with venue, price and source.',
         empty: 'No plans listed yet. Check back soon.'},
+      'medio-y-medio': {slug: 'en/medio-y-medio-festival-punta-ballena', nav: 'Medio y Medio', h1: 'Medio y Medio festival 2027 in Punta Ballena',
+        title: 'Medio y Medio festival 2027: lineup, bands and tickets · ONDA',
+        lead: 'The night-by-night lineup of the 2027 Medio y Medio festival in Punta Ballena: who plays each night, who opens, what time, where to buy tickets and what to know before you go.',
+        empty: 'No Medio y Medio shows listed yet. Check the full calendar.',
+        links: [['Official lineup at medioymedio.com (Spanish)', 'https://www.medioymedio.com/shows'], ['Tickets at RedTickets', 'https://redtickets.uy/']],
+        hero: {kicker: 'ONDA guide · Punta Ballena', h1: 'Medio y Medio festival 2027', alt: 'A band playing on the Medio y Medio stage, with the crowd in front',
+          credit: 'Photo: Medio y Medio', go: 'See the lineup', months: 'Jump to',
+          monthNames: ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'],
+          value: ['Every night has its tickets button', 'Add it to your calendar', 'Send it to your group on WhatsApp']},
+        faq: items => festivalFaq(items, FAQ_EN)},
     },
     guidePage: {
       navLabel: 'Guides', homeLabel: 'ONDA, home',
       updated: 'Updated {date}. Each plan links to its page and the original source; check time and price there before you go. Plan pages are in Spanish.',
-      cta: 'See the full ONDA calendar', more: 'More guides:',
+      cta: 'See the full ONDA calendar', more: 'More guides:', faq: 'Before you go', onlyEs: 'This guide is only in Spanish',
       footer: '<a href="/en/">ONDA</a>, the events calendar for Punta del Este, Maldonado and nearby. An idea by Hormiga.'},
     homeTexts: [
       ['ONDA · Afuera pasan cosas. Descubrí qué hacer en Punta del Este, Maldonado y alrededores. Tres buenas ideas, cerca y sin vueltas.', 'ONDA · Things are happening out there. Find what to do in Punta del Este, Maldonado and nearby. Three good ideas, close by and no fuss.'],
@@ -52,7 +82,7 @@ export const LANGS = {
       ['aria-label="Menú"', 'aria-label="Menu"'],
       ['>Dame una idea</a><a href="#agenda">La agenda</a>', '>Give me an idea</a><a href="#agenda">The calendar</a>'],
       ['data-hasta="2027-01-02">Año Nuevo en Punta del Este</a>', 'data-hasta="2027-01-02" hreflang="es">New Year\'s Eve (in Spanish)</a>'],
-      ['data-hasta="2027-02-27">Festival Medio y Medio</a>', 'data-hasta="2027-02-27" hreflang="es">Medio y Medio festival (in Spanish)</a>'],
+      ['data-hasta="2027-02-27">Festival Medio y Medio</a>', 'data-hasta="2027-02-27">Medio y Medio festival</a>'],
       ['<a href="#nosotros">La idea</a>', '<a href="#nosotros">About</a>'],
       ['Qué hacer<br/>en el Este', 'What to do<br/>out East'],
       ['Eventos, experiencias, gastronomía y planes en Punta del Este, Maldonado y alrededores.', 'Events, experiences, food and plans in Punta del Este, Maldonado and nearby.'],
@@ -116,10 +146,10 @@ export const LANGS = {
       ['href="/planes-gratis-maldonado/">Planes gratis</a>', 'href="/en/free-things-to-do-maldonado-punta-del-este/">Free plans</a>'],
       ['href="/agenda-punta-del-este-maldonado/">Agenda completa</a>', 'href="/en/events-punta-del-este-maldonado/">Full calendar</a>'],
       ['href="/ano-nuevo-punta-del-este/">Año Nuevo</a>', 'href="/ano-nuevo-punta-del-este/" hreflang="es">New Year\'s Eve (in Spanish)</a>'],
-      ['href="/festival-medio-y-medio-punta-ballena/">Festival Medio y Medio</a>', 'href="/festival-medio-y-medio-punta-ballena/" hreflang="es">Medio y Medio festival (in Spanish)</a>'],
+      ['href="/festival-medio-y-medio-punta-ballena/">Festival Medio y Medio</a>', 'href="/en/medio-y-medio-festival-punta-ballena/">Medio y Medio festival</a>'],
       ['>ESPECIALES DE LA TEMPORADA<', '>SEASON SPECIALS<'],
       ['<span class="especial-fecha">30 dic al 2 ene</span><strong>Año Nuevo en Punta del Este</strong><span class="especial-texto">Fiestas, brindis y qué hacer esos días.</span>', '<span class="especial-fecha">Dec 30 to Jan 2</span><strong>New Year\'s Eve in Punta del Este</strong><span class="especial-texto">Parties, the midnight toast and what to do (in Spanish).</span>'],
-      ['<span class="especial-fecha">27 dic al 27 feb</span><strong>Festival Medio y Medio</strong><span class="especial-texto">Los shows noche por noche en Punta Ballena.</span>', '<span class="especial-fecha">Dec 27 to Feb 27</span><strong>Medio y Medio festival</strong><span class="especial-texto">Every night\'s show in Punta Ballena (in Spanish).</span>'],
+      ['<span class="especial-fecha">27 dic al 27 feb</span><strong>Festival Medio y Medio</strong><span class="especial-texto">Los shows noche por noche en Punta Ballena.</span>', '<span class="especial-fecha">Dec 27 to Feb 27</span><strong>Medio y Medio festival</strong><span class="especial-texto">Every night\'s show in Punta Ballena.</span>'],
       ['Privacidad y créditos', 'Privacy and credits'],
       ['Usamos Google Analytics para medir el uso del sitio.', 'We use Google Analytics to measure how the site is used.'],
       ['partner-sites?hl=es">Cómo usa Google los datos de sitios asociados ↗', 'partner-sites?hl=en">How Google uses data from partner sites ↗'],
@@ -147,11 +177,21 @@ export const LANGS = {
         title: 'Agenda de eventos em Punta del Este e Maldonado · ONDA',
         lead: 'Todos os programas da temporada em Punta del Este, Maldonado, La Barra, José Ignacio, Punta Ballena, Piriápolis e San Carlos, dia a dia, com lugar, preço e fonte.',
         empty: 'Por enquanto não há programas. Volte em breve.'},
+      'medio-y-medio': {slug: 'pt/festival-medio-y-medio-punta-ballena', nav: 'Medio y Medio', h1: 'Festival Medio y Medio 2027 em Punta Ballena',
+        title: 'Festival Medio y Medio 2027: programação, bandas e ingressos · ONDA',
+        lead: 'A programação noite a noite da temporada 2027 do Festival Medio y Medio em Punta Ballena: quem toca cada noite, quem abre, a que horas, onde comprar ingressos e o que saber antes de ir.',
+        empty: 'Por enquanto não há shows do Festival Medio y Medio. Veja a agenda completa.',
+        links: [['Programação oficial em medioymedio.com (em espanhol)', 'https://www.medioymedio.com/shows'], ['Ingressos na RedTickets', 'https://redtickets.uy/']],
+        hero: {kicker: 'Guia ONDA · Punta Ballena', h1: 'Festival Medio y Medio 2027', alt: 'Uma banda tocando no palco do Medio y Medio, com o público na frente',
+          credit: 'Foto: Medio y Medio', go: 'Ver a programação', months: 'Ir para',
+          monthNames: ['Janeiro', 'Fevereiro', 'Março', 'Abril', 'Maio', 'Junho', 'Julho', 'Agosto', 'Setembro', 'Outubro', 'Novembro', 'Dezembro'],
+          value: ['Cada noite com seu botão de ingressos', 'Salve na sua agenda', 'Mande para o grupo no WhatsApp']},
+        faq: items => festivalFaq(items, FAQ_PT)},
     },
     guidePage: {
       navLabel: 'Guias', homeLabel: 'ONDA, início',
       updated: 'Atualizado em {date}. Cada programa tem sua ficha e a fonte original; confira horário e preço lá antes de sair. As fichas estão em espanhol.',
-      cta: 'Ver toda a agenda da ONDA', more: 'Mais guias:',
+      cta: 'Ver toda a agenda da ONDA', more: 'Mais guias:', faq: 'Antes de sair', onlyEs: 'Este guia está só em espanhol',
       footer: '<a href="/pt/">ONDA</a>, a agenda de Punta del Este, Maldonado e arredores. Uma ideia da Hormiga.'},
     homeTexts: [
       ['ONDA · Afuera pasan cosas. Descubrí qué hacer en Punta del Este, Maldonado y alrededores. Tres buenas ideas, cerca y sin vueltas.', 'ONDA · Lá fora tem coisa acontecendo. Descubra o que fazer em Punta del Este, Maldonado e arredores. Três boas ideias, perto e sem complicação.'],
@@ -171,7 +211,7 @@ export const LANGS = {
       ['aria-label="Menú"', 'aria-label="Menu"'],
       ['>Dame una idea</a><a href="#agenda">La agenda</a>', '>Me dá uma ideia</a><a href="#agenda">A agenda</a>'],
       ['data-hasta="2027-01-02">Año Nuevo en Punta del Este</a>', 'data-hasta="2027-01-02" hreflang="es">Réveillon (em espanhol)</a>'],
-      ['data-hasta="2027-02-27">Festival Medio y Medio</a>', 'data-hasta="2027-02-27" hreflang="es">Festival Medio y Medio (em espanhol)</a>'],
+      ['data-hasta="2027-02-27">Festival Medio y Medio</a>', 'data-hasta="2027-02-27">Festival Medio y Medio</a>'],
       ['<a href="#nosotros">La idea</a>', '<a href="#nosotros">A ideia</a>'],
       ['Qué hacer<br/>en el Este', 'O que fazer<br/>no Leste'],
       ['Eventos, experiencias, gastronomía y planes en Punta del Este, Maldonado y alrededores.', 'Eventos, experiências, gastronomia e programas em Punta del Este, Maldonado e arredores.'],
@@ -235,10 +275,10 @@ export const LANGS = {
       ['href="/planes-gratis-maldonado/">Planes gratis</a>', 'href="/pt/programas-gratis-maldonado-punta-del-este/">Programas grátis</a>'],
       ['href="/agenda-punta-del-este-maldonado/">Agenda completa</a>', 'href="/pt/agenda-de-eventos-punta-del-este-maldonado/">Agenda completa</a>'],
       ['href="/ano-nuevo-punta-del-este/">Año Nuevo</a>', 'href="/ano-nuevo-punta-del-este/" hreflang="es">Réveillon (em espanhol)</a>'],
-      ['href="/festival-medio-y-medio-punta-ballena/">Festival Medio y Medio</a>', 'href="/festival-medio-y-medio-punta-ballena/" hreflang="es">Festival Medio y Medio (em espanhol)</a>'],
+      ['href="/festival-medio-y-medio-punta-ballena/">Festival Medio y Medio</a>', 'href="/pt/festival-medio-y-medio-punta-ballena/">Festival Medio y Medio</a>'],
       ['>ESPECIALES DE LA TEMPORADA<', '>ESPECIAIS DA TEMPORADA<'],
       ['<span class="especial-fecha">30 dic al 2 ene</span><strong>Año Nuevo en Punta del Este</strong><span class="especial-texto">Fiestas, brindis y qué hacer esos días.</span>', '<span class="especial-fecha">30 dez a 2 jan</span><strong>Réveillon em Punta del Este</strong><span class="especial-texto">Festas, o brinde e o que fazer (em espanhol).</span>'],
-      ['<span class="especial-fecha">27 dic al 27 feb</span><strong>Festival Medio y Medio</strong><span class="especial-texto">Los shows noche por noche en Punta Ballena.</span>', '<span class="especial-fecha">27 dez a 27 fev</span><strong>Festival Medio y Medio</strong><span class="especial-texto">Os shows noite a noite em Punta Ballena (em espanhol).</span>'],
+      ['<span class="especial-fecha">27 dic al 27 feb</span><strong>Festival Medio y Medio</strong><span class="especial-texto">Los shows noche por noche en Punta Ballena.</span>', '<span class="especial-fecha">27 dez a 27 fev</span><strong>Festival Medio y Medio</strong><span class="especial-texto">Os shows noite a noite em Punta Ballena.</span>'],
       ['Privacidad y créditos', 'Privacidade e créditos'],
       ['Usamos Google Analytics para medir el uso del sitio.', 'Usamos o Google Analytics para medir o uso do site.'],
       ['partner-sites?hl=es">Cómo usa Google los datos de sitios asociados ↗', 'partner-sites?hl=pt-BR">Como o Google usa dados de sites parceiros ↗'],

@@ -30,6 +30,13 @@ const ES={
  gratisNo:'Por ahora no hay planes gratis cargados {zone}.',
  agendaYes:'La agenda tiene {n} {zone}{free}, desde el {date} hasta el {last}{year}.',
  agendaNo:'Por ahora no hay planes cargados {zone}.',year:' de {y}',
+ // Festival Medio y Medio: tarjeta de cada noche y su resumen.
+ festYes:'El Festival Medio y Medio tiene {n} de shows en Punta Ballena {range}{year}.',
+ festNo:'Por ahora no hay shows del Festival Medio y Medio cargados. La grilla se completa a medida que salen las fechas.',
+ night:['noche','noches'],on:'el {a}',fromTo:'del {a} al {b}',
+ opens:'Abre: {x}',tickets:'Entradas',addCal:'Agendar',gcal:'Google Calendar',whatsapp:'WhatsApp',
+ addCalLabel:'Agregar {x} al calendario (iPhone, Android, Outlook)',gcalLabel:'Agregar {x} a Google Calendar',
+ whatsappLabel:'Mandar {x} por WhatsApp',ticketsLabel:'Entradas para {x} en RedTickets',
  categories:{}
 };
 const TX=Object.assign({},ES,root.ONDA_I18N&&root.ONDA_I18N.guias||{});
@@ -119,7 +126,7 @@ function sections(kind,events,ref=today()){
   const shows=list.filter(e=>e.place===MYM);
   for(const d of [...new Set(shows.map(e=>e.date))]){
    const [y,mo]=d.split('-').map(Number);
-   out.push({title:dayTitle(d,ref),items:shows.filter(e=>e.date===d),group:`${cap(MONTHS[mo-1])} ${y}`});
+   out.push({title:dayTitle(d,ref),items:shows.filter(e=>e.date===d),group:`${cap(MONTHS[mo-1])} ${y}`,month:d.slice(0,7)});
   }
  }else if(kind==='gratis'){
   const free=list.filter(e=>e.priceTier==='gratis');
@@ -138,8 +145,41 @@ function item(e){
 <p class="plan-meta"><span>${esc(when(e))}</span><span>${esc(place(e))}</span><span>${esc(TX.categories[e.category]||e.category||'')}</span><span>${esc(price(e))}</span></p>
 ${source?`<p class="plan-source">${fill(esc(TX.source),{s:source})}${e.checkedAt?esc(fill(TX.checked,{d:shortDate(e.checkedAt)})):''}</p>`:''}</li>`;
 }
+// Festival: cada noche es una tarjeta con la fecha grande, quién toca, quién abre y los botones
+// para comprar, agendar y mandar por WhatsApp (site/share.js arma el calendario y el mensaje).
+const ORIGIN='https://enonda.app/';
+function lineup(e){
+ const t=String(e.title||'').replace(/^Medio y Medio:\s*/i,'');
+ const m=/^(.*?),\s*abre\s+(.+)$/i.exec(t);
+ const head=m?m[1]:t;
+ return {head:cap(head),opener:m?m[2]:''};
+}
+function show(e){
+ const d=toDate(e.date),{head,opener}=lineup(e),ficha=`/e/${encodeURIComponent(e.id)}/`;
+ const S=root.ONDAShare,ticket=link(e.ticketUrl)||link(e.sourceUrl);
+ const safe=f=>{try{return S?f():null}catch{return null}};
+ const gcal=safe(()=>S.calendarGoogle(e,ORIGIN)),wa=safe(()=>S.whatsapp(e,ORIGIN));
+ const x=esc(head),hour=/^([01]\d|2[0-3]):[0-5]\d$/.test(e.time||'')?fill(TX.hour,{t:e.time}):'';
+ const btn=(href,cls,label,aria,ext)=>`<a class="${cls}" href="${esc(href)}" aria-label="${esc(fill(aria,{x:head}))}"${ext?' rel="noopener" target="_blank"':''}>${esc(label)}</a>`;
+ return `<li class="show"><p class="show-fecha"><span class="show-dia">${d.getUTCDate()}</span><span class="show-mes">${esc(DAYS[d.getUTCDay()].slice(0,3))} · ${esc(MONTHS[d.getUTCMonth()].slice(0,3))}</span></p>
+<div class="show-info"><a class="show-titulo" href="${ficha}">${x}</a>
+${opener?`<p class="show-abre">${esc(fill(TX.opens,{x:opener}))}</p>`:''}<p class="show-meta"><span class="show-hora">${esc(hour)}</span><span>${esc(price(e))}</span></p>
+<p class="show-acciones">${ticket?btn(ticket,'b-entradas',TX.tickets,TX.ticketsLabel,true):''}${btn(ficha+'calendario.ics','b-cal',TX.addCal,TX.addCalLabel)}${gcal?btn(gcal,'b-cal',TX.gcal,TX.gcalLabel,true):''}${wa?btn(wa,'b-wa',TX.whatsapp,TX.whatsappLabel,true):''}</p></div></li>`;
+}
+function renderFestival(list){
+ let html='',month=null;
+ for(const s of list){
+  if(s.month!==month){
+   if(month)html+='</ul>\n';
+   month=s.month;html+=`<h2 class="mes" id="mes-${s.month}">${esc(s.group)}</h2>\n<ul class="shows">\n`;
+  }
+  html+=s.items.map(show).join('\n')+'\n';
+ }
+ return month?html+'</ul>\n':html;
+}
 // HTML de la lista. El mismo texto sale en el deploy y en el teléfono.
 function render(kind,events,ref=today()){
+ if(kind==='medio-y-medio')return renderFestival(sections(kind,events,ref));
  let html='',group=null;
  for(const s of sections(kind,events,ref)){
   if(s.group&&s.group!==group){group=s.group;html+=`<h2 class="weekend-title">${esc(group)}</h2>\n`}
@@ -179,9 +219,9 @@ function summary(kind,events,ref=today()){
  }
  if(kind==='medio-y-medio'){
   const shows=list.filter(e=>e.place===MYM);
-  if(!shows.length)return 'Por ahora no hay shows del Festival Medio y Medio cargados. La grilla se completa a medida que salen las fechas.';
+  if(!shows.length)return TX.festNo;
   const nights=new Set(shows.map(e=>e.date)).size,first=shows[0].date,last=shows.reduce((m,e)=>e.date>m?e.date:m,first);
-  return `El Festival Medio y Medio tiene ${plural(nights,['noche','noches'])} de shows en Punta Ballena ${first===last?`el ${longDate(first)}`:`del ${longDate(first)} al ${longDate(last)}`}${last.slice(0,4)!==first.slice(0,4)?fill(TX.year,{y:last.slice(0,4)}):''}.`;
+  return fill(TX.festYes,{n:plural(nights,TX.night),range:first===last?fill(TX.on,{a:longDate(first)}):fill(TX.fromTo,{a:longDate(first),b:longDate(last)}),year:last.slice(0,4)!==first.slice(0,4)?fill(TX.year,{y:last.slice(0,4)}):''});
  }
  if(kind==='agenda'){
   if(!list.length)return fill(TX.agendaNo,{zone});
@@ -192,12 +232,15 @@ function summary(kind,events,ref=today()){
  return '';
 }
 
-const api={ZONE,today,longDate,newYear,current,sections,render,count,summary};
+const api={ZONE,today,longDate,newYear,current,sections,render,count,summary,lineup};
 root.ONDAGuias=Object.freeze(api);
 
 // En el navegador: mostrar al instante la agenda guardada en el dispositivo y, por detrás,
 // pedir la versión nueva; si cambió, la lista se rehace sola. También al volver a la pestaña.
 if(typeof document!=='undefined'){
+ // En el teléfono el menú de guías es una fila que se desliza: arranca mostrando la guía en la que estás.
+ const here=document.querySelector('.g-header nav a[aria-current]');
+ if(here&&here.parentElement&&here.parentElement.scrollWidth>here.parentElement.clientWidth)here.parentElement.scrollLeft=here.offsetLeft-16;
  const box=document.getElementById('guia-lista');
  if(box&&box.dataset.kind&&typeof fetch==='function'){
   let shown='';

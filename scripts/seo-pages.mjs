@@ -23,11 +23,19 @@ const packSource = lang => lang === 'es' ? '' : fs.readFileSync(path.join(SITE, 
 const guiasFor = lang => {
   const ctx = {}; ctx.globalThis = ctx;
   if (lang !== 'es') runInNewContext(packSource(lang), ctx);
+  // site/share.js arma el enlace de Google Calendar y el mensaje de WhatsApp de cada show del festival.
+  runInNewContext(fs.readFileSync(path.join(SITE, 'share.js'), 'utf8'), ctx);
   runInNewContext(fs.readFileSync(path.join(SITE, 'guias.js'), 'utf8'), ctx);
   return ctx.ONDAGuias;
 };
 const G = guiasFor('es');
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'}[c]));
+
+// Imagen y créditos de la portada del festival, iguales en los tres idiomas.
+const FEST_HERO = {img: '/assets/festival/medio-y-medio-escenario.webp', img720: '/assets/festival/medio-y-medio-escenario-720.webp',
+  width: 1296, height: 864, creditUrl: 'https://www.medioymedio.com/shows'};
+
+const MESES = ['Enero', 'Febrero', 'Marzo', 'Abril', 'Mayo', 'Junio', 'Julio', 'Agosto', 'Setiembre', 'Octubre', 'Noviembre', 'Diciembre'];
 
 export const GUIDES = [
   {slug: 'que-hacer-hoy-punta-del-este', kind: 'hoy', nav: 'Hoy', h1: 'Qué hacer hoy en Punta del Este',
@@ -62,6 +70,11 @@ function festivalGuide() {
     lead: `La grilla día por día de la temporada ${SEASON} del Festival Medio y Medio en Punta Ballena: quién toca cada noche, quién abre, a qué hora, dónde comprar entradas y qué tener en cuenta para ir.`,
     empty: 'Por ahora no hay shows del Festival Medio y Medio cargados. Mirá la agenda completa.',
     links: [['Grilla oficial en medioymedio.com', 'https://www.medioymedio.com/shows'], ['Entradas en RedTickets', 'https://redtickets.uy/']],
+    // Portada con la foto del escenario del sitio del festival (medioymedio.com/shows), con el filtro de fotos de ONDA.
+    hero: {...FEST_HERO, kicker: 'Guía ONDA · Punta Ballena', h1: `Festival Medio y Medio ${SEASON}`,
+      alt: 'Una banda tocando en el escenario del Medio y Medio, con el público adelante',
+      credit: 'Foto: Medio y Medio', go: 'Ver la grilla', months: 'Ir a', monthNames: MESES,
+      value: ['Cada noche con su botón de entradas', 'Agendala en tu calendario', 'Mandala al grupo por WhatsApp']},
     faq: items => {
       const times = items.map(e => e.time).filter(Boolean);
       const usual = [...new Set(times)].sort((a, b) => times.filter(t => t === b).length - times.filter(t => t === a).length)[0];
@@ -106,23 +119,48 @@ function newYearGuide(y) {
 
 // Guías de un idioma: en español, GUIDES; en inglés y portugués, los textos de scripts/idiomas-textos.mjs.
 // Una guía sin textos en ese idioma (por ahora, Fin de Año) sale solo en español.
-export const guidesFor = lang => lang === 'es' ? GUIDES : GUIDES.filter(g => LANGS[lang].guides[g.kind]).map(g => ({kind: g.kind, ...LANGS[lang].guides[g.kind]}));
+export const guidesFor = lang => lang === 'es' ? GUIDES : GUIDES.filter(g => LANGS[lang].guides[g.kind]).map(g => {
+  const t = LANGS[lang].guides[g.kind];
+  return {kind: g.kind, ...t, ...(g.hero ? {hero: {...g.hero, ...t.hero}} : {})};
+});
 const PAGE_ES = {navLabel: 'Guías', homeLabel: 'ONDA, inicio', switchLabel: 'Idioma',
   updated: 'Lista al {date}. Cada plan tiene su ficha y la fuente original; confirmá horario y precio ahí antes de salir.',
-  cta: 'Ver toda la agenda de ONDA', more: 'Más guías:',
+  cta: 'Ver toda la agenda de ONDA', more: 'Más guías:', onlyEs: 'Esta guía está solo en español', faq: 'Antes de salir',
   footer: '<a href="/">ONDA</a>, la agenda de Punta del Este, Maldonado y alrededores. Una idea de Hormiga.'};
 // Las tres versiones de una guía (mismo tipo), para hreflang, el sitemap y el selector de idioma.
 export const guideAlternates = kind => Object.keys(LANGS).filter(lang => guidesFor(lang).some(g => g.kind === kind)).map(lang => ({lang, hreflang: LANGS[lang].hreflang, label: LANGS[lang].label,
   htmlLang: LANGS[lang].htmlLang, url: `${ORIGIN}/${guidesFor(lang).find(g => g.kind === kind).slug}/`}));
+
+// Meses que tiene la lista del festival, para los accesos rápidos de la portada.
+const months = items => [...new Set(items.map(e => e.date.slice(0, 7)))];
+// Ondas de colores de la portada del festival: la ola de ONDA con los tonos de las luces del escenario.
+const WAVES = ['#2BB3A3', '#F76457', '#F5B82E', '#2559D9', '#7FC8F8'].map((c, i) =>
+  `<path d="M0 ${14 + i * 9} C 120 ${2 + i * 9}, 240 ${26 + i * 9}, 360 ${14 + i * 9} S 600 ${2 + i * 9}, 720 ${14 + i * 9} S 960 ${26 + i * 9}, 1080 ${14 + i * 9} S 1320 ${2 + i * 9}, 1440 ${14 + i * 9}" stroke="${c}"/>`).join('');
+function hero(g, ms) {
+  const H = g.hero;
+  return `<section class="fest-hero">
+<img class="fest-foto" src="${H.img720}" srcset="${H.img720} 720w, ${H.img} ${H.width}w" sizes="100vw" width="${H.width}" height="${H.height}" alt="${esc(H.alt)}" fetchpriority="high">
+<div class="fest-copy">
+<p class="fest-kicker">${esc(H.kicker)}</p>
+<h1>${esc(H.h1)}</h1>
+<p class="fest-cta"><a class="b-amber" href="#grilla">${esc(H.go)}</a>${ms.length > 1 ? `<span class="fest-meses" aria-label="${esc(H.months)}">${ms.map(m => `<a href="#mes-${m}">${esc(H.monthNames[+m.slice(5) - 1])}</a>`).join('')}</span>` : ''}</p>
+</div>
+<p class="fest-credito"><a href="${esc(H.creditUrl)}" rel="noopener">${esc(H.credit)}</a></p>
+</section>
+<svg class="fest-ondas" viewBox="0 0 1440 60" preserveAspectRatio="none" aria-hidden="true" focusable="false"><g fill="none" stroke-width="3.2" stroke-linecap="round">${WAVES}</g></svg>
+<ul class="fest-valor">${H.value.map(v => `<li>${esc(v)}</li>`).join('')}</ul>
+`;
+}
 
 export function shell(g, list, hasPlans, resumen = '', items = [], lang = 'es') {
   const L = LANGS[lang], P = lang === 'es' ? PAGE_ES : {...PAGE_ES, ...L.guidePage, switchLabel: L.switchLabel};
   const url = `${ORIGIN}/${g.slug}/`;
   const nav = guidesFor(lang).map(x => `<a${x.slug === g.slug ? ' aria-current="page"' : ''} href="/${x.slug}/">${x.nav}</a>`).join('');
   const alternates = guideAlternates(g.kind);
-  // Si la guía no existe en un idioma, el selector lleva a la portada de ese idioma.
+  // Si la guía no existe en un idioma, ese botón queda apagado (y avisa por qué) en vez de mandar a la portada.
   const langNav = Object.keys(LANGS).map(k => {const a = alternates.find(x => x.lang === k), L2 = LANGS[k];
-    return `<a href="${a ? a.url.slice(ORIGIN.length) : L2.home}" hreflang="${L2.hreflang}" lang="${L2.htmlLang}"${k === lang ? ' aria-current="page"' : ''}>${L2.label}</a>`;}).join('');
+    if (!a) return `<span class="lang-off" lang="${L2.htmlLang}" title="${esc(P.onlyEs)}" aria-disabled="true">${L2.label}</span>`;
+    return `<a href="${a.url.slice(ORIGIN.length)}" hreflang="${L2.hreflang}" lang="${L2.htmlLang}"${k === lang ? ' aria-current="page"' : ''}>${L2.label}</a>`;}).join('');
   const pack = packSource(lang);
   const ld = {'@context': 'https://schema.org', '@type': 'WebPage', name: g.title, url, inLanguage: L.htmlLang, dateModified: TODAY,
     isPartOf: {'@type': 'WebSite', name: 'ONDA', url: ORIGIN + '/'},
@@ -131,7 +169,7 @@ export function shell(g, list, hasPlans, resumen = '', items = [], lang = 'es') 
       {'@type': 'ListItem', position: 2, name: g.h1, item: url}]}};
   // Lista de los planes de la guía, cada uno con su ficha (que lleva los datos completos del evento).
   const faq = g.faq ? g.faq(items) : [];
-  const faqLd = faq.length ? {'@context': 'https://schema.org', '@type': 'FAQPage', inLanguage: 'es-UY',
+  const faqLd = faq.length ? {'@context': 'https://schema.org', '@type': 'FAQPage', inLanguage: L.htmlLang,
     mainEntity: faq.map(([q, a]) => ({'@type': 'Question', name: q, acceptedAnswer: {'@type': 'Answer', text: a}}))} : null;
   if (items.length) ld.mainEntity = {'@type': 'ItemList', numberOfItems: items.length,
     itemListElement: items.map((e, i) => ({'@type': 'ListItem', position: i + 1, url: `${ORIGIN}/e/${e.id}/`, name: e.title}))};
@@ -153,32 +191,32 @@ ${alternates.map(a => `<link rel="alternate" hreflang="${a.hreflang}" href="${a.
 <meta property="og:url" content="${url}">
 <meta property="og:title" content="${esc(g.h1)}">
 <meta property="og:description" content="${esc(g.lead)}">
-<meta property="og:image" content="${ORIGIN}/assets/og-onda.jpg">
+<meta property="og:image" content="${ORIGIN}${g.hero ? g.hero.img : '/assets/og-onda.jpg'}">
+${g.hero ? `<link rel="preload" as="image" href="${g.hero.img720}" imagesrcset="${g.hero.img720} 720w, ${g.hero.img} ${g.hero.width}w" imagesizes="100vw">\n` : ''}
 <link rel="icon" type="image/svg+xml" href="/favicon.svg">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&display=swap">
 <link rel="stylesheet" href="/guias.css">
 <script type="application/ld+json">${JSON.stringify(ld).replace(/</g, '\\u003c')}</script>
 ${faqLd ? `<script type="application/ld+json">${JSON.stringify(faqLd).replace(/</g, '\\u003c')}</script>\n` : ''}
-${pack ? `<script>${pack}</script>\n` : ''}<script src="/guias.js" defer></script>
+${pack ? `<script>${pack}</script>\n` : ''}${g.hero ? '<script src="/share.js" defer></script>\n' : ''}<script src="/guias.js" defer></script>
 <script src="/sw-register.js" defer></script>
 </head>
-<body>
+<body${g.hero ? ' class="g-fest"' : ''}>
 <header class="g-header">
 <a class="wordmark" href="${L.home}" aria-label="${esc(P.homeLabel)}"><img src="/favicon.svg" alt="" width="34" height="34"><span aria-hidden="true">NDA</span></a>
 <nav aria-label="${esc(P.navLabel)}">${nav}</nav>
 <nav class="lang-switch" aria-label="${esc(P.switchLabel)}">${langNav}</nav>
 </header>
-<main class="g-main">
+${g.hero ? hero(g, months(items)) : ''}<main class="g-main">
 <p class="crumbs"><a href="${L.home}">ONDA</a> › ${esc(g.h1)}</p>
-<h1>${esc(g.h1)}</h1>
-<p class="lead">${esc(g.lead)}</p>
+${g.hero ? '' : `<h1>${esc(g.h1)}</h1>\n`}<p class="lead">${esc(g.lead)}</p>
 ${resumen ? `<p class="resumen" id="guia-resumen">${esc(resumen)}</p>\n` : ''}${g.links ? `<p class="g-links">${g.links.map(([t, u]) => `<a href="${esc(u)}" rel="noopener">${esc(t)}</a>`).join(' · ')}</p>\n` : ''}
 <p class="updated">${esc(P.updated).replace('{date}', `<span id="guia-fecha">${esc(guiasFor(lang).longDate(TODAY))}</span>`)}</p>
-<div id="guia-lista" data-kind="${g.kind}">
+<div id="guia-lista" data-kind="${g.kind}"${g.hero ? ' class="festival-lista"' : ''}>
 ${list}</div>
 <p class="empty" id="guia-vacia"${hasPlans ? ' hidden' : ''}>${esc(g.empty)}</p>
-${faq.length ? `<section class="faq"><h2>Antes de salir</h2>\n${faq.map(([q, a]) => `<h3>${esc(q)}</h3>\n<p>${esc(a)}</p>`).join('\n')}\n</section>\n` : ''}
+${faq.length ? `<section class="faq"><h2>${esc(P.faq)}</h2>\n${faq.map(([q, a]) => `<h3>${esc(q)}</h3>\n<p>${esc(a)}</p>`).join('\n')}\n</section>\n` : ''}
 <p class="cta"><a href="${L.home}#agenda">${esc(P.cta)}</a></p>
 </main>
 <footer class="g-footer">
