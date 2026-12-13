@@ -177,6 +177,23 @@ const AREAS=[['este','Punta del Este y Maldonado',['Punta del Este','Maldonado',
  ['barra','La Barra y Manantiales',['La Barra','Manantiales']],['ignacio','José Ignacio',['José Ignacio','Garzón','Pueblo Garzón']],
  ['piria','Piriápolis y alrededores',['Piriápolis','Punta Negra','Las Flores','Solís','Portezuelo','Pan de Azúcar']]];
 const areaOf=city=>(AREAS.find(a=>a[2].includes(city))||['otros'])[0];
+// «¿Cómo volvés?»: solo en fiestas. Arma el mensaje al grupo y lleva a Repartija para dividir el viaje.
+function ride(e){
+ if(e.category!=='Fiestas')return'';
+ const msg=`¿Cómo volvemos de ${e.title} (${place(e)})? ¿Quién maneja, quién pide auto y a qué hora salimos?`;
+ return `<details class="vuelta"><summary>¿Cómo volvés?</summary><p>En temporada, a la salida de una fiesta los autos pueden demorar y salir caros. Conviene dejar la vuelta resuelta antes de ir.</p><p class="vuelta-acciones"><a href="https://wa.me/?text=${encodeURIComponent(msg)}" target="_blank" rel="noopener">Coordinar con el grupo</a><a href="https://repartija.app/" target="_blank" rel="noopener">Dividir el viaje en Repartija</a></p></details>`;
+}
+// Las fiestas del 31 lado a lado. Solo lo que está cargado; lo que falta se muestra como «—».
+function compare(list){
+ const l=list.flatMap(s=>s.items).filter(e=>e.category==='Fiestas'&&e.date.endsWith('-12-31'));
+ if(l.length<2)return'';
+ const rows=l.map(e=>{
+  const age=/^\d{2}\+$/.test(e.ageRestriction||'')?'+'+e.ageRestriction.slice(0,2):'—';
+  const cost=price(e),bar=/barra libre|open bar/i.test(e.description||'');
+  return `<tr><th scope="row"><a href="/e/${encodeURIComponent(e.id)}/">${esc(e.title)}</a><small>${esc(e.city||'')}${bar?' · barra libre':''}</small></th><td>${esc(e.time||'—')}</td><td>${age}</td><td>${cost===TX.tbc?'—':esc(cost)}</td></tr>`;
+ }).join('');
+ return `<details class="tabla31"><summary>Comparar las ${l.length} fiestas del 31</summary><div class="tabla-caja"><table><thead><tr><th>Fiesta</th><th>Hora</th><th>Edad</th><th>Precio</th></tr></thead><tbody>${rows}</tbody></table></div><p>«—» significa que todavía no está confirmado. Chequealo en la fuente.</p></details>\n`;
+}
 function party(e){
  const ficha=`/e/${encodeURIComponent(e.id)}/`,S=root.ONDAShare,ticket=link(e.ticketUrl)||link(e.sourceUrl),src=link(e.sourceUrl);
  const safe=f=>{try{return S?f():null}catch{return null}};
@@ -194,11 +211,11 @@ function party(e){
 <a class="card-titulo" href="${ficha}">${x}</a>
 <p class="card-lugar">${esc(place(e))}</p>
 ${desc?`<p class="card-desc">${esc(desc)}</p>\n`:''}<p class="card-datos"><span class="dato-precio${known?'':' sin-precio'}">${esc(cost)}</span>${age?`<span>${age}</span>`:''}${bar?'<span>Barra libre</span>':''}</p>
-<p class="card-acciones">${ticket?btn(ticket,'b-entradas',e.category==='Deporte'?'Ver info':TX.tickets,e.category==='Deporte'?'Información de {x}':'Entradas para {x}',true):''}${btn(ficha+'calendario.ics','b-cal',TX.addCal,TX.addCalLabel)}${gcal?btn(gcal,'b-cal',TX.gcal,TX.gcalLabel,true):''}${wa?btn(wa,'b-wa',TX.whatsapp,TX.whatsappLabel,true):''}</p>
+<p class="card-acciones">${ticket?btn(ticket,'b-entradas',e.category==='Deporte'?'Ver info':TX.tickets,e.category==='Deporte'?'Información de {x}':'Entradas para {x}',true):''}${btn(ficha+'calendario.ics','b-cal',TX.addCal,TX.addCalLabel)}${gcal?btn(gcal,'b-cal',TX.gcal,TX.gcalLabel,true):''}${wa?btn(wa,'b-wa',TX.whatsapp,TX.whatsappLabel,true):''}</p>${ride(e)}
 ${source?`<p class="card-fuente">${fill(esc(TX.source),{s:source})}${e.checkedAt?esc(fill(TX.checked,{d:shortDate(e.checkedAt)})):''}</p>`:''}</li>`;
 }
 function renderNewYear(list){
- return list.map(s=>`<section class="tramo"><h2>${esc(s.title)}</h2>\n<ul class="cards">\n${s.items.map(party).join('\n')}\n</ul></section>\n`).join('');
+ return compare(list)+list.map(s=>`<section class="tramo"><h2>${esc(s.title)}</h2>\n<ul class="cards">\n${s.items.map(party).join('\n')}\n</ul></section>\n`).join('');
 }
 // Agenda completa: día por día, con lo justo para elegir. Los filtros leen los data-* de cada fila.
 const fold=s=>String(s||'').normalize('NFD').replace(/[̀-ͯ]/g,'').toLowerCase();
