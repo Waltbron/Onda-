@@ -1,22 +1,23 @@
+@font-face{font-family:'ONDA Flechas';src:url(/assets/flechas.woff2) format('woff2');unicode-range:U+2190,U+2192,U+2197;font-display:swap}
 /* ONDA · guías estáticas (hoy, finde, gratis) y fichas. Liviano: sin fuentes externas ni scripts de terceros. */
 :root{--marfil:#FAF7EF;--tinta:#131B2C;--cobalto:#2559D9;--coral:#F76457;--gris:#5b6475;--linea:#e4ddcc}
 *{box-sizing:border-box}
-body{margin:0;background:var(--marfil);color:var(--tinta);font:16px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+body{margin:0;background:var(--marfil);color:var(--tinta);font:16px/1.55 "ONDA Flechas",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
 a{color:var(--cobalto)}
 .g-header{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:14px 20px;border-bottom:1px solid var(--linea);background:var(--marfil);position:sticky;top:0;z-index:2}
-.wordmark{display:inline-flex;align-items:center;gap:1px;color:var(--tinta);text-decoration:none;font:400 32px/.9 "DM Serif Display","DM Serif Display",Georgia,serif;letter-spacing:-.08em}
+.wordmark{display:inline-flex;align-items:center;gap:1px;color:var(--tinta);text-decoration:none;font:400 32px/.9 "DM Serif Display","ONDA Flechas","DM Serif Display",Georgia,serif;letter-spacing:-.08em}
 .wordmark img{display:block;width:.9em;height:.9em}
 .g-header nav{display:flex;gap:6px;flex-wrap:wrap}
 .g-header nav a{padding:6px 12px;border-radius:999px;text-decoration:none;font-weight:600;font-size:14px;color:var(--tinta)}
 .g-header nav a[aria-current]{background:#e3ecff;color:#1743b8}
 .g-main{max-width:760px;margin:0 auto;padding:20px 20px 40px}
 .crumbs{font-size:13px;color:var(--gris);margin:0 0 6px}
-h1{font:400 clamp(32px,7vw,48px)/1.05 "DM Serif Display","DM Serif Display",Georgia,serif;letter-spacing:-.02em;margin:6px 0 12px}
+h1{font:400 clamp(32px,7vw,48px)/1.05 "DM Serif Display","ONDA Flechas","DM Serif Display",Georgia,serif;letter-spacing:-.02em;margin:6px 0 12px}
 .lead{font-size:18px;margin:0 0 8px}
 .resumen{font-size:16px;font-weight:600;margin:0 0 8px}
 .updated{font-size:14px;color:var(--gris);margin:0 0 24px}
 h2{font-size:20px;margin:28px 0 10px;padding-bottom:6px;border-bottom:2px solid var(--tinta)}
-.weekend-title{font:400 26px/1.15 "DM Serif Display",Georgia,serif;border:0;margin-top:36px;color:var(--cobalto)}
+.weekend-title{font:400 26px/1.15 "ONDA Flechas","DM Serif Display",Georgia,serif;border:0;margin-top:36px;color:var(--cobalto)}
 .plans{list-style:none;margin:0;padding:0}
 .plan{padding:12px 0;border-bottom:1px solid var(--linea)}
 .plan-title{font-weight:700;font-size:17px;color:var(--tinta);text-decoration:none}
@@ -74,16 +75,16 @@ h2{font-size:20px;margin:28px 0 10px;padding-bottom:6px;border-bottom:2px solid 
 .g-fest .g-footer{border-color:var(--borde)}
 .g-fest .empty{background:var(--noche-2)}
 .g-fest h2{border-color:var(--borde)}
-.g-fest h2.mes{margin:34px 0 14px;border:0;font:400 34px/1.1 "DM Serif Display",Georgia,serif;color:var(--ambar);scroll-margin-top:110px}
+.g-fest h2.mes{margin:34px 0 14px;border:0;font:400 34px/1.1 "ONDA Flechas","DM Serif Display",Georgia,serif;color:var(--ambar);scroll-margin-top:110px}
 #grilla{display:block;scroll-margin-top:120px}
 .shows{list-style:none;margin:0;padding:0;display:grid;gap:12px}
 .show{display:grid;grid-template-columns:74px minmax(0,1fr);gap:16px;padding:16px;border:1px solid var(--borde);border-radius:18px;background:linear-gradient(135deg,var(--noche-2),#172036)}
 .show:nth-child(5n+1){--luz:#F76457}.show:nth-child(5n+2){--luz:#F5B82E}.show:nth-child(5n+3){--luz:#2BB3A3}.show:nth-child(5n+4){--luz:#7FC8F8}.show:nth-child(5n){--luz:#8EA8FF}
 .show-fecha{margin:0;padding-right:12px;border-right:3px solid var(--luz);text-align:center}
-.show-dia{display:block;font:400 46px/1 "DM Serif Display",Georgia,serif;color:var(--luz)}
+.show-dia{display:block;font:400 46px/1 "ONDA Flechas","DM Serif Display",Georgia,serif;color:var(--luz)}
 .show-mes{display:block;margin-top:4px;font-size:11px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--suave)}
 .show-info{min-width:0}
-.g-fest .show-titulo{font:400 24px/1.15 "DM Serif Display",Georgia,serif;color:var(--marfil);text-decoration:none;overflow-wrap:anywhere}
+.g-fest .show-titulo{font:400 24px/1.15 "ONDA Flechas","DM Serif Display",Georgia,serif;color:var(--marfil);text-decoration:none;overflow-wrap:anywhere}
 .g-fest .show-titulo:hover,.g-fest .show-titulo:focus{text-decoration:underline}
 .show-abre{margin:4px 0 0;font-size:14px;color:var(--suave)}
 .show-meta{display:flex;flex-wrap:wrap;gap:2px 14px;margin:6px 0 12px;font-size:14px;font-weight:700}
@@ -128,24 +129,24 @@ h2{font-size:20px;margin:28px 0 10px;padding-bottom:6px;border-bottom:2px solid 
 .ny-stats{display:flex;justify-content:center;margin:0;padding:16px 12px;list-style:none;background:var(--tinta);color:var(--marfil)}
 .ny-stats li{flex:1;max-width:220px;text-align:center;padding:0 8px}
 .ny-stats li+li{border-left:1px solid #33405f}
-.ny-stats b{display:block;font:400 30px/1.1 "DM Serif Display",Georgia,serif;color:var(--oro)}
+.ny-stats b{display:block;font:400 30px/1.1 "ONDA Flechas","DM Serif Display",Georgia,serif;color:var(--oro)}
 .ny-stats span{font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:#B9C3D8}
 .ny-tips{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:10px;max-width:760px;margin:22px auto 0;padding:0 20px;list-style:none}
 .ny-tips li{padding:14px 16px;border-radius:16px;background:#FFF1CF}
 .ny-tips li:nth-child(2){background:#FFE1DC}.ny-tips li:nth-child(3){background:#E3ECFF}
-.ny-tips b{display:block;font:400 20px/1.2 "DM Serif Display",Georgia,serif}
+.ny-tips b{display:block;font:400 20px/1.2 "ONDA Flechas","DM Serif Display",Georgia,serif}
 .ny-tips span{font-size:14px;line-height:1.45}
 .ny-zonas{display:flex;flex-wrap:wrap;gap:8px;margin:0}
-.ny-zonas button{min-height:42px;padding:0 16px;border:1.5px solid var(--tinta);border-radius:999px;background:transparent;color:var(--tinta);font:700 14px/1 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;cursor:pointer}
+.ny-zonas button{min-height:42px;padding:0 16px;border:1.5px solid var(--tinta);border-radius:999px;background:transparent;color:var(--tinta);font:700 14px/1 "ONDA Flechas",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;cursor:pointer}
 .ny-zonas button[aria-pressed="true"]{background:var(--tinta);color:var(--marfil)}
 #grilla{display:block;scroll-margin-top:120px}
-.tramo h2{margin:34px 0 14px;border:0;padding:0;font:400 clamp(26px,6vw,34px)/1.15 "DM Serif Display",Georgia,serif}
+.tramo h2{margin:34px 0 14px;border:0;padding:0;font:400 clamp(26px,6vw,34px)/1.15 "ONDA Flechas","DM Serif Display",Georgia,serif}
 .tramo h2::after{content:"";display:block;width:74px;height:5px;margin-top:8px;border-radius:9px;background:linear-gradient(90deg,var(--coral),var(--oro))}
 .cards{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:14px}
 .plan-card{--luz:#F76457;display:flex;flex-direction:column;padding:16px;border-radius:20px;background:#fff;border-top:6px solid var(--luz);box-shadow:0 6px 22px rgba(19,27,44,.08)}
 .plan-card[data-zona="barra"]{--luz:#2559D9}.plan-card[data-zona="ignacio"]{--luz:#2BB3A3}.plan-card[data-zona="piria"]{--luz:#F5B82E}
 .card-hora{margin:0 0 4px;font-size:13px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--gris)}
-.g-ny .card-titulo{font:400 24px/1.15 "DM Serif Display",Georgia,serif;color:var(--tinta);text-decoration:none;overflow-wrap:anywhere}
+.g-ny .card-titulo{font:400 24px/1.15 "ONDA Flechas","DM Serif Display",Georgia,serif;color:var(--tinta);text-decoration:none;overflow-wrap:anywhere}
 .g-ny .card-titulo:hover,.g-ny .card-titulo:focus{text-decoration:underline}
 .card-lugar{margin:4px 0 0;font-size:14px;color:var(--gris)}
 .card-desc{margin:10px 0 0;font-size:14px}
@@ -184,16 +185,16 @@ h2{font-size:20px;margin:28px 0 10px;padding-bottom:6px;border-bottom:2px solid 
 .g-agenda .updated{font-size:13px;margin-bottom:14px}
 .ag-tools{display:grid;grid-template-columns:minmax(0,1fr);gap:10px;margin:0 0 8px}
 .ag-js{display:grid;grid-template-columns:minmax(0,1fr);gap:10px}
-.ag-tools input{width:100%;min-height:48px;padding:0 18px;border:1.5px solid var(--tinta);border-radius:999px;background:#fff;color:var(--tinta);font:16px system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+.ag-tools input{width:100%;min-height:48px;padding:0 18px;border:1.5px solid var(--tinta);border-radius:999px;background:#fff;color:var(--tinta);font:16px "ONDA Flechas",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
 .ag-chips{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;padding:2px}
 .ag-chips::-webkit-scrollbar{display:none}
-.ag-chips button{flex:none;min-height:38px;padding:0 14px;border:1px solid var(--linea);border-radius:999px;background:#fff;color:var(--tinta);font:700 13px system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;cursor:pointer}
+.ag-chips button{flex:none;min-height:38px;padding:0 14px;border:1px solid var(--linea);border-radius:999px;background:#fff;color:var(--tinta);font:700 13px "ONDA Flechas",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;cursor:pointer}
 .ag-chips button[aria-pressed="true"]{background:var(--tinta);border-color:var(--tinta);color:var(--marfil)}
 .ag-count{margin:0;font-size:13px;font-weight:700;color:var(--cobalto)}
 .ag-count:empty{display:none}
 .ag-meses{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;padding:10px 0;border-block:1px solid var(--linea)}
 .ag-meses a{flex:none;padding:5px 12px;border-radius:999px;background:#e3ecff;color:#1743b8;font-size:13px;font-weight:800;text-decoration:none}
-.g-agenda h2.mes{margin:30px 0 4px;border:0;padding:0;font:400 34px/1.1 "DM Serif Display",Georgia,serif;color:var(--cobalto);scroll-margin-top:120px}
+.g-agenda h2.mes{margin:30px 0 4px;border:0;padding:0;font:400 34px/1.1 "ONDA Flechas","DM Serif Display",Georgia,serif;color:var(--cobalto);scroll-margin-top:120px}
 .dia h3{margin:20px 0 8px;font-size:13px;letter-spacing:.08em;text-transform:uppercase;border-bottom:2px solid var(--tinta);padding-bottom:5px}
 .varios{margin:14px 0;border-radius:14px;background:#FFF1CF}
 .varios summary{padding:14px 16px;font-weight:800;cursor:pointer}

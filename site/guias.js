@@ -221,12 +221,24 @@ function renderNewYear(list){
 const fold=s=>String(s||'').normalize('NFD').replace(/[̀-ͯ]/g,'').toLowerCase();
 const CATS={'Música':'musica','Fiestas':'fiestas','Cultura':'cultura','Deporte':'deporte','Gastronomía':'gastro','Encuentros':'encuentros','Bienestar':'bienestar','Aire libre':'aire'};
 const catLabel=c=>TX.categories[c]||c;
+// Todo por lo que alguien puede buscar un plan: nombre, lugar, zona, tipo, día, mes, «gratis».
+const words=s=>fold(s).replace(/[^a-z0-9ñ/]+/g,' ').trim();
+function haystack(e){
+ const d=e.date,last=end(e),dm=x=>`${+x.slice(8)}/${+x.slice(5,7)}`;
+ const months=[];for(let m=d.slice(0,7);m<=last.slice(0,7)&&months.length<24;){months.push(MONTHS[+m.slice(5)-1]);const [y,n]=m.split('-').map(Number);m=n===12?`${y+1}-01`:`${y}-${String(n+1).padStart(2,'0')}`}
+ const area=AREAS.find(a=>a[0]===areaOf(e.city));
+ return words([e.title,e.place,e.city,area?area[1]:'',e.category,catLabel(e.category),e.description,(e.tags||[]).join(' '),
+  multiDay(e)?months.join(' '):`${longDate(d)} ${shortDate(d)} ${dm(d)}`,
+  e.priceTier==='gratis'?`${TX.onlyFree} gratis free`:'',d.endsWith('-12-31')?'año nuevo fin de año':''].join(' '));
+}
+const SKIP=new Set(['de','del','el','la','las','los','en','y','e','o','a','the','in','of','da','do','no','na']);
+const matches=(hay,q)=>words(q).split(' ').filter(w=>w&&!SKIP.has(w)).every(w=>(' '+hay).includes(' '+w));
 function row(e){
  const cost=price(e),hm=/^([01]\d|2[0-3]):[0-5]\d$/.test(e.time||'')?e.time:'';
  const cls=e.priceTier==='gratis'?'p-gratis':cost===TX.tbc?'p-nose':'p-pago';
  const src=link(e.sourceUrl);
  const source=e.sourceName?(src?`<a href="${esc(src)}" rel="nofollow noopener">${esc(e.sourceName)}</a>`:esc(e.sourceName)):'';
- return `<li class="fila" data-cat="${CATS[e.category]||'otros'}" data-zona="${areaOf(e.city)}" data-gratis="${e.priceTier==='gratis'?1:0}" data-q="${esc(fold([e.title,e.place,e.city,catLabel(e.category)].join(' ')))}">
+ return `<li class="fila" data-cat="${CATS[e.category]||'otros'}" data-zona="${areaOf(e.city)}" data-gratis="${e.priceTier==='gratis'?1:0}" data-q="${esc(haystack(e))}">
 <p class="fila-hora">${multiDay(e)?esc(shortDate(end(e)).replace(/^\S+ /,'→ ')):hm?esc(hm):'·'}</p>
 <div><a class="fila-titulo" href="/e/${encodeURIComponent(e.id)}/">${esc(e.title)}</a>
 <p class="fila-lugar">${multiDay(e)?esc(when(e))+' · ':''}${esc(place(e))}</p>
@@ -356,7 +368,7 @@ if(typeof document!=='undefined'){
   const q=fold(bar.querySelector('#ag-q').value).trim(),on=!!(q||pick.cat||pick.zona||pick.gratis);
   let n=0;
   for(const f of document.querySelectorAll('.fila')){
-   const ok=(!q||f.dataset.q.includes(q))&&(!pick.cat||f.dataset.cat===pick.cat)&&(!pick.zona||f.dataset.zona===pick.zona)&&(!pick.gratis||f.dataset.gratis==='1');
+   const ok=matches(f.dataset.q,q)&&(!pick.cat||f.dataset.cat===pick.cat)&&(!pick.zona||f.dataset.zona===pick.zona)&&(!pick.gratis||f.dataset.gratis==='1');
    f.hidden=!ok;if(ok)n++;
   }
   for(const d of document.querySelectorAll('.dia,.varios'))d.hidden=!d.querySelector('.fila:not([hidden])');
