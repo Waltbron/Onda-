@@ -11,7 +11,12 @@ const fields = ['title','date','endDate','time','endTime','place','city','catego
 const historyDiff = (a,b) => Object.fromEntries(fields.filter(k => JSON.stringify(a[k] ?? null)!==JSON.stringify(b[k] ?? null)).map(k => [k,{before:a[k]??null,after:b[k]??null}]));
 const hash = s => createHash('sha256').update(s).digest('hex').slice(0,16);
 const fingerprint = c => `${c.sourceId}|${c.sourceItemId || canonicalUrl(c.sourceUrl)}`;
-const eventId = c => `onda-${hash(fingerprint(c))}`;
+// Dirección legible de la ficha (/e/<id>/): nombre del evento y fecha, como el resto de las fichas.
+// Antes era onda-<código>; esas fichas se renombraron y su dirección vieja redirige (data/ids-anteriores.json).
+const slug = s => clean(s).replace(/ /g,'-').slice(0,70).replace(/-$/,'');
+export const eventId = c => `${slug(c.title) || 'evento'}-${c.date}`;
+export const LEGACY_ID = /^onda-[0-9a-f]{16}$/;
+const sameItem = (e,c) => e.sourceId===c.sourceId && ((c.sourceItemId && e.sourceItemId===c.sourceItemId) || rootUrl(e.sourceUrl)===rootUrl(c.sourceUrl));
 const rootUrl = x => {try{return canonicalUrl(x)}catch{return null}};
 const significant = (a,b) => a.date===b.date && same(a.title,b.title) && same(a.city,b.city);
 
@@ -121,7 +126,7 @@ export function updatePipeline({manual,automatic=[],state={schema:1,sources:{}},
     const tentative=[];
     for(let i=0;i<converted.length;i++) {
       const c=converted[i], rawCandidate=raw[i];
-      const match=nextAutomatic.find(e=>e.id===c.id || (e.sourceId===source.id&&rootUrl(e.sourceUrl)===rootUrl(c.sourceUrl)));
+      const match=nextAutomatic.find(e=>sameItem(e,c));
       const duplicate=candidateDuplicate(rawCandidate,manual,nextAutomatic.filter(e=>e.id!==match?.id),suggestedAliases);
       if(duplicate){tentative.push({type:'possible-duplicate',sourceId:source.id,sourceUrl:c.sourceUrl,candidateId:c.id,existingId:duplicate.id,reason:duplicate.cause});summary.duplicates++;continue}
       if(match){
@@ -129,7 +134,10 @@ export function updatePipeline({manual,automatic=[],state={schema:1,sources:{}},
         if(Object.keys(diff).length){modifications++;tentative.push({type:'modified',id:match.id,sourceId:source.id,diff,newEvent:{...match,...c,id:match.id}})}
         else tentative.push({type:'unchanged',id:match.id,sourceId:source.id,newEvent:{...match,checkedAt:now.slice(0,10),lastSeenAt:now}});
       } else {
-        if(priorIds.has(c.id)||nextAutomatic.some(e=>e.id===c.id))throw Error('Colisión de ID: '+c.id);
+        // Dos planes distintos con el mismo nombre y fecha: el segundo lleva un sufijo corto y estable.
+        const taken=id=>priorIds.has(id)||nextAutomatic.some(e=>e.id===id)||tentative.some(t=>t.id===id);
+        if(taken(c.id))c.id=`${c.id}-${hash(fingerprint(c)).slice(0,6)}`;
+        if(taken(c.id))throw Error('Colisión de ID: '+c.id);
         tentative.push({type:'new',id:c.id,sourceId:source.id,newEvent:c});
       }
     }

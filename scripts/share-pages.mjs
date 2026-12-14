@@ -221,5 +221,11 @@ if (process.argv.includes('--manifest')) {
   // Planes ya pasados: se conserva la página (los links viejos siguen andando) pero no las imágenes pesadas.
   for (const e of valid) if (!upcoming(e)) for (const img of ['og.jpg', 'post.jpg', 'story.jpg'])
     fs.rmSync(path.join(dir, e.id, img), {force: true});
-  console.log(`ONDA compartir: ${valid.length} páginas (${written} actualizadas)`);
+  // Fichas que cambiaron de dirección (antes /e/onda-<código>/): la vieja redirige para siempre a la nueva,
+  // así no se rompen enlaces compartidos ni lo que Google ya tiene guardado.
+  const moved = (() => { try { return JSON.parse(fs.readFileSync(path.join(ROOT, 'data/ids-anteriores.json'), 'utf8')); } catch { return {}; } })();
+  const rules = Object.entries(moved).filter(([a, b]) => ID.test(a) && ID.test(b) && a !== b)
+    .flatMap(([a, b]) => [`/e/${a} /e/${b}/ 301!`, `/e/${a}/* /e/${b}/:splat 301!`]);
+  fs.writeFileSync(path.join(SITE, '_redirects'), `# Generado por scripts/share-pages.mjs desde data/ids-anteriores.json. No editar a mano.\n${rules.join('\n')}\n`);
+  console.log(`ONDA compartir: ${valid.length} páginas (${written} actualizadas), ${rules.length / 2} direcciones viejas redirigidas`);
 }

@@ -95,11 +95,11 @@ test('ONDA Lab v5: formatos y lugares realmente compatibles',()=>{
  assert.equal(select(byId('idm-festival-guitarra-maldonado-20261126')).id,'onda_musica_ensamble_guitarra_clasica_01');
  assert.equal(select(byId('redtickets-narakan-jam-20261122')).id,'onda_musica_narakan_jam_01');
  assert.equal(select(byId('redtickets-hilda-lizarazu-maldonado-20261122')).id,'onda_musica_concierto_vocal_femenina_01');
- assert.equal(select(byId('onda-8dc5567306f788a9')).id,'onda_deporte_triatlon_costero_mansa_01');
- for(const id of ['onda-cda7024816bea191','onda-e72aa28a719596dd','onda-58e70b8640621f8f'])
+ assert.equal(select(byId('ironman-70-3-punta-del-este-2027-03-07')).id,'onda_deporte_triatlon_costero_mansa_01');
+ for(const id of ['travesias-uruguay-puente-de-la-barra-2027-02-20','travesias-uruguay-playa-solanas-2026-12-19','knock-out-sprint-travesias-uruguay-2026-12-06'])
   assert.equal(select(byId(id)).id,'onda_deporte_natacion_aguas_abiertas_01');
- assert.equal(select(byId('onda-10df1fdc7203c9ab')).scope,'ambiente','Piriápolis no usa imagen de Punta del Este');
- assert.equal(select(byId('onda-8e4ce3fed1ceab93')).scope,'ambiente','San Carlos no usa imagen del Cerro San Antonio');
+ assert.equal(select(byId('campeonato-nacional-de-triatlon-fecha-piriapolis-2027-02-28')).scope,'ambiente','Piriápolis no usa imagen de Punta del Este');
+ assert.equal(select(byId('tour-de-san-carlos-2027-01-29')).scope,'ambiente','San Carlos no usa imagen del Cerro San Antonio');
  assert.equal(select(byId('cordera-caravana-magica-maldonado-20261128')).scope,'ambiente','No usar cantante femenina para Cordera');
  assert.equal(select(e('Festival de guitarra eléctrica','Música','Sala Maldonado')).scope,'ambiente','No confundir guitarra clásica con eléctrica');
 });
