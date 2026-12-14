@@ -1,12 +1,12 @@
 {
   "version": "3.0",
-  "at": "2026-12-13T03:07:04.282Z",
+  "at": "2026-12-14T02:36:13.448Z",
   "mode": "live",
   "status": "ok",
   "activeConnectors": 2,
   "automaticUpdatesEnabled": true,
   "publishedChanges": 0,
-  "publicItems": 256,
+  "publicItems": 264,
   "sources": [
     {
       "sourceId": "idm-actividades",
@@ -46,30 +46,6 @@
     {
       "type": "pending-review",
       "sourceId": "idm-actividades",
-      "id": "onda-970744f7d0c4de1c",
-      "why": "publicación no autorizada"
-    },
-    {
-      "type": "pending-review",
-      "sourceId": "idm-actividades",
-      "id": "onda-4270cf7623e531b9",
-      "why": "publicación no autorizada"
-    },
-    {
-      "type": "pending-review",
-      "sourceId": "idm-actividades",
-      "id": "onda-8389bf9dd63c35bb",
-      "why": "publicación no autorizada"
-    },
-    {
-      "type": "pending-review",
-      "sourceId": "idm-actividades",
-      "id": "onda-7e4a986d3d3062a1",
-      "why": "publicación no autorizada"
-    },
-    {
-      "type": "pending-review",
-      "sourceId": "idm-actividades",
       "id": "onda-f532ba733e14b1c0",
       "why": "publicación no autorizada"
     },
@@ -100,7 +76,31 @@
     {
       "type": "pending-review",
       "sourceId": "idm-actividades",
+      "id": "onda-79aebf9d912a3965",
+      "why": "publicación no autorizada"
+    },
+    {
+      "type": "pending-review",
+      "sourceId": "idm-actividades",
       "id": "onda-f3eaddd5151b5724",
+      "why": "publicación no autorizada"
+    },
+    {
+      "type": "pending-review",
+      "sourceId": "idm-actividades",
+      "id": "onda-5f64640a0469105e",
+      "why": "publicación no autorizada"
+    },
+    {
+      "type": "pending-review",
+      "sourceId": "idm-actividades",
+      "id": "onda-15c196c77bc0c667",
+      "why": "publicación no autorizada"
+    },
+    {
+      "type": "pending-review",
+      "sourceId": "idm-actividades",
+      "id": "onda-580d2db2c100b6cd",
       "why": "publicación no autorizada"
     }
   ],
