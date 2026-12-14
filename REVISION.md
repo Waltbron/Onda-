@@ -1,6 +1,6 @@
 # ONDA · Tablero de revisión
 
-Actualizado: 13/12/2026, 06:37 (hora de Uruguay). Se rehace solo cada vez que corren los buscadores (07:10 y 19:10).
+Actualizado: 13/12/2026, 22:49 (hora de Uruguay). Se rehace solo cada vez que corren los buscadores (07:10 y 19:10).
 
 Nada de esta lista está publicado en enonda.app. Para cargar algo, decile a Claude cuál (por ejemplo: «cargá del tablero el 27/12 de Colyn»).
 
@@ -10,7 +10,7 @@ Son del MACA, que se carga solo, pero algo no cerró (fecha rara, posible duplic
 
 Nada con dudas por ahora.
 
-## Para revisar (69)
+## Para revisar (73)
 
 Planes que encontraron los buscadores y el radar en otras fuentes. Esperan tu visto bueno.
 
@@ -45,12 +45,15 @@ Planes que encontraron los buscadores y el radar en otras fuentes. Esperan tu vi
 - **31/12 · Torneos semanales de poker** · Poker Room · [ver fuente](https://agendadeleste.com/evento/torneos-semanales-de-poker-20261231-2000)
 - **01/01 · Año Nuevo en el Mar · Punta del Este** · Puerto de Punta del Este · [ver fuente](https://agendadeleste.com/evento/ano-nuevo-en-el-mar-punta-del-este-20261231-1600)
 - **02/01 · Ensamble OI** · Arboretum Lussich · [ver fuente](https://maldonado.gub.uy/sites/default/files/2026-12/Programa%20Arboretum%20Verano%202027.pdf)
+- **02/01 · Lovers** · 104 · [ver fuente](https://app.entraste.com/events/lovers)
+- **02/01 · Music On PDE 2027** · Open Park · [ver fuente](https://app.entraste.com/events/music-on-pde-2027)
 - **03/01 · GFNY José Ignacio – Uruguay** · Pueblo Garzón (salida y llegada) · [ver fuente](https://salinas.gfny.com/gfny-announces-jose-ignacio-race-on-uruguays-atlantic-coast/)
 - **03/01 · PUNTA VERANO 2027 HUGEL CLOSING SEASON** · Manantiales Beach · [ver fuente](https://puntaverano.uy/)
 - **03/01 · Raúl Cejas / Agustín Cima / Trovadores Esteños** · Parque Temático Pueblo Gaucho · [ver fuente](https://maldonado.gub.uy/sites/default/files/2026-12/Programa%20Pueblo%20Gaucho.pdf)
 - **03/01 · WELCOME PUNTA VERANO · PAQUETE DE EVENTOS** · Punta del Este · [ver fuente](https://agendadeleste.com/evento/welcome-punta-verano-package-20261228-0000)
 - **04/01 · Tennis Camp de la Academia de Rafael Nadal** · Cantegril Country Club · [ver fuente](https://maldonado.gub.uy/turismo-deportivo)
 - **06/01 · ESTE ARTE 2027** · Pavilion VIK · [ver fuente](https://es.estearte.com/info)
+- **07/01 · Festivalona** · Predio Ferona · [ver fuente](https://venti.live/evento/festivalona)
 - **09/01 · OPEN DEL VERANO** · Bajada de Solanas · [ver fuente](https://maldonado.gub.uy/turismo-deportivo)
 - **09/01 · Travesía a Nado Isla Gorriti** · Isla Gorriti · [ver fuente](https://maldonado.gub.uy/noticias/idm-anuncia-calendario-travesias-nado-kayak-temporada-2027)
 - **10/01 · Pablo Santana / Los Mistoles / Rogelio Correa** · Parque Temático Pueblo Gaucho · [ver fuente](https://maldonado.gub.uy/sites/default/files/2026-12/Programa%20Pueblo%20Gaucho.pdf)
@@ -59,6 +62,7 @@ Planes que encontraron los buscadores y el radar en otras fuentes. Esperan tu vi
 - **16/01 · Santiago Castillo** · Arboretum Lussich · [ver fuente](https://maldonado.gub.uy/sites/default/files/2026-12/Programa%20Arboretum%20Verano%202027.pdf)
 - **17/01 · Dúo Qaramta / Entre Bombos y Guitarras / Dúo Coames** · Parque Temático Pueblo Gaucho · [ver fuente](https://maldonado.gub.uy/sites/default/files/2026-12/Programa%20Pueblo%20Gaucho.pdf)
 - **20/01 · Orquesta Departamental de Maldonado** · Arboretum Lussich · [ver fuente](https://maldonado.gub.uy/sites/default/files/2026-12/Programa%20Arboretum%20Verano%202027.pdf)
+- **23/01 · 23 aniversario de L.A.M.A. capítulo Montevideo** · Castillo de Piria · [ver fuente](https://maldonado.gub.uy/noticias/piriapolis-recibira-encuentro-internacional-motociclismo-mototurismo)
 - **23/01 · Martín y los Chamanes** · Arboretum Lussich · [ver fuente](https://maldonado.gub.uy/sites/default/files/2026-12/Programa%20Arboretum%20Verano%202027.pdf)
 - **24/01 · Candlelight: Ed Sheeran y Coldplay** · Jean Clevers Parque Hotel · [ver fuente](https://feverup.com/es/punta-del-este-uruguay/candlelight?seasonal=ksdwtsyoid)
 - **24/01 · Sofía Malvacio / Luis Vila / Grupo La Mitad** · Parque Temático Pueblo Gaucho · [ver fuente](https://maldonado.gub.uy/sites/default/files/2026-12/Programa%20Pueblo%20Gaucho.pdf)

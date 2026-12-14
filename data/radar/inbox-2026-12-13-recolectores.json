@@ -1,7 +1,7 @@
 {
   "schemaVersion": "1.0",
   "project": "ONDA",
-  "generatedAt": "2026-12-13T09:35:33.891Z",
+  "generatedAt": "2026-12-14T01:46:50.304Z",
   "generatedFrom": "recolectores-onda",
   "ingestionStatus": "review-only",
   "published": false,
@@ -41,6 +41,30 @@
       "verificationStatus": "descubierto",
       "publicationAllowed": false,
       "notes": "23:55; recolector agenda-del-este; consulta 2026-12-13 06:35 UYT"
+    },
+    {
+      "key": "entraste-music-on-pde-2027-2027-01-02",
+      "title": "Music On PDE 2027",
+      "date": "2027-01-02",
+      "venue": "Open Park",
+      "city": "Punta del Este",
+      "category": "Cultura",
+      "sourceUrl": "https://app.entraste.com/events/music-on-pde-2027",
+      "verificationStatus": "descubierto",
+      "publicationAllowed": false,
+      "notes": "23:00; hasta 2027-01-03; recolector entraste; consulta 2026-12-13 22:46 UYT"
+    },
+    {
+      "key": "entraste-lovers-2027-01-02",
+      "title": "Lovers",
+      "date": "2027-01-02",
+      "venue": "104",
+      "city": "Punta del Este",
+      "category": "Cultura",
+      "sourceUrl": "https://app.entraste.com/events/lovers",
+      "verificationStatus": "descubierto",
+      "publicationAllowed": false,
+      "notes": "23:59; recolector entraste; consulta 2026-12-13 22:46 UYT"
     }
   ]
 }
