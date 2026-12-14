@@ -29,15 +29,28 @@ h2{font-size:20px;margin:28px 0 10px;padding-bottom:6px;border-bottom:2px solid 
 .empty{padding:16px;background:#fff;border-radius:12px}
 .cta a{display:inline-block;margin-top:24px;padding:12px 20px;border-radius:999px;background:var(--tinta);color:var(--marfil);text-decoration:none;font-weight:700}
 .g-footer{max-width:760px;margin:0 auto;padding:20px;border-top:1px solid var(--linea);font-size:14px;color:var(--gris)}
-.ficha-facts{margin:16px 0;padding:16px;background:#fff;border-radius:14px;display:grid;gap:6px}
-.ficha-facts b{display:inline-block;min-width:76px}
-.ficha-actions{display:flex;flex-wrap:wrap;gap:10px;margin:18px 0}
-.ficha-actions a{padding:11px 18px;border-radius:999px;text-decoration:none;font-weight:700;border:2px solid var(--tinta);color:var(--tinta)}
-.ficha-actions a.primary{background:var(--tinta);color:var(--marfil)}
-.ficha-calendario{margin-top:-6px}
-.ficha-calendario a{border-width:1px}
-.ficha-hint{font-size:.85em;opacity:.75;margin:-8px 0 18px}
-.ficha-img{width:100%;height:auto;border-radius:14px;display:block;margin:8px 0}
+/* ——— Ficha compartida: el mismo aspecto que el detalle de la agenda (styles.css, .modal). ——— */
+.g-ficha{max-width:610px;font-family:"ONDA Flechas","DM Sans",system-ui,sans-serif;padding-top:16px}
+.g-ficha h1{margin:10px 0 14px}
+.g-ficha .lead{font-size:15px;line-height:1.65;color:#526070}
+.f-visual{margin:0 0 18px;border-radius:14px;overflow:hidden;background:#233b50;position:relative}
+.f-visual img{display:block;width:100%;aspect-ratio:4/3;object-fit:cover}
+.f-visual.poster{background:var(--tinta)}
+.f-visual.poster img{aspect-ratio:auto;height:auto}
+.f-visual .onda-photo{filter:sepia(.12) saturate(.84) contrast(1.12) brightness(.97)}
+.f-visual figcaption{position:absolute;bottom:8px;left:8px;max-width:90%;padding:5px 9px;border-radius:7px;background:rgba(249,247,240,.94);color:#183344;font-size:10px;font-weight:800}
+.f-visual figcaption a{color:inherit;text-underline-offset:2px}
+.f-kicker{margin:0;font-size:11px;font-weight:800;letter-spacing:2.3px;text-transform:uppercase;color:var(--cobalto)}
+.f-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:20px 0}
+.f-grid div{background:#fff;border:1px solid #dfdbd1;border-radius:9px;padding:11px;font-size:13px}
+.f-grid strong{display:block;color:var(--cobalto);font-size:10px;letter-spacing:1.3px;text-transform:uppercase;margin-bottom:5px}
+.f-note{margin:0;padding:15px;border-left:3px solid var(--coral);background:#f1eae2;font-size:13px;line-height:1.55}
+.f-links{display:flex;flex-wrap:wrap;gap:9px;margin:18px 0}
+.f-links a{display:inline-block;padding:12px 15px;border:1px solid var(--tinta);border-radius:30px;font-size:13px;font-weight:800;text-decoration:none;color:var(--tinta)}
+.f-links a.primary{background:var(--coral);border-color:var(--coral)}
+.f-links a.wa{width:100%;text-align:center;color:#0c6444;background:#e4f5e8;border-color:#9ad5ae}
+.f-links a.more{width:100%;text-align:center;background:var(--tinta);color:var(--marfil)}
+.f-source{font-size:13px;line-height:1.65;color:#526070}
 [hidden]{display:none!important}
 .g-links{margin:0 0 8px;font-size:15px;font-weight:600}
 .faq{margin-top:36px}
