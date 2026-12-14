@@ -155,6 +155,7 @@ ${ld ? `<script type="application/ld+json">${ld}</script>\n` : ''}</head>
 <nav aria-label="Guías"><a href="/que-hacer-hoy-punta-del-este/">Hoy</a><a href="/que-hacer-este-finde-maldonado-punta-del-este/">Este finde</a><a href="/planes-gratis-maldonado/">Gratis</a><a href="/agenda-punta-del-este-maldonado/">Agenda</a></nav>
 </header>
 <main class="g-main g-ficha">
+<a class="f-back" href="/">‹ Ver toda la agenda</a>
 ${cover(e)}
 <p class="f-kicker">${esc([e.category || 'Plan', e.city].filter(Boolean).join(' · '))}</p>
 <h1>${esc(e.title)}</h1>

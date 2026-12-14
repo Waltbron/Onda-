@@ -33,6 +33,7 @@ h2{font-size:20px;margin:28px 0 10px;padding-bottom:6px;border-bottom:2px solid 
 .g-ficha{max-width:610px;font-family:"ONDA Flechas","DM Sans",system-ui,sans-serif;padding-top:16px}
 .g-ficha h1{margin:10px 0 14px}
 .g-ficha .lead{font-size:15px;line-height:1.65;color:#526070}
+.f-back{display:inline-block;margin:0 0 6px;padding:8px 0;font-size:14px;font-weight:700;text-decoration:none;color:var(--cobalto)}
 .f-visual{margin:0 0 18px;border-radius:14px;overflow:hidden;background:#233b50;position:relative}
 .f-visual img{display:block;width:100%;aspect-ratio:4/3;object-fit:cover}
 .f-visual.poster{background:var(--tinta)}
