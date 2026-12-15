@@ -1,8 +1,8 @@
 {
-  "generadoEn": "2026-12-14T01:46:50.304Z",
-  "hoy": "2026-12-13",
+  "generadoEn": "2026-12-15T07:33:33.744Z",
+  "hoy": "2026-12-15",
   "modo": "recoleccion",
-  "nuevas": 2,
+  "nuevas": 7,
   "publicadas": [],
   "conDudas": [],
   "recolectores": [
@@ -10,8 +10,8 @@
       "id": "entraste",
       "nombre": "Entraste",
       "robots": "allow: /",
-      "encontradas": 15,
-      "fueraDeZona": 11,
+      "encontradas": 16,
+      "fueraDeZona": 10,
       "rechazadas": 0,
       "errores": [],
       "paginas": 31
@@ -40,8 +40,8 @@
       "id": "agenda-del-este",
       "nombre": "Agenda del Este",
       "robots": "allow: /",
-      "encontradas": 28,
-      "fueraDeZona": 1,
+      "encontradas": 29,
+      "fueraDeZona": 0,
       "rechazadas": 0,
       "errores": [],
       "paginas": 25

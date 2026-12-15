@@ -1,0 +1,94 @@
+{
+  "schemaVersion": "1.0",
+  "project": "ONDA",
+  "generatedAt": "2026-12-15T07:33:33.744Z",
+  "generatedFrom": "recolectores-onda",
+  "ingestionStatus": "review-only",
+  "published": false,
+  "candidates": [
+    {
+      "key": "entraste-drinkpack-3x2-soho-pde-2026-12-18",
+      "title": "DrinkPack 3x2 - Soho PDE",
+      "date": "2026-12-18",
+      "venue": "Soho Punta del Este",
+      "city": "Punta del Este",
+      "category": "Cultura",
+      "sourceUrl": "https://app.entraste.com/events/soho-pde-tragos",
+      "verificationStatus": "descubierto",
+      "publicationAllowed": false,
+      "notes": "12:00; recolector entraste; consulta 2026-12-15 04:33 UYT"
+    },
+    {
+      "key": "entraste-reggaeton-hits-noviembre-2026-12-18",
+      "title": "Reggaeton & Hits - Noviembre",
+      "date": "2026-12-18",
+      "venue": "Soho Punta del Este",
+      "city": "Punta del Este",
+      "category": "Cultura",
+      "sourceUrl": "https://app.entraste.com/events/soho-pde",
+      "verificationStatus": "descubierto",
+      "publicationAllowed": false,
+      "notes": "23:59; recolector entraste; consulta 2026-12-15 04:33 UYT"
+    },
+    {
+      "key": "entraste-summer-session-19-12-2026-12-19",
+      "title": "Summer Session 19/12",
+      "date": "2026-12-19",
+      "venue": "",
+      "city": "Punta del Este",
+      "category": "Cultura",
+      "sourceUrl": "https://app.entraste.com/events/summer-session-1912",
+      "verificationStatus": "descubierto",
+      "publicationAllowed": false,
+      "notes": "23:59; recolector entraste; consulta 2026-12-15 04:33 UYT"
+    },
+    {
+      "key": "entraste-navidad-en-soho-2026-12-24",
+      "title": "NAVIDAD EN SOHO",
+      "date": "2026-12-24",
+      "venue": "",
+      "city": "Punta del Este",
+      "category": "Cultura",
+      "sourceUrl": "https://app.entraste.com/events/navidad-en-soho",
+      "verificationStatus": "descubierto",
+      "publicationAllowed": false,
+      "notes": "23:59; recolector entraste; consulta 2026-12-15 04:33 UYT"
+    },
+    {
+      "key": "entraste-nye-en-soho-2026-12-31",
+      "title": "NYE EN SOHO",
+      "date": "2026-12-31",
+      "venue": "",
+      "city": "Punta del Este",
+      "category": "Cultura",
+      "sourceUrl": "https://app.entraste.com/events/nye-en-soho",
+      "verificationStatus": "descubierto",
+      "publicationAllowed": false,
+      "notes": "23:59; recolector entraste; consulta 2026-12-15 04:33 UYT"
+    },
+    {
+      "key": "agenda-del-este-hot-since-82-nye-la-finca-fragment-2026-12-31",
+      "title": "Hot Since 82 NYE · La Finca & Fragment",
+      "date": "2026-12-31",
+      "venue": "Medellín Polo Club & Cabalgatas",
+      "city": "Punta del Este",
+      "category": "Cultura",
+      "sourceUrl": "https://agendadeleste.com/evento/hot-since-82-nye-20261231-2359",
+      "verificationStatus": "descubierto",
+      "publicationAllowed": false,
+      "notes": "23:59; recolector agenda-del-este; consulta 2026-12-15 04:33 UYT"
+    },
+    {
+      "key": "agenda-del-este-fantasy-nye-2027-en-open-park-2026-12-31",
+      "title": "Fantasy NYE 2027 en Open Park",
+      "date": "2026-12-31",
+      "venue": "Open Park",
+      "city": "Punta del Este",
+      "category": "Cultura",
+      "sourceUrl": "https://agendadeleste.com/evento/fantasy-nye-open-park-20261231-2359",
+      "verificationStatus": "descubierto",
+      "publicationAllowed": false,
+      "notes": "23:59; recolector agenda-del-este; consulta 2026-12-15 04:33 UYT"
+    }
+  ]
+}

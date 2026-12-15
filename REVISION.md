@@ -1,6 +1,6 @@
 # ONDA · Tablero de revisión
 
-Actualizado: 13/12/2026, 22:49 (hora de Uruguay). Se rehace solo cada vez que corren los buscadores (07:10 y 19:10).
+Actualizado: 15/12/2026, 04:35 (hora de Uruguay). Se rehace solo cada vez que corren los buscadores (07:10 y 19:10).
 
 Nada de esta lista está publicado en enonda.app. Para cargar algo, decile a Claude cuál (por ejemplo: «cargá del tablero el 27/12 de Colyn»).
 
@@ -10,21 +10,23 @@ Son del MACA, que se carga solo, pero algo no cerró (fecha rara, posible duplic
 
 Nada con dudas por ahora.
 
-## Para revisar (73)
+## Para revisar (77)
 
 Planes que encontraron los buscadores y el radar en otras fuentes. Esperan tu visto bueno.
 
-- **13/12 · Costa en Movimiento 2026 - 5K y 10K** · Asociación de Fomento y Turismo de Sauce de Portezuelo · [ver fuente](https://agendadeleste.com/evento/costa-en-movimiento-2026-5k-y-10k-20261213-0900)
-- **13/12 · Encendido del árbol de Navidad en San Carlos** · Plaza 19 de Abril · [ver fuente](https://maldonado.gub.uy/actividades)
 - **15/12 · Torneos semanales de poker** · Poker Room · [ver fuente](https://agendadeleste.com/evento/torneos-semanales-de-poker-20261215-2000)
 - **17/12 · Torneos semanales de poker** · Poker Room · [ver fuente](https://agendadeleste.com/evento/torneos-semanales-de-poker-20261217-2000)
 - **18/12 · Compenetrados · 15 años en Piriápolis** · Centro Cultural Espacio Miramar · [ver fuente](https://agendadeleste.com/evento/compenetrados-15-anos-en-piriapolis-20261204-2100)
 - **18/12 · Concierto navideño de la Orquesta Departamental** · Plaza Artigas · [ver fuente](https://maldonado.gub.uy/noticias/orquesta-departamental-invita-disfrutar-sus-clasicos-conciertos-navidenos)
+- **18/12 · DrinkPack 3x2 - Soho PDE** · Soho Punta del Este · [ver fuente](https://app.entraste.com/events/soho-pde-tragos)
+- **18/12 · Reggaeton & Hits - Noviembre** · Soho Punta del Este · [ver fuente](https://app.entraste.com/events/soho-pde)
 - **19/12 · Concierto navideño de la Orquesta Departamental** · Espacio Cultural – Mercadillo · [ver fuente](https://maldonado.gub.uy/noticias/orquesta-departamental-invita-disfrutar-sus-clasicos-conciertos-navidenos)
 - **19/12 · Homenaje a John Lennon** · Arboretum Lussich · [ver fuente](https://maldonado.gub.uy/sites/default/files/2026-12/Programa%20Arboretum%20Verano%202027.pdf)
 - **19/12 · Padel Social Club Pre Summer Edition** · Punta del Este · [ver fuente](https://app.entraste.com/events/padel-social-club-pre-summer-edition)
+- **19/12 · Summer Session 19/12** · Punta del Este · [ver fuente](https://app.entraste.com/events/summer-session-1912)
 - **22/12 · Torneos semanales de poker** · Poker Room · [ver fuente](https://agendadeleste.com/evento/torneos-semanales-de-poker-20261222-2000)
 - **23/12 · Concierto navideño de la Orquesta Departamental** · Plaza 19 de Abril · [ver fuente](https://maldonado.gub.uy/noticias/orquesta-departamental-invita-disfrutar-sus-clasicos-conciertos-navidenos)
+- **24/12 · NAVIDAD EN SOHO** · Punta del Este · [ver fuente](https://app.entraste.com/events/navidad-en-soho)
 - **24/12 · Navidad en The Grand Hotel** · The Grand Hotel Punta del Este · [ver fuente](https://www.passline.com/eventos/navidad-en-the-grand-hotel)
 - **24/12 · Torneos semanales de poker** · Poker Room · [ver fuente](https://agendadeleste.com/evento/torneos-semanales-de-poker-20261224-2000)
 - **25/12 · Navidat 2026** · Lobos Rugby Club · [ver fuente](https://app.entraste.com/events/navidat-2026)
@@ -41,7 +43,9 @@ Planes que encontraron los buscadores y el radar en otras fuentes. Esperan tu vi
 - **31/12 · 2 Fiestas En Una Sola Noche** · Punta del Este · [ver fuente](https://app.entraste.com/events/2-fiestas-en-una-sola-noche)
 - **31/12 · Año Nuevo en el Mar · Punta del Este** · Puerto de Punta del Este · [ver fuente](https://agendadeleste.com/evento/ano-nuevo-en-el-mar-punta-del-este-20261231-1600)
 - **31/12 · Año Nuevo en The Grand Hotel** · The Grand Center - The Grand Hotel · [ver fuente](https://www.passline.com/eventos/ano-nuevo-en-the-grand-hotel)
+- **31/12 · Hot Since 82 NYE · La Finca & Fragment** · Medellín Polo Club & Cabalgatas · [ver fuente](https://agendadeleste.com/evento/hot-since-82-nye-20261231-2359)
 - **31/12 · LA TM - NEW YEARS EVE - PDE NARBONA 31.12** · Narbona PDE · [ver fuente](https://www.passline.com/eventos/la-tm-new-years-eve-pde-narbona-3112)
+- **31/12 · NYE EN SOHO** · Punta del Este · [ver fuente](https://app.entraste.com/events/nye-en-soho)
 - **31/12 · Torneos semanales de poker** · Poker Room · [ver fuente](https://agendadeleste.com/evento/torneos-semanales-de-poker-20261231-2000)
 - **01/01 · Año Nuevo en el Mar · Punta del Este** · Puerto de Punta del Este · [ver fuente](https://agendadeleste.com/evento/ano-nuevo-en-el-mar-punta-del-este-20261231-1600)
 - **02/01 · Ensamble OI** · Arboretum Lussich · [ver fuente](https://maldonado.gub.uy/sites/default/files/2026-12/Programa%20Arboretum%20Verano%202027.pdf)
