@@ -34,6 +34,10 @@
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=DM+Serif+Display&family=Manrope:wght@800&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="./styles.css" />
   <link rel="stylesheet" href="./identidad.css" />
+  <!-- Celulares lentos: la foto de portada y la agenda empiezan a bajar junto con el HTML, sin esperar al CSS ni a los scripts. -->
+  <link rel="preload" href="./assets/editorial/onda-faro-jose-ignacio.webp" as="image" type="image/webp" fetchpriority="high" />
+  <link rel="preload" href="./data/events.json" as="fetch" crossorigin />
+  <link rel="preload" href="./data/event-images.json" as="fetch" crossorigin />
   <!-- Google Tag Manager (contenedor GTM-59DDX8RT). La etiqueta de Google Analytics 4 (G-...) se configura dentro de GTM. -->
   <script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src='https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);})(window,document,'script','dataLayer','GTM-59DDX8RT');</script>
   <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());</script>
