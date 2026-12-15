@@ -475,3 +475,10 @@ h2{font-size:20px;margin:28px 0 10px;padding-bottom:6px;border-bottom:2px solid 
 .cl-acciones a{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border-radius:999px;font-weight:700;text-decoration:none}
 .g-candle .cl-entradas{background:var(--vino);color:var(--cera)}
 .g-candle .cl-cal{border:1px solid #CDBB9E;color:var(--vino)}
+/* Seguir este lugar (ficha): desplegable liviano, sin JavaScript */
+.seguir{margin:10px 0 0;border:1px solid #2559D9;border-radius:14px;background:#F2F5FD;color:#131B2C}
+.seguir summary{cursor:pointer;font-weight:800;padding:12px 14px}
+.seguir p{margin:0;padding:0 14px 10px;font-size:13px}
+.seguir-acciones{display:grid;gap:6px}
+.seguir-acciones a{display:block;padding:10px;border-radius:999px;background:#fff;border:1px solid #2559D9;color:#2559D9;text-align:center;font-weight:700;text-decoration:none}
+.seguir .seguir-ayuda{font-size:12px;color:#526070}
