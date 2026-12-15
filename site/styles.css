@@ -324,3 +324,4 @@
 .mobile-menu-list a.mobile-menu-especial{color:#1743b8}
 .mobile-menu-list a[hidden]{display:none}
 @media(max-width:720px){.mobile-menu{display:block}.lang-switch+.mobile-menu{margin-left:0}}
+.seguir{margin:-6px 0 18px;border:1px solid var(--cobalt);border-radius:12px;background:#f2f5fd}.seguir summary{cursor:pointer;font-size:13px;font-weight:800;padding:12px 14px}.seguir p{margin:0;padding:0 14px 10px;font-size:12px}.seguir-acciones{display:flex;gap:8px;flex-wrap:wrap}.seguir-acciones a{font-size:12px;font-weight:800;text-decoration:none;padding:10px 12px;border:1px solid var(--cobalt);border-radius:30px;background:#fff;color:var(--cobalt)}

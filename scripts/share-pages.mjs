@@ -102,6 +102,15 @@ function eventLd(e, url, image) {
   return JSON.stringify(ld).replace(/</g, '\\u003c');
 }
 
+// Seguir este lugar: suscribirse al calendario del lugar (todos sus planes próximos, se actualiza solo).
+// Va en un desplegable para no sumar botones a la ficha; funciona sin JavaScript.
+function follow(e) {
+  const v = share.venueOf(e);
+  if (!v) return '';
+  return `<details class="seguir"><summary>Seguir ${esc(v.name)}</summary><p>Sus planes próximos y los nuevos te aparecen solos en el calendario del celular.</p><p class="seguir-acciones"><a href="${esc(share.venueWebcal(ORIGIN + '/', v.slug))}" rel="nofollow">iPhone, Mac u Outlook</a>${out(share.venueGoogle(ORIGIN + '/', v.slug), 'Google Calendar ↗')}</p><p class="seguir-ayuda">En Google los planes nuevos pueden tardar hasta un día en aparecer. Para dejar de seguirlo, borrás el calendario «ONDA · ${esc(v.name)}».</p></details>`;
+}
+const out = (href, label, cls = '') => `<a${cls ? ` class="${cls}"` : ''} href="${esc(href)}" rel="nofollow noopener" target="_blank">${label}</a>`;
+
 // Ficha estática: liviana, se lee sin JavaScript y lleva al plan dentro de la agenda con un toque.
 function page(e) {
   const url = `${ORIGIN}/e/${e.id}/`;
@@ -116,7 +125,6 @@ function page(e) {
   const ld = upcoming(e) ? eventLd(e, url, image) : null;
   const src = httpsUrl(e.sourceUrl);
   const access = tickets_.access(e);
-  const out = (href, label, cls = '') => `<a${cls ? ` class="${cls}"` : ''} href="${esc(href)}" rel="nofollow noopener" target="_blank">${label}</a>`;
   const price = e.priceTier === 'gratis' ? priceText(e) : e.cost || priceText(e);
   const hour = timeLabel(e) ? timeLabel(e) + (isoTime(e.endTime) ? ` — ${e.endTime} h` : '') : 'Horario a confirmar';
   const fact = (k, v) => `<div><strong>${k}</strong>${esc(v)}</div>`;
@@ -175,6 +183,7 @@ ${out(share.calendarGoogle(e, ORIGIN + '/'), 'Google Calendar ↗')}` : ''}
 ${out(share.directions(e), 'Cómo llegar ↗')}
 ${src ? out(src, 'Fuente original ↗') : ''}
 </div>
+${follow(e)}
 <p class="f-source">${esc(['Fuente: ' + (e.sourceName || 'no informada'), e.checkedAt ? 'revisado el ' + e.checkedAt.split('-').reverse().join('/') : ''].filter(Boolean).join(' · '))}. La publicación original es la referencia para reprogramaciones, suspensión o cambios de precio. ONDA no vende entradas.</p>
 <div class="f-links"><a class="more" href="${esc(app)}">Ver en la agenda de ONDA</a></div>
 ${upcoming(e) && e.category === 'Fiestas' ? `<details class="vuelta"><summary>¿Cómo volvés?</summary><p>En temporada, a la salida de una fiesta los autos pueden demorar y salir caros. Conviene dejar la vuelta resuelta antes de ir.</p><p class="vuelta-acciones"><a href="https://wa.me/?text=${encodeURIComponent(`¿Cómo volvemos de ${e.title} (${placeLabel(e)})? ¿Quién maneja, quién pide auto y a qué hora salimos?`)}" rel="noopener" target="_blank">Coordinar con el grupo</a><a href="https://repartija.app/" rel="noopener" target="_blank">Dividir el viaje en Repartija</a></p></details>` : ''}
@@ -216,6 +225,17 @@ if (process.argv.includes('--manifest')) {
     if (upcoming(e)) { const text = share.calendarIcs(e, ORIGIN + '/'); if (!fs.existsSync(ics) || fs.readFileSync(ics, 'utf8') !== text) fs.writeFileSync(ics, text); }
     else fs.rmSync(ics, {force: true});
   }
+  // Calendario de cada lugar que se puede seguir: /lugar/<slug>.ics con sus planes próximos, por fecha.
+  // Se escribe aunque hoy no tenga planes, para que una suscripción vieja siga andando.
+  const lugares = path.join(SITE, 'lugar');
+  fs.mkdirSync(lugares, {recursive: true});
+  const byVenue = new Map(share.venues().map(v => [v.slug, []]));
+  for (const e of valid) { const v = share.venueOf(e); if (v && upcoming(e)) byVenue.get(v.slug).push(e); }
+  for (const [slug, list] of byVenue) {
+    list.sort((a, b) => a.date.localeCompare(b.date) || String(a.time || '').localeCompare(String(b.time || '')));
+    fs.writeFileSync(path.join(lugares, slug + '.ics'), share.venueIcs(slug, list, ORIGIN + '/'));
+  }
+  for (const name of fs.readdirSync(lugares)) if (!byVenue.has(name.replace(/\.ics$/, ''))) fs.rmSync(path.join(lugares, name), {force: true});
   // Planes que salieron del catálogo: se borra su carpeta para no compartir algo retirado.
   for (const name of fs.readdirSync(dir)) if (!keep.has(name)) fs.rmSync(path.join(dir, name), {recursive: true, force: true});
   // Planes ya pasados: se conserva la página (los links viejos siguen andando) pero no las imágenes pesadas.
@@ -227,5 +247,5 @@ if (process.argv.includes('--manifest')) {
   const rules = Object.entries(moved).filter(([a, b]) => ID.test(a) && ID.test(b) && a !== b)
     .flatMap(([a, b]) => [`/e/${a} /e/${b}/ 301!`, `/e/${a}/* /e/${b}/:splat 301!`]);
   fs.writeFileSync(path.join(SITE, '_redirects'), `# Generado por scripts/share-pages.mjs desde data/ids-anteriores.json. No editar a mano.\n${rules.join('\n')}\n`);
-  console.log(`ONDA compartir: ${valid.length} páginas (${written} actualizadas), ${rules.length / 2} direcciones viejas redirigidas`);
+  console.log(`ONDA compartir: ${valid.length} páginas (${written} actualizadas), ${byVenue.size} lugares para seguir, ${rules.length / 2} direcciones viejas redirigidas`);
 }
