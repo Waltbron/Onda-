@@ -129,11 +129,10 @@
     }
     out.push(cur);return out.join('\r\n ');
   }
-  function calendarIcs(e,pageUrl){
+  function calendarEvent(e,pageUrl){
     const r=calendarRange(e),url=permalink(pageUrl,e.id);
     const checked=/^\d{4}-\d{2}-\d{2}$/.test(e.checkedAt||'')?e.checkedAt:e.date;
-    const lines=[
-      'BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//ONDA//Agenda del Este//ES','CALSCALE:GREGORIAN','METHOD:PUBLISH',
+    return [
       'BEGIN:VEVENT',
       'UID:'+e.id+'@enonda.app',
       'DTSTAMP:'+checked.replace(/-/g,'')+'T120000Z',
@@ -144,11 +143,70 @@
       'DESCRIPTION:'+icsText(calendarNotes(e,pageUrl,r)),
       'URL:'+url,
       e.status==='cancelado'?'STATUS:CANCELLED':'STATUS:CONFIRMED',
-      'END:VEVENT','END:VCALENDAR'
+      'END:VEVENT'
     ];
-    return lines.map(fold).join('\r\n')+'\r\n';
   }
+  const ICS_HEAD=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//ONDA//Agenda del Este//ES','CALSCALE:GREGORIAN','METHOD:PUBLISH'];
+  const icsFile=lines=>lines.map(fold).join('\r\n')+'\r\n';
+  function calendarIcs(e,pageUrl){return icsFile([...ICS_HEAD,...calendarEvent(e,pageUrl),'END:VCALENDAR'])}
   // El .ics de cada plan se publica junto a su ficha: /e/<id>/calendario.ics
   function calendarFile(pageUrl,id){return permalink(pageUrl,id)+'calendario.ics'}
-  root.ONDAShare=Object.freeze({permalink,directions,message,whatsapp,shortlistFromUrl,shortlistUrl,shortlistWhatsApp,calendarRange,calendarGoogle,calendarIcs,calendarFile});
+
+  // Seguir este lugar: un calendario suscripto por lugar (/lugar/<slug>.ics) con todos sus planes próximos.
+  // El celular lo vuelve a leer solo, así los planes nuevos del lugar aparecen sin hacer nada. Sin cuentas ni servidores.
+  // Solo lugares fijos que se repiten en la agenda; el texto del lugar en cada plan varía, por eso cada uno tiene su patrón.
+  const VENUES=[
+    ['medio-y-medio','Medio y Medio',/^medio y medio\b/i],
+    ['cantegril','Cine Teatro Cantegril',/cantegril/i],
+    ['maca','MACA',/\bmaca\b|atchugarry/i],
+    ['centro-de-convenciones','Centro de Convenciones de Punta del Este',/centro de convenciones/i],
+    ['pueblo-narakan','Pueblo Narakan',/narakan/i],
+    ['open-park','Open Park',/^open park\b/i],
+    ['narbona','Narbona',/^narbona\b/i],
+    ['sala-maldonado','Sala Maldonado',/^sala maldonado\b/i],
+    ['jean-clevers','Jean Clevers Parque Hotel',/jean clevers/i],
+    ['argentino-hotel','Argentino Hotel',/^argentino hotel\b/i],
+    ['medellin-polo-club','Medellín Polo Club',/medell[ií]n polo/i],
+    ['liga-de-fomento','Liga de Fomento de Punta del Este',/liga de fomento/i],
+    ['puerto-punta-del-este','Puerto de Punta del Este',/^puerto de punta del este\b/i],
+    ['casa-trompo','Casa Trompo Club de Teatro',/casa trompo/i],
+    ['roll-and-rock','Roll and Rock Beach House',/roll (and|&) rock/i],
+    ['pueblo-gaucho','Pueblo Gaucho',/pueblo gaucho/i],
+    ['sala-benito-stern','Sala Benito Stern',/benito stern/i],
+    ['cedemcar','CEDEMCAR',/cedemcar|ce\.de\.m\.car/i],
+    ['museo-ralli','Museo Ralli',/museo ralli/i],
+    ['museo-mazzoni','Museo Regional Francisco Mazzoni',/mazzoni/i],
+    ['sala-waldemar-bonilla','Sala Waldemar Bonilla',/waldemar bonilla/i],
+    ['azotea-de-haedo','Azotea de Haedo',/azotea de haedo/i],
+    ['cipriani','Cipriani',/^cipriani\b/i],
+    ['vik','VIK',/\bvik\b/i],
+    ['lotus-club','Lotus Club',/^lotus\b/i],
+    ['amici','Amici Punta Ballena',/^amici\b/i]
+  ];
+  function venueOf(e){
+    const place=String(e&&e.place||'');
+    const v=place&&VENUES.find(x=>x[2].test(place));
+    return v?{slug:v[0],name:v[1]}:null;
+  }
+  function venues(){return VENUES.map(([slug,name])=>({slug,name}))}
+  function venueFeed(pageUrl,slug){
+    if(!VENUES.some(v=>v[0]===slug))throw Error('Lugar desconocido');
+    return new URL('/lugar/'+slug+'.ics',new URL(pageUrl).origin).href;
+  }
+  // webcal:// abre la suscripción en iPhone, Mac y Outlook; Google la recibe en su página de "Agregar calendario".
+  function venueWebcal(pageUrl,slug){return venueFeed(pageUrl,slug).replace(/^https?:/,'webcal:')}
+  function venueGoogle(pageUrl,slug){return 'https://calendar.google.com/calendar/render?cid='+encodeURIComponent(venueWebcal(pageUrl,slug))}
+  function venueIcs(slug,events,pageUrl){
+    const v=VENUES.find(x=>x[0]===slug);
+    if(!v)throw Error('Lugar desconocido');
+    const name='ONDA · '+v[1];
+    return icsFile([...ICS_HEAD,
+      'X-WR-CALNAME:'+icsText(name),
+      'X-WR-CALDESC:'+icsText('Planes de '+v[1]+' en ONDA, la agenda del Este. Se actualiza solo.'),
+      'X-WR-TIMEZONE:America/Montevideo',
+      'REFRESH-INTERVAL;VALUE=DURATION:PT12H','X-PUBLISHED-TTL:PT12H',
+      ...events.flatMap(e=>calendarEvent(e,pageUrl)),
+      'END:VCALENDAR']);
+  }
+  root.ONDAShare=Object.freeze({permalink,directions,message,whatsapp,shortlistFromUrl,shortlistUrl,shortlistWhatsApp,calendarRange,calendarGoogle,calendarIcs,calendarFile,venueOf,venues,venueFeed,venueWebcal,venueGoogle,venueIcs});
 })(globalThis);

@@ -47,7 +47,7 @@ t:{
 "Horario:":"Horário:","Antes de salir:":"Antes de sair:",
 "Comprobá posibles cambios de horario y disponibilidad en la fuente.":"Confira na fonte possíveis mudanças de horário e disponibilidade.",
 " · Si es al aire libre, consultá el pronóstico.":" · Se for ao ar livre, veja a previsão do tempo.",
-"Compartir por WhatsApp ↗":"Compartilhar no WhatsApp ↗","Agregar al calendario":"Adicionar à agenda","Cómo llegar ↗":"Como chegar ↗","Fuente original ↗":"Fonte original ↗",
+"Compartir por WhatsApp ↗":"Compartilhar no WhatsApp ↗","iPhone, Mac u Outlook":"iPhone, Mac ou Outlook","Seguir {x}":"Seguir {x}","Sus planes próximos y los nuevos te aparecen solos en el calendario del celular.":"Os próximos eventos e os novos aparecem sozinhos na agenda do celular.","En Google los planes nuevos pueden tardar hasta un día en aparecer.":"No Google, os eventos novos podem levar até um dia para aparecer.","Agregar al calendario":"Adicionar à agenda","Cómo llegar ↗":"Como chegar ↗","Fuente original ↗":"Fonte original ↗",
 "Fuente: {s} · Ticketera: {t} · {f} · Estado: {e}.":"Fonte: {s} · Ingressos: {t} · {f} · Status: {e}.",
 "La publicación original es la referencia para reprogramaciones, suspensión o cambios de precio. ONDA no vende entradas.":"A publicação original é a referência para remarcações, cancelamentos ou mudanças de preço. A ONDA não vende ingressos. Os dados de cada programa aparecem em espanhol, como foram publicados na fonte.",
 "No pudimos cargar la agenda. Revisá la conexión e intentá de nuevo.":"Não conseguimos carregar a agenda. Verifique a conexão e tente de novo.",
