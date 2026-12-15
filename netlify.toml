@@ -26,6 +26,14 @@
     X-Robots-Tag = "noindex"
     Cache-Control = "public, max-age=300, must-revalidate"
 
+# Calendario de cada lugar para seguir: el celular lo vuelve a leer solo cada tanto.
+[[headers]]
+  for = "/lugar/*"
+  [headers.values]
+    Content-Type = "text/calendar; charset=utf-8"
+    X-Robots-Tag = "noindex"
+    Cache-Control = "public, max-age=3600, must-revalidate"
+
 [[headers]]
   for = "/guias.css"
   [headers.values]
