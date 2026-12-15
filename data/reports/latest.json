@@ -1,31 +1,31 @@
 {
   "version": "3.0",
-  "at": "2026-12-14T02:36:13.448Z",
+  "at": "2026-12-15T08:51:24.282Z",
   "mode": "live",
   "status": "ok",
   "activeConnectors": 2,
   "automaticUpdatesEnabled": true,
-  "publishedChanges": 0,
-  "publicItems": 264,
+  "publishedChanges": 2,
+  "publicItems": 265,
   "sources": [
     {
       "sourceId": "idm-actividades",
       "name": "IDM · Agenda oficial de actividades",
       "status": "revisión",
-      "found": 10,
+      "found": 9,
       "new": 0,
       "modified": 0,
       "duplicates": 0,
-      "held": 10,
+      "held": 9,
       "error": null
     },
     {
       "sourceId": "events-uy-deportes",
       "name": "events.uy contributors · Deportes (CC BY 4.0)",
       "status": "ok",
-      "found": 14,
-      "new": 0,
-      "modified": 0,
+      "found": 15,
+      "new": 1,
+      "modified": 1,
       "duplicates": 0,
       "held": 0,
       "error": null
@@ -46,64 +46,87 @@
     {
       "type": "pending-review",
       "sourceId": "idm-actividades",
-      "id": "onda-f532ba733e14b1c0",
+      "id": "homenaje-a-john-lennon-en-arboretum-lussich-2026-12-19",
       "why": "publicación no autorizada"
     },
     {
       "type": "pending-review",
       "sourceId": "idm-actividades",
-      "id": "onda-0dad172726f79f32",
+      "id": "verano-en-pueblo-gaucho-2026-12-27",
       "why": "publicación no autorizada"
     },
     {
       "type": "pending-review",
       "sourceId": "idm-actividades",
-      "id": "onda-755351bfdb230bf1",
+      "id": "ensamble-oi-2027-01-02",
       "why": "publicación no autorizada"
     },
     {
       "type": "pending-review",
       "sourceId": "idm-actividades",
-      "id": "onda-df89e87974123c76",
+      "id": "son-de-sierra-2027-01-09",
       "why": "publicación no autorizada"
     },
     {
       "type": "pending-review",
       "sourceId": "idm-actividades",
-      "id": "onda-2e46ef337de39267",
+      "id": "travesia-a-nado-a-isla-gorriti-2027-01-09",
       "why": "publicación no autorizada"
     },
     {
       "type": "pending-review",
       "sourceId": "idm-actividades",
-      "id": "onda-79aebf9d912a3965",
+      "id": "poesia-del-mar-2027-01-10",
       "why": "publicación no autorizada"
     },
     {
       "type": "pending-review",
       "sourceId": "idm-actividades",
-      "id": "onda-f3eaddd5151b5724",
+      "id": "encuentro-de-tambores-en-punta-del-este-2027-02-08",
       "why": "publicación no autorizada"
     },
     {
       "type": "pending-review",
       "sourceId": "idm-actividades",
-      "id": "onda-5f64640a0469105e",
+      "id": "doble-san-antonio-2027-02-13",
       "why": "publicación no autorizada"
     },
     {
       "type": "pending-review",
       "sourceId": "idm-actividades",
-      "id": "onda-15c196c77bc0c667",
-      "why": "publicación no autorizada"
-    },
-    {
-      "type": "pending-review",
-      "sourceId": "idm-actividades",
-      "id": "onda-580d2db2c100b6cd",
+      "id": "desfile-en-piriapolis-2027-02-13",
       "why": "publicación no autorizada"
     }
   ],
-  "changes": [],
+  "changes": [
+    {
+      "type": "new",
+      "id": "nado-bajo-la-luna-ultimo-del-2026-2026-12-23",
+      "sourceId": "events-uy-deportes"
+    },
+    {
+      "type": "modified",
+      "id": "101k-san-carlos-2027-01-24",
+      "sourceId": "events-uy-deportes",
+      "diff": {
+        "time": {
+          "before": null,
+          "after": "07:45"
+        },
+        "place": {
+          "before": "San Carlos",
+          "after": "Centro Deportivo Municipal de San Carlos (Ce.De.M.Car.)"
+        },
+        "ticketUrl": {
+          "before": null,
+          "after": "https://www.sucaweb.com/archivos/8781"
+        },
+        "description": {
+          "before": "Organiza: Club Ciclistas Carolinos.",
+          "after": "Modalidades/distancias: 111 km gravel, 101 km, 77 km, 47 km. Organiza: Club Ciclistas Carolinos."
+        }
+      }
+    }
+  ],
   "notSeenIsNotCancellation": true
 }

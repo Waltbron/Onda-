@@ -297,8 +297,8 @@
     "timezone": "America/Montevideo",
     "confidence": "B",
     "status": "verificado",
-    "checkedAt": "2026-12-14",
-    "lastSeenAt": "2026-12-14T02:36:13.448Z",
+    "checkedAt": "2026-12-15",
+    "lastSeenAt": "2026-12-15T08:51:24.282Z",
     "evidence": [
       {
         "field": "date",
@@ -354,8 +354,8 @@
     "timezone": "America/Montevideo",
     "confidence": "B",
     "status": "verificado",
-    "checkedAt": "2026-12-14",
-    "lastSeenAt": "2026-12-14T02:36:13.448Z",
+    "checkedAt": "2026-12-15",
+    "lastSeenAt": "2026-12-15T08:51:24.282Z",
     "evidence": [
       {
         "field": "date",
@@ -387,28 +387,28 @@
     "category": "Deporte",
     "date": "2027-01-24",
     "endDate": "2027-01-24",
-    "time": null,
+    "time": "07:45",
     "endTime": null,
-    "place": "San Carlos",
+    "place": "Centro Deportivo Municipal de San Carlos (Ce.De.M.Car.)",
     "city": "San Carlos",
     "address": "",
     "cost": "Consultar en fuente",
     "priceTier": "sin-informar",
-    "description": "Organiza: Club Ciclistas Carolinos.",
+    "description": "Modalidades/distancias: 111 km gravel, 101 km, 77 km, 47 km. Organiza: Club Ciclistas Carolinos.",
     "note": "Datos de events.uy contributors (CC BY 4.0), revisados por esa comunidad. Confirmá horarios, inscripciones y cambios con el organizador.",
     "weatherSensitive": false,
     "tags": [
       "deporte",
       "mountain-bike"
     ],
-    "ticketUrl": null,
+    "ticketUrl": "https://www.sucaweb.com/archivos/8781",
     "organizerUrl": "https://federacionciclista.com.uy/mountain-bike/RXFK7HSHRL/",
     "imageUrl": null,
     "timezone": "America/Montevideo",
     "confidence": "B",
     "status": "verificado",
-    "checkedAt": "2026-12-14",
-    "lastSeenAt": "2026-12-14T02:36:13.448Z",
+    "checkedAt": "2026-12-15",
+    "lastSeenAt": "2026-12-15T08:51:24.282Z",
     "evidence": [
       {
         "field": "date",
@@ -427,7 +427,11 @@
       }
     ],
     "externalStatus": "",
-    "sourceVerification": "upstream-reviewed-cc-by-4.0"
+    "sourceVerification": "upstream-reviewed-cc-by-4.0",
+    "priceAmount": null,
+    "priceCurrency": null,
+    "priceCheckedAt": null,
+    "ticketera": null
   },
   {
     "id": "tour-de-san-carlos-2027-01-29",
@@ -460,8 +464,8 @@
     "timezone": "America/Montevideo",
     "confidence": "B",
     "status": "verificado",
-    "checkedAt": "2026-12-14",
-    "lastSeenAt": "2026-12-14T02:36:13.448Z",
+    "checkedAt": "2026-12-15",
+    "lastSeenAt": "2026-12-15T08:51:24.282Z",
     "evidence": [
       {
         "field": "date",
@@ -513,8 +517,8 @@
     "timezone": "America/Montevideo",
     "confidence": "B",
     "status": "verificado",
-    "checkedAt": "2026-12-14",
-    "lastSeenAt": "2026-12-14T02:36:13.448Z",
+    "checkedAt": "2026-12-15",
+    "lastSeenAt": "2026-12-15T08:51:24.282Z",
     "evidence": [
       {
         "field": "date",
@@ -566,8 +570,8 @@
     "timezone": "America/Montevideo",
     "confidence": "B",
     "status": "verificado",
-    "checkedAt": "2026-12-14",
-    "lastSeenAt": "2026-12-14T02:36:13.448Z",
+    "checkedAt": "2026-12-15",
+    "lastSeenAt": "2026-12-15T08:51:24.282Z",
     "evidence": [
       {
         "field": "date",
@@ -619,8 +623,8 @@
     "timezone": "America/Montevideo",
     "confidence": "B",
     "status": "verificado",
-    "checkedAt": "2026-12-14",
-    "lastSeenAt": "2026-12-14T02:36:13.448Z",
+    "checkedAt": "2026-12-15",
+    "lastSeenAt": "2026-12-15T08:51:24.282Z",
     "evidence": [
       {
         "field": "date",
@@ -672,8 +676,8 @@
     "timezone": "America/Montevideo",
     "confidence": "B",
     "status": "verificado",
-    "checkedAt": "2026-12-14",
-    "lastSeenAt": "2026-12-14T02:36:13.448Z",
+    "checkedAt": "2026-12-15",
+    "lastSeenAt": "2026-12-15T08:51:24.282Z",
     "evidence": [
       {
         "field": "date",
@@ -725,8 +729,8 @@
     "timezone": "America/Montevideo",
     "confidence": "B",
     "status": "verificado",
-    "checkedAt": "2026-12-14",
-    "lastSeenAt": "2026-12-14T02:36:13.448Z",
+    "checkedAt": "2026-12-15",
+    "lastSeenAt": "2026-12-15T08:51:24.282Z",
     "evidence": [
       {
         "field": "date",
@@ -778,8 +782,8 @@
     "timezone": "America/Montevideo",
     "confidence": "B",
     "status": "verificado",
-    "checkedAt": "2026-12-14",
-    "lastSeenAt": "2026-12-14T02:36:13.448Z",
+    "checkedAt": "2026-12-15",
+    "lastSeenAt": "2026-12-15T08:51:24.282Z",
     "evidence": [
       {
         "field": "date",
@@ -892,8 +896,8 @@
     "timezone": "America/Montevideo",
     "confidence": "B",
     "status": "verificado",
-    "checkedAt": "2026-12-14",
-    "lastSeenAt": "2026-12-14T02:36:13.448Z",
+    "checkedAt": "2026-12-15",
+    "lastSeenAt": "2026-12-15T08:51:24.282Z",
     "evidence": [
       {
         "field": "date",
@@ -949,8 +953,8 @@
     "timezone": "America/Montevideo",
     "confidence": "B",
     "status": "verificado",
-    "checkedAt": "2026-12-14",
-    "lastSeenAt": "2026-12-14T02:36:13.448Z",
+    "checkedAt": "2026-12-15",
+    "lastSeenAt": "2026-12-15T08:51:24.282Z",
     "evidence": [
       {
         "field": "date",
@@ -1006,8 +1010,8 @@
     "timezone": "America/Montevideo",
     "confidence": "B",
     "status": "verificado",
-    "checkedAt": "2026-12-14",
-    "lastSeenAt": "2026-12-14T02:36:13.448Z",
+    "checkedAt": "2026-12-15",
+    "lastSeenAt": "2026-12-15T08:51:24.282Z",
     "evidence": [
       {
         "field": "date",
@@ -1063,8 +1067,8 @@
     "timezone": "America/Montevideo",
     "confidence": "B",
     "status": "verificado",
-    "checkedAt": "2026-12-14",
-    "lastSeenAt": "2026-12-14T02:36:13.448Z",
+    "checkedAt": "2026-12-15",
+    "lastSeenAt": "2026-12-15T08:51:24.282Z",
     "evidence": [
       {
         "field": "date",
@@ -1079,6 +1083,63 @@
       {
         "field": "organizer",
         "text": "https://maratondepuntadeleste.com.uy/",
+        "origin": "enlace declarado por la fuente"
+      }
+    ],
+    "externalStatus": "",
+    "sourceVerification": "upstream-reviewed-cc-by-4.0"
+  },
+  {
+    "id": "nado-bajo-la-luna-ultimo-del-2026-2026-12-23",
+    "sourceId": "events-uy-deportes",
+    "sourceItemId": "events/2026/nado-bajo-la-luna-naf-maldonado.yaml",
+    "sourceUrl": "https://github.com/suzrik/data.events.uy/blob/main/events/2026/nado-bajo-la-luna-naf-maldonado.yaml",
+    "sourceName": "events.uy contributors · Deportes (CC BY 4.0)",
+    "title": "Nado bajo la luna, último del 2026",
+    "kind": "evento",
+    "category": "Deporte",
+    "date": "2026-12-23",
+    "endDate": "2026-12-23",
+    "time": "21:00",
+    "endTime": null,
+    "place": "Muelle de Mailhos, Playa Mansa",
+    "city": "Punta del Este",
+    "address": "",
+    "cost": "Consultar en fuente",
+    "priceTier": "sin-informar",
+    "priceAmount": null,
+    "priceCurrency": null,
+    "priceCheckedAt": null,
+    "ticketera": null,
+    "description": "Modalidades/distancias: \"1,6 km\", 500 m, 200 m. Organiza: NAF Maldonado.",
+    "note": "Datos de events.uy contributors (CC BY 4.0), revisados por esa comunidad. Confirmá horarios, inscripciones y cambios con el organizador.",
+    "weatherSensitive": false,
+    "tags": [
+      "deporte",
+      "natacion"
+    ],
+    "ticketUrl": null,
+    "organizerUrl": "https://www.instagram.com/p/DgxImPNsvx5/",
+    "imageUrl": null,
+    "timezone": "America/Montevideo",
+    "confidence": "B",
+    "status": "verificado",
+    "checkedAt": "2026-12-15",
+    "lastSeenAt": "2026-12-15T08:51:24.282Z",
+    "evidence": [
+      {
+        "field": "date",
+        "text": "2026-12-23",
+        "origin": "events.uy YAML con licencia CC BY 4.0"
+      },
+      {
+        "field": "title",
+        "text": "Nado bajo la luna, último del 2026",
+        "origin": "events.uy YAML"
+      },
+      {
+        "field": "organizer",
+        "text": "https://www.instagram.com/p/DgxImPNsvx5/",
         "origin": "enlace declarado por la fuente"
       }
     ],

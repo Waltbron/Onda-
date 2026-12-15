@@ -4,16 +4,18 @@ PRODID:-//ONDA//Agenda del Este//ES
 CALSCALE:GREGORIAN
 METHOD:PUBLISH
 BEGIN:VEVENT
-UID:onda-ca4ceb9d731bce49@enonda.app
-DTSTAMP:20261214T120000Z
-DTSTART;VALUE=DATE:20270124
-DTEND;VALUE=DATE:20270125
+UID:101k-san-carlos-2027-01-24@enonda.app
+DTSTAMP:20261215T120000Z
+DTSTART:20270124T104500Z
+DTEND:20270124T124500Z
 SUMMARY:101k San Carlos
-LOCATION:San Carlos\, Uruguay
-DESCRIPTION:Organiza: Club Ciclistas Carolinos.\nHorario a confirmar\nPreci
- o: Consultar en fuente\nFicha en ONDA: https://enonda.app/e/onda-ca4ceb9d7
- 31bce49/\nConfirmá horario y entradas con el organizador antes de salir.
-URL:https://enonda.app/e/onda-ca4ceb9d731bce49/
+LOCATION:Centro Deportivo Municipal de San Carlos (Ce.De.M.Car.)\, San Carl
+ os\, Uruguay
+DESCRIPTION:Modalidades/distancias: 111 km gravel\, 101 km\, 77 km\, 47 km.
+  Organiza: Club Ciclistas Carolinos.\nPrecio: Consultar en fuente\nFicha e
+ n ONDA: https://enonda.app/e/101k-san-carlos-2027-01-24/\nConfirmá horari
+ o y entradas con el organizador antes de salir.
+URL:https://enonda.app/e/101k-san-carlos-2027-01-24/
 STATUS:CONFIRMED
 END:VEVENT
 END:VCALENDAR

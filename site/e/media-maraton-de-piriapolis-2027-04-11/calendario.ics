@@ -4,17 +4,17 @@ PRODID:-//ONDA//Agenda del Este//ES
 CALSCALE:GREGORIAN
 METHOD:PUBLISH
 BEGIN:VEVENT
-UID:onda-1696ef81c9099ed9@enonda.app
-DTSTAMP:20261214T120000Z
+UID:media-maraton-de-piriapolis-2027-04-11@enonda.app
+DTSTAMP:20261215T120000Z
 DTSTART;VALUE=DATE:20270411
 DTEND;VALUE=DATE:20270412
 SUMMARY:Media Maratón de Piriápolis
 LOCATION:Piriápolis\, Uruguay
 DESCRIPTION:Modalidades/distancias: 5K\, 10K\, 21K. Organiza: RS Eventos De
  portivos.\nHorario a confirmar\nPrecio: Consultar en fuente\nFicha en ONDA
- : https://enonda.app/e/onda-1696ef81c9099ed9/\nConfirmá horario y entrada
- s con el organizador antes de salir.
-URL:https://enonda.app/e/onda-1696ef81c9099ed9/
+ : https://enonda.app/e/media-maraton-de-piriapolis-2027-04-11/\nConfirmá 
+ horario y entradas con el organizador antes de salir.
+URL:https://enonda.app/e/media-maraton-de-piriapolis-2027-04-11/
 STATUS:CONFIRMED
 END:VEVENT
 END:VCALENDAR

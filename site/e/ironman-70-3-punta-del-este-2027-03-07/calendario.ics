@@ -4,17 +4,17 @@ PRODID:-//ONDA//Agenda del Este//ES
 CALSCALE:GREGORIAN
 METHOD:PUBLISH
 BEGIN:VEVENT
-UID:onda-8dc5567306f788a9@enonda.app
-DTSTAMP:20261214T120000Z
+UID:ironman-70-3-punta-del-este-2027-03-07@enonda.app
+DTSTAMP:20261215T120000Z
 DTSTART:20270307T100000Z
 DTEND:20270307T120000Z
 SUMMARY:IRONMAN 70.3 Punta del Este
 LOCATION:OVO Beach\, frente al hotel Enjoy Punta del Este\, Punta del Este\
  , Uruguay
 DESCRIPTION:Modalidades/distancias: Half.\nPrecio: Consultar en fuente\nFic
- ha en ONDA: https://enonda.app/e/onda-8dc5567306f788a9/\nConfirmá horario
-  y entradas con el organizador antes de salir.
-URL:https://enonda.app/e/onda-8dc5567306f788a9/
+ ha en ONDA: https://enonda.app/e/ironman-70-3-punta-del-este-2027-03-07/\n
+ Confirmá horario y entradas con el organizador antes de salir.
+URL:https://enonda.app/e/ironman-70-3-punta-del-este-2027-03-07/
 STATUS:CONFIRMED
 END:VEVENT
 END:VCALENDAR

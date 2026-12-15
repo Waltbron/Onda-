@@ -4,17 +4,17 @@ PRODID:-//ONDA//Agenda del Este//ES
 CALSCALE:GREGORIAN
 METHOD:PUBLISH
 BEGIN:VEVENT
-UID:onda-cda7024816bea191@enonda.app
-DTSTAMP:20261214T120000Z
+UID:travesias-uruguay-puente-de-la-barra-2027-02-20@enonda.app
+DTSTAMP:20261215T120000Z
 DTSTART;VALUE=DATE:20270220
 DTEND;VALUE=DATE:20270221
 SUMMARY:Travesías Uruguay\, Puente de La Barra
 LOCATION:Puente de La Barra\, La Barra\, Uruguay
 DESCRIPTION:Modalidades/distancias: 5 km\, 3 km\, 1 km. Organiza: Travesía
  s Uruguay.\nHorario a confirmar\nPrecio: Consultar en fuente\nFicha en OND
- A: https://enonda.app/e/onda-cda7024816bea191/\nConfirmá horario y entrad
- as con el organizador antes de salir.
-URL:https://enonda.app/e/onda-cda7024816bea191/
+ A: https://enonda.app/e/travesias-uruguay-puente-de-la-barra-2027-02-20/\n
+ Confirmá horario y entradas con el organizador antes de salir.
+URL:https://enonda.app/e/travesias-uruguay-puente-de-la-barra-2027-02-20/
 STATUS:CONFIRMED
 END:VEVENT
 END:VCALENDAR
