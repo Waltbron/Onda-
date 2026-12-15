@@ -117,5 +117,26 @@
     "imageAlt": "Afiche de «Perpendiculares»",
     "imageCredit": "MACA · agenda oficial",
     "imageSourceUrl": "https://entradas.macamuseo.org/evento/perpendiculares"
+  },
+  "solomun-open-park-2026-12-29": {
+    "imageUrl": "https://weraveyou.com/wp-content/uploads/2025/08/Solomun-by-Sven-Marquardt_-e1755791560104.jpg",
+    "imageType": "photo",
+    "imageAlt": "Solomun, DJ, en foto de prensa",
+    "imageCredit": "Foto: Sven Marquardt, vía We Rave You",
+    "imageSourceUrl": "https://weraveyou.com/2026/10/solomun-south-america-shows-2026-2027-argentina-brazil-chile-uruguay/"
+  },
+  "jorge-drexler-presenta-taraca-2027-01-10": {
+    "imageUrl": "https://imagenes.montevideo.com.uy/imgnoticias/202611/_W1200/978858.jpg",
+    "imageType": "photo",
+    "imageAlt": "Jorge Drexler, que presenta Taracá en Open Park",
+    "imageCredit": "Foto cedida a Montevideo Portal",
+    "imageSourceUrl": "https://www.montevideo.com.uy/Tiempo-libre/Jorge-Drexler-presenta-su-nuevo-disco-Taraca-en-Maldonado-los-detalles-uc982112"
+  },
+  "este-arte-13-edicion-2027-01-05": {
+    "imageUrl": "https://static1.squarespace.com/static/59f659c151a584a2b72f817d/t/59f65b8bd6839afae91d7270/1509317516264/ESTEARTE_35k.jpg?format=1000w",
+    "imageType": "reference",
+    "imageAlt": "Imagen de la feria ESTE ARTE en José Ignacio",
+    "imageCredit": "ESTE ARTE · sitio oficial",
+    "imageSourceUrl": "https://estearte.com"
   }
 }
