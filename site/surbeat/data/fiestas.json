@@ -1,41 +1,7 @@
 {
- "generatedAt": "2026-12-16T23:20:32.412Z",
+ "generatedAt": "2026-12-16T23:21:44.391Z",
  "source": "Catálogo de ONDA",
  "fiestas": [
-  {
-   "id": "el-beril-10-temporadas-2026-12-17",
-   "title": "El Beril cumple 10 temporadas: Roque Bellini, Rui Cedréz y más",
-   "date": "2026-12-17",
-   "time": "18:00",
-   "parte": "sunset",
-   "city": "Piriápolis",
-   "place": "El Beril",
-   "description": "Fiesta por los 10 años de El Beril en Punta Fría, con la calle cortada: DJ Pate, Roque Bellini, Rui Cedréz, Coleguillas Crew y La Salada del Mar, pintura en vivo, feria gastronómica y de emprendedores locales.",
-   "cost": "Gratis",
-   "ticketUrl": null,
-   "sourceName": "El Beril (Instagram)",
-   "sourceUrl": "https://www.instagram.com/el.beril/p/Dg_LfiJI7ak/",
-   "checkedAt": "2026-12-16",
-   "note": "Roque Bellini anunció que toca a las 19:00. La calle queda cortada: El Beril publicó un mapa con desvíos y estacionamiento de bicis.",
-   "ondaUrl": "/e/el-beril-10-temporadas-2026-12-17/"
-  },
-  {
-   "id": "casa-ajena-summer-mundaka-2026-12-19",
-   "title": "Casa Ajena Summer en Mundaka",
-   "date": "2026-12-19",
-   "time": "21:00",
-   "parte": "noche",
-   "city": "La Barra",
-   "place": "Mundaka Hostel Bar",
-   "description": "Casa Ajena Summer, el ciclo semanal de los sábados en Mundaka: candombe, jam en vivo y DJs hasta tarde.",
-   "cost": "Precio a confirmar",
-   "ticketUrl": null,
-   "sourceName": "Diario Correo de Punta del Este",
-   "sourceUrl": "https://correopuntadeleste.com/diciembre-cultural-feria-navidena-milongas-y-musica-en-vivo/",
-   "checkedAt": "2026-12-16",
-   "note": "Ciclo semanal que arrancó el 12/12. El programa de cada sábado se anuncia en el Instagram de Casa Ajena (@casaajena.uy).",
-   "ondaUrl": "/e/casa-ajena-summer-mundaka-2026-12-19/"
-  },
   {
    "id": "casa-ajena-lunes-el-popu-2026-12-21",
    "title": "Casa Ajena: los lunes en El Popu",
@@ -52,23 +18,6 @@
    "checkedAt": "2026-12-16",
    "note": "Evento abierto, sin entrada. Casa Ajena no publicó el horario: confirmalo en su Instagram (@casaajena.uy).",
    "ondaUrl": "/e/casa-ajena-lunes-el-popu-2026-12-21/"
-  },
-  {
-   "id": "casa-ajena-summer-mundaka-2026-12-26",
-   "title": "Casa Ajena Summer en Mundaka",
-   "date": "2026-12-26",
-   "time": "21:00",
-   "parte": "noche",
-   "city": "La Barra",
-   "place": "Mundaka Hostel Bar",
-   "description": "Casa Ajena Summer, el ciclo semanal de los sábados en Mundaka: candombe, jam en vivo y DJs hasta tarde.",
-   "cost": "Precio a confirmar",
-   "ticketUrl": null,
-   "sourceName": "Diario Correo de Punta del Este",
-   "sourceUrl": "https://correopuntadeleste.com/diciembre-cultural-feria-navidena-milongas-y-musica-en-vivo/",
-   "checkedAt": "2026-12-16",
-   "note": "Ciclo semanal que arrancó el 12/12. El programa de cada sábado se anuncia en el Instagram de Casa Ajena (@casaajena.uy).",
-   "ondaUrl": "/e/casa-ajena-summer-mundaka-2026-12-26/"
   },
   {
    "id": "adam-ten-b2b-mita-gami-2026-12-26",
@@ -375,23 +324,6 @@
    "checkedAt": "2026-12-11",
    "note": "Entradas por Passline según Modo Punta (consultado el 11/12/2026). Confirmá horario y precio antes de comprar.",
    "ondaUrl": "/e/michael-bibi-en-narbona-2027-01-02/"
-  },
-  {
-   "id": "casa-ajena-summer-mundaka-2027-01-02",
-   "title": "Casa Ajena Summer en Mundaka",
-   "date": "2027-01-02",
-   "time": "21:00",
-   "parte": "noche",
-   "city": "La Barra",
-   "place": "Mundaka Hostel Bar",
-   "description": "Casa Ajena Summer, el ciclo semanal de los sábados en Mundaka: candombe, jam en vivo y DJs hasta tarde.",
-   "cost": "Precio a confirmar",
-   "ticketUrl": null,
-   "sourceName": "Diario Correo de Punta del Este",
-   "sourceUrl": "https://correopuntadeleste.com/diciembre-cultural-feria-navidena-milongas-y-musica-en-vivo/",
-   "checkedAt": "2026-12-16",
-   "note": "Ciclo semanal que arrancó el 12/12. El programa de cada sábado se anuncia en el Instagram de Casa Ajena (@casaajena.uy).",
-   "ondaUrl": "/e/casa-ajena-summer-mundaka-2027-01-02/"
   },
   {
    "id": "music-on-open-park-2027-01-02",

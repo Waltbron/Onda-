@@ -3,7 +3,7 @@
 // Para sumar o sacar una fiesta a mano: data/sur-beat-curado.json (ids, marcas y artistas).
 export const fold=v=>String(v??'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[^a-z0-9]+/g,' ').trim();
 const SI=/\b(dj|djs|b2b|techno|tech house|house|afro house|melodic|electronica|electronic|rave|open air|minimal|progressive|trance)\b/;
-const NO=/\b(cumbia|cuarteto|reggaeton|karaoke|k onga|plena|murga|tango|folclore|tributo|matine|infantil|ninos)\b/;
+const NO=/\b(cumbia|cuarteto|reggaeton|karaoke|k onga|plena|murga|tango|folclore|tributo|matine|infantil|ninos|candombe)\b/;
 export function esElectronica(e,curado={}){
   if((curado.excluir||[]).includes(e.id))return false;
   if((curado.incluir||[]).includes(e.id))return true;

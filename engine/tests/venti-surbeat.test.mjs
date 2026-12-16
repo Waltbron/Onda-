@@ -28,6 +28,7 @@ test('Sur Beat: elige electrónica, deja afuera la cumbia y respeta el archivo c
   assert.equal(esElectronica(e,{excluir:['a']}),false);
   assert.equal(esElectronica({...e,description:'',title:'My Tribe Closing'},{marcas:['my tribe']}),true);
   assert.equal(esElectronica({...e,category:'Deporte'}),false);
+  assert.equal(esElectronica({...e,id:'d',title:'Casa Ajena',description:'Jam de candombe y DJ sets'}),false);
 });
 test('Sur Beat: momento por hora, orden por fecha y enlace a la ficha de ONDA',()=>{
   assert.equal(parteDe('17:00'),'sunset');assert.equal(parteDe('23:59'),'noche');assert.equal(parteDe('07:30'),'after');assert.equal(parteDe(null),null);
