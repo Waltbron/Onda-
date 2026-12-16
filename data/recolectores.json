@@ -69,6 +69,29 @@
    "nota": "Ticketera nacional: se queda sólo con lo que pasa en Maldonado."
   },
   {
+   "id": "venti",
+   "nombre": "Venti",
+   "tipo": "sitemap",
+   "lector": "venti",
+   "url": "https://venti.live/sitemap.xml",
+   "fichas": "/evento/",
+   "filtroUrl": "(pde|punta|maldonado|la-barra|jose-ignacio|manantiales|piriapolis|uruguay|narbona|open-park|medellin|cipriani|roll-and-rock|aguaverde|finquita|ballena|solanas|bikini|montoya)",
+   "max": 20,
+   "pausaMs": 10000,
+   "activo": true,
+   "probar": true,
+   "nota": "Revisado 16/12/2026: robots.txt permite /evento/* y /sitemap.xml (pide 10 s entre pedidos); sus términos (legals.venti.live, 09/04/2026) no prohíben leer el sitio. Sólo nombre, fecha, lugar y enlace; sin imágenes ni textos. Va a revisión."
+  },
+  {
+   "id": "flashpass",
+   "nombre": "Flashpass",
+   "tipo": "listado",
+   "url": "https://events.flashpass.com.ar/",
+   "activo": false,
+   "probar": false,
+   "nota": "APAGADO a propósito (16/12/2026): sus términos (secciones 5 y 11) prohíben copiar o descargar contenido sin permiso escrito, y no tiene eventos en Uruguay. Se prende sólo con autorización escrita."
+  },
+  {
    "id": "eventbrite-punta",
    "nombre": "Eventbrite · Punta del Este",
    "tipo": "listado",

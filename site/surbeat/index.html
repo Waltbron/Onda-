@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="es-UY">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#0A0A0A">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="iconos/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black">
+<meta name="apple-mobile-web-app-title" content="Sur Beat">
+<title>Sur Beat · fiestas electrónicas del Este</title>
+<meta name="claude:search" content="Agenda interna de prueba de fiestas electrónicas en Punta del Este, noche por noche: sunset, noche y after, con quién toca y dónde sacar entradas. Fondo negro, tipografía condensada marfil y verde lima.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter+Tight:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div class="cielo" aria-hidden="true"><i></i><i></i><i></i></div>
+<div class="grano" aria-hidden="true"></div>
+
+<header class="barra">
+  <a class="marca" href="#" aria-label="Sur Beat, inicio">Su<span class="r">R</span> Beat<span class="eq" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span></a>
+  <div class="derecha">
+    <div class="idiomas" role="group" aria-label="Idioma">
+      <button data-idioma="es" lang="es">ES</button><button data-idioma="en" lang="en">EN</button><button data-idioma="pt" lang="pt">PT</button>
+    </div>
+    <span class="prueba" id="aviso"></span>
+  </div>
+</header>
+
+<div class="cinta" aria-hidden="true"><div class="cinta-in" id="cinta"></div></div>
+
+<section class="hero">
+  <button class="zona" id="zona" aria-label="Cambiar zona">Punta del Este <span>↓</span></button>
+  <div class="zonas" id="zonas" hidden></div>
+  <h1 class="titular" id="titular">¿Dónde bailamos hoy?</h1>
+  <nav class="cuando" aria-label="Cuándo">
+    <button data-vista="hoy">Hoy</button>
+    <button data-vista="finde">El finde</button>
+    <button data-vista="temporada" class="on">Todo el verano</button>
+    <button data-vista="mias" class="mias">Mis fiestas <span id="cuenta-mias"></span></button>
+  </nav>
+  <div class="momentos" aria-label="Momento">
+    <button data-momento="sunset">Sunset</button>
+    <button data-momento="noche">Noche</button>
+    <button data-momento="after">After</button>
+  </div>
+</section>
+
+<main id="lista" aria-live="polite"></main>
+
+<footer class="pie"><p id="pie"></p></footer>
+
+<div class="ficha" id="ficha" role="dialog" aria-modal="true" aria-label="Detalle de la fiesta" hidden></div>
+<script src="app.js"></script>
+</body>
+</html>

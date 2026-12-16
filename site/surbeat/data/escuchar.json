@@ -1,0 +1,24 @@
+{
+  "nota": "Provisorio: un tema conocido de cada artista, elegido con la búsqueda de Spotify el 14/12/2026. Revisar antes de salir.",
+  "temas": {
+    "Adam Ten": { "id": "0divWrAf5awgfmCGyWhZ3j", "tema": "3 Days Later" },
+    "Mita Gami": { "id": "7njAlusJWPMvC6RTSWMlYs", "tema": "Looking For You" },
+    "Colyn": { "id": "6l4DAumg138A324aTQfXUi", "tema": "Wildfire (Colyn Remix)" },
+    "Nick Warren": { "id": "6eaAGJvzagZCOYVjBDQrJb", "tema": "Buenos Aires" },
+    "Sébastien Léger": { "id": "3CoXzpJExs6A23Y9r8WM4c", "tema": "Lanarka" },
+    "ANOTR": { "id": "0kl6Ozan3fuUdCl6TlB15v", "tema": "Talk To You" },
+    "Solomun": { "id": "0l2C9pw5nBeMlzQW8Xz8F9", "tema": "Late Night (Solomun Remix)" },
+    "Black Coffee": { "id": "200DiJQhDi69nkGXOrrJgn", "tema": "The Rapture Pt.III" },
+    "Hot Since 82": { "id": "0A4ZvzvZgPWYnavrgiAOLh", "tema": "Veins" },
+    "Michael Bibi": { "id": "6FzTK4thuT68kM23BLFjTo", "tema": "Got The Fire" },
+    "Marco Carola": { "id": "2bl1HGVcbzwKImHLJGnFs2", "tema": "Da Fonk (Marco Carola Bass Mix)" },
+    "Adriatique": { "id": "0aVrpFRLlrd5zVyPXWP3mS", "tema": "Miracle" },
+    "ARTBAT": { "id": "0gwNGHcBRYtF7mvgUczVo1", "tema": "Return to Oz (ARTBAT Remix)" },
+    "Mind Against": { "id": "3L8PDkMvIaOo3YaPgq8Mf3", "tema": "Love Seeking" },
+    "Mariano Mellino": { "id": "2qPKDc1CMqAOLFhEd8kpZ8", "tema": "Misery" },
+    "Franky Rizardo": { "id": "0niU8VMrQzSNhrmsiLlmeS", "tema": "Shinjuku" },
+    "Miss Monique": { "id": "2IUG5pEgIyvevQI92WB6Vh", "tema": "Concorde" },
+    "Juan Hansen": { "id": "4Y9rQ03HIlWrBo0A00NtZP", "tema": "Sentir Asi" },
+    "JP Posada": { "id": "5eP1pZ6HMi1xoQBxYYlV10", "tema": "Laguz" }
+  }
+}

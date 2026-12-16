@@ -1,7 +1,8 @@
 [build]
   publish = "site"
+  # Sur Beat (/surbeat/) toma de la agenda las fiestas electrónicas en cada deploy, también el diario.
   # Fichas, guías (hoy, finde, gratis, agenda) en español, inglés y portugués, portada /en/ y /pt/ y sitemap se arman solos en cada deploy.
-  command = "node scripts/share-pages.mjs && node scripts/seo-pages.mjs && node scripts/idiomas.mjs && node scripts/aligerar.mjs"
+  command = "node scripts/share-pages.mjs && node scripts/seo-pages.mjs && node scripts/idiomas.mjs && node scripts/sur-beat.mjs && node scripts/aligerar.mjs"
 
 [build.environment]
   NODE_VERSION = "22"
@@ -32,5 +33,16 @@
 
 [[headers]]
   for = "/sw.js"
+  [headers.values]
+    Cache-Control = "no-cache"
+
+# Sur Beat: app aparte para fiestas electrónicas, sin indexar mientras es prueba interna.
+[[headers]]
+  for = "/surbeat/*"
+  [headers.values]
+    X-Robots-Tag = "noindex, nofollow"
+
+[[headers]]
+  for = "/surbeat/sw.js"
   [headers.values]
     Cache-Control = "no-cache"
