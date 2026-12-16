@@ -1,6 +1,6 @@
 # ONDA · Tablero de revisión
 
-Actualizado: 15/12/2026, 04:35 (hora de Uruguay). Se rehace solo cada vez que corren los buscadores (07:10 y 19:10).
+Actualizado: 16/12/2026, 01:45 (hora de Uruguay). Se rehace solo cada vez que corren los buscadores (07:10 y 19:10).
 
 Nada de esta lista está publicado en enonda.app. Para cargar algo, decile a Claude cuál (por ejemplo: «cargá del tablero el 27/12 de Colyn»).
 
@@ -10,11 +10,10 @@ Son del MACA, que se carga solo, pero algo no cerró (fecha rara, posible duplic
 
 Nada con dudas por ahora.
 
-## Para revisar (77)
+## Para revisar (78)
 
 Planes que encontraron los buscadores y el radar en otras fuentes. Esperan tu visto bueno.
 
-- **15/12 · Torneos semanales de poker** · Poker Room · [ver fuente](https://agendadeleste.com/evento/torneos-semanales-de-poker-20261215-2000)
 - **17/12 · Torneos semanales de poker** · Poker Room · [ver fuente](https://agendadeleste.com/evento/torneos-semanales-de-poker-20261217-2000)
 - **18/12 · Compenetrados · 15 años en Piriápolis** · Centro Cultural Espacio Miramar · [ver fuente](https://agendadeleste.com/evento/compenetrados-15-anos-en-piriapolis-20261204-2100)
 - **18/12 · Concierto navideño de la Orquesta Departamental** · Plaza Artigas · [ver fuente](https://maldonado.gub.uy/noticias/orquesta-departamental-invita-disfrutar-sus-clasicos-conciertos-navidenos)
@@ -30,6 +29,7 @@ Planes que encontraron los buscadores y el radar en otras fuentes. Esperan tu vi
 - **24/12 · Navidad en The Grand Hotel** · The Grand Hotel Punta del Este · [ver fuente](https://www.passline.com/eventos/navidad-en-the-grand-hotel)
 - **24/12 · Torneos semanales de poker** · Poker Room · [ver fuente](https://agendadeleste.com/evento/torneos-semanales-de-poker-20261224-2000)
 - **25/12 · Navidat 2026** · Lobos Rugby Club · [ver fuente](https://app.entraste.com/events/navidat-2026)
+- **26/12 · Mític 26/12** · Punta del Este · [ver fuente](https://app.entraste.com/events/mitic-2612)
 - **27/12 · Colyn en Punta del Este · Flama x Boomer** · Roll and Rock Beach House · [ver fuente](https://agendadeleste.com/evento/colyn-flama-x-boomer-20261227-2300)
 - **27/12 · Francisco Da Rosa / Magdalena Píriz / Beto Gorozurreta** · Parque Temático Pueblo Gaucho · [ver fuente](https://maldonado.gub.uy/sites/default/files/2026-12/Programa%20Pueblo%20Gaucho.pdf)
 - **27/12 · MY TRIBE Opening - You Are My Tribe** · Narbona PDE · [ver fuente](https://www.passline.com/eventos/2712-my-tribe-opening-you-are-my-tribe)
@@ -46,6 +46,7 @@ Planes que encontraron los buscadores y el radar en otras fuentes. Esperan tu vi
 - **31/12 · Hot Since 82 NYE · La Finca & Fragment** · Medellín Polo Club & Cabalgatas · [ver fuente](https://agendadeleste.com/evento/hot-since-82-nye-20261231-2359)
 - **31/12 · LA TM - NEW YEARS EVE - PDE NARBONA 31.12** · Narbona PDE · [ver fuente](https://www.passline.com/eventos/la-tm-new-years-eve-pde-narbona-3112)
 - **31/12 · NYE EN SOHO** · Punta del Este · [ver fuente](https://app.entraste.com/events/nye-en-soho)
+- **31/12 · Sensation New Years Eve · #GetTheKey** · 104 · [ver fuente](https://agendadeleste.com/evento/sensation-new-years-eve-20261231-2359)
 - **31/12 · Torneos semanales de poker** · Poker Room · [ver fuente](https://agendadeleste.com/evento/torneos-semanales-de-poker-20261231-2000)
 - **01/01 · Año Nuevo en el Mar · Punta del Este** · Puerto de Punta del Este · [ver fuente](https://agendadeleste.com/evento/ano-nuevo-en-el-mar-punta-del-este-20261231-1600)
 - **02/01 · Ensamble OI** · Arboretum Lussich · [ver fuente](https://maldonado.gub.uy/sites/default/files/2026-12/Programa%20Arboretum%20Verano%202027.pdf)

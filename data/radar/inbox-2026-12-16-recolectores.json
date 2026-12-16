@@ -1,0 +1,34 @@
+{
+  "schemaVersion": "1.0",
+  "project": "ONDA",
+  "generatedAt": "2026-12-16T04:43:13.322Z",
+  "generatedFrom": "recolectores-onda",
+  "ingestionStatus": "review-only",
+  "published": false,
+  "candidates": [
+    {
+      "key": "entraste-mitic-26-12-2026-12-26",
+      "title": "Mític 26/12",
+      "date": "2026-12-26",
+      "venue": "",
+      "city": "Punta del Este",
+      "category": "Cultura",
+      "sourceUrl": "https://app.entraste.com/events/mitic-2612",
+      "verificationStatus": "descubierto",
+      "publicationAllowed": false,
+      "notes": "23:59; recolector entraste; consulta 2026-12-16 01:43 UYT"
+    },
+    {
+      "key": "agenda-del-este-sensation-new-years-eve-getthekey-2026-12-31",
+      "title": "Sensation New Years Eve · #GetTheKey",
+      "date": "2026-12-31",
+      "venue": "104",
+      "city": "Punta del Este",
+      "category": "Cultura",
+      "sourceUrl": "https://agendadeleste.com/evento/sensation-new-years-eve-20261231-2359",
+      "verificationStatus": "descubierto",
+      "publicationAllowed": false,
+      "notes": "23:59; recolector agenda-del-este; consulta 2026-12-16 01:43 UYT"
+    }
+  ]
+}
