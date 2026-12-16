@@ -1,0 +1,34 @@
+{
+  "schemaVersion": "1.0",
+  "project": "ONDA",
+  "generatedAt": "2026-12-16T21:30:00-03:00",
+  "generatedFrom": "radar-onda",
+  "ingestionStatus": "review-only",
+  "published": false,
+  "candidates": [
+    {
+      "key": "portal-jam-arriba-el-sol-2026-12-19",
+      "title": "Portal Jam: Arriba el sol",
+      "date": "2026-12-19",
+      "venue": "Portal Bosque (Jardín del Cofre)",
+      "city": "La Barra",
+      "category": "Música",
+      "sourceUrl": "https://www.portalbosque.org/actividad/portal-jam-2026",
+      "verificationStatus": "descubierto",
+      "publicationAllowed": false,
+      "notes": "Sábado 19/12, 21:00. Jam de música de Portal Bosque, edición «Arriba el sol»: se toca, se comparte y se crean versiones propias. Para adultos. Entradas en su web: miembros gratis, visitantes UYU 1.750. Predio de la Fundación Portal Bosque en las afueras de La Barra (sin dirección exacta publicada). Pedido por Javier. Consulta 2026-12-16 21:30 UYT."
+    },
+    {
+      "key": "el-beril-10-temporadas-roque-bellini-2026-12-17",
+      "title": "El Beril cumple 10 temporadas: Roque Bellini, Rui Cedréz y más",
+      "date": "2026-12-17",
+      "venue": "El Beril",
+      "city": "Piriápolis",
+      "category": "Música",
+      "sourceUrl": "https://www.instagram.com/el.beril/p/Dg_LfiJI7ak/",
+      "verificationStatus": "descubierto",
+      "publicationAllowed": false,
+      "notes": "Jueves 17/12, 18:00 a 00:00. Fiesta de 10 años de El Beril en Punta Fría (Piriápolis), con la calle cortada: DJ Pate, Roque Bellini (él dice que toca a las 19:00), Rui Cedréz, Coleguillas Crew, La Salada del Mar, pintura en vivo, feria gastronómica y de emprendedores. Apoyan Municipio de Piriápolis e Intendencia de Maldonado. Precio a confirmar. Pedido por Javier. Consulta 2026-12-16 21:30 UYT."
+    }
+  ]
+}

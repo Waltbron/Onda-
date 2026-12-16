@@ -1,6 +1,6 @@
 # ONDA · Tablero de revisión
 
-Actualizado: 16/12/2026, 16:55 (hora de Uruguay). Se rehace solo cada vez que corren los buscadores (07:10 y 19:10).
+Actualizado: 16/12/2026, 20:09 (hora de Uruguay). Se rehace solo cada vez que corren los buscadores (07:10 y 19:10).
 
 Nada de esta lista está publicado en enonda.app. Para cargar algo, decile a Claude cuál (por ejemplo: «cargá del tablero el 27/12 de Colyn»).
 
@@ -10,10 +10,11 @@ Son del MACA, que se carga solo, pero algo no cerró (fecha rara, posible duplic
 
 Nada con dudas por ahora.
 
-## Para revisar (78)
+## Para revisar (80)
 
 Planes que encontraron los buscadores y el radar en otras fuentes. Esperan tu visto bueno.
 
+- **17/12 · El Beril cumple 10 temporadas: Roque Bellini, Rui Cedréz y más** · El Beril · [ver fuente](https://www.instagram.com/el.beril/p/Dg_LfiJI7ak/)
 - **17/12 · Torneos semanales de poker** · Poker Room · [ver fuente](https://agendadeleste.com/evento/torneos-semanales-de-poker-20261217-2000)
 - **18/12 · Compenetrados · 15 años en Piriápolis** · Centro Cultural Espacio Miramar · [ver fuente](https://agendadeleste.com/evento/compenetrados-15-anos-en-piriapolis-20261204-2100)
 - **18/12 · Concierto navideño de la Orquesta Departamental** · Plaza Artigas · [ver fuente](https://maldonado.gub.uy/noticias/orquesta-departamental-invita-disfrutar-sus-clasicos-conciertos-navidenos)
@@ -22,6 +23,7 @@ Planes que encontraron los buscadores y el radar en otras fuentes. Esperan tu vi
 - **19/12 · Concierto navideño de la Orquesta Departamental** · Espacio Cultural – Mercadillo · [ver fuente](https://maldonado.gub.uy/noticias/orquesta-departamental-invita-disfrutar-sus-clasicos-conciertos-navidenos)
 - **19/12 · Homenaje a John Lennon** · Arboretum Lussich · [ver fuente](https://maldonado.gub.uy/sites/default/files/2026-12/Programa%20Arboretum%20Verano%202027.pdf)
 - **19/12 · Padel Social Club Pre Summer Edition** · Punta del Este · [ver fuente](https://app.entraste.com/events/padel-social-club-pre-summer-edition)
+- **19/12 · Portal Jam: Arriba el sol** · Portal Bosque (Jardín del Cofre) · [ver fuente](https://www.portalbosque.org/actividad/portal-jam-2026)
 - **19/12 · Summer Session 19/12** · Punta del Este · [ver fuente](https://app.entraste.com/events/summer-session-1912)
 - **22/12 · Torneos semanales de poker** · Poker Room · [ver fuente](https://agendadeleste.com/evento/torneos-semanales-de-poker-20261222-2000)
 - **23/12 · Concierto navideño de la Orquesta Departamental** · Plaza 19 de Abril · [ver fuente](https://maldonado.gub.uy/noticias/orquesta-departamental-invita-disfrutar-sus-clasicos-conciertos-navidenos)

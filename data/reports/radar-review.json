@@ -1,11 +1,11 @@
 {
   "schemaVersion": "1.0",
-  "at": "2026-12-16T19:55:36.637Z",
+  "at": "2026-12-16T23:09:48.848Z",
   "mode": "review-only",
   "published": false,
-  "sourceFiles": 26,
-  "total": 221,
-  "pending": 109,
+  "sourceFiles": 27,
+  "total": 223,
+  "pending": 111,
   "expired": 100,
   "possibleDuplicates": 12,
   "invalid": 0,
@@ -3403,6 +3403,41 @@
       "status": "pendiente-de-verificar",
       "sourceFile": "inbox-2026-12-16-recolectores.json",
       "tags": [],
+      "sourceType": "otra-fuente",
+      "ticketera": null
+    },
+    {
+      "key": "portal-jam-arriba-el-sol-2026-12-19",
+      "title": "Portal Jam: Arriba el sol",
+      "date": "2026-12-19",
+      "city": "La Barra",
+      "venue": "Portal Bosque (Jardín del Cofre)",
+      "category": "Música",
+      "sourceUrl": "https://www.portalbosque.org/actividad/portal-jam-2026",
+      "status": "pendiente-de-verificar",
+      "sourceFile": "inbox-2026-12-16.json",
+      "tags": [
+        "musica-en-vivo",
+        "aire-libre"
+      ],
+      "sourceType": "otra-fuente",
+      "ticketera": null
+    },
+    {
+      "key": "el-beril-10-temporadas-roque-bellini-2026-12-17",
+      "title": "El Beril cumple 10 temporadas: Roque Bellini, Rui Cedréz y más",
+      "date": "2026-12-17",
+      "city": "Piriápolis",
+      "venue": "El Beril",
+      "category": "Música",
+      "sourceUrl": "https://www.instagram.com/el.beril/p/Dg_LfiJI7ak/",
+      "status": "pendiente-de-verificar",
+      "sourceFile": "inbox-2026-12-16.json",
+      "tags": [
+        "electronica",
+        "gastronomia",
+        "feria"
+      ],
       "sourceType": "otra-fuente",
       "ticketera": null
     }
