@@ -41,3 +41,13 @@ test('Sur Beat en enonda.app: no se indexa y se arma en cada deploy',()=>{
   assert.match(toml,/\/surbeat\/\*[\s\S]*?noindex/);
   assert.match(readFileSync(new URL('../../site/surbeat/index.html',import.meta.url),'utf8'),/noindex/);
 });
+
+import {pistaDeTexto} from '../src/recolectores.mjs';
+test('Portal Bosque: fecha y hora escritas en la ficha, lugar fijo, va a revisión',()=>{
+  const html=`<html><head><meta property="og:title" content="Portal Jam: Arriba el sol"><script>{"otra":"3 de marzo"}</script></head><body><nav>Agenda</nav><h1>Portal Jam: Arriba el sol</h1><p>Sábado, 19 de Diciembre</p><p>21:00 hs</p><p>Jardín del Cofre</p></body></html>`;
+  const {pista}=pistaDeTexto(html,'https://www.portalbosque.com/actividad/portal-jam-2026',{consultadoEn:'2026-12-16 20:00',ciudad:'La Barra',lugar:'Portal Bosque',recolector:'portal-bosque'});
+  assert.equal(pista.title,'Portal Jam: Arriba el sol');assert.match(pista.date,/-12-19$/);assert.match(pista.notes,/21:00/);
+  assert.equal(pista.city,'La Barra');assert.equal(pista.publicationAllowed,false);
+  const rep=pistaDeTexto('<meta property="og:title" content="Experiencia Portal"><body><p>Todos los Sabados y Domingos</p><p>9:00 hs</p></body>','https://www.portalbosque.com/actividad/x',{consultadoEn:'x',ciudad:'La Barra',lugar:'Portal Bosque',recolector:'portal-bosque'});
+  assert.equal(rep.pista,null);
+});

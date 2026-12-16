@@ -15,7 +15,7 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
-      - name: Lector de Venti, sin escribir
+      - name: Lectores de Venti y Portal Bosque, sin escribir
         run: |
-          node scripts/recolectar.mjs --solo=venti --diagnostico
+          node scripts/recolectar.mjs --solo=venti,portal-bosque --diagnostico
           node -e 'const r=require("./data/reports/recolectores-diagnostico.json");console.log(JSON.stringify({recolectores:r.recolectores,pistas:r.pistas},null,1))'
