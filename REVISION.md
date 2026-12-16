@@ -1,6 +1,6 @@
 # ONDA · Tablero de revisión
 
-Actualizado: 16/12/2026, 20:11 (hora de Uruguay). Se rehace solo cada vez que corren los buscadores (07:10 y 19:10).
+Actualizado: 16/12/2026, 20:14 (hora de Uruguay). Se rehace solo cada vez que corren los buscadores (07:10 y 19:10).
 
 Nada de esta lista está publicado en enonda.app. Para cargar algo, decile a Claude cuál (por ejemplo: «cargá del tablero el 27/12 de Colyn»).
 
@@ -10,7 +10,7 @@ Son del MACA, que se carga solo, pero algo no cerró (fecha rara, posible duplic
 
 Nada con dudas por ahora.
 
-## Para revisar (78)
+## Para revisar (81)
 
 Planes que encontraron los buscadores y el radar en otras fuentes. Esperan tu visto bueno.
 
@@ -23,6 +23,7 @@ Planes que encontraron los buscadores y el radar en otras fuentes. Esperan tu vi
 - **19/12 · Homenaje a John Lennon** · Arboretum Lussich · [ver fuente](https://maldonado.gub.uy/sites/default/files/2026-12/Programa%20Arboretum%20Verano%202027.pdf)
 - **19/12 · Padel Social Club Pre Summer Edition** · Punta del Este · [ver fuente](https://app.entraste.com/events/padel-social-club-pre-summer-edition)
 - **19/12 · Summer Session 19/12** · Punta del Este · [ver fuente](https://app.entraste.com/events/summer-session-1912)
+- **21/12 · Casa Ajena · Lunes en El Popu** · Natural y Popular (El Popu) · [ver fuente](https://www.instagram.com/p/Dg5hrLVRLsW/)
 - **22/12 · Torneos semanales de poker** · Poker Room · [ver fuente](https://agendadeleste.com/evento/torneos-semanales-de-poker-20261222-2000)
 - **23/12 · Concierto navideño de la Orquesta Departamental** · Plaza 19 de Abril · [ver fuente](https://maldonado.gub.uy/noticias/orquesta-departamental-invita-disfrutar-sus-clasicos-conciertos-navidenos)
 - **24/12 · NAVIDAD EN SOHO** · Punta del Este · [ver fuente](https://app.entraste.com/events/navidad-en-soho)
@@ -35,6 +36,7 @@ Planes que encontraron los buscadores y el radar en otras fuentes. Esperan tu vi
 - **27/12 · MY TRIBE Opening - You Are My Tribe** · Narbona PDE · [ver fuente](https://www.passline.com/eventos/2712-my-tribe-opening-you-are-my-tribe)
 - **27/12 · ROOTS** · Punta del Este · [ver fuente](https://app.entraste.com/events/roots)
 - **28/12 · BLAVICIO 1ST CHAPTER - AT OPEN PARK** · Punta del Este · [ver fuente](https://app.entraste.com/events/blavicio-1st-chapter-at-open-park)
+- **28/12 · Casa Ajena · Lunes en El Popu** · Natural y Popular (El Popu) · [ver fuente](https://www.instagram.com/p/Dg5hrLVRLsW/)
 - **28/12 · WELCOME PUNTA VERANO · PAQUETE DE EVENTOS** · Punta del Este · [ver fuente](https://agendadeleste.com/evento/welcome-punta-verano-package-20261228-0000)
 - **29/12 · Palito Bombón** · 104 · [ver fuente](https://app.entraste.com/events/palito-bombon)
 - **29/12 · Solomun PDE 2026** · Open Park · [ver fuente](https://app.entraste.com/events/solomun-pde-2026)
@@ -56,6 +58,7 @@ Planes que encontraron los buscadores y el radar en otras fuentes. Esperan tu vi
 - **03/01 · PUNTA VERANO 2027 HUGEL CLOSING SEASON** · Manantiales Beach · [ver fuente](https://puntaverano.uy/)
 - **03/01 · Raúl Cejas / Agustín Cima / Trovadores Esteños** · Parque Temático Pueblo Gaucho · [ver fuente](https://maldonado.gub.uy/sites/default/files/2026-12/Programa%20Pueblo%20Gaucho.pdf)
 - **03/01 · WELCOME PUNTA VERANO · PAQUETE DE EVENTOS** · Punta del Este · [ver fuente](https://agendadeleste.com/evento/welcome-punta-verano-package-20261228-0000)
+- **04/01 · Casa Ajena · Lunes en El Popu** · Natural y Popular (El Popu) · [ver fuente](https://www.instagram.com/p/Dg5hrLVRLsW/)
 - **04/01 · Tennis Camp de la Academia de Rafael Nadal** · Cantegril Country Club · [ver fuente](https://maldonado.gub.uy/turismo-deportivo)
 - **06/01 · ESTE ARTE 2027** · Pavilion VIK · [ver fuente](https://es.estearte.com/info)
 - **07/01 · Festivalona** · Predio Ferona · [ver fuente](https://venti.live/evento/festivalona)

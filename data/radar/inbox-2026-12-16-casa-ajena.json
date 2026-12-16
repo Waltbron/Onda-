@@ -1,0 +1,46 @@
+{
+  "schemaVersion": "1.0",
+  "project": "ONDA",
+  "generatedAt": "2026-12-16T23:40:00Z",
+  "generatedFrom": "radar-onda",
+  "ingestionStatus": "review-only",
+  "published": false,
+  "candidates": [
+    {
+      "key": "casa-ajena-lunes-el-popu-2026-12-21",
+      "title": "Casa Ajena · Lunes en El Popu",
+      "date": "2026-12-21",
+      "venue": "Natural y Popular (El Popu)",
+      "city": "La Barra",
+      "category": "Música",
+      "sourceUrl": "https://www.instagram.com/p/Dg5hrLVRLsW/",
+      "verificationStatus": "descubierto",
+      "publicationAllowed": false,
+      "notes": "Ciclo semanal de los lunes de @casaajena.uy en El Popu (Juan Pedro López 1018, Ruta 10, La Barra). Formato del 13/12: DJ set, jam session con músicos invitados, tarot, feria gráfica y de diseño, ropa de segunda mano y tatuajes flash; promos de barra. Hora a confirmar (el posteo no la dice). Precio a confirmar."
+    },
+    {
+      "key": "casa-ajena-lunes-el-popu-2026-12-28",
+      "title": "Casa Ajena · Lunes en El Popu",
+      "date": "2026-12-28",
+      "venue": "Natural y Popular (El Popu)",
+      "city": "La Barra",
+      "category": "Música",
+      "sourceUrl": "https://www.instagram.com/p/Dg5hrLVRLsW/",
+      "verificationStatus": "descubierto",
+      "publicationAllowed": false,
+      "notes": "Mismo ciclo semanal de los lunes de @casaajena.uy en El Popu. Hora a confirmar. Precio a confirmar."
+    },
+    {
+      "key": "casa-ajena-lunes-el-popu-2027-01-04",
+      "title": "Casa Ajena · Lunes en El Popu",
+      "date": "2027-01-04",
+      "venue": "Natural y Popular (El Popu)",
+      "city": "La Barra",
+      "category": "Música",
+      "sourceUrl": "https://www.instagram.com/p/Dg5hrLVRLsW/",
+      "verificationStatus": "descubierto",
+      "publicationAllowed": false,
+      "notes": "Mismo ciclo semanal de los lunes de @casaajena.uy en El Popu. Hora a confirmar. Precio a confirmar."
+    }
+  ]
+}
