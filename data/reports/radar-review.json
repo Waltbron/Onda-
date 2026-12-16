@@ -1,13 +1,13 @@
 {
   "schemaVersion": "1.0",
-  "at": "2026-12-16T23:09:48.848Z",
+  "at": "2026-12-16T23:11:14.842Z",
   "mode": "review-only",
   "published": false,
   "sourceFiles": 27,
   "total": 223,
-  "pending": 111,
+  "pending": 109,
   "expired": 100,
-  "possibleDuplicates": 12,
+  "possibleDuplicates": 14,
   "invalid": 0,
   "leads": [
     {
@@ -3414,7 +3414,7 @@
       "venue": "Portal Bosque (Jardín del Cofre)",
       "category": "Música",
       "sourceUrl": "https://www.portalbosque.org/actividad/portal-jam-2026",
-      "status": "pendiente-de-verificar",
+      "status": "posible-duplicado",
       "sourceFile": "inbox-2026-12-16.json",
       "tags": [
         "musica-en-vivo",
@@ -3431,7 +3431,7 @@
       "venue": "El Beril",
       "category": "Música",
       "sourceUrl": "https://www.instagram.com/el.beril/p/Dg_LfiJI7ak/",
-      "status": "pendiente-de-verificar",
+      "status": "posible-duplicado",
       "sourceFile": "inbox-2026-12-16.json",
       "tags": [
         "electronica",
