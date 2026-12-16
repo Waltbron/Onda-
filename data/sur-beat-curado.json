@@ -1,0 +1,42 @@
+{
+  "nota": "Sur Beat toma de ONDA las fiestas electrónicas. Esto ajusta la selección automática: 'incluir' y 'excluir' son ids de ONDA; 'marcas' son ciclos, fiestas o DJs que cuentan como electrónica aunque la ficha no lo diga.",
+  "incluir": [
+    "reveillon-unique-punta-verano-2026-12-31"
+  ],
+  "excluir": [
+    "el-beril-10-temporadas-2026-12-17"
+  ],
+  "marcas": [
+    "my tribe",
+    "music on",
+    "arcana",
+    "endless sound",
+    "hedkandi",
+    "listen to flow",
+    "fantasy",
+    "sensation",
+    "collage",
+    "la juanita",
+    "innellea",
+    "black coffee",
+    "hot since 82",
+    "solomun",
+    "anotr",
+    "adriatique",
+    "michael bibi",
+    "artbat",
+    "marco carola",
+    "franky rizardo",
+    "adam ten",
+    "mita gami",
+    "colyn",
+    "miss monique",
+    "nick warren",
+    "sebastien leger",
+    "mind against",
+    "chapa castelo",
+    "bob tosh",
+    "juan hansen",
+    "aura"
+  ]
+}

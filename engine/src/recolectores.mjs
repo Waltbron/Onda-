@@ -3,9 +3,9 @@
 import {parseJSONLDEvents} from './html-adapter.mjs';
 import {parseICS} from './ics-adapter.mjs';
 
-export const ZONAS=['punta del este','la barra','manantiales','jose ignacio','punta ballena','piriapolis','san carlos','garzon','la juanita','pan de azucar','solanas','portezuelo','punta colorada','sauce de portezuelo','balneario buenos aires','el chorro','aigua','pueblo eden','las flores','bella vista','chihuahua','pinares','cantegril','san rafael','playa mansa','playa brava','la mansa','la brava','ocean park','el tesoro','la capuera','gorlero','conrad','enjoy punta','medio y medio','maca','atchugarry','casapueblo','arboretum lussich','maldonado'];
+export const ZONAS=['punta del este','la barra','manantiales','jose ignacio','punta ballena','piriapolis','san carlos','garzon','la juanita','pan de azucar','solanas','portezuelo','punta colorada','sauce de portezuelo','balneario buenos aires','el chorro','aigua','pueblo eden','las flores','bella vista','chihuahua','pinares','cantegril','san rafael','playa mansa','playa brava','la mansa','la brava','ocean park','el tesoro','la capuera','gorlero','conrad','enjoy punta','medio y medio','maca','atchugarry','casapueblo','arboretum lussich','maldonado','pde','roll and rock','open park','medellin polo club','montoya','aguaverde'];
 export const fold=v=>String(v??'').normalize('NFD').replace(/[̀-ͯ]/g,'').toLowerCase().replace(/[^a-z0-9]+/g,' ').trim();
-const CIUDADES={'punta del este':'Punta del Este','maldonado':'Maldonado','la barra':'La Barra','manantiales':'Manantiales','jose ignacio':'José Ignacio','punta ballena':'Punta Ballena','piriapolis':'Piriápolis','san carlos':'San Carlos','garzon':'Garzón','pan de azucar':'Pan de Azúcar','aigua':'Aiguá','pueblo eden':'Pueblo Edén','solanas':'Punta Ballena','portezuelo':'Punta Ballena','punta colorada':'Piriápolis','la juanita':'José Ignacio','cantegril':'Punta del Este','san rafael':'Punta del Este','gorlero':'Punta del Este','conrad':'Punta del Este','enjoy punta':'Punta del Este','playa mansa':'Punta del Este','playa brava':'Punta del Este','la capuera':'Piriápolis','el chorro':'Manantiales','las flores':'Piriápolis','bella vista':'Piriápolis','balneario buenos aires':'José Ignacio','pinares':'Punta del Este','maca':'Manantiales','atchugarry':'Manantiales','medio y medio':'Punta Ballena','casapueblo':'Punta Ballena','arboretum lussich':'Punta Ballena','el tesoro':'La Barra','ocean park':'Maldonado','chihuahua':'Punta Ballena','la mansa':'Punta del Este','la brava':'Punta del Este','sauce de portezuelo':'Punta Ballena'};
+const CIUDADES={'punta del este':'Punta del Este','maldonado':'Maldonado','la barra':'La Barra','manantiales':'Manantiales','jose ignacio':'José Ignacio','punta ballena':'Punta Ballena','piriapolis':'Piriápolis','san carlos':'San Carlos','garzon':'Garzón','pan de azucar':'Pan de Azúcar','aigua':'Aiguá','pueblo eden':'Pueblo Edén','solanas':'Punta Ballena','portezuelo':'Punta Ballena','punta colorada':'Piriápolis','la juanita':'José Ignacio','cantegril':'Punta del Este','san rafael':'Punta del Este','gorlero':'Punta del Este','conrad':'Punta del Este','enjoy punta':'Punta del Este','playa mansa':'Punta del Este','playa brava':'Punta del Este','la capuera':'Piriápolis','el chorro':'Manantiales','las flores':'Piriápolis','bella vista':'Piriápolis','balneario buenos aires':'José Ignacio','pinares':'Punta del Este','maca':'Manantiales','atchugarry':'Manantiales','medio y medio':'Punta Ballena','casapueblo':'Punta Ballena','arboretum lussich':'Punta Ballena','el tesoro':'La Barra','ocean park':'Maldonado','chihuahua':'Punta Ballena','la mansa':'Punta del Este','la brava':'Punta del Este','sauce de portezuelo':'Punta Ballena','pde':'Punta del Este','roll and rock':'Punta del Este','open park':'Punta del Este','medellin polo club':'Punta del Este','montoya':'La Barra','aguaverde':'La Barra'};
 export function zonaDe(texto){
   const t=' '+fold(texto)+' ';
   for(const z of ZONAS)if(t.includes(' '+z+' '))return CIUDADES[z]||null;
@@ -163,4 +163,38 @@ export function fichaOnda(grupo,{hoy,fuente,idsUsados=new Set()}){
 export function aficheDe(ficha,extra){
   if(!extra?.imagen)return null;
   return {imageUrl:extra.imagen,imageType:'poster',imageAlt:`Afiche de «${ficha.title}»`,imageCredit:'MACA · agenda oficial',imageSourceUrl:ficha.sourceUrl};
+}
+
+// Venti (venti.live): sus fichas se arman con JavaScript y no traen JSON-LD, pero el og:title sí trae
+// nombre, fecha y lugar: «Compra tus entradas para X en Venti | 27 de dic de 2026 | Lugar».
+// Sólo deja pistas del Este para revisar; la hora y el precio se completan en la revisión.
+const MES_CORTO={ene:1,feb:2,mar:3,abr:4,may:5,jun:6,jul:7,ago:8,sep:9,set:9,oct:10,nov:11,dic:12};
+export function pistaDeVenti(html,url,{consultadoEn}){
+  const titulo=metaDe(html).title;if(!titulo)return {pista:null,motivo:'sin og:title'};
+  const t=titulo.replace(/&amp;/g,'&').replace(/&quot;/g,'"').replace(/&#0?39;/g,"'");
+  const m=/^Compra tus entradas para (.+?) en Venti \| (\d{1,2}) de ([a-z]{3})[a-z]* de (\d{4})(?: \| (.+))?$/i.exec(t.trim());
+  if(!m||!MES_CORTO[fold(m[3])])return {pista:null,motivo:'og:title con otro formato'};
+  const date=`${m[4]}-${String(MES_CORTO[fold(m[3])]).padStart(2,'0')}-${m[2].padStart(2,'0')}`;
+  const nombre=m[1].replace(/\s+[-–]\s+\d{1,2} de [a-záéíóú]+(?:\s*@.*)?$/i,'').trim()||m[1];
+  const lugar=(m[5]||'').trim();
+  const zonaEn=[lugar,m[1],new URL(url).pathname.replace(/[-/]/g,' ')].join(' ');
+  const p=aPista({title:nombre,date,place:lugar,sourceUrl:url,category:'Fiestas'},{recolector:'venti',consultadoEn,contexto:zonaEn});
+  if(p)p.notes+='; datos del título de la ficha en Venti: confirmar hora y precio';
+  return {pista:p,motivo:p?null:'fuera del Este'};
+}
+
+// Fichas sin JSON-LD que muestran la fecha escrita («Sábado, 19 de Diciembre», «21:00 hs»): Portal Bosque.
+// Fuente de un solo lugar: ciudad y lugar fijos en data/recolectores.json. Sin fecha clara, no deja pista.
+export function pistaDeTexto(html,url,{consultadoEn,ciudad,lugar,recolector,categoria='Música'}){
+  const titulo=SIN_ETIQUETAS(metaDe(html).title||'').replace(/\s*[|·–-]\s*Portal Bosque\s*$/i,'').trim();
+  if(!titulo)return {pista:null,motivo:'sin título'};
+  const cuerpo=SIN_ETIQUETAS(String(html).replace(/<(script|style|noscript|head)\b[\s\S]*?<\/\1>/gi,' ').replace(/<(header|nav|footer)\b[\s\S]*?<\/\1>/gi,' '));
+  if(/todos los (lunes|martes|miercoles|miércoles|jueves|viernes|sabados|sábados|domingos|dias|días)/i.test(cuerpo.slice(0,1500)))return {pista:null,motivo:'actividad que se repite'};
+  const date=fechaDeTexto(cuerpo,{publicadoEn:new Date().toISOString()});
+  if(!date)return {pista:null,motivo:'sin fecha'};
+  const hora=/\b([01]?\d|2[0-3])[:.]([0-5]\d)\s*(?:hs|h)\b/i.exec(cuerpo);
+  const ev={title:titulo,date,time:hora?`${hora[1].padStart(2,'0')}:${hora[2]}`:null,place:lugar,sourceUrl:url,category:categoria};
+  const p=aPista(ev,{recolector,consultadoEn,ciudadFija:ciudad});
+  if(p&&!ev.time)p.notes+='; sin hora en la ficha';
+  return {pista:p,motivo:p?null:'fuera del Este'};
 }

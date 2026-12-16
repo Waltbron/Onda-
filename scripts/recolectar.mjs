@@ -8,7 +8,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import {fileURLToPath} from 'node:url';
 import {mayFetch} from '../engine/src/robots-policy.mjs';
-import {enlacesDeFichas,urlsDeSitemap,metaDe,lugarDeJsonLd,pistasDe,pistasDeInstagram,soloNuevas,hoyUruguay,extrasDeFicha,dudasDe,agruparFunciones,fichaOnda,aficheDe} from '../engine/src/recolectores.mjs';
+import {pistaDeVenti,pistaDeTexto,enlacesDeFichas,urlsDeSitemap,metaDe,lugarDeJsonLd,pistasDe,pistasDeInstagram,soloNuevas,hoyUruguay,extrasDeFicha,dudasDe,agruparFunciones,fichaOnda,aficheDe} from '../engine/src/recolectores.mjs';
 import {publicCatalog} from '../engine/src/pipeline.mjs';
 const root=path.resolve(path.dirname(fileURLToPath(import.meta.url)),'..');
 const leer=p=>JSON.parse(fs.readFileSync(path.join(root,p),'utf8'));
@@ -34,12 +34,28 @@ async function permitido(url){
   }
   return mayFetch(robotsCache.get(o),url,UA);
 }
+// Fichas que ya pasaron por la bandeja o ya están en la agenda: no se vuelven a bajar.
+const sinBarra=u=>String(u||'').split(/[?#]/)[0].replace(/\/$/,'');
+const urlsConocidas=new Set();
+for(const n of fs.readdirSync(path.join(root,'data/radar')).filter(n=>/^inbox-.*\.json$/.test(n))){try{for(const c of leer('data/radar/'+n).candidates||[])urlsConocidas.add(sinBarra(c.sourceUrl))}catch{}}
+for(const e of [...leer('data/manual.json'),...leer('site/data/events.json')]){urlsConocidas.add(sinBarra(e.sourceUrl));urlsConocidas.add(sinBarra(e.ticketUrl))}
+// Fichas de sitemaps ya leídas (también las que quedaron fuera del Este), para no pedirlas de nuevo. Se olvidan a los 120 días.
+const archivoLeidas=path.join(root,'data/radar/ya-leidas.json');
+const yaLeidas=fs.existsSync(archivoLeidas)?JSON.parse(fs.readFileSync(archivoLeidas,'utf8')):{};
+for(const [u,d] of Object.entries(yaLeidas)){if(Date.parse(d)<Date.now()-120*864e5)delete yaLeidas[u];else urlsConocidas.add(u)}
 async function correr(f){
   const inf={id:f.id,nombre:f.nombre,tipo:f.tipo,url:f.url||null,robots:null,paginas:[],pistas:[],fueraDeZona:[],rechazadas:0,errores:[]};
   const ciudadFija=f.ciudad||null;
   const leerFicha=async(u)=>{
     const ok=await permitido(u);if(!ok.allowed){inf.paginas.push({url:u,robots:ok.reason});return}
-    await dormir(pausa);
+    await dormir(f.pausaMs||pausa);
+    if(f.lector==='venti'||f.lector==='texto'){
+      try{const r=await bajar(u);const {pista,motivo}=f.lector==='venti'?pistaDeVenti(r.text,r.url,{consultadoEn}):pistaDeTexto(r.text,r.url,{consultadoEn,ciudad:f.ciudad,lugar:f.lugar,recolector:f.id,categoria:f.categoria});
+        if(pista)inf.pistas.push(pista);else if(motivo==='fuera del Este')inf.fueraDeZona.push(u);else inf.rechazadas++;
+        inf.paginas.push({url:u,status:r.status,pistas:pista?1:0,...(motivo?{motivo}:{})});
+      }catch(e){inf.errores.push(u+': '+e.message)}
+      return;
+    }
     try{const r=await bajar(u);const ld=(r.text.match(/application\/ld\+json/gi)||[]).length;
       const res=pistasDe(r.text,{tipo:'html',fuente:f,url:r.url,consultadoEn,ciudadFija,contexto:lugarDeJsonLd(r.text)});
       const extra=extrasDeFicha(r.text);for(const p of res.pistas)Object.defineProperty(p,'_extra',{value:extra,enumerable:false});
@@ -69,7 +85,10 @@ async function correr(f){
     const r=await bajar(f.url);
     if(f.tipo==='ics'){const res=pistasDe(r.text,{tipo:'ics',fuente:f,url:r.url,consultadoEn,ciudadFija});inf.pistas.push(...res.pistas);inf.fueraDeZona.push(...res.fueraDeZona);inf.rechazadas+=res.rechazadas;inf.paginas.push({url:f.url,status:r.status});return inf}
     if(f.tipo==='sitemap'){
-      const urls=urlsDeSitemap(r.text,f.fichas,f.max||15);inf.paginas.push({url:f.url,status:r.status,fichasEnSitemap:urls.length});
+      // filtroUrl: sólo fichas cuyo enlace sugiere el Este; las ya leídas antes no se vuelven a pedir.
+      const filtro=f.filtroUrl?new RegExp(f.filtroUrl,'i'):null;
+      const urls=urlsDeSitemap(r.text,f.fichas,5000).filter(u=>(!filtro||filtro.test(u.loc))&&!urlsConocidas.has(sinBarra(u.loc))).slice(0,f.max||15);
+      inf.paginas.push({url:f.url,status:r.status,fichasEnSitemap:urls.length});
       for(const u of urls)await leerFicha(u.loc);
       return inf;
     }
@@ -111,6 +130,10 @@ nuevas.push(...conDudas);
 const resumen={generadoEn:ahora.toISOString(),hoy,modo:diag?'diagnostico':'recoleccion',nuevas:nuevas.length,publicadas:publicadas.map(e=>({id:e.id,title:e.title,date:e.date,time:e.time})),conDudas:conDudas.map(p=>({title:p.title,date:p.date,duda:p.duda})),recolectores:informes.map(i=>({id:i.id,nombre:i.nombre,robots:i.robots,encontradas:i.pistas.length,fueraDeZona:i.fueraDeZona.length,rechazadas:i.rechazadas,errores:i.errores,paginas:diag?i.paginas:i.paginas.length}))};
 fs.mkdirSync(path.join(root,'data/reports'),{recursive:true});
 fs.writeFileSync(path.join(root,diag?'data/reports/recolectores-diagnostico.json':'data/reports/recolectores.json'),JSON.stringify({...resumen,...(diag?{pistas:nuevas}:{})},null,2)+'\n');
+if(!sinEscribir){
+  let n=0;for(const i of informes)if(lista.find(f=>f.id===i.id)?.tipo==='sitemap')for(const pg of i.paginas)if(pg.status===200&&pg.url!==i.url){yaLeidas[sinBarra(pg.url)]=hoy;n++}
+  if(n)fs.writeFileSync(archivoLeidas,JSON.stringify(yaLeidas,null,0).replace(/,"/g,',\n"')+'\n');
+}
 if(!sinEscribir&&nuevas.length){
   const archivo=path.join(dir,`inbox-${hoy}-recolectores.json`);
   const previo=fs.existsSync(archivo)?JSON.parse(fs.readFileSync(archivo,'utf8')):{schemaVersion:'1.0',project:'ONDA',generatedAt:null,generatedFrom:'recolectores-onda',ingestionStatus:'review-only',published:false,candidates:[]};
