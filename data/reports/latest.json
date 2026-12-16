@@ -1,22 +1,22 @@
 {
   "version": "3.0",
-  "at": "2026-12-15T08:51:24.282Z",
+  "at": "2026-12-16T05:09:18.026Z",
   "mode": "live",
   "status": "ok",
   "activeConnectors": 2,
   "automaticUpdatesEnabled": true,
-  "publishedChanges": 2,
+  "publishedChanges": 0,
   "publicItems": 265,
   "sources": [
     {
       "sourceId": "idm-actividades",
       "name": "IDM · Agenda oficial de actividades",
       "status": "revisión",
-      "found": 9,
+      "found": 10,
       "new": 0,
       "modified": 0,
       "duplicates": 0,
-      "held": 9,
+      "held": 10,
       "error": null
     },
     {
@@ -24,8 +24,8 @@
       "name": "events.uy contributors · Deportes (CC BY 4.0)",
       "status": "ok",
       "found": 15,
-      "new": 1,
-      "modified": 1,
+      "new": 0,
+      "modified": 0,
       "duplicates": 0,
       "held": 0,
       "error": null
@@ -46,7 +46,31 @@
     {
       "type": "pending-review",
       "sourceId": "idm-actividades",
+      "id": "la-orquesta-departamental-invita-a-sumarse-a-sus-presentaciones-2026-12-18",
+      "why": "publicación no autorizada"
+    },
+    {
+      "type": "pending-review",
+      "sourceId": "idm-actividades",
+      "id": "la-orquesta-departamental-invita-a-sumarse-a-sus-presentaciones-2026-12-19",
+      "why": "publicación no autorizada"
+    },
+    {
+      "type": "pending-review",
+      "sourceId": "idm-actividades",
       "id": "homenaje-a-john-lennon-en-arboretum-lussich-2026-12-19",
+      "why": "publicación no autorizada"
+    },
+    {
+      "type": "pending-review",
+      "sourceId": "idm-actividades",
+      "id": "la-orquesta-departamental-invita-a-sumarse-a-sus-presentaciones-2026-12-22",
+      "why": "publicación no autorizada"
+    },
+    {
+      "type": "pending-review",
+      "sourceId": "idm-actividades",
+      "id": "la-orquesta-departamental-invita-a-sumarse-a-sus-presentaciones-2026-12-23",
       "why": "publicación no autorizada"
     },
     {
@@ -64,6 +88,12 @@
     {
       "type": "pending-review",
       "sourceId": "idm-actividades",
+      "id": "corrida-de-san-fernando-2027-2027-01-07",
+      "why": "publicación no autorizada"
+    },
+    {
+      "type": "pending-review",
+      "sourceId": "idm-actividades",
       "id": "son-de-sierra-2027-01-09",
       "why": "publicación no autorizada"
     },
@@ -72,61 +102,8 @@
       "sourceId": "idm-actividades",
       "id": "travesia-a-nado-a-isla-gorriti-2027-01-09",
       "why": "publicación no autorizada"
-    },
-    {
-      "type": "pending-review",
-      "sourceId": "idm-actividades",
-      "id": "poesia-del-mar-2027-01-10",
-      "why": "publicación no autorizada"
-    },
-    {
-      "type": "pending-review",
-      "sourceId": "idm-actividades",
-      "id": "encuentro-de-tambores-en-punta-del-este-2027-02-08",
-      "why": "publicación no autorizada"
-    },
-    {
-      "type": "pending-review",
-      "sourceId": "idm-actividades",
-      "id": "doble-san-antonio-2027-02-13",
-      "why": "publicación no autorizada"
-    },
-    {
-      "type": "pending-review",
-      "sourceId": "idm-actividades",
-      "id": "desfile-en-piriapolis-2027-02-13",
-      "why": "publicación no autorizada"
     }
   ],
-  "changes": [
-    {
-      "type": "new",
-      "id": "nado-bajo-la-luna-ultimo-del-2026-2026-12-23",
-      "sourceId": "events-uy-deportes"
-    },
-    {
-      "type": "modified",
-      "id": "101k-san-carlos-2027-01-24",
-      "sourceId": "events-uy-deportes",
-      "diff": {
-        "time": {
-          "before": null,
-          "after": "07:45"
-        },
-        "place": {
-          "before": "San Carlos",
-          "after": "Centro Deportivo Municipal de San Carlos (Ce.De.M.Car.)"
-        },
-        "ticketUrl": {
-          "before": null,
-          "after": "https://www.sucaweb.com/archivos/8781"
-        },
-        "description": {
-          "before": "Organiza: Club Ciclistas Carolinos.",
-          "after": "Modalidades/distancias: 111 km gravel, 101 km, 77 km, 47 km. Organiza: Club Ciclistas Carolinos."
-        }
-      }
-    }
-  ],
+  "changes": [],
   "notSeenIsNotCancellation": true
 }
