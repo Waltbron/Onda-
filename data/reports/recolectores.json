@@ -1,8 +1,8 @@
 {
-  "generadoEn": "2026-12-17T02:14:46.993Z",
-  "hoy": "2026-12-16",
+  "generadoEn": "2026-12-17T16:27:30.003Z",
+  "hoy": "2026-12-17",
   "modo": "recoleccion",
-  "nuevas": 8,
+  "nuevas": 0,
   "publicadas": [],
   "conDudas": [],
   "recolectores": [
@@ -30,11 +30,11 @@
       "id": "venti",
       "nombre": "Venti",
       "robots": "allow: /sitemap.xml",
-      "encontradas": 5,
+      "encontradas": 0,
       "fueraDeZona": 0,
       "rechazadas": 0,
       "errores": [],
-      "paginas": 6
+      "paginas": 1
     },
     {
       "id": "maca-entradas",
