@@ -1,11 +1,11 @@
 {
   "schemaVersion": "1.0",
-  "at": "2026-12-16T23:16:50.522Z",
+  "at": "2026-12-17T02:18:19.477Z",
   "mode": "review-only",
   "published": false,
   "sourceFiles": 28,
-  "total": 226,
-  "pending": 112,
+  "total": 234,
+  "pending": 120,
   "expired": 100,
   "possibleDuplicates": 14,
   "invalid": 0,
@@ -3451,6 +3451,130 @@
       "tags": [],
       "sourceType": "otra-fuente",
       "ticketera": null
+    },
+    {
+      "key": "venti-la-juanita-punta-del-este-2026-12-28",
+      "title": "LA JUANITA PUNTA DEL ESTE",
+      "date": "2026-12-28",
+      "city": "Punta del Este",
+      "venue": "Medellin Polo Club & Cabalgatas",
+      "category": "Fiestas",
+      "sourceUrl": "https://venti.live/evento/LajuanitaPuntadelEste",
+      "status": "pendiente-de-verificar",
+      "sourceFile": "inbox-2026-12-16-recolectores.json",
+      "tags": [],
+      "sourceType": "otra-fuente",
+      "ticketera": null
+    },
+    {
+      "key": "venti-bonaire-punta-del-este-2027-2027-01-02",
+      "title": "Bonaire - Punta del Este 2027",
+      "date": "2027-01-02",
+      "city": "Punta del Este",
+      "venue": "Aguaverde Wine Lodge",
+      "category": "Fiestas",
+      "sourceUrl": "https://venti.live/evento/bonaire-punta-del-este-2027",
+      "status": "pendiente-de-verificar",
+      "sourceFile": "inbox-2026-12-16-recolectores.json",
+      "tags": [],
+      "sourceType": "otra-fuente",
+      "ticketera": null
+    },
+    {
+      "key": "venti-05-01-2027-heart-chakra-hosted-by-yoyaku-aguaverde-wine-lodg-2027-01-05",
+      "title": "05.01.2027 - HEART CHAKRA HOSTED BY YOYAKU @ AGUAVERDE WINE LODGE",
+      "date": "2027-01-05",
+      "city": "La Barra",
+      "venue": "Aguaverde Wine Lodge",
+      "category": "Fiestas",
+      "sourceUrl": "https://venti.live/evento/s05-01-2027-heart-chakra-hosted-by-yoyaku-aguaverde-wine-lodge",
+      "status": "pendiente-de-verificar",
+      "sourceFile": "inbox-2026-12-16-recolectores.json",
+      "tags": [],
+      "sourceType": "otra-fuente",
+      "ticketera": null
+    },
+    {
+      "key": "venti-under-rail-punta-del-este-27-12-2026-12-27",
+      "title": "UNDER RAIL • PUNTA DEL ESTE • 27.12",
+      "date": "2026-12-27",
+      "city": "Punta del Este",
+      "venue": "OAK Punta del Este",
+      "category": "Fiestas",
+      "sourceUrl": "https://venti.live/evento/under-rail-punta-del-este-27-12",
+      "status": "pendiente-de-verificar",
+      "sourceFile": "inbox-2026-12-16-recolectores.json",
+      "tags": [],
+      "sourceType": "otra-fuente",
+      "ticketera": null
+    },
+    {
+      "key": "portal-bosque-portal-jam-2027-01-13",
+      "title": "Portal Jam",
+      "date": "2027-01-13",
+      "city": "La Barra",
+      "venue": "Portal Bosque",
+      "category": "Música",
+      "sourceUrl": "https://www.portalbosque.com/actividad/portal-jam-2027",
+      "status": "pendiente-de-verificar",
+      "sourceFile": "inbox-2026-12-16-recolectores.json",
+      "tags": [
+        "musica-en-vivo",
+        "aire-libre"
+      ],
+      "sourceType": "ticketera",
+      "ticketera": "Portal Bosque"
+    },
+    {
+      "key": "portal-bosque-portal-jam-2027-01-27",
+      "title": "Portal Jam",
+      "date": "2027-01-27",
+      "city": "La Barra",
+      "venue": "Portal Bosque",
+      "category": "Música",
+      "sourceUrl": "https://www.portalbosque.com/actividad/portal-jam-2027-7f4f6c6a",
+      "status": "pendiente-de-verificar",
+      "sourceFile": "inbox-2026-12-16-recolectores.json",
+      "tags": [
+        "musica-en-vivo",
+        "aire-libre"
+      ],
+      "sourceType": "ticketera",
+      "ticketera": "Portal Bosque"
+    },
+    {
+      "key": "portal-bosque-portal-jam-2027-02-10",
+      "title": "Portal Jam",
+      "date": "2027-02-10",
+      "city": "La Barra",
+      "venue": "Portal Bosque",
+      "category": "Música",
+      "sourceUrl": "https://www.portalbosque.com/actividad/portal-jam-2027-9565ee81",
+      "status": "pendiente-de-verificar",
+      "sourceFile": "inbox-2026-12-16-recolectores.json",
+      "tags": [
+        "musica-en-vivo",
+        "aire-libre"
+      ],
+      "sourceType": "ticketera",
+      "ticketera": "Portal Bosque"
+    },
+    {
+      "key": "portal-bosque-portal-jam-2027-02-20",
+      "title": "Portal Jam",
+      "date": "2027-02-20",
+      "city": "La Barra",
+      "venue": "Portal Bosque",
+      "category": "Música",
+      "sourceUrl": "https://www.portalbosque.com/actividad/portal-jam-2027-dab81e3f",
+      "status": "pendiente-de-verificar",
+      "sourceFile": "inbox-2026-12-16-recolectores.json",
+      "tags": [
+        "musica-en-vivo",
+        "aire-libre"
+      ],
+      "sourceType": "ticketera",
+      "ticketera": "Portal Bosque"
     },
     {
       "key": "portal-jam-arriba-el-sol-2026-12-19",

@@ -1,6 +1,6 @@
 # ONDA · Tablero de revisión
 
-Actualizado: 16/12/2026, 20:16 (hora de Uruguay). Se rehace solo cada vez que corren los buscadores (07:10 y 19:10).
+Actualizado: 16/12/2026, 23:18 (hora de Uruguay). Se rehace solo cada vez que corren los buscadores (07:10 y 19:10).
 
 Nada de esta lista está publicado en enonda.app. Para cargar algo, decile a Claude cuál (por ejemplo: «cargá del tablero el 27/12 de Colyn»).
 
@@ -10,7 +10,7 @@ Son del MACA, que se carga solo, pero algo no cerró (fecha rara, posible duplic
 
 Nada con dudas por ahora.
 
-## Para revisar (78)
+## Para revisar (85)
 
 Planes que encontraron los buscadores y el radar en otras fuentes. Esperan tu visto bueno.
 
@@ -34,7 +34,9 @@ Planes que encontraron los buscadores y el radar en otras fuentes. Esperan tu vi
 - **27/12 · Francisco Da Rosa / Magdalena Píriz / Beto Gorozurreta** · Parque Temático Pueblo Gaucho · [ver fuente](https://maldonado.gub.uy/sites/default/files/2026-12/Programa%20Pueblo%20Gaucho.pdf)
 - **27/12 · MY TRIBE Opening - You Are My Tribe** · Narbona PDE · [ver fuente](https://www.passline.com/eventos/2712-my-tribe-opening-you-are-my-tribe)
 - **27/12 · ROOTS** · Punta del Este · [ver fuente](https://app.entraste.com/events/roots)
+- **27/12 · UNDER RAIL • PUNTA DEL ESTE • 27.12** · OAK Punta del Este · [ver fuente](https://venti.live/evento/under-rail-punta-del-este-27-12)
 - **28/12 · BLAVICIO 1ST CHAPTER - AT OPEN PARK** · Punta del Este · [ver fuente](https://app.entraste.com/events/blavicio-1st-chapter-at-open-park)
+- **28/12 · LA JUANITA PUNTA DEL ESTE** · Medellin Polo Club & Cabalgatas · [ver fuente](https://venti.live/evento/LajuanitaPuntadelEste)
 - **28/12 · WELCOME PUNTA VERANO · PAQUETE DE EVENTOS** · Punta del Este · [ver fuente](https://agendadeleste.com/evento/welcome-punta-verano-package-20261228-0000)
 - **29/12 · Palito Bombón** · 104 · [ver fuente](https://app.entraste.com/events/palito-bombon)
 - **29/12 · Solomun PDE 2026** · Open Park · [ver fuente](https://app.entraste.com/events/solomun-pde-2026)
@@ -57,12 +59,14 @@ Planes que encontraron los buscadores y el radar en otras fuentes. Esperan tu vi
 - **03/01 · Raúl Cejas / Agustín Cima / Trovadores Esteños** · Parque Temático Pueblo Gaucho · [ver fuente](https://maldonado.gub.uy/sites/default/files/2026-12/Programa%20Pueblo%20Gaucho.pdf)
 - **03/01 · WELCOME PUNTA VERANO · PAQUETE DE EVENTOS** · Punta del Este · [ver fuente](https://agendadeleste.com/evento/welcome-punta-verano-package-20261228-0000)
 - **04/01 · Tennis Camp de la Academia de Rafael Nadal** · Cantegril Country Club · [ver fuente](https://maldonado.gub.uy/turismo-deportivo)
+- **05/01 · 05.01.2027 - HEART CHAKRA HOSTED BY YOYAKU @ AGUAVERDE WINE LODGE** · Aguaverde Wine Lodge · [ver fuente](https://venti.live/evento/s05-01-2027-heart-chakra-hosted-by-yoyaku-aguaverde-wine-lodge)
 - **06/01 · ESTE ARTE 2027** · Pavilion VIK · [ver fuente](https://es.estearte.com/info)
 - **07/01 · Festivalona** · Predio Ferona · [ver fuente](https://venti.live/evento/festivalona)
 - **09/01 · OPEN DEL VERANO** · Bajada de Solanas · [ver fuente](https://maldonado.gub.uy/turismo-deportivo)
 - **09/01 · Travesía a Nado Isla Gorriti** · Isla Gorriti · [ver fuente](https://maldonado.gub.uy/noticias/idm-anuncia-calendario-travesias-nado-kayak-temporada-2027)
 - **10/01 · Pablo Santana / Los Mistoles / Rogelio Correa** · Parque Temático Pueblo Gaucho · [ver fuente](https://maldonado.gub.uy/sites/default/files/2026-12/Programa%20Pueblo%20Gaucho.pdf)
 - **10/01 · Travesía en Kayak Isla Gorriti** · Isla Gorriti · [ver fuente](https://maldonado.gub.uy/noticias/idm-anuncia-calendario-travesias-nado-kayak-temporada-2027)
+- **13/01 · Portal Jam** · Portal Bosque · [ver fuente](https://www.portalbosque.com/actividad/portal-jam-2027)
 - **16/01 · Chamuyo Criollo / Pedido de Mano** · Parque Temático Pueblo Gaucho · [ver fuente](https://maldonado.gub.uy/sites/default/files/2026-12/Programa%20Pueblo%20Gaucho.pdf)
 - **16/01 · Santiago Castillo** · Arboretum Lussich · [ver fuente](https://maldonado.gub.uy/sites/default/files/2026-12/Programa%20Arboretum%20Verano%202027.pdf)
 - **17/01 · Dúo Qaramta / Entre Bombos y Guitarras / Dúo Coames** · Parque Temático Pueblo Gaucho · [ver fuente](https://maldonado.gub.uy/sites/default/files/2026-12/Programa%20Pueblo%20Gaucho.pdf)
@@ -71,6 +75,7 @@ Planes que encontraron los buscadores y el radar en otras fuentes. Esperan tu vi
 - **23/01 · Martín y los Chamanes** · Arboretum Lussich · [ver fuente](https://maldonado.gub.uy/sites/default/files/2026-12/Programa%20Arboretum%20Verano%202027.pdf)
 - **24/01 · Candlelight: Ed Sheeran y Coldplay** · Jean Clevers Parque Hotel · [ver fuente](https://feverup.com/es/punta-del-este-uruguay/candlelight?seasonal=ksdwtsyoid)
 - **24/01 · Sofía Malvacio / Luis Vila / Grupo La Mitad** · Parque Temático Pueblo Gaucho · [ver fuente](https://maldonado.gub.uy/sites/default/files/2026-12/Programa%20Pueblo%20Gaucho.pdf)
+- **27/01 · Portal Jam** · Portal Bosque · [ver fuente](https://www.portalbosque.com/actividad/portal-jam-2027-7f4f6c6a)
 - **30/01 · Camerata de Cuerdas de la Escuela Departamental de Música** · Arboretum Lussich · [ver fuente](https://maldonado.gub.uy/sites/default/files/2026-12/Programa%20Arboretum%20Verano%202027.pdf)
 - **31/01 · Convergente / María Noel / Los Criollos del Este** · Parque Temático Pueblo Gaucho · [ver fuente](https://maldonado.gub.uy/sites/default/files/2026-12/Programa%20Pueblo%20Gaucho.pdf)
 - **31/01 · Massano** · Open Park · [ver fuente](https://app.entraste.com/events/key-mood-wmassano-more)
@@ -82,8 +87,10 @@ Planes que encontraron los buscadores y el radar en otras fuentes. Esperan tu vi
 - **07/02 · Criollos Malambo / Patricia Diaz / Dúo Lucero** · Parque Temático Pueblo Gaucho · [ver fuente](https://maldonado.gub.uy/sites/default/files/2026-12/Programa%20Pueblo%20Gaucho.pdf)
 - **07/02 · Travesía en Kayak Isla Gorriti** · Isla Gorriti · [ver fuente](https://maldonado.gub.uy/noticias/idm-anuncia-calendario-travesias-nado-kayak-temporada-2027)
 - **10/02 · Orquesta Departamental de Maldonado** · Arboretum Lussich · [ver fuente](https://maldonado.gub.uy/sites/default/files/2026-12/Programa%20Arboretum%20Verano%202027.pdf)
+- **10/02 · Portal Jam** · Portal Bosque · [ver fuente](https://www.portalbosque.com/actividad/portal-jam-2027-9565ee81)
 - **13/02 · Rock x 3** · Arboretum Lussich · [ver fuente](https://maldonado.gub.uy/sites/default/files/2026-12/Programa%20Arboretum%20Verano%202027.pdf)
 - **14/02 · Chamuyo Criollo / Cruz del Sur / Alexis Roldán** · Parque Temático Pueblo Gaucho · [ver fuente](https://maldonado.gub.uy/sites/default/files/2026-12/Programa%20Pueblo%20Gaucho.pdf)
+- **20/02 · Portal Jam** · Portal Bosque · [ver fuente](https://www.portalbosque.com/actividad/portal-jam-2027-dab81e3f)
 - **20/02 · Santiago Rotta y músicos invitados** · Arboretum Lussich · [ver fuente](https://maldonado.gub.uy/sites/default/files/2026-12/Programa%20Arboretum%20Verano%202027.pdf)
 - **21/02 · Candlelight: Ed Sheeran y Coldplay** · Jean Clevers Parque Hotel · [ver fuente](https://feverup.com/es/punta-del-este-uruguay/candlelight?seasonal=ksdwtsyoid)
 - **21/02 · Legado Criollo / Darwin Correa / Alborada** · Parque Temático Pueblo Gaucho · [ver fuente](https://maldonado.gub.uy/sites/default/files/2026-12/Programa%20Pueblo%20Gaucho.pdf)

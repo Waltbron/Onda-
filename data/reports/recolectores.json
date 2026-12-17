@@ -1,8 +1,8 @@
 {
-  "generadoEn": "2026-12-16T19:52:55.386Z",
+  "generadoEn": "2026-12-17T02:14:46.993Z",
   "hoy": "2026-12-16",
   "modo": "recoleccion",
-  "nuevas": 0,
+  "nuevas": 8,
   "publicadas": [],
   "conDudas": [],
   "recolectores": [
@@ -10,8 +10,8 @@
       "id": "entraste",
       "nombre": "Entraste",
       "robots": "allow: /",
-      "encontradas": 16,
-      "fueraDeZona": 10,
+      "encontradas": 15,
+      "fueraDeZona": 11,
       "rechazadas": 0,
       "errores": [],
       "paginas": 31
@@ -27,6 +27,16 @@
       "paginas": 11
     },
     {
+      "id": "venti",
+      "nombre": "Venti",
+      "robots": "allow: /sitemap.xml",
+      "encontradas": 5,
+      "fueraDeZona": 0,
+      "rechazadas": 0,
+      "errores": [],
+      "paginas": 6
+    },
+    {
       "id": "maca-entradas",
       "nombre": "MACA · entradas",
       "robots": "allow: /",
@@ -40,11 +50,21 @@
       "id": "agenda-del-este",
       "nombre": "Agenda del Este",
       "robots": "allow: /",
-      "encontradas": 25,
+      "encontradas": 29,
       "fueraDeZona": 0,
       "rechazadas": 0,
       "errores": [],
       "paginas": 25
+    },
+    {
+      "id": "portal-bosque",
+      "nombre": "Portal Bosque",
+      "robots": "allow: /",
+      "encontradas": 5,
+      "fueraDeZona": 0,
+      "rechazadas": 2,
+      "errores": [],
+      "paginas": 8
     }
   ]
 }

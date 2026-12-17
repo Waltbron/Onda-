@@ -1,7 +1,7 @@
 {
   "schemaVersion": "1.0",
   "project": "ONDA",
-  "generatedAt": "2026-12-16T04:43:13.322Z",
+  "generatedAt": "2026-12-17T02:14:46.993Z",
   "generatedFrom": "recolectores-onda",
   "ingestionStatus": "review-only",
   "published": false,
@@ -29,6 +29,102 @@
       "verificationStatus": "descubierto",
       "publicationAllowed": false,
       "notes": "23:59; recolector agenda-del-este; consulta 2026-12-16 01:43 UYT"
+    },
+    {
+      "key": "venti-la-juanita-punta-del-este-2026-12-28",
+      "title": "LA JUANITA PUNTA DEL ESTE",
+      "date": "2026-12-28",
+      "venue": "Medellin Polo Club & Cabalgatas",
+      "city": "Punta del Este",
+      "category": "Fiestas",
+      "sourceUrl": "https://venti.live/evento/LajuanitaPuntadelEste",
+      "verificationStatus": "descubierto",
+      "publicationAllowed": false,
+      "notes": "recolector venti; consulta 2026-12-16 23:14 UYT; datos del título de la ficha en Venti: confirmar hora y precio"
+    },
+    {
+      "key": "venti-bonaire-punta-del-este-2027-2027-01-02",
+      "title": "Bonaire - Punta del Este 2027",
+      "date": "2027-01-02",
+      "venue": "Aguaverde Wine Lodge",
+      "city": "Punta del Este",
+      "category": "Fiestas",
+      "sourceUrl": "https://venti.live/evento/bonaire-punta-del-este-2027",
+      "verificationStatus": "descubierto",
+      "publicationAllowed": false,
+      "notes": "recolector venti; consulta 2026-12-16 23:14 UYT; datos del título de la ficha en Venti: confirmar hora y precio"
+    },
+    {
+      "key": "venti-05-01-2027-heart-chakra-hosted-by-yoyaku-aguaverde-wine-lodg-2027-01-05",
+      "title": "05.01.2027 - HEART CHAKRA HOSTED BY YOYAKU @ AGUAVERDE WINE LODGE",
+      "date": "2027-01-05",
+      "venue": "Aguaverde Wine Lodge",
+      "city": "La Barra",
+      "category": "Fiestas",
+      "sourceUrl": "https://venti.live/evento/s05-01-2027-heart-chakra-hosted-by-yoyaku-aguaverde-wine-lodge",
+      "verificationStatus": "descubierto",
+      "publicationAllowed": false,
+      "notes": "recolector venti; consulta 2026-12-16 23:14 UYT; datos del título de la ficha en Venti: confirmar hora y precio"
+    },
+    {
+      "key": "venti-under-rail-punta-del-este-27-12-2026-12-27",
+      "title": "UNDER RAIL • PUNTA DEL ESTE • 27.12",
+      "date": "2026-12-27",
+      "venue": "OAK Punta del Este",
+      "city": "Punta del Este",
+      "category": "Fiestas",
+      "sourceUrl": "https://venti.live/evento/under-rail-punta-del-este-27-12",
+      "verificationStatus": "descubierto",
+      "publicationAllowed": false,
+      "notes": "recolector venti; consulta 2026-12-16 23:14 UYT; datos del título de la ficha en Venti: confirmar hora y precio"
+    },
+    {
+      "key": "portal-bosque-portal-jam-2027-01-13",
+      "title": "Portal Jam",
+      "date": "2027-01-13",
+      "venue": "Portal Bosque",
+      "city": "La Barra",
+      "category": "Música",
+      "sourceUrl": "https://www.portalbosque.com/actividad/portal-jam-2027",
+      "verificationStatus": "descubierto",
+      "publicationAllowed": false,
+      "notes": "21:00; recolector portal-bosque; consulta 2026-12-16 23:14 UYT"
+    },
+    {
+      "key": "portal-bosque-portal-jam-2027-01-27",
+      "title": "Portal Jam",
+      "date": "2027-01-27",
+      "venue": "Portal Bosque",
+      "city": "La Barra",
+      "category": "Música",
+      "sourceUrl": "https://www.portalbosque.com/actividad/portal-jam-2027-7f4f6c6a",
+      "verificationStatus": "descubierto",
+      "publicationAllowed": false,
+      "notes": "21:00; recolector portal-bosque; consulta 2026-12-16 23:14 UYT"
+    },
+    {
+      "key": "portal-bosque-portal-jam-2027-02-10",
+      "title": "Portal Jam",
+      "date": "2027-02-10",
+      "venue": "Portal Bosque",
+      "city": "La Barra",
+      "category": "Música",
+      "sourceUrl": "https://www.portalbosque.com/actividad/portal-jam-2027-9565ee81",
+      "verificationStatus": "descubierto",
+      "publicationAllowed": false,
+      "notes": "21:00; recolector portal-bosque; consulta 2026-12-16 23:14 UYT"
+    },
+    {
+      "key": "portal-bosque-portal-jam-2027-02-20",
+      "title": "Portal Jam",
+      "date": "2027-02-20",
+      "venue": "Portal Bosque",
+      "city": "La Barra",
+      "category": "Música",
+      "sourceUrl": "https://www.portalbosque.com/actividad/portal-jam-2027-dab81e3f",
+      "verificationStatus": "descubierto",
+      "publicationAllowed": false,
+      "notes": "21:00; recolector portal-bosque; consulta 2026-12-16 23:14 UYT"
     }
   ]
 }
