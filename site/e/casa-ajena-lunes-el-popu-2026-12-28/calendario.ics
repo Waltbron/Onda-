@@ -1,0 +1,23 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//ONDA//Agenda del Este//ES
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:casa-ajena-lunes-el-popu-2026-12-28@enonda.app
+DTSTAMP:20261216T120000Z
+DTSTART;VALUE=DATE:20261228
+DTEND;VALUE=DATE:20261229
+SUMMARY:Casa Ajena: los lunes en El Popu
+LOCATION:El Popu (Club Natural y Popular)\, Juan Pedro López 1018\, Ruta 1
+ 0\, La Barra\, Maldonado\, Uruguay
+DESCRIPTION:El ciclo de los lunes de Casa Ajena en El Popu: DJ set\, jam se
+ ssion con músicos invitados\, tarot\, feria gráfica y de diseño\, ropa 
+ de segunda mano y tatuajes flash\, con promos en la barra.\nHorario a conf
+ irmar\nPrecio: Gratis\nFicha en ONDA: https://enonda.app/e/casa-ajena-lune
+ s-el-popu-2026-12-28/\nConfirmá horario y entradas con el organizador ant
+ es de salir.
+URL:https://enonda.app/e/casa-ajena-lunes-el-popu-2026-12-28/
+STATUS:CONFIRMED
+END:VEVENT
+END:VCALENDAR
