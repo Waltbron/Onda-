@@ -210,14 +210,14 @@
       "name": "Fever",
       "layer": 1,
       "layerName": "Ticketeras",
-      "url": null,
+      "url": "https://feverup.com/es/punta-del-este-uruguay",
       "trust": "A",
-      "methodCandidate": "pagina-publica",
+      "methodCandidate": "envio-voluntario",
       "priority": "media",
       "endpointObserved": false,
-      "legalReview": "pendiente",
+      "legalReview": "no-permite-lectura-automatica",
       "frequencySuggestion": "diaria",
-      "notes": "Validar cobertura local y fuente primaria",
+      "notes": "Revisado 17/12/2026: sus términos (8.1) prohíben robots, scrapers y copiar contenido sin permiso escrito; robots.txt deja ver las páginas de ciudad. Carga manual de Candlelight con link a Fever. Para automatizar hace falta su permiso escrito o su programa de afiliados.",
       "automaticExtractionEnabled": false
     },
     {
