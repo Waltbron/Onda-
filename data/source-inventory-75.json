@@ -82,7 +82,7 @@
       "endpointObserved": true,
       "legalReview": "pendiente",
       "frequencySuggestion": "diaria",
-      "notes": "",
+      "notes": "Lectura automática apagada hasta la API o el permiso escrito (ver sources.json redtickets-uy). Lectura a mano permitida por Javier el 16/12. Productores a revisar a mano: La Rinconada, Piriápolis (https://redtickets.uy/productor/LaRinconada), sumado el 18/12/2026 a pedido de Javier.",
       "automaticExtractionEnabled": false
     },
     {
