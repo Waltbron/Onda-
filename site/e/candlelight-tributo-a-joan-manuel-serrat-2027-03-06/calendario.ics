@@ -1,0 +1,23 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//ONDA//Agenda del Este//ES
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:candlelight-tributo-a-joan-manuel-serrat-2027-03-06@enonda.app
+DTSTAMP:20261217T120000Z
+DTSTART:20270306T203000Z
+DTEND:20270306T223000Z
+SUMMARY:Candlelight: Tributo a Joan Manuel Serrat
+LOCATION:Jean Clevers Parque Hotel\, Parada 7\, Bulevar General José Gerva
+ sio Artigas\, Punta del Este\, Maldonado\, Uruguay
+DESCRIPTION:Canciones de Joan Manuel Serrat a la luz de las velas\, en vers
+ ión de cuarteto de cuerdas. Interpreta el Cuarteto Ciudadela; dura unos 6
+ 0 minutos.\nPrecio: Desde UYU 1.650\nFicha en ONDA: https://enonda.app/e/c
+ andlelight-tributo-a-joan-manuel-serrat-2027-03-06/\nConfirmá horario y e
+ ntradas con el organizador antes de salir.
+URL:https://enonda.app/e/candlelight-tributo-a-joan-manuel-serrat-2027-03-0
+ 6/
+STATUS:CONFIRMED
+END:VEVENT
+END:VCALENDAR

@@ -5,15 +5,17 @@ CALSCALE:GREGORIAN
 METHOD:PUBLISH
 BEGIN:VEVENT
 UID:candlelight-queen-vs-abba-2027-02-06@enonda.app
-DTSTAMP:20261211T120000Z
-DTSTART;VALUE=DATE:20270206
-DTEND;VALUE=DATE:20270207
+DTSTAMP:20261217T120000Z
+DTSTART:20270206T223000Z
+DTEND:20270207T003000Z
 SUMMARY:Candlelight: Queen vs. ABBA
-LOCATION:Jean Clevers Parque Hotel\, Punta del Este\, Maldonado\, Uruguay
-DESCRIPTION:Concierto a la luz de las velas. Desde UYU 1.645 según la fuen
- te.\nHorario a confirmar\nPrecio: Desde UYU 1.645\nFicha en ONDA: https://
- enonda.app/e/candlelight-queen-vs-abba-2027-02-06/\nConfirmá horario y en
- tradas con el organizador antes de salir.
+LOCATION:Jean Clevers Parque Hotel\, Parada 7\, Bulevar General José Gerva
+ sio Artigas\, Punta del Este\, Maldonado\, Uruguay
+DESCRIPTION:Canciones de Queen y ABBA a la luz de las velas\, en versión d
+ e cuarteto de cuerdas. Interpreta el Cuarteto Ciudadela; dura unos 60 minu
+ tos.\nPrecio: Desde UYU 1.650\nFicha en ONDA: https://enonda.app/e/candlel
+ ight-queen-vs-abba-2027-02-06/\nConfirmá horario y entradas con el organi
+ zador antes de salir.
 URL:https://enonda.app/e/candlelight-queen-vs-abba-2027-02-06/
 STATUS:CONFIRMED
 END:VEVENT
