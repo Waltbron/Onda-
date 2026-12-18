@@ -182,7 +182,9 @@
    "nombre": "Instagram · cuentas profesionales (API oficial)",
    "tipo": "instagram",
    "version": "v25.0",
-   "cuentas": [],
+   "cuentas": [
+    "alfinyalcabouy"
+   ],
    "porCuenta": 12,
    "activo": false,
    "probar": false,
