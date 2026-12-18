@@ -1,6 +1,6 @@
 # ONDA · Tablero de revisión
 
-Actualizado: 17/12/2026, 22:27 (hora de Uruguay). Se rehace solo cada vez que corren los buscadores (07:10 y 19:10).
+Actualizado: 18/12/2026, 13:13 (hora de Uruguay). Se rehace solo cada vez que corren los buscadores (07:10 y 19:10).
 
 Nada de esta lista está publicado en enonda.app. Para cargar algo, decile a Claude cuál (por ejemplo: «cargá del tablero el 27/12 de Colyn»).
 
@@ -14,7 +14,6 @@ Nada con dudas por ahora.
 
 Planes que encontraron los buscadores y el radar en otras fuentes. Esperan tu visto bueno.
 
-- **17/12 · Torneos semanales de poker** · Poker Room · [ver fuente](https://agendadeleste.com/evento/torneos-semanales-de-poker-20261217-2000)
 - **18/12 · Compenetrados · 15 años en Piriápolis** · Centro Cultural Espacio Miramar · [ver fuente](https://agendadeleste.com/evento/compenetrados-15-anos-en-piriapolis-20261204-2100)
 - **18/12 · Concierto navideño de la Orquesta Departamental** · Plaza Artigas · [ver fuente](https://maldonado.gub.uy/noticias/orquesta-departamental-invita-disfrutar-sus-clasicos-conciertos-navidenos)
 - **18/12 · DrinkPack 3x2 - Soho PDE** · Soho Punta del Este · [ver fuente](https://app.entraste.com/events/soho-pde-tragos)
@@ -47,6 +46,7 @@ Planes que encontraron los buscadores y el radar en otras fuentes. Esperan tu vi
 - **31/12 · Año Nuevo en The Grand Hotel** · The Grand Center - The Grand Hotel · [ver fuente](https://www.passline.com/eventos/ano-nuevo-en-the-grand-hotel)
 - **31/12 · Hot Since 82 NYE · La Finca & Fragment** · Medellín Polo Club & Cabalgatas · [ver fuente](https://agendadeleste.com/evento/hot-since-82-nye-20261231-2359)
 - **31/12 · LA TM - NEW YEARS EVE - PDE NARBONA 31.12** · Narbona PDE · [ver fuente](https://www.passline.com/eventos/la-tm-new-years-eve-pde-narbona-3112)
+- **31/12 · Montoya NYE · Año Nuevo 2027** · Montoya Beach · Playa Montoya · [ver fuente](https://agendadeleste.com/evento/montoya-nye-ano-nuevo-2027-20261231-2359)
 - **31/12 · NYE EN SOHO** · Punta del Este · [ver fuente](https://app.entraste.com/events/nye-en-soho)
 - **31/12 · Sensation New Years Eve · #GetTheKey** · 104 · [ver fuente](https://agendadeleste.com/evento/sensation-new-years-eve-20261231-2359)
 - **31/12 · Torneos semanales de poker** · Poker Room · [ver fuente](https://agendadeleste.com/evento/torneos-semanales-de-poker-20261231-2000)

@@ -1,0 +1,22 @@
+{
+  "schemaVersion": "1.0",
+  "project": "ONDA",
+  "generatedAt": "2026-12-18T16:10:16.960Z",
+  "generatedFrom": "recolectores-onda",
+  "ingestionStatus": "review-only",
+  "published": false,
+  "candidates": [
+    {
+      "key": "agenda-del-este-montoya-nye-ano-nuevo-2027-2026-12-31",
+      "title": "Montoya NYE · Año Nuevo 2027",
+      "date": "2026-12-31",
+      "venue": "Montoya Beach · Playa Montoya",
+      "city": "La Barra",
+      "category": "Cultura",
+      "sourceUrl": "https://agendadeleste.com/evento/montoya-nye-ano-nuevo-2027-20261231-2359",
+      "verificationStatus": "descubierto",
+      "publicationAllowed": false,
+      "notes": "23:59; recolector agenda-del-este; consulta 2026-12-18 13:10 UYT"
+    }
+  ]
+}

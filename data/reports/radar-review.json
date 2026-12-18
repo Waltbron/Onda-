@@ -1,13 +1,13 @@
 {
   "schemaVersion": "1.0",
-  "at": "2026-12-18T01:27:23.936Z",
+  "at": "2026-12-18T16:13:05.409Z",
   "mode": "review-only",
   "published": false,
-  "sourceFiles": 28,
-  "total": 234,
+  "sourceFiles": 29,
+  "total": 235,
   "pending": 111,
-  "expired": 100,
-  "possibleDuplicates": 23,
+  "expired": 102,
+  "possibleDuplicates": 22,
   "invalid": 0,
   "leads": [
     {
@@ -2164,7 +2164,7 @@
       "venue": "Poker Room",
       "category": "Cultura",
       "sourceUrl": "https://agendadeleste.com/evento/torneos-semanales-de-poker-20261217-2000",
-      "status": "pendiente-de-verificar",
+      "status": "vencido",
       "sourceFile": "inbox-2026-12-12-recolectores.json",
       "tags": [],
       "sourceType": "otra-fuente",
@@ -3601,12 +3601,28 @@
       "venue": "El Beril",
       "category": "Música",
       "sourceUrl": "https://www.instagram.com/el.beril/p/Dg_LfiJI7ak/",
-      "status": "posible-duplicado",
+      "status": "vencido",
       "sourceFile": "inbox-2026-12-16.json",
       "tags": [
         "electronica",
         "gastronomia",
         "feria"
+      ],
+      "sourceType": "otra-fuente",
+      "ticketera": null
+    },
+    {
+      "key": "agenda-del-este-montoya-nye-ano-nuevo-2027-2026-12-31",
+      "title": "Montoya NYE · Año Nuevo 2027",
+      "date": "2026-12-31",
+      "city": "La Barra",
+      "venue": "Montoya Beach · Playa Montoya",
+      "category": "Cultura",
+      "sourceUrl": "https://agendadeleste.com/evento/montoya-nye-ano-nuevo-2027-20261231-2359",
+      "status": "pendiente-de-verificar",
+      "sourceFile": "inbox-2026-12-18-recolectores.json",
+      "tags": [
+        "aire-libre"
       ],
       "sourceType": "otra-fuente",
       "ticketera": null
