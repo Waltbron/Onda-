@@ -1,6 +1,6 @@
 # ONDA · Tablero de revisión
 
-Actualizado: 17/12/2026, 13:30 (hora de Uruguay). Se rehace solo cada vez que corren los buscadores (07:10 y 19:10).
+Actualizado: 17/12/2026, 22:27 (hora de Uruguay). Se rehace solo cada vez que corren los buscadores (07:10 y 19:10).
 
 Nada de esta lista está publicado en enonda.app. Para cargar algo, decile a Claude cuál (por ejemplo: «cargá del tablero el 27/12 de Colyn»).
 
@@ -10,7 +10,7 @@ Son del MACA, que se carga solo, pero algo no cerró (fecha rara, posible duplic
 
 Nada con dudas por ahora.
 
-## Para revisar (85)
+## Para revisar (82)
 
 Planes que encontraron los buscadores y el radar en otras fuentes. Esperan tu visto bueno.
 
@@ -73,14 +73,12 @@ Planes que encontraron los buscadores y el radar en otras fuentes. Esperan tu vi
 - **20/01 · Orquesta Departamental de Maldonado** · Arboretum Lussich · [ver fuente](https://maldonado.gub.uy/sites/default/files/2026-12/Programa%20Arboretum%20Verano%202027.pdf)
 - **23/01 · 23 aniversario de L.A.M.A. capítulo Montevideo** · Castillo de Piria · [ver fuente](https://maldonado.gub.uy/noticias/piriapolis-recibira-encuentro-internacional-motociclismo-mototurismo)
 - **23/01 · Martín y los Chamanes** · Arboretum Lussich · [ver fuente](https://maldonado.gub.uy/sites/default/files/2026-12/Programa%20Arboretum%20Verano%202027.pdf)
-- **24/01 · Candlelight: Ed Sheeran y Coldplay** · Jean Clevers Parque Hotel · [ver fuente](https://feverup.com/es/punta-del-este-uruguay/candlelight?seasonal=ksdwtsyoid)
 - **24/01 · Sofía Malvacio / Luis Vila / Grupo La Mitad** · Parque Temático Pueblo Gaucho · [ver fuente](https://maldonado.gub.uy/sites/default/files/2026-12/Programa%20Pueblo%20Gaucho.pdf)
 - **27/01 · Portal Jam** · Portal Bosque · [ver fuente](https://www.portalbosque.com/actividad/portal-jam-2027-7f4f6c6a)
 - **30/01 · Camerata de Cuerdas de la Escuela Departamental de Música** · Arboretum Lussich · [ver fuente](https://maldonado.gub.uy/sites/default/files/2026-12/Programa%20Arboretum%20Verano%202027.pdf)
 - **31/01 · Convergente / María Noel / Los Criollos del Este** · Parque Temático Pueblo Gaucho · [ver fuente](https://maldonado.gub.uy/sites/default/files/2026-12/Programa%20Pueblo%20Gaucho.pdf)
 - **31/01 · Massano** · Open Park · [ver fuente](https://app.entraste.com/events/key-mood-wmassano-more)
 - **31/01 · Pedido de Mano** · Arboretum Lussich · [ver fuente](https://maldonado.gub.uy/sites/default/files/2026-12/Programa%20Arboretum%20Verano%202027.pdf)
-- **06/02 · Candlelight: Ed Sheeran y Coldplay** · Jean Clevers Parque Hotel · [ver fuente](https://feverup.com/es/punta-del-este-uruguay/candlelight?seasonal=ksdwtsyoid)
 - **06/02 · Ensamble OI** · Arboretum Lussich · [ver fuente](https://maldonado.gub.uy/sites/default/files/2026-12/Programa%20Arboretum%20Verano%202027.pdf)
 - **06/02 · Travesía a Nado Isla Gorriti** · Isla Gorriti · [ver fuente](https://maldonado.gub.uy/noticias/idm-anuncia-calendario-travesias-nado-kayak-temporada-2027)
 - **07/02 · Concurso del Interior de Murgas** · Teatro de Verano Cayetano Silva · [ver fuente](https://www.maldonado.gub.uy/noticias/carnaval-19-murgas-concurso-del-interior-categorizacion-maldonado-11-12-diciembre)
@@ -92,7 +90,6 @@ Planes que encontraron los buscadores y el radar en otras fuentes. Esperan tu vi
 - **14/02 · Chamuyo Criollo / Cruz del Sur / Alexis Roldán** · Parque Temático Pueblo Gaucho · [ver fuente](https://maldonado.gub.uy/sites/default/files/2026-12/Programa%20Pueblo%20Gaucho.pdf)
 - **20/02 · Portal Jam** · Portal Bosque · [ver fuente](https://www.portalbosque.com/actividad/portal-jam-2027-dab81e3f)
 - **20/02 · Santiago Rotta y músicos invitados** · Arboretum Lussich · [ver fuente](https://maldonado.gub.uy/sites/default/files/2026-12/Programa%20Arboretum%20Verano%202027.pdf)
-- **21/02 · Candlelight: Ed Sheeran y Coldplay** · Jean Clevers Parque Hotel · [ver fuente](https://feverup.com/es/punta-del-este-uruguay/candlelight?seasonal=ksdwtsyoid)
 - **21/02 · Legado Criollo / Darwin Correa / Alborada** · Parque Temático Pueblo Gaucho · [ver fuente](https://maldonado.gub.uy/sites/default/files/2026-12/Programa%20Pueblo%20Gaucho.pdf)
 - **27/02 · Festival Hoja - Tacuabé Nómade** · Arboretum Lussich · [ver fuente](https://maldonado.gub.uy/sites/default/files/2026-12/Programa%20Arboretum%20Verano%202027.pdf)
 - **28/02 · Dúo Qaramta / Agustín Cima / Dúo Coames** · Parque Temático Pueblo Gaucho · [ver fuente](https://maldonado.gub.uy/sites/default/files/2026-12/Programa%20Pueblo%20Gaucho.pdf)

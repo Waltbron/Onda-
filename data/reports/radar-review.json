@@ -1,13 +1,13 @@
 {
   "schemaVersion": "1.0",
-  "at": "2026-12-17T16:30:08.301Z",
+  "at": "2026-12-18T01:27:23.936Z",
   "mode": "review-only",
   "published": false,
   "sourceFiles": 28,
   "total": 234,
-  "pending": 120,
+  "pending": 111,
   "expired": 100,
-  "possibleDuplicates": 14,
+  "possibleDuplicates": 23,
   "invalid": 0,
   "leads": [
     {
@@ -1539,7 +1539,7 @@
       "venue": "Jean Clevers Parque Hotel",
       "category": "Música en vivo",
       "sourceUrl": "https://feverup.com/m/804600",
-      "status": "pendiente-de-verificar",
+      "status": "posible-duplicado",
       "sourceFile": "inbox-2026-11-25.json",
       "tags": [
         "musica-en-vivo",
@@ -1556,7 +1556,7 @@
       "venue": "Jean Clevers Parque Hotel",
       "category": "Música en vivo",
       "sourceUrl": "https://feverup.com/es/punta-del-este-uruguay/candlelight?seasonal=ksdwtsyoid",
-      "status": "pendiente-de-verificar",
+      "status": "posible-duplicado",
       "sourceFile": "inbox-2026-11-25.json",
       "tags": [
         "musica-en-vivo",
@@ -1573,7 +1573,7 @@
       "venue": "Jean Clevers Parque Hotel",
       "category": "Música en vivo",
       "sourceUrl": "https://feverup.com/es/punta-del-este-uruguay/candlelight?seasonal=ksdwtsyoid",
-      "status": "pendiente-de-verificar",
+      "status": "posible-duplicado",
       "sourceFile": "inbox-2026-11-25.json",
       "tags": [
         "musica-en-vivo",
@@ -1590,7 +1590,7 @@
       "venue": "Jean Clevers Parque Hotel",
       "category": "Música en vivo",
       "sourceUrl": "https://feverup.com/m/828069",
-      "status": "pendiente-de-verificar",
+      "status": "posible-duplicado",
       "sourceFile": "inbox-2026-11-25.json",
       "tags": [
         "musica-en-vivo",
@@ -1607,7 +1607,7 @@
       "venue": "Jean Clevers Parque Hotel",
       "category": "Música en vivo",
       "sourceUrl": "https://feverup.com/es/punta-del-este-uruguay/candlelight?seasonal=ksdwtsyoid",
-      "status": "pendiente-de-verificar",
+      "status": "posible-duplicado",
       "sourceFile": "inbox-2026-11-25.json",
       "tags": [
         "musica-en-vivo",
@@ -1658,7 +1658,7 @@
       "venue": "Jean Clevers Parque Hotel",
       "category": "Música en vivo",
       "sourceUrl": "https://feverup.com/es/punta-del-este-uruguay/candlelight?seasonal=ksdwtsyoid",
-      "status": "pendiente-de-verificar",
+      "status": "posible-duplicado",
       "sourceFile": "inbox-2026-11-25.json",
       "tags": [
         "musica-en-vivo",
@@ -1675,7 +1675,7 @@
       "venue": "Jean Clevers Parque Hotel",
       "category": "Música en vivo",
       "sourceUrl": "https://feverup.com/es/punta-del-este-uruguay/candlelight?seasonal=ksdwtsyoid",
-      "status": "pendiente-de-verificar",
+      "status": "posible-duplicado",
       "sourceFile": "inbox-2026-11-25.json",
       "tags": [
         "musica-en-vivo",
@@ -1692,7 +1692,7 @@
       "venue": "Jean Clevers Parque Hotel",
       "category": "Música en vivo",
       "sourceUrl": "https://feverup.com/m/828070",
-      "status": "pendiente-de-verificar",
+      "status": "posible-duplicado",
       "sourceFile": "inbox-2026-11-25.json",
       "tags": [
         "musica-en-vivo",
@@ -1709,7 +1709,7 @@
       "venue": "Jean Clevers Parque Hotel",
       "category": "Música en vivo",
       "sourceUrl": "https://feverup.com/es/punta-del-este-uruguay/candlelight?seasonal=ksdwtsyoid",
-      "status": "pendiente-de-verificar",
+      "status": "posible-duplicado",
       "sourceFile": "inbox-2026-11-25.json",
       "tags": [
         "musica-en-vivo",
