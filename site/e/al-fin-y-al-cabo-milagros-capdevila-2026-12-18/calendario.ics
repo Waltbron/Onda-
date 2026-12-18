@@ -1,0 +1,21 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//ONDA//Agenda del Este//ES
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:al-fin-y-al-cabo-milagros-capdevila-2026-12-18@enonda.app
+DTSTAMP:20261218T120000Z
+DTSTART:20261219T003000Z
+DTEND:20261219T023000Z
+SUMMARY:Milagros Capdevila (Yoga Rock) en Al Fin y al Cabo
+LOCATION:Al Fin y al Cabo\, Montoya\, La Barra\, Maldonado\, Uruguay
+DESCRIPTION:Vuelve Milagros Capdevila (Yoga Rock)\, cantautora\, con músic
+ a en vivo en Al Fin y al Cabo\, el bar y restaurante de Montoya con terraz
+ a y jardín.\nPrecio: Precio a confirmar\nFicha en ONDA: https://enonda.ap
+ p/e/al-fin-y-al-cabo-milagros-capdevila-2026-12-18/\nConfirmá horario y e
+ ntradas con el organizador antes de salir.
+URL:https://enonda.app/e/al-fin-y-al-cabo-milagros-capdevila-2026-12-18/
+STATUS:CONFIRMED
+END:VEVENT
+END:VCALENDAR

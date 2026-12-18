@@ -1,12 +1,12 @@
 {
   "version": "3.0",
-  "at": "2026-12-18T02:36:13.230Z",
+  "at": "2026-12-18T16:52:57.910Z",
   "mode": "live",
   "status": "ok",
   "activeConnectors": 2,
   "automaticUpdatesEnabled": true,
   "publishedChanges": 0,
-  "publicItems": 282,
+  "publicItems": 286,
   "sources": [
     {
       "sourceId": "idm-actividades",
@@ -46,25 +46,13 @@
     {
       "type": "pending-review",
       "sourceId": "idm-actividades",
-      "id": "encendido-del-arbol-de-navidad-en-garzon-2026-12-17",
-      "why": "publicación no autorizada"
-    },
-    {
-      "type": "pending-review",
-      "sourceId": "idm-actividades",
-      "id": "la-orquesta-departamental-invita-a-sumarse-a-sus-presentaciones-2026-12-18",
-      "why": "publicación no autorizada"
-    },
-    {
-      "type": "pending-review",
-      "sourceId": "idm-actividades",
       "id": "presentacion-del-libro-y-si-decido-no-aprender-2026-12-18",
       "why": "publicación no autorizada"
     },
     {
       "type": "pending-review",
       "sourceId": "idm-actividades",
-      "id": "la-orquesta-departamental-invita-a-sumarse-a-sus-presentaciones-2026-12-19",
+      "id": "la-orquesta-departamental-invita-a-sumarse-a-sus-presentaciones-2026-12-18",
       "why": "publicación no autorizada"
     },
     {
@@ -88,6 +76,12 @@
     {
       "type": "pending-review",
       "sourceId": "idm-actividades",
+      "id": "la-orquesta-departamental-invita-a-sumarse-a-sus-presentaciones-2026-12-19",
+      "why": "publicación no autorizada"
+    },
+    {
+      "type": "pending-review",
+      "sourceId": "idm-actividades",
       "id": "la-orquesta-departamental-invita-a-sumarse-a-sus-presentaciones-2026-12-22",
       "why": "publicación no autorizada"
     },
@@ -101,6 +95,12 @@
       "type": "pending-review",
       "sourceId": "idm-actividades",
       "id": "verano-en-pueblo-gaucho-2026-12-27",
+      "why": "publicación no autorizada"
+    },
+    {
+      "type": "pending-review",
+      "sourceId": "idm-actividades",
+      "id": "tablao-flamenco-de-fin-de-ano-2026-12-28",
       "why": "publicación no autorizada"
     }
   ],

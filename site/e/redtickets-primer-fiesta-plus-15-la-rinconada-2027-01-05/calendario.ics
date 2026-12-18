@@ -1,0 +1,21 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//ONDA//Agenda del Este//ES
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:redtickets-primer-fiesta-plus-15-la-rinconada-2027-01-05@enonda.app
+DTSTAMP:20261218T120000Z
+DTSTART:20270106T024500Z
+DTEND:20270106T044500Z
+SUMMARY:Primera Fiesta Plus 15 en La Rinconada
+LOCATION:La Rinconada\, Piriápolis\, Maldonado\, Uruguay
+DESCRIPTION:Fiesta para mayores de 15 en La Rinconada\, en Piriápolis.\nPr
+ ecio: Precio a confirmar\nFicha en ONDA: https://enonda.app/e/redtickets-p
+ rimer-fiesta-plus-15-la-rinconada-2027-01-05/\nConfirmá horario y entrada
+ s con el organizador antes de salir.
+URL:https://enonda.app/e/redtickets-primer-fiesta-plus-15-la-rinconada-2027
+ -01-05/
+STATUS:CONFIRMED
+END:VEVENT
+END:VCALENDAR
