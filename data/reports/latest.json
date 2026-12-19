@@ -1,11 +1,11 @@
 {
   "version": "3.0",
-  "at": "2026-12-19T02:27:01.435Z",
+  "at": "2026-12-19T15:59:35.876Z",
   "mode": "live",
   "status": "ok",
   "activeConnectors": 2,
   "automaticUpdatesEnabled": true,
-  "publishedChanges": 2,
+  "publishedChanges": 0,
   "publicItems": 288,
   "sources": [
     {
@@ -24,7 +24,7 @@
       "name": "events.uy contributors · Deportes (CC BY 4.0)",
       "status": "ok",
       "found": 17,
-      "new": 2,
+      "new": 0,
       "modified": 0,
       "duplicates": 0,
       "held": 0,
@@ -46,24 +46,6 @@
     {
       "type": "pending-review",
       "sourceId": "idm-actividades",
-      "id": "presentacion-del-libro-y-si-decido-no-aprender-2026-12-18",
-      "why": "publicación no autorizada"
-    },
-    {
-      "type": "pending-review",
-      "sourceId": "idm-actividades",
-      "id": "la-orquesta-departamental-invita-a-sumarse-a-sus-presentaciones-2026-12-18",
-      "why": "publicación no autorizada"
-    },
-    {
-      "type": "pending-review",
-      "sourceId": "idm-actividades",
-      "id": "laboratorio-la-voz-humana-2026-12-19",
-      "why": "publicación no autorizada"
-    },
-    {
-      "type": "pending-review",
-      "sourceId": "idm-actividades",
       "id": "la-orquesta-departamental-invita-a-sumarse-a-sus-presentaciones-2026-12-19",
       "why": "publicación no autorizada"
     },
@@ -77,6 +59,12 @@
       "type": "pending-review",
       "sourceId": "idm-actividades",
       "id": "homenaje-a-john-lennon-en-arboretum-lussich-2026-12-19",
+      "why": "publicación no autorizada"
+    },
+    {
+      "type": "pending-review",
+      "sourceId": "idm-actividades",
+      "id": "laboratorio-la-voz-humana-2026-12-19",
       "why": "publicación no autorizada"
     },
     {
@@ -102,19 +90,20 @@
       "sourceId": "idm-actividades",
       "id": "tablao-flamenco-de-fin-de-ano-2026-12-28",
       "why": "publicación no autorizada"
-    }
-  ],
-  "changes": [
-    {
-      "type": "new",
-      "id": "corrida-navidena-solidaria-2026-12-22",
-      "sourceId": "events-uy-deportes"
     },
     {
-      "type": "new",
-      "id": "tour-uruguay-gran-fondo-punta-del-este-2027-12-05",
-      "sourceId": "events-uy-deportes"
+      "type": "pending-review",
+      "sourceId": "idm-actividades",
+      "id": "ensamble-oi-2027-01-02",
+      "why": "publicación no autorizada"
+    },
+    {
+      "type": "pending-review",
+      "sourceId": "idm-actividades",
+      "id": "corrida-de-san-fernando-2027-2027-01-07",
+      "why": "publicación no autorizada"
     }
   ],
+  "changes": [],
   "notSeenIsNotCancellation": true
 }
