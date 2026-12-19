@@ -1,6 +1,6 @@
 {
-  "generadoEn": "2026-12-19T01:11:27.243Z",
-  "hoy": "2026-12-18",
+  "generadoEn": "2026-12-19T15:26:42.672Z",
+  "hoy": "2026-12-19",
   "modo": "recoleccion",
   "nuevas": 0,
   "publicadas": [],
@@ -50,7 +50,7 @@
       "id": "agenda-del-este",
       "nombre": "Agenda del Este",
       "robots": "allow: /",
-      "encontradas": 29,
+      "encontradas": 28,
       "fueraDeZona": 0,
       "rechazadas": 0,
       "errores": [],

@@ -1,6 +1,6 @@
 # ONDA · Tablero de revisión
 
-Actualizado: 18/12/2026, 22:14 (hora de Uruguay). Se rehace solo cada vez que corren los buscadores (07:10 y 19:10).
+Actualizado: 19/12/2026, 12:29 (hora de Uruguay). Se rehace solo cada vez que corren los buscadores (07:10 y 19:10).
 
 Nada de esta lista está publicado en enonda.app. Para cargar algo, decile a Claude cuál (por ejemplo: «cargá del tablero el 27/12 de Colyn»).
 
@@ -10,14 +10,10 @@ Son del MACA, que se carga solo, pero algo no cerró (fecha rara, posible duplic
 
 Nada con dudas por ahora.
 
-## Para revisar (82)
+## Para revisar (78)
 
 Planes que encontraron los buscadores y el radar en otras fuentes. Esperan tu visto bueno.
 
-- **18/12 · Compenetrados · 15 años en Piriápolis** · Centro Cultural Espacio Miramar · [ver fuente](https://agendadeleste.com/evento/compenetrados-15-anos-en-piriapolis-20261204-2100)
-- **18/12 · Concierto navideño de la Orquesta Departamental** · Plaza Artigas · [ver fuente](https://maldonado.gub.uy/noticias/orquesta-departamental-invita-disfrutar-sus-clasicos-conciertos-navidenos)
-- **18/12 · DrinkPack 3x2 - Soho PDE** · Soho Punta del Este · [ver fuente](https://app.entraste.com/events/soho-pde-tragos)
-- **18/12 · Reggaeton & Hits - Noviembre** · Soho Punta del Este · [ver fuente](https://app.entraste.com/events/soho-pde)
 - **19/12 · Concierto navideño de la Orquesta Departamental** · Espacio Cultural – Mercadillo · [ver fuente](https://maldonado.gub.uy/noticias/orquesta-departamental-invita-disfrutar-sus-clasicos-conciertos-navidenos)
 - **19/12 · Homenaje a John Lennon** · Arboretum Lussich · [ver fuente](https://maldonado.gub.uy/sites/default/files/2026-12/Programa%20Arboretum%20Verano%202027.pdf)
 - **19/12 · Padel Social Club Pre Summer Edition** · Punta del Este · [ver fuente](https://app.entraste.com/events/padel-social-club-pre-summer-edition)

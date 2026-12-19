@@ -1,13 +1,13 @@
 {
   "schemaVersion": "1.0",
-  "at": "2026-12-19T01:14:13.704Z",
+  "at": "2026-12-19T15:29:21.914Z",
   "mode": "review-only",
   "published": false,
   "sourceFiles": 29,
   "total": 235,
-  "pending": 111,
-  "expired": 102,
-  "possibleDuplicates": 22,
+  "pending": 107,
+  "expired": 108,
+  "possibleDuplicates": 20,
   "invalid": 0,
   "leads": [
     {
@@ -2058,7 +2058,7 @@
       "venue": "Museo de Arte Contemporáneo Atchugarry — Teatro MACA",
       "category": "Cultura",
       "sourceUrl": "https://entradas.macamuseo.org/evento/tango-somos-che-papusa",
-      "status": "posible-duplicado",
+      "status": "vencido",
       "sourceFile": "inbox-2026-12-12-recolectores.json",
       "tags": [
         "teatro"
@@ -2178,7 +2178,7 @@
       "venue": "Centro Cultural Espacio Miramar",
       "category": "Cultura",
       "sourceUrl": "https://agendadeleste.com/evento/compenetrados-15-anos-en-piriapolis-20261204-2100",
-      "status": "pendiente-de-verificar",
+      "status": "vencido",
       "sourceFile": "inbox-2026-12-12-recolectores.json",
       "tags": [],
       "sourceType": "otra-fuente",
@@ -2538,7 +2538,7 @@
       "venue": "Teatro MACA",
       "category": "Música",
       "sourceUrl": "https://entradas.macamuseo.org/",
-      "status": "posible-duplicado",
+      "status": "vencido",
       "sourceFile": "inbox-2026-12-12.json",
       "tags": [
         "teatro"
@@ -3124,7 +3124,7 @@
       "venue": "Plaza Artigas",
       "category": "Música",
       "sourceUrl": "https://maldonado.gub.uy/noticias/orquesta-departamental-invita-disfrutar-sus-clasicos-conciertos-navidenos",
-      "status": "pendiente-de-verificar",
+      "status": "vencido",
       "sourceFile": "inbox-2026-12-12.json",
       "tags": [
         "musica-en-vivo",
@@ -3288,7 +3288,7 @@
       "venue": "Soho Punta del Este",
       "category": "Cultura",
       "sourceUrl": "https://app.entraste.com/events/soho-pde-tragos",
-      "status": "pendiente-de-verificar",
+      "status": "vencido",
       "sourceFile": "inbox-2026-12-15-recolectores.json",
       "tags": [],
       "sourceType": "otra-fuente",
@@ -3302,7 +3302,7 @@
       "venue": "Soho Punta del Este",
       "category": "Cultura",
       "sourceUrl": "https://app.entraste.com/events/soho-pde",
-      "status": "pendiente-de-verificar",
+      "status": "vencido",
       "sourceFile": "inbox-2026-12-15-recolectores.json",
       "tags": [],
       "sourceType": "otra-fuente",
