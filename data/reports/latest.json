@@ -1,12 +1,12 @@
 {
   "version": "3.0",
-  "at": "2026-12-18T16:52:57.910Z",
+  "at": "2026-12-19T02:27:01.435Z",
   "mode": "live",
   "status": "ok",
   "activeConnectors": 2,
   "automaticUpdatesEnabled": true,
-  "publishedChanges": 0,
-  "publicItems": 286,
+  "publishedChanges": 2,
+  "publicItems": 288,
   "sources": [
     {
       "sourceId": "idm-actividades",
@@ -23,8 +23,8 @@
       "sourceId": "events-uy-deportes",
       "name": "events.uy contributors · Deportes (CC BY 4.0)",
       "status": "ok",
-      "found": 15,
-      "new": 0,
+      "found": 17,
+      "new": 2,
       "modified": 0,
       "duplicates": 0,
       "held": 0,
@@ -58,18 +58,6 @@
     {
       "type": "pending-review",
       "sourceId": "idm-actividades",
-      "id": "orquesta-sinfonica-juvenil-de-maldonado-2026-12-19",
-      "why": "publicación no autorizada"
-    },
-    {
-      "type": "pending-review",
-      "sourceId": "idm-actividades",
-      "id": "homenaje-a-john-lennon-en-arboretum-lussich-2026-12-19",
-      "why": "publicación no autorizada"
-    },
-    {
-      "type": "pending-review",
-      "sourceId": "idm-actividades",
       "id": "laboratorio-la-voz-humana-2026-12-19",
       "why": "publicación no autorizada"
     },
@@ -77,6 +65,18 @@
       "type": "pending-review",
       "sourceId": "idm-actividades",
       "id": "la-orquesta-departamental-invita-a-sumarse-a-sus-presentaciones-2026-12-19",
+      "why": "publicación no autorizada"
+    },
+    {
+      "type": "pending-review",
+      "sourceId": "idm-actividades",
+      "id": "orquesta-sinfonica-juvenil-de-maldonado-2026-12-19",
+      "why": "publicación no autorizada"
+    },
+    {
+      "type": "pending-review",
+      "sourceId": "idm-actividades",
+      "id": "homenaje-a-john-lennon-en-arboretum-lussich-2026-12-19",
       "why": "publicación no autorizada"
     },
     {
@@ -104,6 +104,17 @@
       "why": "publicación no autorizada"
     }
   ],
-  "changes": [],
+  "changes": [
+    {
+      "type": "new",
+      "id": "corrida-navidena-solidaria-2026-12-22",
+      "sourceId": "events-uy-deportes"
+    },
+    {
+      "type": "new",
+      "id": "tour-uruguay-gran-fondo-punta-del-este-2027-12-05",
+      "sourceId": "events-uy-deportes"
+    }
+  ],
   "notSeenIsNotCancellation": true
 }

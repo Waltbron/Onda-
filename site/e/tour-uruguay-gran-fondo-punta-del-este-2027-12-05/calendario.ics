@@ -1,0 +1,20 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//ONDA//Agenda del Este//ES
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:tour-uruguay-gran-fondo-punta-del-este-2027-12-05@enonda.app
+DTSTAMP:20261219T120000Z
+DTSTART;VALUE=DATE:20271205
+DTEND;VALUE=DATE:20271206
+SUMMARY:Tour Uruguay Gran Fondo Punta del Este
+LOCATION:Punta del Este\, Uruguay
+DESCRIPTION:Modalidades/distancias: 110 km\, 60 km. Organiza: eSport.\nHora
+ rio a confirmar\nPrecio: Consultar en fuente\nFicha en ONDA: https://enond
+ a.app/e/tour-uruguay-gran-fondo-punta-del-este-2027-12-05/\nConfirmá hora
+ rio y entradas con el organizador antes de salir.
+URL:https://enonda.app/e/tour-uruguay-gran-fondo-punta-del-este-2027-12-05/
+STATUS:CONFIRMED
+END:VEVENT
+END:VCALENDAR
