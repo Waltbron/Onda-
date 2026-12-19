@@ -41,19 +41,31 @@ export const GUIDES = [
   {slug: 'que-hacer-hoy-punta-del-este', kind: 'hoy', nav: 'Hoy', h1: 'Qué hacer hoy en Punta del Este',
     title: 'Qué hacer hoy en Punta del Este y alrededores · ONDA',
     lead: 'Recitales, ferias, deporte, cultura y fiestas de hoy y de los próximos días en Punta del Este, Maldonado, La Barra, Punta Ballena, Piriápolis y José Ignacio.',
-    empty: 'Por ahora no tenemos planes cargados para hoy. Mirá la agenda completa para los próximos días.'},
+    empty: 'Por ahora no tenemos planes cargados para hoy. Mirá la agenda completa para los próximos días.',
+    intro: [
+      'ONDA junta en un solo lugar los planes de hoy y de los próximos días en Punta del Este y el resto del Este: Maldonado, La Barra, José Ignacio, Punta Ballena y Piriápolis. Cada plan tiene su ficha con fecha, lugar y el enlace a la fuente original: la ticketera, el organizador o el sitio oficial.',
+      'Antes de salir, confirmá el horario y el precio en la fuente, porque un evento puede cambiar a último momento. Si querés mirar más allá de hoy, la agenda completa los ordena día por día.'],},
   {slug: 'que-hacer-este-finde-maldonado-punta-del-este', kind: 'finde', nav: 'Este finde', h1: 'Qué hacer este finde en Maldonado y Punta del Este',
     title: 'Qué hacer este finde en Maldonado y Punta del Este · ONDA',
     lead: 'Planes de viernes a domingo en Maldonado, Punta del Este y alrededores: música, fiestas, cultura, deporte y propuestas gratis, con fecha, lugar y fuente.',
-    empty: 'Todavía no hay planes cargados para el finde. Mirá la agenda completa.'},
+    empty: 'Todavía no hay planes cargados para el finde. Mirá la agenda completa.',
+    intro: [
+      'Estos son los planes de viernes a domingo en Maldonado, Punta del Este y alrededores: recitales, fiestas, ferias, deporte, cultura y propuestas gratis. Van agrupados por día y cada uno indica la fecha, el lugar y la fuente original.',
+      'Los horarios pueden cambiar y las entradas agotarse, así que conviene confirmar en la fuente antes de ir. Si buscás algo sin costo, mirá los planes gratis; si querés ver toda la temporada, la agenda completa.'],},
   {slug: 'planes-gratis-maldonado', kind: 'gratis', nav: 'Gratis', h1: 'Planes gratis en Maldonado',
     title: 'Planes gratis en Maldonado y Punta del Este · ONDA',
     lead: 'Eventos y actividades gratis en el departamento de Maldonado: Punta del Este, Maldonado, San Carlos, Piriápolis y más. Algunos piden reserva; está indicado en la fuente.',
-    empty: 'Ahora no tenemos planes gratis cargados. Mirá la agenda completa.'},
+    empty: 'Ahora no tenemos planes gratis cargados. Mirá la agenda completa.',
+    intro: [
+      'Acá juntamos eventos y actividades sin costo en el departamento de Maldonado: Punta del Este, Maldonado, San Carlos, Piriápolis y más. Cada ficha aclara la fecha, el lugar y la fuente original.',
+      'Algunos planes gratis piden reserva o inscripción previa, y eso figura en la fuente. Revisá el detalle antes de ir. Para ver también los planes con entrada, usá la agenda completa.'],},
   {slug: 'agenda-punta-del-este-maldonado', kind: 'agenda', nav: 'Agenda', h1: 'Agenda de eventos en Punta del Este y Maldonado',
     title: 'Agenda de eventos en Punta del Este y Maldonado · ONDA',
     lead: 'Todos los planes vigentes de la temporada en Punta del Este, Maldonado, La Barra, José Ignacio, Punta Ballena, Piriápolis y San Carlos, día por día, con lugar, precio y fuente.',
-    empty: 'Por ahora no hay planes cargados. Volvé pronto.'},
+    empty: 'Por ahora no hay planes cargados. Volvé pronto.',
+    intro: [
+      'Es la agenda completa de ONDA para la temporada en Punta del Este y el resto del Este: Maldonado, La Barra, José Ignacio, Punta Ballena, Piriápolis y San Carlos. Los planes están ordenados día por día y cada uno indica el lugar, el precio y la fuente de la información.',
+      'Podés buscar por nombre, lugar o tipo de plan, y filtrar por zona o por planes gratis. Si preferís algo más corto, hay guías con lo de hoy, lo del finde y los planes gratis.'],},
   newYearGuide(G.newYear(TODAY).year),
   festivalGuide(),
 ];
@@ -253,9 +265,10 @@ ${g.hero ? g.hero.theme === 'ny' ? newYearHero(g, items, guiasFor(lang).AREAS) :
 ${g.hero ? '' : `<h1>${esc(g.h1)}</h1>\n`}<p class="lead">${esc(g.lead)}</p>
 ${resumen ? `<p class="resumen" id="guia-resumen">${esc(resumen)}</p>\n` : ''}${g.links ? `<p class="g-links">${g.links.map(([t, u]) => `<a href="${esc(u)}" rel="noopener">${esc(t)}</a>`).join(' · ')}</p>\n` : ''}
 <p class="updated">${esc(P.updated).replace('{date}', `<span id="guia-fecha">${esc(guiasFor(lang).longDate(TODAY))}</span>`)}</p>
-${g.hero ? '<span id="grilla"></span>\n' : ''}${g.hero?.theme === 'ny' ? zoneChips(items, guiasFor(lang).AREAS) : ''}${g.kind === 'agenda' ? guiasFor(lang).tools(events, TODAY) : ''}<div id="guia-lista" data-kind="${g.kind}"${g.hero && g.hero.theme !== 'ny' ? ' class="festival-lista"' : ''}>
+${g.intro && g.kind !== 'agenda' ? `<div class="intro">${g.intro.map(t => `<p>${esc(t)}</p>`).join('')}</div>\n` : ''}${g.hero ? '<span id="grilla"></span>\n' : ''}${g.hero?.theme === 'ny' ? zoneChips(items, guiasFor(lang).AREAS) : ''}${g.kind === 'agenda' ? guiasFor(lang).tools(events, TODAY) : ''}<div id="guia-lista" data-kind="${g.kind}"${g.hero && g.hero.theme !== 'ny' ? ' class="festival-lista"' : ''}>
 ${list}</div>
 <p class="empty" id="guia-vacia"${hasPlans ? ' hidden' : ''}>${esc(g.empty)}</p>
+${g.intro && g.kind === 'agenda' ? `<section class="intro"><h2>Sobre esta agenda</h2>${g.intro.map(t => `<p>${esc(t)}</p>`).join('')}</section>\n` : ''}
 ${faq.length ? `<section class="faq"><h2>${esc(P.faq)}</h2>\n${faq.map(([q, a]) => `<h3>${esc(q)}</h3>\n<p>${esc(a)}</p>`).join('\n')}\n</section>\n` : ''}
 <p class="cta"><a href="${L.home}#agenda">${esc(P.cta)}</a></p>
 </main>
