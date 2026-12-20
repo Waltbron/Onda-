@@ -3,6 +3,7 @@
 //   node scripts/share-pages.mjs --manifest   → output/share-manifest.json (lo usa scripts/share-cards.py)
 //   node scripts/share-pages.mjs              → site/e/<id>/index.html para cada plan publicado
 import fs from 'node:fs';
+import {precioDeOferta, organizadorDe} from './datos-evento.mjs';
 import path from 'node:path';
 import {runInNewContext} from 'node:vm';
 import {INDEXAR_EN_GOOGLE} from './indexacion.mjs';
@@ -98,7 +99,14 @@ function eventLd(e, url, image) {
   if (e.endDate || e.endTime) ld.endDate = at(e.endDate || e.date, e.endTime);
   if (e.city === 'La Paloma') ld.location.address.addressRegion = 'Rocha';
   if (e.priceTier === 'gratis') { ld.isAccessibleForFree = true; ld.offers = {'@type': 'Offer', price: 0, priceCurrency: 'UYU', url: httpsUrl(e.ticketUrl) || httpsUrl(e.sourceUrl) || url, availability: 'https://schema.org/InStock'}; }
-  else if (httpsUrl(e.ticketUrl)) ld.offers = {'@type': 'Offer', url: e.ticketUrl};
+  else {
+    const precio = precioDeOferta(e);
+    const ofertaUrl = httpsUrl(e.ticketUrl);
+    if (precio) ld.offers = {'@type': 'Offer', ...precio, url: ofertaUrl || httpsUrl(e.sourceUrl) || url, availability: 'https://schema.org/InStock'};
+    else if (ofertaUrl) ld.offers = {'@type': 'Offer', url: ofertaUrl};
+  }
+  const organizador = organizadorDe(e);
+  if (organizador) ld.organizer = organizador;
   return JSON.stringify(ld).replace(/</g, '\\u003c');
 }
 
