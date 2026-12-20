@@ -1,13 +1,13 @@
 {
   "schemaVersion": "1.0",
-  "at": "2026-12-20T00:50:58.390Z",
+  "at": "2026-12-20T15:42:05.353Z",
   "mode": "review-only",
   "published": false,
-  "sourceFiles": 29,
-  "total": 235,
-  "pending": 107,
-  "expired": 108,
-  "possibleDuplicates": 20,
+  "sourceFiles": 30,
+  "total": 237,
+  "pending": 104,
+  "expired": 114,
+  "possibleDuplicates": 19,
   "invalid": 0,
   "leads": [
     {
@@ -1912,7 +1912,7 @@
       "venue": "",
       "category": "Cultura",
       "sourceUrl": "https://app.entraste.com/events/padel-social-club-pre-summer-edition",
-      "status": "pendiente-de-verificar",
+      "status": "vencido",
       "sourceFile": "inbox-2026-12-12-recolectores.json",
       "tags": [],
       "sourceType": "otra-fuente",
@@ -2192,7 +2192,7 @@
       "venue": "Centro Cultural Espacio Miramar",
       "category": "Cultura",
       "sourceUrl": "https://agendadeleste.com/evento/compenetrados-15-anos-en-piriapolis-20261204-2100",
-      "status": "pendiente-de-verificar",
+      "status": "vencido",
       "sourceFile": "inbox-2026-12-12-recolectores.json",
       "tags": [],
       "sourceType": "otra-fuente",
@@ -2570,7 +2570,7 @@
       "venue": "Arboretum Lussich",
       "category": "Música",
       "sourceUrl": "https://maldonado.gub.uy/sites/default/files/2026-12/Programa%20Arboretum%20Verano%202027.pdf",
-      "status": "pendiente-de-verificar",
+      "status": "vencido",
       "sourceFile": "inbox-2026-12-12.json",
       "tags": [],
       "sourceType": "institucional",
@@ -3141,7 +3141,7 @@
       "venue": "Espacio Cultural – Mercadillo",
       "category": "Música",
       "sourceUrl": "https://maldonado.gub.uy/noticias/orquesta-departamental-invita-disfrutar-sus-clasicos-conciertos-navidenos",
-      "status": "pendiente-de-verificar",
+      "status": "vencido",
       "sourceFile": "inbox-2026-12-12.json",
       "tags": [
         "musica-en-vivo"
@@ -3316,7 +3316,7 @@
       "venue": "",
       "category": "Cultura",
       "sourceUrl": "https://app.entraste.com/events/summer-session-1912",
-      "status": "pendiente-de-verificar",
+      "status": "vencido",
       "sourceFile": "inbox-2026-12-15-recolectores.json",
       "tags": [],
       "sourceType": "otra-fuente",
@@ -3584,7 +3584,7 @@
       "venue": "Portal Bosque (Jardín del Cofre)",
       "category": "Música",
       "sourceUrl": "https://www.portalbosque.org/actividad/portal-jam-2026",
-      "status": "posible-duplicado",
+      "status": "vencido",
       "sourceFile": "inbox-2026-12-16.json",
       "tags": [
         "musica-en-vivo",
@@ -3624,6 +3624,36 @@
       "tags": [
         "aire-libre"
       ],
+      "sourceType": "otra-fuente",
+      "ticketera": null
+    },
+    {
+      "key": "entraste-volve-mi-negra-pde-02-01-2027-01-02",
+      "title": "Volve mi Negra PDE 02.01",
+      "date": "2027-01-02",
+      "city": "Punta del Este",
+      "venue": "El Bosque",
+      "category": "Cultura",
+      "sourceUrl": "https://app.entraste.com/events/volve-mi-negra-pde-0201",
+      "status": "pendiente-de-verificar",
+      "sourceFile": "inbox-2026-12-20-recolectores.json",
+      "tags": [
+        "aire-libre"
+      ],
+      "sourceType": "otra-fuente",
+      "ticketera": null
+    },
+    {
+      "key": "entraste-arde-by-jw-2027-2027-01-03",
+      "title": "Arde By JW 2027",
+      "date": "2027-01-03",
+      "city": "Punta del Este",
+      "venue": "Open Park",
+      "category": "Cultura",
+      "sourceUrl": "https://app.entraste.com/events/arde-by-jw-2027",
+      "status": "pendiente-de-verificar",
+      "sourceFile": "inbox-2026-12-20-recolectores.json",
+      "tags": [],
       "sourceType": "otra-fuente",
       "ticketera": null
     }

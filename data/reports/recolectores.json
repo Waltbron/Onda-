@@ -1,8 +1,8 @@
 {
-  "generadoEn": "2026-12-20T00:48:22.709Z",
-  "hoy": "2026-12-19",
+  "generadoEn": "2026-12-20T15:39:20.633Z",
+  "hoy": "2026-12-20",
   "modo": "recoleccion",
-  "nuevas": 0,
+  "nuevas": 2,
   "publicadas": [],
   "conDudas": [],
   "recolectores": [
@@ -10,8 +10,8 @@
       "id": "entraste",
       "nombre": "Entraste",
       "robots": "allow: /",
-      "encontradas": 15,
-      "fueraDeZona": 11,
+      "encontradas": 17,
+      "fueraDeZona": 9,
       "rechazadas": 0,
       "errores": [],
       "paginas": 31
@@ -60,11 +60,11 @@
       "id": "portal-bosque",
       "nombre": "Portal Bosque",
       "robots": "allow: /",
-      "encontradas": 5,
+      "encontradas": 4,
       "fueraDeZona": 0,
       "rechazadas": 2,
       "errores": [],
-      "paginas": 8
+      "paginas": 7
     }
   ]
 }

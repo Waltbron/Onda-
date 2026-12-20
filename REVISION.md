@@ -1,6 +1,6 @@
 # ONDA · Tablero de revisión
 
-Actualizado: 19/12/2026, 21:50 (hora de Uruguay). Se rehace solo cada vez que corren los buscadores (07:10 y 19:10).
+Actualizado: 20/12/2026, 12:42 (hora de Uruguay). Se rehace solo cada vez que corren los buscadores (07:10 y 19:10).
 
 Nada de esta lista está publicado en enonda.app. Para cargar algo, decile a Claude cuál (por ejemplo: «cargá del tablero el 27/12 de Colyn»).
 
@@ -10,14 +10,10 @@ Son del MACA, que se carga solo, pero algo no cerró (fecha rara, posible duplic
 
 Nada con dudas por ahora.
 
-## Para revisar (78)
+## Para revisar (76)
 
 Planes que encontraron los buscadores y el radar en otras fuentes. Esperan tu visto bueno.
 
-- **19/12 · Concierto navideño de la Orquesta Departamental** · Espacio Cultural – Mercadillo · [ver fuente](https://maldonado.gub.uy/noticias/orquesta-departamental-invita-disfrutar-sus-clasicos-conciertos-navidenos)
-- **19/12 · Homenaje a John Lennon** · Arboretum Lussich · [ver fuente](https://maldonado.gub.uy/sites/default/files/2026-12/Programa%20Arboretum%20Verano%202027.pdf)
-- **19/12 · Padel Social Club Pre Summer Edition** · Punta del Este · [ver fuente](https://app.entraste.com/events/padel-social-club-pre-summer-edition)
-- **19/12 · Summer Session 19/12** · Punta del Este · [ver fuente](https://app.entraste.com/events/summer-session-1912)
 - **22/12 · Torneos semanales de poker** · Poker Room · [ver fuente](https://agendadeleste.com/evento/torneos-semanales-de-poker-20261222-2000)
 - **23/12 · Concierto navideño de la Orquesta Departamental** · Plaza 19 de Abril · [ver fuente](https://maldonado.gub.uy/noticias/orquesta-departamental-invita-disfrutar-sus-clasicos-conciertos-navidenos)
 - **24/12 · NAVIDAD EN SOHO** · Punta del Este · [ver fuente](https://app.entraste.com/events/navidad-en-soho)
@@ -50,6 +46,8 @@ Planes que encontraron los buscadores y el radar en otras fuentes. Esperan tu vi
 - **02/01 · Ensamble OI** · Arboretum Lussich · [ver fuente](https://maldonado.gub.uy/sites/default/files/2026-12/Programa%20Arboretum%20Verano%202027.pdf)
 - **02/01 · Lovers** · 104 · [ver fuente](https://app.entraste.com/events/lovers)
 - **02/01 · Music On PDE 2027** · Open Park · [ver fuente](https://app.entraste.com/events/music-on-pde-2027)
+- **02/01 · Volve mi Negra PDE 02.01** · El Bosque · [ver fuente](https://app.entraste.com/events/volve-mi-negra-pde-0201)
+- **03/01 · Arde By JW 2027** · Open Park · [ver fuente](https://app.entraste.com/events/arde-by-jw-2027)
 - **03/01 · GFNY José Ignacio – Uruguay** · Pueblo Garzón (salida y llegada) · [ver fuente](https://salinas.gfny.com/gfny-announces-jose-ignacio-race-on-uruguays-atlantic-coast/)
 - **03/01 · PUNTA VERANO 2027 HUGEL CLOSING SEASON** · Manantiales Beach · [ver fuente](https://puntaverano.uy/)
 - **03/01 · Raúl Cejas / Agustín Cima / Trovadores Esteños** · Parque Temático Pueblo Gaucho · [ver fuente](https://maldonado.gub.uy/sites/default/files/2026-12/Programa%20Pueblo%20Gaucho.pdf)
