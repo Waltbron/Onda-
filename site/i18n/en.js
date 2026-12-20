@@ -47,7 +47,7 @@ t:{
 "Horario:":"Time:","Antes de salir:":"Before you go:",
 "Comprobá posibles cambios de horario y disponibilidad en la fuente.":"Check the source for changes to time or availability.",
 " · Si es al aire libre, consultá el pronóstico.":" · If it's outdoors, check the forecast.",
-"Compartir por WhatsApp ↗":"Share on WhatsApp ↗","Agregar al calendario":"Add to calendar","Cómo llegar ↗":"Directions ↗","Fuente original ↗":"Original source ↗",
+"Compartir por WhatsApp ↗":"Share on WhatsApp ↗","Agregar al calendario":"Add to calendar","Cómo llegar ↗":"Directions ↗","En ómnibus con AhiVoy ↗":"By bus with AhiVoy ↗","Fuente original ↗":"Original source ↗",
 "Fuente: {s} · Ticketera: {t} · {f} · Estado: {e}.":"Source: {s} · Tickets: {t} · {f} · Status: {e}.",
 "La publicación original es la referencia para reprogramaciones, suspensión o cambios de precio. ONDA no vende entradas.":"The original listing is the reference for rescheduling, cancellations or price changes. ONDA doesn't sell tickets. Plan details are shown in Spanish, as published by the source.",
 "No pudimos cargar la agenda. Revisá la conexión e intentá de nuevo.":"We couldn't load the calendar. Check your connection and try again.",

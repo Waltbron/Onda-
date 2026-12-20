@@ -57,3 +57,19 @@ test('WhatsApp conserva los emojis del mensaje (sin pasar por wa.me)',()=>{
  for(const emoji of ['✨','📅','📍','🔗','🗺️'])assert.ok(text.includes(emoji),'falta '+emoji);
  assert.ok(!share.whatsapp(e,'https://enonda.app/').includes('wa.me'));
 });
+test('AhiVoy: arma el enlace con coordenadas, nombre y via=onda solo para lugares revisados',()=>{
+ const url=new URL(share.bus({...e,place:'Cine Teatro Cantegril',city:'Punta del Este'}));
+ assert.equal(url.origin+url.pathname,'https://ahivoy.uy/s/ir');
+ assert.equal(url.searchParams.get('d'),'-34.92469,-54.94564');
+ assert.equal(url.searchParams.get('dn'),'Cine Teatro Cantegril');
+ assert.equal(url.searchParams.get('via'),'onda');
+ assert.equal(new URL(share.bus({...e,place:'Medio y Medio',city:'Punta Ballena'})).searchParams.get('d'),'-34.88819,-55.04181');
+ assert.ok(share.bus({...e,place:'Argentino Hotel',city:'Piriápolis'}).includes('dn=Argentino%20Hotel'));
+});
+test('AhiVoy: sin coordenadas revisadas no hay enlace (lugar genérico, otra ciudad o sin lugar)',()=>{
+ assert.equal(share.bus(e),'');
+ assert.equal(share.bus({...e,place:'Punta del Este',city:'Punta del Este'}),'');
+ assert.equal(share.bus({...e,place:'Medio y Medio',city:'Montevideo'}),'');
+ assert.equal(share.bus({...e,place:'Open Park',city:'Punta del Este'}),'');
+ assert.equal(share.bus({...e,place:'',city:'Piriápolis'}),'');
+});

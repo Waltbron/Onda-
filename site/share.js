@@ -14,6 +14,27 @@
     const place=/uruguay\s*$/i.test(base)?base:[base,'Uruguay'].filter(Boolean).join(', ');
     return 'https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(place);
   }
+  // Cómo llegar en ómnibus con AhiVoy (formato que pasó Estéfano, de AhiVoy, el 19/12/2026):
+  // https://ahivoy.uy/s/ir?d=<lat,lng>&dn=<nombre>&via=onda. Abre la app y calcula el viaje.
+  // Solo para lugares con coordenadas revisadas a mano (código plus del lugar en Google Maps, 20/12/2026).
+  // Sin coordenadas no hay botón: mejor nada que mandar a alguien a otro lado.
+  const LUGARES=[
+    {test:/cantegril/,ciudad:/punta del este/,lat:-34.92469,lng:-54.94564,nombre:'Cine Teatro Cantegril'},
+    {test:/jean clevers/,ciudad:/punta del este/,lat:-34.93969,lng:-54.93681,nombre:'Jean Clevers Parque Hotel'},
+    {test:/centro de convenciones/,ciudad:/punta del este/,lat:-34.91944,lng:-54.92156,nombre:'Centro de Convenciones de Punta del Este'},
+    {test:/^medio y medio$/,ciudad:/punta ballena/,lat:-34.88819,lng:-55.04181,nombre:'Medio y Medio'},
+    {test:/argentino hotel|hotel argentino/,ciudad:/piriapolis/,lat:-34.86344,lng:-55.27906,nombre:'Argentino Hotel'}
+  ];
+  const plain=s=>String(s||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().trim();
+  function busPlace(e){
+    const place=plain(e&&e.place),city=plain(e&&e.city);
+    if(!place)return null;
+    return LUGARES.find(l=>l.test.test(place)&&l.ciudad.test(city))||null;
+  }
+  function bus(e){
+    const l=busPlace(e);if(!l)return '';
+    return 'https://ahivoy.uy/s/ir?d='+l.lat.toFixed(5)+','+l.lng.toFixed(5)+'&dn='+encodeURIComponent(l.nombre)+'&via=onda';
+  }
   function message(e,pageUrl){
     const date=String(e.date||'');
     if(!/^\d{4}-\d{2}-\d{2}$/.test(date))throw Error('Evento sin fecha concreta');
@@ -150,5 +171,5 @@
   }
   // El .ics de cada plan se publica junto a su ficha: /e/<id>/calendario.ics
   function calendarFile(pageUrl,id){return permalink(pageUrl,id)+'calendario.ics'}
-  root.ONDAShare=Object.freeze({permalink,directions,message,whatsapp,shortlistFromUrl,shortlistUrl,shortlistWhatsApp,calendarRange,calendarGoogle,calendarIcs,calendarFile});
+  root.ONDAShare=Object.freeze({permalink,directions,bus,message,whatsapp,shortlistFromUrl,shortlistUrl,shortlistWhatsApp,calendarRange,calendarGoogle,calendarIcs,calendarFile});
 })(globalThis);

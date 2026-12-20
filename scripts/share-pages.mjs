@@ -186,7 +186,7 @@ ${access.hasDirectTicket && upcoming(e) ? out(access.url, esc(access.label), 'pr
 ${upcoming(e) ? `${out(share.whatsapp(e, ORIGIN + '/'), 'Compartir por WhatsApp ↗', 'wa')}
 <a href="calendario.ics" rel="nofollow">Agregar al calendario</a>
 ${out(share.calendarGoogle(e, ORIGIN + '/'), 'Google Calendar ↗')}` : ''}
-${out(share.directions(e), 'Cómo llegar ↗')}
+${out(share.directions(e), 'Cómo llegar ↗')}${upcoming(e) && share.bus(e) ? '\n' + out(share.bus(e), 'En ómnibus con AhiVoy ↗') : ''}
 ${src ? out(src, datos ? 'Publicación del organizador ↗' : 'Fuente original ↗') : ''}
 </div>
 <p class="f-source">${esc(['Fuente: ' + (e.sourceName || 'no informada'), e.checkedAt ? 'revisado el ' + e.checkedAt.split('-').reverse().join('/') : ''].filter(Boolean).join(' · '))}. La publicación original es la referencia para reprogramaciones, suspensión o cambios de precio. ONDA no vende entradas.${datos ? ` Datos abiertos de <a href="https://github.com/${esc(datos[1])}" rel="nofollow noopener">${esc(datos[1].split('/')[1])}</a>.` : ''}</p>
