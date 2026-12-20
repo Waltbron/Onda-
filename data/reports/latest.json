@@ -1,6 +1,6 @@
 {
   "version": "3.0",
-  "at": "2026-12-19T15:59:35.876Z",
+  "at": "2026-12-20T02:07:38.921Z",
   "mode": "live",
   "status": "ok",
   "activeConnectors": 2,
@@ -46,6 +46,12 @@
     {
       "type": "pending-review",
       "sourceId": "idm-actividades",
+      "id": "laboratorio-la-voz-humana-2026-12-19",
+      "why": "publicación no autorizada"
+    },
+    {
+      "type": "pending-review",
+      "sourceId": "idm-actividades",
       "id": "la-orquesta-departamental-invita-a-sumarse-a-sus-presentaciones-2026-12-19",
       "why": "publicación no autorizada"
     },
@@ -59,12 +65,6 @@
       "type": "pending-review",
       "sourceId": "idm-actividades",
       "id": "homenaje-a-john-lennon-en-arboretum-lussich-2026-12-19",
-      "why": "publicación no autorizada"
-    },
-    {
-      "type": "pending-review",
-      "sourceId": "idm-actividades",
-      "id": "laboratorio-la-voz-humana-2026-12-19",
       "why": "publicación no autorizada"
     },
     {
