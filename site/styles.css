@@ -307,6 +307,8 @@
 .especial{position:relative;display:flex;flex-direction:column;gap:6px;padding:22px 58px 22px 24px;border-radius:14px;text-decoration:none;background:var(--accent);color:var(--ink);border:1.5px solid var(--ink);box-shadow:6px 6px 0 #efebe2;transition:transform .15s}
 .especial+.especial{background:var(--cobalt);color:#fff}
 .especial.especial-playa{background:#0F7A70;color:#fff}
+.especial.especial-candle{background:radial-gradient(120% 140% at 85% 110%,#5A3220 0%,#1C1626 55%,#0E0F1A 100%);color:#FAF7EF}
+.especial-candle .especial-fecha{color:#FFC46B}
 .especial:hover{transform:translateY(-2px)}
 .especial[hidden]{display:none}
 .especial-fecha{font-size:11px;font-weight:800;letter-spacing:1.5px;text-transform:uppercase}

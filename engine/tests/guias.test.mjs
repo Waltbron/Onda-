@@ -225,3 +225,22 @@ test('una fuente que es un archivo de datos no manda a la gente al código', () 
   assert.match(h, /events\.uy/);
   assert.match(h, /href="\/e\/datos\/"/);
 });
+
+test('Candlelight: solo los títulos que empiezan con Candlelight, por mes, con el botón de Fever', () => {
+  const list = [
+    ev('c1', '2027-01-09', {title: 'Candlelight: Vivaldi', place: 'Jean Clevers Parque Hotel', time: '17:30', sourceName: 'Fever', ticketUrl: 'https://feverup.com/m/1'}),
+    ev('c2', '2027-02-06', {title: 'Candlelight: Queen vs. ABBA', place: 'Jean Clevers Parque Hotel', sourceName: 'Fever', ticketUrl: 'https://feverup.com/m/2'}),
+    ev('otro', '2027-01-09', {title: 'Concierto a la luz de la luna'}),
+  ];
+  const s = G.sections('candlelight', list, '2026-12-21');
+  assert.deepEqual(s.map(x => x.items.map(e => e.id)), [['c1'], ['c2']]);
+  assert.deepEqual(s.map(x => x.month), ['2027-01', '2027-02']);
+  const html = G0.render('candlelight', list, '2026-12-21');
+  assert.match(html, /id="mes-2027-01"/);
+  assert.match(html, /class="cl-titulo"[^>]*>Vivaldi</);
+  assert.doesNotMatch(html, /class="show|shows"/);
+  assert.match(html, /aria-label="Entradas para Vivaldi en Fever"/);
+  assert.equal(G0.summary('candlelight', list, '2026-12-21'),
+    'Candlelight tiene 2 conciertos a la luz de las velas en Punta del Este del sábado 9 de enero al sábado 6 de febrero.');
+  assert.match(G0.summary('candlelight', [], '2026-12-21'), /^Por ahora no hay funciones de Candlelight/);
+});
