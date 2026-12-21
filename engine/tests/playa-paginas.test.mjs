@@ -35,3 +35,23 @@ test('la página en inglés y en portugués no queda en español', () => {
   assert.match(beachPage(zona, p, 'pt'), /<html lang="pt-BR"|<html lang="pt"/);
   assert.match(beachPage(zona, p, 'pt'), /Praia e depois/);
 });
+
+test('cada foto es libre, existe en los dos tamaños y lleva su crédito', async () => {
+  const fs = await import('node:fs');
+  const {FOTOS, FOTO_ZONA, FOTO_PLAYA, FOTO_PLAN, PLAYAS} = await import('../../scripts/playas.mjs');
+  const {foto} = await import('../../scripts/seo-pages.mjs');
+  for (const [k, F] of Object.entries(FOTOS)) {
+    assert.match(F.lic, /^(CC BY(-SA)? [0-9.]+|CC0)$/, `${k}: licencia`);
+    assert.match(F.url, /^https:\/\/commons\.wikimedia\.org\/wiki\/File:/, `${k}: página del archivo`);
+    assert.ok(F.autor && F.alt.es && F.alt.en && F.alt.pt, `${k}: autor y textos`);
+    for (const f of [`${k}.webp`, `${k}-480.webp`]) {
+      const st = fs.statSync(new URL(`../../site/assets/playa/${f}`, import.meta.url));
+      assert.ok(st.size < 140 * 1024, `${f}: pesa demasiado`);
+    }
+    const h = foto(k, 'en');
+    assert.match(h, /<figcaption><a href="https:\/\/commons/);
+    assert.ok(h.includes(F.lic));
+  }
+  for (const k of [...Object.values(FOTO_ZONA), ...Object.values(FOTO_PLAYA), ...FOTO_PLAN.filter(Boolean)]) assert.ok(FOTOS[k], k);
+  for (const [zona] of PLAYAS) assert.ok(FOTO_ZONA[zona], `zona sin foto: ${zona}`);
+});

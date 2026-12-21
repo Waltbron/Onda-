@@ -106,3 +106,32 @@ export const GUARDAVIDAS = 'Hay guardavidas en 94 puestos, de Solís Grande a Jo
 // La historia de cada playa (texto de Javier con ChatGPT, revisado contra una fuente antes de publicar).
 // Clave: el nombre de la playa como en PLAYAS. {es, en, pt, fuentes: [[nombre, dirección]]}. Sin fuente, no se publica.
 export const HISTORIAS = {};
+
+// Fotos de la sección: solo de Wikimedia Commons con licencia libre (CC BY, CC BY-SA o CC0), con su autor y su licencia.
+// Revisadas el 21/12/2026. ONDA las recortó y las comprimió (en La Barra se sacó la marca de agua del pie);
+// el crédito va al pie de cada foto y enlaza a la página del archivo, donde está la licencia completa.
+// Archivos en site/assets/playa/<clave>.webp (ancho 960) y <clave>-480.webp.
+export const FOTOS = {
+  puerto: {w: 958, h: 718, autor: 'Jimmy Baikovicius', lic: 'CC BY-SA 2.0', url: 'https://commons.wikimedia.org/wiki/File:Punta_del_Este_over_Mavic_Air_2_201229-0026-jikatu_(50774418958).jpg',
+    alt: {es: 'La península de Punta del Este desde el aire, con el puerto lleno de veleros', en: 'The Punta del Este peninsula from the air, with the harbor full of sailboats', pt: 'A península de Punta del Este vista do alto, com o porto cheio de veleiros'}},
+  brava: {w: 958, h: 718, autor: 'NaBUru38', lic: 'CC BY-SA 4.0', url: 'https://commons.wikimedia.org/wiki/File:Anochecer_en_los_Dedos_de_Punta_del_Este,_abril_de_2024_-_06.jpg',
+    alt: {es: 'La Brava al caer la tarde, desde la zona de Los Dedos', en: 'La Brava at dusk, seen from the Los Dedos area', pt: 'La Brava ao entardecer, vista da região de Los Dedos'}},
+  mansa: {w: 958, h: 637, autor: 'Rosina Peixoto', lic: 'CC BY-SA 4.0', url: 'https://commons.wikimedia.org/wiki/File:Playa_Mansa,_Punta_del_Este.JPG',
+    alt: {es: 'La Mansa con el agua quieta y los edificios de Punta del Este al fondo', en: 'La Mansa with still water and the Punta del Este towers behind', pt: 'La Mansa com a água calma e os prédios de Punta del Este ao fundo'}},
+  barra: {w: 958, h: 445, autor: 'Marcelo Campi', lic: 'CC BY-SA 3.0', url: 'https://commons.wikimedia.org/wiki/File:La_Barra_(172035767).jpeg',
+    alt: {es: 'La desembocadura del arroyo Maldonado en La Barra al atardecer, desde el aire', en: 'The mouth of the Maldonado stream at La Barra at sunset, from the air', pt: 'A foz do arroio Maldonado em La Barra ao pôr do sol, vista do alto'}},
+  ignacio: {w: 958, h: 718, autor: 'Jimmy Baikovicius', lic: 'CC BY-SA 2.0', url: 'https://commons.wikimedia.org/wiki/File:Faro_de_Jos%C3%A9_Ignacio_a%C3%A9rea.jpg',
+    alt: {es: 'El faro de José Ignacio sobre las rocas, con la playa detrás', en: 'The José Ignacio lighthouse on the rocks, with the beach behind', pt: 'O farol de José Ignacio sobre as pedras, com a praia atrás'}},
+  ballena: {w: 647, h: 798, autor: 'Coquimbo58', lic: 'CC0', url: 'https://commons.wikimedia.org/wiki/File:Punta_Ballena_Aereo.jpg',
+    alt: {es: 'Punta Ballena desde el aire, entre Portezuelo y Solanas', en: 'Punta Ballena from the air, between Portezuelo and Solanas', pt: 'Punta Ballena vista do alto, entre Portezuelo e Solanas'}},
+  piria: {w: 958, h: 721, autor: 'CITY MVD', lic: 'CC BY-SA 3.0', url: 'https://commons.wikimedia.org/wiki/File:Piri%C3%A1polisgeneral.jpg',
+    alt: {es: 'La bahía de Piriápolis desde lo alto, con la rambla y los cerros detrás', en: 'Piriápolis bay from above, with the promenade and the hills behind', pt: 'A baía de Piriápolis vista do alto, com a orla e os morros atrás'}},
+  gorriti: {w: 598, h: 380, autor: 'Daniel Stonek', lic: 'CC BY 3.0', url: 'https://commons.wikimedia.org/wiki/File:Pedele2164.jpg',
+    alt: {es: 'La Isla Gorriti desde el aire, frente a la costa de Punta del Este', en: 'Gorriti Island from the air, off the Punta del Este coast', pt: 'A Ilha Gorriti vista do alto, em frente à costa de Punta del Este'}},
+  casapueblo: {w: 958, h: 636, autor: 'Wagner T. Cassimiro "Aranha"', lic: 'CC BY 2.0', url: 'https://commons.wikimedia.org/wiki/File:Casapueblo.jpg',
+    alt: {es: 'Casapueblo, la casa blanca de Carlos Páez Vilaró sobre el mar', en: 'Casapueblo, the white house Carlos Páez Vilaró built over the sea', pt: 'Casapueblo, a casa branca de Carlos Páez Vilaró sobre o mar'}}};
+// Qué foto va en cada zona, en cada playa que tiene la suya y en cada plan (por su lugar en PLANES).
+export const FOTO_ZONA = {'Punta del Este': 'brava', 'La Barra y Manantiales': 'barra', 'José Ignacio': 'ignacio',
+  'Pinares, Solanas y Punta Ballena': 'ballena', 'Piriápolis y alrededores': 'piria'};
+export const FOTO_PLAYA = {'La Mansa': 'mansa', 'La Brava': 'brava'};
+export const FOTO_PLAN = ['gorriti', 'casapueblo', null, null];

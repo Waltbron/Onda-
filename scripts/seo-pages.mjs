@@ -7,7 +7,7 @@ import path from 'node:path';
 import {runInNewContext} from 'node:vm';
 import {INDEXAR_EN_GOOGLE} from './indexacion.mjs';
 import {LANGS} from './idiomas-textos.mjs';
-import {CLEACH, CLEACH_LOGO, ETIQUETAS, FUENTES, PLAYAS, PLANES, CUIDADO, GUARDAVIDAS, HISTORIAS} from './playas.mjs';
+import {CLEACH, CLEACH_LOGO, ETIQUETAS, FUENTES, PLAYAS, PLANES, CUIDADO, GUARDAVIDAS, HISTORIAS, FOTOS, FOTO_ZONA, FOTO_PLAYA, FOTO_PLAN} from './playas.mjs';
 import {PLAYAS_TX} from './playas-textos.mjs';
 
 const ROOT = path.resolve(path.dirname(new URL(import.meta.url).pathname), '..');
@@ -72,7 +72,7 @@ function beachGuide() {
     intro: (ref, lang) => beachIntro(ref, lang)};
 }
 // Textos fijos de la guía de playas en español; en inglés y portugués salen de scripts/playas-textos.mjs.
-const PLAYA_ES = {por: 'Estado del mar por', mar: 'Antes de salir, mirá en Cleach las olas, el viento, la temperatura, el índice UV y los avisos de la gente, playa por playa.',
+const PLAYA_ES = {kicker: 'Guía ONDA · Verano en el Este', fotosTexto: 'Las fotos son de Wikimedia Commons, con licencia libre; cada una lleva su autor y su licencia al pie. Las recortamos y las achicamos para que la página cargue rápido.', por: 'Estado del mar por', mar: 'Antes de salir, mirá en Cleach las olas, el viento, la temperatura, el índice UV y los avisos de la gente, playa por playa.',
   boton: 'Ver las playas en Cleach', amanece: 'Amanece', sePone: 'Se pone', nota: 'En la Mansa, Solanas y Punta Ballena el sol cae sobre el agua.',
   planes: 'Planes con el mar de fondo', hoy: 'Hoy', cerca: 'cerca de las', fuente: 'Fuente', leidos: 'Precios y horarios leídos el 21/12/2026.',
   piques: 'El pique de cada playa', todas: 'Todas', filtro: 'Filtrar playas', marHoy: 'Mar hoy', marHoyEn: 'Mar hoy en Cleach:',
@@ -83,19 +83,41 @@ const PLAYA_ES = {por: 'Estado del mar por', mar: 'Antes de salir, mirá en Clea
   sugeridas: 'Para eso, te sugerimos', verTodas: 'Ver todas las playas con eso', cuidado: 'Cuidemos la playa',
   cuidadoAyuda: 'La playa es de todos y la vamos a seguir usando. Cinco cosas simples que hacen la diferencia.'};
 const PLAYA_EXTRA = {
-  en: {elegir: 'Which beach suits you today?', elegirAyuda: 'Pick what you are after and we show you where to go. Before you leave, check the sea on Cleach.',
+  en: {kicker: 'ONDA guide · Summer in the East', fotosTexto: 'Photos come from Wikimedia Commons under free licenses; each one shows its author and license. We cropped and resized them so the page loads fast.', elegir: 'Which beach suits you today?', elegirAyuda: 'Pick what you are after and we show you where to go. Before you leave, check the sea on Cleach.',
     sugeridas: 'For that, we suggest', verTodas: 'See every beach with that', cuidado: 'Take care of the beach',
     cuidadoAyuda: 'The beach belongs to everyone and we will keep using it. Five simple things that make a difference.'},
-  pt: {elegir: 'Qual praia combina com você hoje?', elegirAyuda: 'Escolha o que você procura e mostramos onde ir. Antes de sair, veja como está o mar no Cleach.',
+  pt: {kicker: 'Guia ONDA · Verão no Leste', fotosTexto: 'As fotos são do Wikimedia Commons, com licença livre; cada uma traz o autor e a licença. Recortamos e reduzimos para a página carregar rápido.', elegir: 'Qual praia combina com você hoje?', elegirAyuda: 'Escolha o que você procura e mostramos onde ir. Antes de sair, veja como está o mar no Cleach.',
     sugeridas: 'Para isso, sugerimos', verTodas: 'Ver todas as praias com isso', cuidado: 'Cuidemos da praia',
     cuidadoAyuda: 'A praia é de todos e vamos continuar usando. Cinco coisas simples que fazem a diferença.'}};
 // Lo que se elige arriba: perfiles para decidir, en el orden en que la gente suele pensar el día.
 const ELEGIR = ['ninos', 'calma', 'surf', 'perro', 'atardecer', 'fiesta', 'paseo', 'accesible', 'deporte', 'pesca', 'nudista'];
+// Foto de Wikimedia Commons con su crédito al pie (autor y licencia, con enlace a la página del archivo).
+// La de 480 px va a los teléfonos; la de 960, a pantallas grandes. Todas se cargan recién al acercarse, menos la portada.
+const FOTO_TX = {es: 'Foto', en: 'Photo', pt: 'Foto'};
+export function foto(k, lang, cls = '', {eager = false, sizes = '(max-width: 620px) 100vw, 820px'} = {}) {
+  const F = FOTOS[k];
+  if (!F) return '';
+  const src = `/assets/playa/${k}`;
+  return `<figure class="pf ${cls}"><img src="${src}-480.webp" srcset="${src}-480.webp 480w, ${src}.webp ${F.w}w" sizes="${sizes}" width="${F.w}" height="${F.h}" alt="${esc(F.alt[lang] || F.alt.es)}"${eager ? ' fetchpriority="high"' : ' loading="lazy"'} decoding="async"><figcaption><a href="${esc(F.url)}" rel="nofollow noopener">${esc(FOTO_TX[lang])}: ${esc(F.autor)} · ${esc(F.lic)}</a></figcaption></figure>`;
+}
 // Una página por playa: /playas-punta-del-este/<playa>/ (y en inglés y portugués bajo su guía).
 export const slugPlaya = n => n.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
 export const guiaPlaya = lang => lang === 'es' ? 'playas-punta-del-este' : PLAYAS_TX[lang].guia.slug;
 const conPagina = p => !!p[3];
 const menos15 = t => {const m = +t.slice(0, 2) * 60 + +t.slice(3) - 15; return `${String(Math.floor(m / 60)).padStart(2, '0')}:${String(m % 60).padStart(2, '0')}`;};
+// Portada de la guía de playas: la península desde el aire, el título encima y la hora en que se pone el sol hoy.
+function beachHero(g, lang) {
+  const U = {...PLAYA_ES, ...(lang === 'es' ? {} : PLAYAS_TX[lang].ui), ...(PLAYA_EXTRA[lang] || {})};
+  return `<section class="pl-hero">
+${foto('puerto', lang, 'pl-hero-foto', {eager: true, sizes: '100vw'})}
+<div class="pl-hero-copy">
+<p class="pl-kicker">${esc(U.kicker)}</p>
+<h1>${esc(g.h1)}</h1>
+<p class="pl-hero-cta"><a href="#elegir">${esc(U.elegir)} <span aria-hidden="true">↓</span></a><span class="pl-hero-sol">${esc(U.sePone)} ${esc(U.hoy.toLowerCase())} <b>${esc(guiasFor(lang).sunset(TODAY))}</b></span></p>
+</div>
+</section>
+`;
+}
 function beachIntro(ref, lang = 'es') {
   const X = lang === 'es' ? null : PLAYAS_TX[lang];
   const U = {...PLAYA_ES, ...(X ? X.ui : {}), ...(PLAYA_EXTRA[lang] || {})};
@@ -132,19 +154,19 @@ ${tags(t).length ? `<p class="pl-tags">${tags(t).map(k => `<span class="t-${k}">
 <p class="ph-guardavidas">${esc(X ? X.guardavidas : GUARDAVIDAS)}</p>
 <section class="planes-mar"><h2>${esc(U.planes)}</h2>
 ${PLANES.map((p0, i) => {const p = {...p0, ...(planesTx[i] || {})};
-  return `<article class="pm"><p class="pm-kicker">${esc(p.kicker)}</p><h3>${esc(p.titulo)}</h3>
+  return `<article class="pm">${FOTO_PLAN[i] ? foto(FOTO_PLAN[i], lang, 'pm-foto', {sizes: '(max-width: 620px) 100vw, 360px'}) : '<div class="pm-dibujo" aria-hidden="true"><span></span></div>'}<div class="pm-cuerpo"><p class="pm-kicker">${esc(p.kicker)}</p><h3>${esc(p.titulo)}</h3>
 <p class="pm-texto">${esc(p.texto)}</p>
 <dl class="pm-datos">${p0.ceremonia ? `<div><dt>${esc(U.hoy)}</dt><dd>${esc(U.cerca)} <b id="sol-ceremonia">${esc(menos15(GL.sunset(ref)))}</b></dd></div>` : ''}${p.datos.map(([k, v]) => `<div><dt>${esc(k)}</dt><dd>${esc(v)}</dd></div>`).join('')}</dl>
-<p class="pm-fuente">${esc(U.fuente)}: ${p0.fuentes.map(f => `<a href="${esc(FUENTES[f][1])}" rel="nofollow noopener">${esc(FUENTES[f][0])}</a>`).join(', ')}. ${esc(U.leidos)}</p></article>`;}).join('\n')}
+<p class="pm-fuente">${esc(U.fuente)}: ${p0.fuentes.map(f => `<a href="${esc(FUENTES[f][1])}" rel="nofollow noopener">${esc(FUENTES[f][0])}</a>`).join(', ')}. ${esc(U.leidos)}</p></div></article>`;}).join('\n')}
 </section>
 <section class="playas" id="piques"><h2>${esc(U.piques)}</h2>
-${PLAYAS.map(([zona, l]) => `<div class="pl-zona"><h3>${esc(tx('zonas', zona))}</h3>\n<ul class="pl-cards">\n${l.map(card).join('\n')}\n</ul></div>`).join('\n')}
+${PLAYAS.map(([zona, l], zi) => `<div class="pl-zona z${zi}"><div class="pl-zona-cab">${foto(FOTO_ZONA[zona], lang, 'pl-zona-foto')}<h3>${esc(tx('zonas', zona))}</h3></div>\n<ul class="pl-cards">\n${l.map(card).join('\n')}\n</ul></div>`).join('\n')}
 <section class="cuidado"><h3>${esc(U.cuidado)}</h3>
 <p class="cuidado-ayuda">${esc(U.cuidadoAyuda)}</p>
 <ul>${CUIDADO.map(([t0, d0, f], i) => {const [t, d] = X && X.cuidado[i] ? X.cuidado[i] : [t0, d0];
   return `<li><b>${esc(t)}</b> ${esc(d)} <small>${f.map(k => `<a href="${esc(FUENTES[k][1])}" rel="nofollow noopener">${esc(FUENTES[k][0].split(' · ')[0])}</a>`).join(', ')}</small></li>`;}).join('')}</ul>
 </section>
-<details class="pl-fuentes"><summary>${esc(U.fuentes)}</summary><p>${esc(U.fuentesTexto)} <a href="${esc(FUENTES.guardavidas[1])}" rel="nofollow noopener">${esc(FUENTES.guardavidas[0])}</a>.</p><ul>${fuentesDe}</ul></details>
+<details class="pl-fuentes"><summary>${esc(U.fuentes)}</summary><p>${esc(U.fuentesTexto)} <a href="${esc(FUENTES.guardavidas[1])}" rel="nofollow noopener">${esc(FUENTES.guardavidas[0])}</a>.</p><p>${esc(U.fotosTexto)}</p><ul>${fuentesDe}</ul></details>
 </section>
 <h2 class="planes-playa">${esc(U.planesPlaya)}</h2>
 `;
@@ -324,11 +346,11 @@ ${alternates.map(a => `<link rel="alternate" hreflang="${a.hreflang}" href="${a.
 <meta property="og:title" content="${esc(g.h1)}">
 <meta property="og:description" content="${esc(g.lead)}">
 <meta property="og:image" content="${ORIGIN}${g.hero?.img || '/assets/og-onda.jpg'}">
-${g.hero?.img ? `<link rel="preload" as="image" href="${g.hero.img720}" imagesrcset="${g.hero.img720} 720w, ${g.hero.img} ${g.hero.width}w" imagesizes="100vw">\n` : ''}
+${g.kind === 'playa' ? '<link rel="preload" as="image" href="/assets/playa/puerto-480.webp" imagesrcset="/assets/playa/puerto-480.webp 480w, /assets/playa/puerto.webp 958w" imagesizes="100vw">\n' : ''}${g.hero?.img ? `<link rel="preload" as="image" href="${g.hero.img720}" imagesrcset="${g.hero.img720} 720w, ${g.hero.img} ${g.hero.width}w" imagesizes="100vw">\n` : ''}
 <link rel="icon" type="image/svg+xml" href="/favicon.svg">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&display=swap">
-<link rel="stylesheet" href="/guias.css?v=fb1">
+<link rel="stylesheet" href="/guias.css?v=pl4">
 <script type="application/ld+json">${JSON.stringify(ld).replace(/</g, '\\u003c')}</script>
 ${faqLd ? `<script type="application/ld+json">${JSON.stringify(faqLd).replace(/</g, '\\u003c')}</script>\n` : ''}
 ${pack ? `<script>${pack}</script>\n` : ''}${g.hero ? '<script src="/share.js" defer></script>\n' : ''}<script src="/guias.js" defer></script>
@@ -340,9 +362,9 @@ ${pack ? `<script>${pack}</script>\n` : ''}${g.hero ? '<script src="/share.js" d
 <nav aria-label="${esc(P.navLabel)}">${nav}</nav>
 <nav class="lang-switch" aria-label="${esc(P.switchLabel)}">${langNav}</nav>
 </header>
-${g.hero ? g.hero.theme === 'ny' ? newYearHero(g, items, guiasFor(lang).AREAS) : hero(g, months(items)) : ''}<main class="g-main">
+${g.hero ? g.hero.theme === 'ny' ? newYearHero(g, items, guiasFor(lang).AREAS) : hero(g, months(items)) : g.kind === 'playa' ? beachHero(g, lang) : ''}<main class="g-main">
 <p class="crumbs"><a href="${L.home}">ONDA</a> › ${esc(g.h1)}</p>
-${g.hero ? '' : `<h1>${esc(g.h1)}</h1>\n`}<p class="lead">${esc(g.lead)}</p>
+${g.hero || g.kind === 'playa' ? '' : `<h1>${esc(g.h1)}</h1>\n`}<p class="lead">${esc(g.lead)}</p>
 ${resumen ? `<p class="resumen" id="guia-resumen">${esc(resumen)}</p>\n` : ''}${g.links ? `<p class="g-links">${g.links.map(([t, u]) => `<a href="${esc(u)}" rel="noopener">${esc(t)}</a>`).join(' · ')}</p>\n` : ''}
 <p class="updated">${esc(P.updated).replace('{date}', `<span id="guia-fecha">${esc(guiasFor(lang).longDate(TODAY))}</span>`)}</p>
 ${g.intro ? g.intro(TODAY, lang) : ''}${g.hero ? '<span id="grilla"></span>\n' : ''}${g.hero?.theme === 'ny' ? zoneChips(items, guiasFor(lang).AREAS) : ''}${g.kind === 'agenda' ? guiasFor(lang).tools(events, TODAY) : ''}<div id="guia-lista" data-kind="${g.kind}"${g.hero && g.hero.theme !== 'ny' ? ' class="festival-lista"' : ''}>
@@ -413,7 +435,7 @@ ${alts.map(a => `<link rel="alternate" hreflang="${a.hreflang}" href="${a.url}">
 <link rel="icon" type="image/svg+xml" href="/favicon.svg">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&display=swap">
-<link rel="stylesheet" href="/guias.css?v=fb1">
+<link rel="stylesheet" href="/guias.css?v=pl4">
 <script type="application/ld+json">${JSON.stringify(ld).replace(/</g, '\\u003c')}</script>
 <script src="/sw-register.js" defer></script>
 </head>
@@ -425,8 +447,8 @@ ${alts.map(a => `<link rel="alternate" hreflang="${a.hreflang}" href="${a.url}">
 </header>
 <main class="g-main playa-pagina">
 <p class="crumbs"><a href="${L.home}">ONDA</a> › <a href="/${guiaPlaya(lang)}/">${esc(X ? X.guia.h1 : 'La playa en Punta del Este')}</a> › ${esc(name)}</p>
-<p class="pp-zona">${esc(tx('zonas', zona))}</p>
-<h1>${esc(name)}</h1>
+<section class="pp-hero">${foto(FOTO_PLAYA[nombre] || FOTO_ZONA[zona], lang, 'pp-foto', {eager: true})}<div class="pp-hero-copy"><p class="pp-zona">${esc(tx('zonas', zona))}</p>
+<h1>${esc(name)}</h1></div></section>
 ${t ? `<p class="pl-tags">${t.split(' ').filter(Boolean).map(k => `<span class="t-${k}">${esc(label[k])}</span>`).join('')}</p>\n` : ''}<p class="pp-pique">${esc(pique)}</p>
 ${h ? `<p class="pl-historia"><span>${esc(U.historia)}</span> ${esc(h)}</p>\n` : ''}<div class="ph-cleach pp-cleach"><p class="ph-credito">${credito}</p>
 <p class="ph-texto">${esc(U.mar)}</p>
