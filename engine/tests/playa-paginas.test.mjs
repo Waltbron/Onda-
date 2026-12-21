@@ -55,3 +55,22 @@ test('cada foto es libre, existe en los dos tamaños y lleva su crédito', async
   for (const k of [...Object.values(FOTO_ZONA), ...Object.values(FOTO_PLAYA), ...FOTO_PLAN.filter(Boolean)]) assert.ok(FOTOS[k], k);
   for (const [zona] of PLAYAS) assert.ok(FOTO_ZONA[zona], `zona sin foto: ${zona}`);
 });
+
+test('los planes de playa salen como tarjetas con fecha, zona, precio e imagen propia', async () => {
+  const fs = await import('node:fs');
+  const {runInNewContext} = await import('node:vm');
+  const {visualesPlaya} = await import('../../scripts/seo-pages.mjs');
+  const ctx = {}; ctx.globalThis = ctx;
+  runInNewContext(fs.readFileSync(new URL('../../site/guias.js', import.meta.url), 'utf8'), ctx);
+  const G = ctx.ONDAGuias;
+  const e = {id: 'nado-x-2026-12-23', title: 'Nado de prueba', date: '2026-12-23', time: '21:00', city: 'Punta del Este', place: 'Muelle de Mailhos, Playa Mansa', category: 'Deporte', priceTier: 'gratis', status: 'verificado', sourceName: 'Fuente X'};
+  const vis = visualesPlaya([e]);
+  assert.match(vis[e.id].src, /^\/assets\/editorial\//);
+  G.setVisuals(vis);
+  const h = G.render('playa', [e], '2026-12-21');
+  assert.match(h, /class="pv-card" data-zona="este"/);
+  assert.match(h, /<b>23<\/b>dic/);
+  assert.match(h, /pv-precio gratis">Gratis/);
+  assert.match(h, /href="\/e\/nado-x-2026-12-23\/"/);
+  assert.ok(h.includes(vis[e.id].src));
+});

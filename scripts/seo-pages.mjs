@@ -306,6 +306,22 @@ function hero(g, ms) {
 `;
 }
 
+// Imagen de cada plan de playa: la misma ilustración propia de ONDA que usan las tarjetas de la agenda
+// (site/visual-selector.js), en su versión de 480 px. Nunca una foto de terceros enlazada desde otro sitio.
+let elegirVisual;
+export function visualesPlaya(items) {
+  if (!elegirVisual) {
+    const ctx = {}; ctx.globalThis = ctx;
+    for (const f of ['format-registry.js', 'visual-selector.js', 'visuals.js']) runInNewContext(fs.readFileSync(path.join(SITE, f), 'utf8'), ctx);
+    elegirVisual = e => ctx.ONDAVisual.select({...e, imageUrl: null});
+  }
+  const out = {};
+  for (const e of items) {
+    const v = elegirVisual(e), m = /^\.?\/assets\/editorial\/([\w.-]+\.webp)$/.exec(v?.src || '');
+    if (m) out[e.id] = {src: fs.existsSync(path.join(SITE, 'assets/editorial/480', m[1])) ? `/assets/editorial/480/${m[1]}` : `/assets/editorial/${m[1]}`};
+  }
+  return out;
+}
 export function shell(g, list, hasPlans, resumen = '', items = [], lang = 'es') {
   const L = LANGS[lang], P = lang === 'es' ? PAGE_ES : {...PAGE_ES, ...L.guidePage, switchLabel: L.switchLabel};
   const url = `${ORIGIN}/${g.slug}/`;
@@ -367,7 +383,7 @@ ${g.hero ? g.hero.theme === 'ny' ? newYearHero(g, items, guiasFor(lang).AREAS) :
 ${g.hero || g.kind === 'playa' ? '' : `<h1>${esc(g.h1)}</h1>\n`}<p class="lead">${esc(g.lead)}</p>
 ${resumen ? `<p class="resumen" id="guia-resumen">${esc(resumen)}</p>\n` : ''}${g.links ? `<p class="g-links">${g.links.map(([t, u]) => `<a href="${esc(u)}" rel="noopener">${esc(t)}</a>`).join(' · ')}</p>\n` : ''}
 <p class="updated">${esc(P.updated).replace('{date}', `<span id="guia-fecha">${esc(guiasFor(lang).longDate(TODAY))}</span>`)}</p>
-${g.intro ? g.intro(TODAY, lang) : ''}${g.hero ? '<span id="grilla"></span>\n' : ''}${g.hero?.theme === 'ny' ? zoneChips(items, guiasFor(lang).AREAS) : ''}${g.kind === 'agenda' ? guiasFor(lang).tools(events, TODAY) : ''}<div id="guia-lista" data-kind="${g.kind}"${g.hero && g.hero.theme !== 'ny' ? ' class="festival-lista"' : ''}>
+${g.intro ? g.intro(TODAY, lang) : ''}${g.hero ? '<span id="grilla"></span>\n' : ''}${g.hero?.theme === 'ny' ? zoneChips(items, guiasFor(lang).AREAS) : ''}${g.kind === 'agenda' ? guiasFor(lang).tools(events, TODAY) : ''}${g.kind === 'playa' ? `<script type="application/json" id="pl-visuales">${JSON.stringify(visualesPlaya(items)).replace(/</g, '\\u003c')}</script>\n` : ''}<div id="guia-lista" data-kind="${g.kind}"${g.hero && g.hero.theme !== 'ny' ? ' class="festival-lista"' : ''}>
 ${list}</div>
 <p class="empty" id="guia-vacia"${hasPlans ? ' hidden' : ''}>${esc(g.empty)}</p>
 ${faq.length ? `<section class="faq"><h2>${esc(P.faq)}</h2>\n${faq.map(([q, a]) => `<h3>${esc(q)}</h3>\n<p>${esc(a)}</p>`).join('\n')}\n</section>\n` : ''}
@@ -475,6 +491,7 @@ if (import.meta.url === `file://${process.argv[1]}`) {
       const n = GL.count(g.kind, events, TODAY);
       const items = [...new Map(GL.sections(g.kind, events, TODAY).flatMap(s => s.items).map(e => [e.id, e])).values()];
       fs.mkdirSync(path.join(SITE, g.slug), {recursive: true});
+      if (g.kind === 'playa') GL.setVisuals(visualesPlaya(items));
       fs.writeFileSync(path.join(SITE, g.slug, 'index.html'), shell(g, GL.render(g.kind, events, TODAY), n > 0, GL.summary(g.kind, events, TODAY), items, lang));
       if (lang === 'es') counts.push(`${g.kind} ${n}`);
     }

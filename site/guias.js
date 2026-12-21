@@ -51,7 +51,7 @@ const ES={
  festYes:'El Festival Medio y Medio tiene {n} de shows en Punta Ballena {range}{year}.',
  festNo:'Por ahora no hay shows del Festival Medio y Medio cargados. La grilla se completa a medida que salen las fechas.',
  // Playa.
- playaYes:'Hay {n} en la playa, en paradores o al atardecer {zone}, desde el {date}.',
+ illustration:'Ilustración ONDA',photoBy:'Foto: {c}',playaYes:'Hay {n} en la playa, en paradores o al atardecer {zone}, desde el {date}.',
  playaNo:'Por ahora no hay planes de playa cargados. La lista se completa a medida que salen.',
  sunToday:'Hoy el sol se pone a las {t}',riseToday:'Amanece a las {t}',sunDay:'{day} {d}',
  night:['noche','noches'],on:'el {a}',fromTo:'del {a} al {b}',
@@ -318,7 +318,41 @@ function renderFestival(list){
  return month?html+'</ul>\n':html;
 }
 // HTML de la lista. El mismo texto sale en el deploy y en el teléfono.
+// Playa: los planes como tarjetas con imagen, la fecha en grande, la zona y el precio a la vista.
+// Las imágenes las pone la publicación (#pl-visuales): ilustraciones de ONDA o la foto de la fuente con su crédito.
+// Un plan sin imagen lleva el color de su zona con un atardecer dibujado.
+let VIS={};
+const ZONA_CORTA={este:'Punta del Este',barra:'La Barra',ignacio:'José Ignacio',piria:'Piriápolis'};
+function beachCard(e){
+ const z=areaOf(e.city),v=VIS[e.id],cost=price(e),hm=/^([01]\d|2[0-3]):[0-5]\d$/.test(e.time||'')?e.time:'';
+ const cls=e.priceTier==='gratis'?'gratis':cost===TX.tbc?'nose':'pago';
+ const mon=d=>MONTHS[+d.slice(5,7)-1].slice(0,3);
+ const fecha=multiDay(e)?`<b>${+e.date.slice(8)}–${+end(e).slice(8)}</b>${esc(mon(end(e)))}`:`<b>${+e.date.slice(8)}</b>${esc(mon(e.date))}`;
+ const img=v&&v.src?`<img src="${esc(v.src)}" alt="" loading="lazy" decoding="async" width="480" height="300">`:'<span class="pv-dibujo" aria-hidden="true"></span>';
+ const src=srcOf(e);
+ const source=e.sourceName?(src?`<a href="${esc(src)}" rel="nofollow noopener">${esc(e.sourceName)}</a>`:esc(e.sourceName)):'';
+ const credito=v&&v.src?(v.foto?(v.url?`<a href="${esc(v.url)}" rel="nofollow noopener">${esc(fill(TX.photoBy||'Foto: {c}',{c:v.credit}))}</a>`:esc(fill(TX.photoBy||'Foto: {c}',{c:v.credit}))):esc(TX.illustration||'Ilustración ONDA')):'';
+ return `<li class="pv-card" data-zona="${z}"><a class="pv-link" href="/e/${encodeURIComponent(e.id)}/">
+<span class="pv-img">${img}<span class="pv-fecha">${fecha}</span>${hm?`<span class="pv-hora">${esc(hm)}</span>`:''}</span>
+<span class="pv-cuerpo"><span class="pv-zona">${esc(ZONA_CORTA[z]||e.city||'')}</span><span class="pv-titulo">${esc(e.title)}</span><span class="pv-lugar">${esc(place(e))}</span>
+<span class="pv-datos"><span class="pv-precio ${cls}">${esc(cost)}</span><span class="pv-cat">${esc(TX.categories[e.category]||e.category||'')}</span></span></span></a>
+<p class="pv-fuente">${source?fill(esc(TX.source),{s:source}):''}${credito?` · ${credito}`:''}</p></li>`;
+}
+function renderBeach(list){
+ const items=list.flatMap(s=>s.items);
+ const zonas=[...new Set(items.map(e=>areaOf(e.city)))].filter(z=>ZONA_CORTA[z]);
+ let html=zonas.length>1?`<div class="pv-zonas" id="pv-zonas" role="group" aria-label="${esc(TX.allAreas||'Zonas')}" hidden><button type="button" data-zona="" aria-pressed="true">${esc(TX.allAreas||'Todas las zonas')}</button>${zonas.map(z=>`<button type="button" data-zona="${z}" aria-pressed="false">${esc(ZONA_CORTA[z])}</button>`).join('')}</div>\n`:'';
+ let group=null,open=false;
+ for(const s of list){
+  const g=s.group||s.title;
+  if(g!==group){if(open)html+='</ul></section>\n';group=g;open=true;html+=`<section class="pv-mes"><h2>${esc(g)}</h2><ul class="pv-cards">\n`}
+  html+=s.items.map(beachCard).join('\n')+'\n';
+ }
+ if(open)html+='</ul></section>\n';
+ return html;
+}
 function render(kind,events,ref=today()){
+ if(kind==='playa')return renderBeach(sections(kind,events,ref));
  if(kind==='medio-y-medio')return renderFestival(sections(kind,events,ref));
  if(kind==='fin-de-ano')return renderNewYear(sections(kind,events,ref));
  if(kind==='agenda')return renderAgenda(sections(kind,events,ref));
@@ -384,7 +418,8 @@ function sun(ref=today()){
  return {today:fill(TX.sunToday,{t:sunset(ref)}),rise:fill(TX.riseToday,{t:sunrise(ref)}),
   html:days.slice(1).map(d=>{const x=toDate(d);return `<li><span>${esc(fill(TX.sunDay,{day:DAYS[x.getUTCDay()].slice(0,3),d:x.getUTCDate()}))}</span> <b>${sunset(d)}</b></li>`}).join('')};
 }
-const api={when,place,price,sun,sunset,sunrise,beach,tools,AREAS,areaOf,ZONE,today,longDate,newYear,current,sections,render,count,summary,lineup};
+const setVisuals=m=>{VIS=m&&typeof m==='object'?m:{}};
+const api={setVisuals,when,place,price,sun,sunset,sunrise,beach,tools,AREAS,areaOf,ZONE,today,longDate,newYear,current,sections,render,count,summary,lineup};
 root.ONDAGuias=Object.freeze(api);
 
 // En el navegador: mostrar al instante la agenda guardada en el dispositivo y, por detrás,
@@ -437,13 +472,23 @@ if(typeof document!=='undefined'){
   // Arriba, las tres primeras que sirven para eso, con su pique y su botón a Cleach.
   const sug=document.getElementById('pl-sugeridas'),ul=document.getElementById('pl-sug-lista');
   if(sug&&ul){ul.innerHTML='';if(t)for(const c of [...document.querySelectorAll('#piques .pl-card:not([hidden])')].slice(0,3))ul.appendChild(c.cloneNode(true));sug.hidden=!t}})}
+ // Playa: imágenes de los planes y filtro por zona.
+ const vis=document.getElementById('pl-visuales');
+ if(vis){try{setVisuals(JSON.parse(vis.textContent))}catch{}}
+ let pz='';
+ const pvz=()=>{const bar=document.getElementById('pv-zonas');if(!bar)return;bar.hidden=false;
+  for(const b of bar.querySelectorAll('button'))b.setAttribute('aria-pressed',String(b.dataset.zona===pz));
+  for(const c of document.querySelectorAll('.pv-card'))c.hidden=!!pz&&c.dataset.zona!==pz;
+  for(const m of document.querySelectorAll('.pv-mes'))m.hidden=!m.querySelector('.pv-card:not([hidden])')};
+ document.addEventListener('click',ev=>{const b=ev.target.closest('#pv-zonas button');if(b){pz=b.dataset.zona;pvz()}});
+ pvz();
  const box=document.getElementById('guia-lista');
  if(box&&box.dataset.kind&&typeof fetch==='function'){
   let shown='';
   const load=cache=>fetch('/data/events.json',{cache}).then(r=>r.ok?r.json():Promise.reject(r.status)).then(events=>{
    const kind=box.dataset.kind,ref=today(),html=render(kind,events,ref);
    if(html===shown)return;
-   shown=html;box.innerHTML=html;filter();sift();
+   shown=html;box.innerHTML=html;filter();sift();pvz();
    const empty=document.getElementById('guia-vacia');if(empty)empty.hidden=count(kind,events,ref)>0;
    const stamp=document.getElementById('guia-fecha');if(stamp)stamp.textContent=longDate(ref);
    const sum=document.getElementById('guia-resumen');if(sum)sum.textContent=summary(kind,events,ref);
