@@ -1,8 +1,8 @@
 {
-  "generadoEn": "2026-12-20T15:39:20.633Z",
+  "generadoEn": "2026-12-21T01:09:32.159Z",
   "hoy": "2026-12-20",
   "modo": "recoleccion",
-  "nuevas": 2,
+  "nuevas": 0,
   "publicadas": [],
   "conDudas": [],
   "recolectores": [
@@ -40,11 +40,11 @@
       "id": "maca-entradas",
       "nombre": "MACA · entradas",
       "robots": "allow: /",
-      "encontradas": 3,
+      "encontradas": 2,
       "fueraDeZona": 0,
       "rechazadas": 0,
       "errores": [],
-      "paginas": 4
+      "paginas": 3
     },
     {
       "id": "agenda-del-este",
