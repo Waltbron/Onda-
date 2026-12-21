@@ -1,0 +1,45 @@
+{
+  "_nota": "Hoy llueve: cada lugar se marca una vez. Los planes nuevos de ese lugar heredan la marca solos. 'techo' aparece en la página de lluvia; 'aire' y 'sinMarca' no. Un lugar nuevo que no está acá entra solo si su nombre empieza con Museo, Teatro, Cine, Sala, Galería, Centro Cultural, Centro de Convenciones, Polideportivo o Casa de la Cultura (y no dice parque, plaza, playa, anfiteatro, de verano ni aire libre). Un plan marcado como sensible al clima, o de deporte por un lugar que no está en la lista, nunca entra.",
+  "techo": [
+    "Cine Teatro Cantegril",
+    "Teatro Cantegril",
+    "Centro de Convenciones de Punta del Este",
+    "Centro de Convenciones",
+    "Museo MACA",
+    "MACA · Sala 1",
+    "Sala Maldonado",
+    "Sala Waldemar Bonilla",
+    "Sala Benito Stern",
+    "Sala Benito Stern, Municipio de Punta del Este",
+    "Galería de la Casa de la Cultura",
+    "Museo Regional Francisco Mazzoni",
+    "Museo Ralli",
+    "Museo San Fernando",
+    "Casa Trompo Club de Teatro",
+    "Centro Cultural Espacio Miramar",
+    "Castillo de Francisco Piria",
+    "Polideportivo de Rocha",
+    "Moonlight Disco",
+    "Lotus Club"
+  ],
+  "aire": [
+    "Open Park",
+    "Parque MACA",
+    "Arboretum Lussich",
+    "Parque Eólico Carapé",
+    "Puente de La Barra",
+    "Faro de José Ignacio",
+    "Bahía de Maldonado",
+    "Rambla de los Argentinos",
+    "Rambla Claudio Williman",
+    "Puerto de Punta del Este",
+    "Puerto de Piriápolis"
+  ],
+  "sinMarca": [
+    "Teatro MACA",
+    "Cine MACA",
+    "Medio y Medio",
+    "Fundación Cervieri Monsuarez",
+    "Museo de Arte Contemporáneo Atchugarry (MACA), Ruta 104 km 4,5"
+  ]
+}

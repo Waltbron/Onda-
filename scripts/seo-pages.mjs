@@ -37,6 +37,8 @@ const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&': '&amp;', '<': '
 const FEST_HERO = {img: '/assets/festival/medio-y-medio-escenario.webp', img720: '/assets/festival/medio-y-medio-escenario-720.webp',
   width: 1296, height: 864, creditUrl: 'https://www.medioymedio.com/shows'};
 
+// Hoy llueve: la marca de cada lugar (bajo techo o al aire libre). Los planes nuevos la heredan solos.
+export const LUGARES_TECHO = JSON.parse(fs.readFileSync(new URL('../data/lugares-techo.json', import.meta.url), 'utf8'));
 const MESES = ['Enero', 'Febrero', 'Marzo', 'Abril', 'Mayo', 'Junio', 'Julio', 'Agosto', 'Setiembre', 'Octubre', 'Noviembre', 'Diciembre'];
 
 export const GUIDES = [
@@ -52,6 +54,10 @@ export const GUIDES = [
     title: 'Planes gratis en Maldonado y Punta del Este · ONDA',
     lead: 'Eventos y actividades gratis en el departamento de Maldonado: Punta del Este, Maldonado, San Carlos, Piriápolis y más. Algunos piden reserva; está indicado en la fuente.',
     empty: 'Ahora no tenemos planes gratis cargados. Mirá la agenda completa.'},
+  {slug: 'que-hacer-si-llueve-punta-del-este', kind: 'lluvia', nav: 'Si llueve', h1: 'Qué hacer si llueve en Punta del Este',
+    title: 'Qué hacer si llueve en Punta del Este: planes bajo techo · ONDA',
+    lead: 'Planes bajo techo para hoy y las próximas dos semanas en Punta del Este y Maldonado: teatro, cine, museos, salas y shows en lugares cerrados, con fecha, lugar y fuente.',
+    empty: 'Por ahora no hay planes bajo techo cargados. Mirá la agenda completa.'},
   {slug: 'agenda-punta-del-este-maldonado', kind: 'agenda', nav: 'Agenda', h1: 'Agenda de eventos en Punta del Este y Maldonado',
     title: 'Agenda de eventos en Punta del Este y Maldonado · ONDA',
     lead: 'Todos los planes vigentes de la temporada en Punta del Este, Maldonado, La Barra, José Ignacio, Punta Ballena, Piriápolis y San Carlos, día por día, con lugar, precio y fuente.',
@@ -434,7 +440,7 @@ ${g.hero ? g.hero.theme === 'ny' ? newYearHero(g, items, guiasFor(lang).AREAS) :
 ${g.hero || g.kind === 'playa' || g.kind === 'candlelight' ? '' : `<h1>${esc(g.h1)}</h1>\n`}<p class="lead">${esc(g.lead)}</p>
 ${resumen ? `<p class="resumen" id="guia-resumen">${esc(resumen)}</p>\n` : ''}${g.links ? `<p class="g-links">${g.links.map(([t, u]) => `<a href="${esc(u)}" rel="noopener">${esc(t)}</a>`).join(' · ')}</p>\n` : ''}
 <p class="updated">${esc(P.updated).replace('{date}', `<span id="guia-fecha">${esc(guiasFor(lang).longDate(TODAY))}</span>`)}</p>
-${g.intro ? g.intro(TODAY, lang) : ''}${g.hero ? '<span id="grilla"></span>\n' : ''}${g.kind === 'candlelight' ? '<span id="fechas"></span>\n' : ''}${g.hero?.theme === 'ny' ? zoneChips(items, guiasFor(lang).AREAS) : ''}${g.kind === 'agenda' ? guiasFor(lang).tools(events, TODAY) : ''}${g.kind === 'playa' ? `<script type="application/json" id="pl-visuales">${JSON.stringify(visualesPlaya(items)).replace(/</g, '\\u003c')}</script>\n` : ''}<div id="guia-lista" data-kind="${g.kind}"${g.hero && g.hero.theme !== 'ny' ? ' class="festival-lista"' : ''}>
+${g.intro ? g.intro(TODAY, lang) : ''}${g.hero ? '<span id="grilla"></span>\n' : ''}${g.kind === 'candlelight' ? '<span id="fechas"></span>\n' : ''}${g.hero?.theme === 'ny' ? zoneChips(items, guiasFor(lang).AREAS) : ''}${g.kind === 'agenda' ? guiasFor(lang).tools(events, TODAY) : ''}${g.kind === 'lluvia' ? `<script type="application/json" id="lluvia-lugares">${JSON.stringify(LUGARES_TECHO).replace(/</g, '\\u003c')}</script>\n` : ''}${g.kind === 'playa' ? `<script type="application/json" id="pl-visuales">${JSON.stringify(visualesPlaya(items)).replace(/</g, '\\u003c')}</script>\n` : ''}<div id="guia-lista" data-kind="${g.kind}"${g.hero && g.hero.theme !== 'ny' ? ' class="festival-lista"' : ''}>
 ${list}</div>
 <p class="empty" id="guia-vacia"${hasPlans ? ' hidden' : ''}>${esc(g.empty)}</p>
 ${faq.length ? `<section class="faq"><h2>${esc(P.faq)}</h2>\n${faq.map(([q, a]) => `<h3>${esc(q)}</h3>\n<p>${esc(a)}</p>`).join('\n')}\n</section>\n` : ''}
@@ -535,6 +541,10 @@ ${hoy.length || prox.length ? `<ul class="pp-planes">${(hoy.length ? hoy : prox)
 export const playasConPagina = () => PLAYAS.flatMap(([zona, l]) => l.filter(conPagina).map(p => [zona, p]));
 
 if (import.meta.url === `file://${process.argv[1]}`) {
+  // Hoy llueve: la agenda publicada lleva la marca bajo techo de cada plan, para el selector de la portada.
+  const GT = guiasFor('es'); GT.setTecho(LUGARES_TECHO);
+  for (const e of events) { if (GT.bajoTecho(e)) e.techo = true; else delete e.techo; }
+  fs.writeFileSync(path.join(SITE, 'data/events.json'), JSON.stringify(events, null, 2) + '\n');
   const counts = [];
   for (const lang of Object.keys(LANGS)) {
     const GL = guiasFor(lang);
@@ -543,6 +553,7 @@ if (import.meta.url === `file://${process.argv[1]}`) {
       const items = [...new Map(GL.sections(g.kind, events, TODAY).flatMap(s => s.items).map(e => [e.id, e])).values()];
       fs.mkdirSync(path.join(SITE, g.slug), {recursive: true});
       if (g.kind === 'playa') GL.setVisuals(visualesPlaya(items));
+      GL.setTecho(LUGARES_TECHO);
       fs.writeFileSync(path.join(SITE, g.slug, 'index.html'), shell(g, GL.render(g.kind, events, TODAY), n > 0, GL.summary(g.kind, events, TODAY), items, lang));
       if (lang === 'es') counts.push(`${g.kind} ${n}`);
     }

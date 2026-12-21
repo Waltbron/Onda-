@@ -16,6 +16,14 @@ const candle=e=>CANDLE.test(e.title||'');
 const BEACH_PLACE=/\b(playa|parador|beach|muelle|bah[ií]a)\b/i;
 const BEACH_TITLE=/\b(sunset|atardecer|puesta de sol|playa|beach|nado|surf|kayak|paddle)\b/i;
 const beach=e=>e.category!=='Encuentros'&&(BEACH_PLACE.test(e.place||'')||BEACH_TITLE.test(e.title||''));
+// Hoy llueve: planes bajo techo. Cada lugar se marca una vez (data/lugares-techo.json, que la publicación pone en la página)
+// y sus planes nuevos heredan la marca. Un lugar nuevo entra solo si su nombre ya dice que es una sala, un teatro o un museo.
+let TECHO={techo:new Set(),fuera:new Set()};
+const SALA=/^(museo|teatro|cine|sala|galer[ií]a|centro cultural|centro de convenciones|polideportivo|casa de la cultura)\b/i;
+const NO_SALA=/\b(parque|plaza|playa|anfiteatro|de verano|aire libre)\b/i;
+const bajoTecho=e=>{const p=String(e&&e.place||'').trim();if(!p||e.weatherSensitive)return false;
+ if(TECHO.fuera.has(p))return false;if(TECHO.techo.has(p))return true;return e.category!=='Deporte'&&e.category!=='Aire libre'&&SALA.test(p)&&!NO_SALA.test(p)};
+const setTecho=m=>{m=m&&typeof m==='object'?m:{};TECHO={techo:new Set(m.techo||[]),fuera:new Set([...(m.aire||[]),...(m.sinMarca||[])])}};
 // Hora de la puesta del sol en Punta del Este (cálculo de la NOAA, sin pedir nada a ningún servidor).
 // Uruguay no cambia la hora en verano: UTC-3 todo el año. Error de un par de minutos, como cualquier tabla.
 function sunTime(ymd,rise,lat=-34.9667,lon=-54.95){
@@ -48,6 +56,8 @@ const ES={
  findeNo:'Este finde, del {fri} al {sun}, todavía no hay planes cargados {zone}.',
  gratisYes:'Hay {n} {zone}, desde el {date}. Algunos piden reserva previa.',
  gratisNo:'Por ahora no hay planes gratis cargados {zone}.',
+ lluviaYes:'{Date}: si llueve, hay {n} bajo techo para hoy {zone}{free}. En las próximas dos semanas hay {week}.',
+ lluviaNo:'{Date}: hoy no hay planes bajo techo cargados {zone}. En las próximas dos semanas hay {week}.',
  agendaYes:'La agenda tiene {n} {zone}{free}, desde el {date} hasta el {last}{year}.',
  agendaNo:'Por ahora no hay planes cargados {zone}.',year:' de {y}',
  // Festival Medio y Medio: tarjeta de cada noche y su resumen.
@@ -122,10 +132,10 @@ const nightOf=(e,w)=>e.date===w.eve||(e.date===w.first&&/^0[0-5]:/.test(e.time||
 function sections(kind,events,ref=today()){
  const list=current(events,ref),out=[];
  const days=(from,to,group)=>{for(let d=from;d<=to;d=addDays(d,1)){const items=singleOn(list,d);if(items.length)out.push({title:dayTitle(d,ref),items,group})}};
- if(kind==='hoy'){
-  const to=addDays(ref,6);
-  days(ref,to);
-  const many=ongoing(list,ref,to);
+ if(kind==='hoy'||kind==='lluvia'){
+  const to=addDays(ref,kind==='lluvia'?13:6),l=kind==='lluvia'?list.filter(bajoTecho):list;
+  for(let d=ref;d<=to;d=addDays(d,1)){const items=singleOn(l,d);if(items.length)out.push({title:dayTitle(d,ref),items})}
+  const many=ongoing(l,ref,to);
   if(many.length)out.push({title:TX.multi,items:many});
  }else if(kind==='finde'){
   const friday=fridayOf(ref);
@@ -411,6 +421,10 @@ function summary(kind,events,ref=today()){
   const l=list.filter(e=>e.priceTier==='gratis');
   return fill(l.length?TX.gratisYes:TX.gratisNo,{n:plural(l.length,TX.freePlan),zone,date:longDate(ref)});
  }
+ if(kind==='lluvia'){
+  const l=list.filter(bajoTecho),now=l.filter(e=>e.date<=ref&&end(e)>=ref),week=l.filter(e=>e.date<=addDays(ref,13));
+  return fill(now.length?TX.lluviaYes:TX.lluviaNo,{Date:cap(longDate(ref)),n:plural(now.length,TX.plan),zone,free:withFree(now),week:plural(week.length,TX.plan)});
+ }
  if(kind==='fin-de-ano'){
   const w=newYear(ref),from=ref>w.from?ref:w.from;
   const all=sections(kind,events,ref).flatMap(s=>s.items);
@@ -451,7 +465,7 @@ function sun(ref=today()){
   html:days.slice(1).map(d=>{const x=toDate(d);return `<li><span>${esc(fill(TX.sunDay,{day:DAYS[x.getUTCDay()].slice(0,3),d:x.getUTCDate()}))}</span> <b>${sunset(d)}</b></li>`}).join('')};
 }
 const setVisuals=m=>{VIS=m&&typeof m==='object'?m:{}};
-const api={setVisuals,when,place,price,sun,sunset,sunrise,beach,tools,AREAS,areaOf,ZONE,today,longDate,newYear,current,sections,render,count,summary,lineup};
+const api={setVisuals,setTecho,bajoTecho,when,place,price,sun,sunset,sunrise,beach,tools,AREAS,areaOf,ZONE,today,longDate,newYear,current,sections,render,count,summary,lineup};
 root.ONDAGuias=Object.freeze(api);
 
 // En el navegador: mostrar al instante la agenda guardada en el dispositivo y, por detrás,
@@ -505,6 +519,8 @@ if(typeof document!=='undefined'){
   const sug=document.getElementById('pl-sugeridas'),ul=document.getElementById('pl-sug-lista');
   if(sug&&ul){ul.innerHTML='';if(t)for(const c of [...document.querySelectorAll('#piques .pl-card:not([hidden])')].slice(0,3))ul.appendChild(c.cloneNode(true));sug.hidden=!t}})}
  // Playa: imágenes de los planes y filtro por zona.
+ const techo=document.getElementById('lluvia-lugares');
+ if(techo){try{setTecho(JSON.parse(techo.textContent))}catch{}}
  const vis=document.getElementById('pl-visuales');
  if(vis){try{setVisuals(JSON.parse(vis.textContent))}catch{}}
  let pz='';
