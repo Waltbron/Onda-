@@ -129,9 +129,13 @@ export const FOTOS = {
   gorriti: {w: 598, h: 380, autor: 'Daniel Stonek', lic: 'CC BY 3.0', url: 'https://commons.wikimedia.org/wiki/File:Pedele2164.jpg',
     alt: {es: 'La Isla Gorriti desde el aire, frente a la costa de Punta del Este', en: 'Gorriti Island from the air, off the Punta del Este coast', pt: 'A Ilha Gorriti vista do alto, em frente à costa de Punta del Este'}},
   casapueblo: {w: 958, h: 636, autor: 'Wagner T. Cassimiro "Aranha"', lic: 'CC BY 2.0', url: 'https://commons.wikimedia.org/wiki/File:Casapueblo.jpg',
-    alt: {es: 'Casapueblo, la casa blanca de Carlos Páez Vilaró sobre el mar', en: 'Casapueblo, the white house Carlos Páez Vilaró built over the sea', pt: 'Casapueblo, a casa branca de Carlos Páez Vilaró sobre o mar'}}};
+    alt: {es: 'Casapueblo, la casa blanca de Carlos Páez Vilaró sobre el mar', en: 'Casapueblo, the white house Carlos Páez Vilaró built over the sea', pt: 'Casapueblo, a casa branca de Carlos Páez Vilaró sobre o mar'}},
+  pabellon: {w: 960, h: 528, autor: 'Juan Pablo Orradre', lic: 'CC BY-SA 3.0', url: 'https://commons.wikimedia.org/wiki/File:Atardecer_en_plena_pen%C3%ADnsula_de_Punta_del_Este.jpg',
+    alt: {es: 'El sol cae sobre el agua, visto desde la rambla de la península de Punta del Este', en: 'The sun going down over the water, seen from the Punta del Este peninsula promenade', pt: 'O sol se pondo sobre a água, visto da orla da península de Punta del Este'}},
+  sanantonio: {w: 960, h: 540, autor: 'Rafael Pereira', lic: 'CC BY-SA 3.0', url: 'https://commons.wikimedia.org/wiki/File:Cerro_San_Antonio_en_Piriapolis.jpg',
+    alt: {es: 'Piriápolis y su bahía al atardecer, vistas desde lo alto del Cerro San Antonio', en: 'Piriápolis and its bay at dusk, seen from the top of Cerro San Antonio', pt: 'Piriápolis e sua baía ao entardecer, vistas do alto do Cerro San Antonio'}}};
 // Qué foto va en cada zona, en cada playa que tiene la suya y en cada plan (por su lugar en PLANES).
 export const FOTO_ZONA = {'Punta del Este': 'brava', 'La Barra y Manantiales': 'barra', 'José Ignacio': 'ignacio',
   'Pinares, Solanas y Punta Ballena': 'ballena', 'Piriápolis y alrededores': 'piria'};
 export const FOTO_PLAYA = {'La Mansa': 'mansa', 'La Brava': 'brava'};
-export const FOTO_PLAN = ['gorriti', 'casapueblo', null, null];
+export const FOTO_PLAN = ['gorriti', 'casapueblo', 'pabellon', 'sanantonio'];

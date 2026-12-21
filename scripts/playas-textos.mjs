@@ -4,6 +4,11 @@
 
 export const PLAYAS_TX = {
   en: {
+    fuentes: {im: 'Intendencia de Maldonado · Beaches', imAcc: 'Intendencia de Maldonado · Accessible tourism', accDic25: 'Montevideo Portal, 25/12/2025 · accessible beaches',
+      guardavidas: 'Revista CERO, 27/11/2026 · lifeguards', chihuahua: 'Montevideo Portal, 12/12/2012 · Chihuahua limits', culture: 'Culture Trip · surfing in Punta del Este',
+      observador: 'El Observador · surf beaches', costero: 'Intendencia de Maldonado · Coastal restoration', presidencia: 'Presidencia, 02/01/2018 · caring for beaches',
+      fauna: 'Ministerio de Ambiente, 18/09/2023 · wildlife on the beach', gorriti: 'Boats to Isla Gorriti (service from the port)', casapueblo: 'Casapueblo · Sun Ceremony',
+      miradores: 'Uber Uruguay · viewpoints in Punta del Este'},
     guia: {slug: 'en/beaches-punta-del-este', nav: 'Beach', h1: 'The beach in Punta del Este',
       title: 'Punta del Este beaches: what each one is like, sea conditions and sunset · ONDA',
       lead: 'What each beach in Punta del Este, La Barra, José Ignacio, Punta Ballena and Piriápolis is like: where the water is calm, where to surf, where to go with a dog or an amphibious chair, sunrise and sunset times, and plans by the sea.',
@@ -45,10 +50,10 @@ export const PLAYAS_TX = {
     planes: [
       {kicker: '15 minutes by boat', titulo: 'A day on Isla Gorriti',
         texto: 'Off La Mansa lies an island with a pine forest, remains of a battery with old cannons and two sheltered beaches: Playa Honda, where sailboats anchor in summer, and Puerto Jardín. It is a nature reserve and a National Historic Landmark, so nothing is built there: bring shade, water and food, and take your trash back.',
-        datos: [['Boats', 'from the port of Punta del Este, from 9 am, every 30 minutes, weather permitting'], ['Fare', '$ 500 return; under 9, $ 400; under 3, free'], ['Note', 'no fires and no pets']]},
+        datos: [['Boats', 'from the port of Punta del Este, from 9 am, every 30 minutes, weather permitting'], ['Fare', 'UYU 500 return; under 9, UYU 400; under 3, free'], ['Note', 'no fires and no pets']]},
       {kicker: 'Every day, 15 minutes before sunset', titulo: 'The Sun Ceremony at Casapueblo',
         texto: 'On the terrace of the house Carlos Páez Vilaró built on Punta Ballena, the sun is sent off every evening with his words. Below, Solanas and Portezuelo face west: if you prefer the sand, the sunset is the same.',
-        datos: [['Entry', '$ 600; residents and over 65, $ 500; under 12, free'], ['Where', 'Carlos Páez Vilaró s/n, Punta Ballena']]},
+        datos: [['Entry', 'UYU 600; residents and over 65, UYU 500; under 12, free'], ['Where', 'Carlos Páez Vilaró s/n, Punta Ballena']]},
       {kicker: 'At the tip of the peninsula', titulo: 'Sunset from the Pabellón Nacional',
         texto: 'Where the Rambla Artigas ends there is a square with the flag and benches facing the water: the place in town to watch the sun go down. On the way, at the port, sea lions rest next to the fishing boats.',
         datos: [['Cost', 'free']]},
@@ -66,6 +71,11 @@ export const PLAYAS_TX = {
     guardavidas: 'There are lifeguards at 94 posts, from Solís Grande to José Ignacio, every day from 9:30 am to 7:30 pm until 31 March. Swim where there is a flag.',
   },
   pt: {
+    fuentes: {im: 'Intendencia de Maldonado · Praias', imAcc: 'Intendencia de Maldonado · Turismo acessível', accDic25: 'Montevideo Portal, 25/12/2025 · praias acessíveis',
+      guardavidas: 'Revista CERO, 27/11/2026 · salva-vidas', chihuahua: 'Montevideo Portal, 12/12/2012 · limites de Chihuahua', culture: 'Culture Trip · surfe em Punta del Este',
+      observador: 'El Observador · praias para surfe', costero: 'Intendencia de Maldonado · Recuperação da costa', presidencia: 'Presidencia, 02/01/2018 · cuidar das praias',
+      fauna: 'Ministerio de Ambiente, 18/09/2023 · fauna na praia', gorriti: 'Barcos para a Isla Gorriti (serviço do porto)', casapueblo: 'Casapueblo · Cerimônia do Sol',
+      miradores: 'Uber Uruguay · mirantes de Punta del Este'},
     guia: {slug: 'pt/praias-punta-del-este', nav: 'Praia', h1: 'A praia em Punta del Este',
       title: 'Praias de Punta del Este: como é cada uma, estado do mar e pôr do sol · ONDA',
       lead: 'Como é cada praia de Punta del Este, La Barra, José Ignacio, Punta Ballena e Piriápolis: onde a água é calma, onde tem surf, onde ir com cachorro ou cadeira anfíbia, a que horas o sol nasce e se põe, e programas à beira-mar.',
@@ -107,10 +117,10 @@ export const PLAYAS_TX = {
     planes: [
       {kicker: 'A 15 minutos de lancha', titulo: 'Um dia na Isla Gorriti',
         texto: 'Em frente à Mansa há uma ilha com bosque de pinheiros, restos de uma bateria com canhões antigos e duas praias abrigadas: Playa Honda, onde os veleiros ancoram no verão, e Puerto Jardín. É reserva natural e Patrimônio Histórico Nacional, então não há nada construído: leve guarda-sol, água e comida, e traga seu lixo de volta.',
-        datos: [['Saídas', 'do porto de Punta del Este, a partir das 9, a cada 30 minutos, se o mar deixar'], ['Passagem', '$ 500 ida e volta; menores de 9, $ 400; menores de 3, grátis'], ['Atenção', 'não é permitido fazer fogo nem levar animais']]},
+        datos: [['Saídas', 'do porto de Punta del Este, a partir das 9, a cada 30 minutos, se o mar deixar'], ['Passagem', 'UYU 500 ida e volta; menores de 9, UYU 400; menores de 3, grátis'], ['Atenção', 'não é permitido fazer fogo nem levar animais']]},
       {kicker: 'Todos os dias, 15 minutos antes do pôr do sol', titulo: 'A Cerimônia do Sol na Casapueblo',
         texto: 'No terraço da casa que Carlos Páez Vilaró construiu sobre Punta Ballena, todas as tardes o sol é despedido com as palavras dele. Embaixo, Solanas e Portezuelo olham para o poente: se você prefere a areia, o pôr do sol é o mesmo.',
-        datos: [['Entrada', '$ 600; residentes e maiores de 65, $ 500; menores de 12, grátis'], ['Onde', 'Carlos Páez Vilaró s/n, Punta Ballena']]},
+        datos: [['Entrada', 'UYU 600; residentes e maiores de 65, UYU 500; menores de 12, grátis'], ['Onde', 'Carlos Páez Vilaró s/n, Punta Ballena']]},
       {kicker: 'Na ponta da península', titulo: 'O pôr do sol no Pabellón Nacional',
         texto: 'Onde termina a Rambla Artigas há uma praça com a bandeira e bancos de frente para a água: o lugar da cidade para ver o sol se pôr. No caminho, no porto, os lobos-marinhos descansam junto aos barcos de pesca.',
         datos: [['Quanto custa', 'nada']]},

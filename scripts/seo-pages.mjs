@@ -91,6 +91,8 @@ const PLAYA_EXTRA = {
     sugeridas: 'Para isso, sugerimos', verTodas: 'Ver todas as praias com isso', cuidado: 'Cuidemos da praia',
     cuidadoAyuda: 'A praia é de todos e vamos continuar usando. Cinco coisas simples que fazem a diferença.'}};
 // Lo que se elige arriba: perfiles para decidir, en el orden en que la gente suele pensar el día.
+// Nombre de cada fuente en el idioma de la página (el enlace es el mismo).
+const fl = (k, X) => (X && X.fuentes && X.fuentes[k]) || FUENTES[k][0];
 const ELEGIR = ['ninos', 'calma', 'surf', 'perro', 'atardecer', 'fiesta', 'paseo', 'accesible', 'deporte', 'pesca', 'nudista'];
 // Foto de Wikimedia Commons con su crédito al pie (autor y licencia, con enlace a la página del archivo).
 // La de 480 px va a los teléfonos; la de 960, a pantallas grandes. Todas se cargan recién al acercarse, menos la portada.
@@ -137,7 +139,7 @@ function beachIntro(ref, lang = 'es') {
 ${tags(t).length ? `<p class="pl-tags">${tags(t).map(k => `<span class="t-${k}">${esc(label[k])}</span>`).join('')}</p>\n` : ''}${texto ? `<p class="pl-pique">${esc(texto)}</p>\n` : ''}${h ? `<p class="pl-historia"><span>${esc(U.historia)}</span> ${esc(h)}</p>\n` : ''}${Array.isArray(slug) ? `<p class="pl-tramos"><span>${esc(U.marHoyEn)}</span> ${slug.map(([n, s]) => `<a href="${CLEACH}/playas/${s}" target="_blank" rel="noopener">${esc(tx('tramos', n))}</a>`).join('')}</p>\n` : ''}${enOnda.length ? `<p class="pl-onda"><span>${esc(U.agenda)}</span> ${enOnda.map(e => `<a href="/e/${encodeURIComponent(e.id)}/">${esc(e.title)}</a> <small>${esc(GL.longDate(e.date).replace(/^\S+,? /, ''))}</small>`).join(' · ')}</p>` : ''}</li>`;
   };
   const fuentesDe = PLAYAS.flatMap(([, l]) => l).filter(p => p[4].length || HISTORIAS[p[0]])
-    .map(p => `<li><b>${esc(tx('nombres', p[0]))}:</b> ${[...p[4].map(f => FUENTES[f]), ...(HISTORIAS[p[0]]?.fuentes || [])].map(([t, u]) => `<a href="${esc(u)}" rel="nofollow noopener">${esc(t)}</a>`).join(', ')}</li>`).join('');
+    .map(p => `<li><b>${esc(tx('nombres', p[0]))}:</b> ${[...p[4].map(f => [fl(f, X), FUENTES[f][1]]), ...(HISTORIAS[p[0]]?.fuentes || [])].map(([t, u]) => `<a href="${esc(u)}" rel="nofollow noopener">${esc(t)}</a>`).join(', ')}</li>`).join('');
   const planesTx = X ? X.planes : PLANES;
   return `<section class="ph">
 <div class="ph-cleach"><p class="ph-credito">${credito}</p>
@@ -158,16 +160,16 @@ ${PLANES.map((p0, i) => {const p = {...p0, ...(planesTx[i] || {})};
   return `<article class="pm">${FOTO_PLAN[i] ? foto(FOTO_PLAN[i], lang, 'pm-foto', {sizes: '(max-width: 620px) 100vw, 360px'}) : '<div class="pm-dibujo" aria-hidden="true"><span></span></div>'}<div class="pm-cuerpo"><p class="pm-kicker">${esc(p.kicker)}</p><h3>${esc(p.titulo)}</h3>
 <p class="pm-texto">${esc(p.texto)}</p>
 <dl class="pm-datos">${p0.ceremonia ? `<div><dt>${esc(U.hoy)}</dt><dd>${esc(U.cerca)} <b id="sol-ceremonia">${esc(menos15(GL.sunset(ref)))}</b></dd></div>` : ''}${p.datos.map(([k, v]) => `<div><dt>${esc(k)}</dt><dd>${esc(v)}</dd></div>`).join('')}</dl>
-<p class="pm-fuente">${esc(U.fuente)}: ${p0.fuentes.map(f => `<a href="${esc(FUENTES[f][1])}" rel="nofollow noopener">${esc(FUENTES[f][0])}</a>`).join(', ')}. ${esc(U.leidos)}</p></div></article>`;}).join('\n')}
+<p class="pm-fuente">${esc(U.fuente)}: ${p0.fuentes.map(f => `<a href="${esc(FUENTES[f][1])}" rel="nofollow noopener">${esc(fl(f, X))}</a>`).join(', ')}. ${esc(U.leidos)}</p></div></article>`;}).join('\n')}
 </section>
 <section class="playas" id="piques"><h2>${esc(U.piques)}</h2>
 ${PLAYAS.map(([zona, l], zi) => `<div class="pl-zona z${zi}"><div class="pl-zona-cab">${foto(FOTO_ZONA[zona], lang, 'pl-zona-foto')}<h3>${esc(tx('zonas', zona))}</h3></div>\n<ul class="pl-cards">\n${l.map(card).join('\n')}\n</ul></div>`).join('\n')}
 <section class="cuidado"><h3>${esc(U.cuidado)}</h3>
 <p class="cuidado-ayuda">${esc(U.cuidadoAyuda)}</p>
 <ul>${CUIDADO.map(([t0, d0, f], i) => {const [t, d] = X && X.cuidado[i] ? X.cuidado[i] : [t0, d0];
-  return `<li><b>${esc(t)}</b> ${esc(d)} <small>${f.map(k => `<a href="${esc(FUENTES[k][1])}" rel="nofollow noopener">${esc(FUENTES[k][0].split(' · ')[0])}</a>`).join(', ')}</small></li>`;}).join('')}</ul>
+  return `<li><b>${esc(t)}</b> ${esc(d)} <small>${f.map(k => `<a href="${esc(FUENTES[k][1])}" rel="nofollow noopener">${esc(fl(k, X).split(' · ')[0])}</a>`).join(', ')}</small></li>`;}).join('')}</ul>
 </section>
-<details class="pl-fuentes"><summary>${esc(U.fuentes)}</summary><p>${esc(U.fuentesTexto)} <a href="${esc(FUENTES.guardavidas[1])}" rel="nofollow noopener">${esc(FUENTES.guardavidas[0])}</a>.</p><p>${esc(U.fotosTexto)}</p><ul>${fuentesDe}</ul></details>
+<details class="pl-fuentes"><summary>${esc(U.fuentes)}</summary><p>${esc(U.fuentesTexto)} <a href="${esc(FUENTES.guardavidas[1])}" rel="nofollow noopener">${esc(fl("guardavidas", X))}</a>.</p><p>${esc(U.fotosTexto)}</p><ul>${fuentesDe}</ul></details>
 </section>
 <h2 class="planes-playa">${esc(U.planesPlaya)}</h2>
 `;
