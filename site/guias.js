@@ -429,7 +429,10 @@ if(typeof document!=='undefined'){
  if(pf){pf.hidden=false;pf.addEventListener('click',ev=>{const b=ev.target.closest('button');if(!b)return;const t=b.dataset.t;
   for(const x of pf.querySelectorAll('button'))x.setAttribute('aria-pressed',String(x===b));
   for(const c of document.querySelectorAll('.pl-card'))c.hidden=!!t&&!(' '+c.dataset.tags+' ').includes(' '+t+' ');
-  for(const z of document.querySelectorAll('.pl-zona'))z.hidden=!z.querySelector('.pl-card:not([hidden])')})}
+  for(const z of document.querySelectorAll('.pl-zona'))z.hidden=!z.querySelector('.pl-card:not([hidden])');
+  // Arriba, las tres primeras que sirven para eso, con su pique y su botón a Cleach.
+  const sug=document.getElementById('pl-sugeridas'),ul=document.getElementById('pl-sug-lista');
+  if(sug&&ul){ul.innerHTML='';if(t)for(const c of [...document.querySelectorAll('#piques .pl-card:not([hidden])')].slice(0,3))ul.appendChild(c.cloneNode(true));sug.hidden=!t}})}
  const box=document.getElementById('guia-lista');
  if(box&&box.dataset.kind&&typeof fetch==='function'){
   let shown='';

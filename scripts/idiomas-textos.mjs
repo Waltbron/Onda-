@@ -4,6 +4,8 @@
 // Si alguien cambia un texto en español y no lo actualiza acá, la página traducida muestra ese texto en español
 // y el armado avisa "sin traducir" (no se cae la publicación).
 
+import {PLAYAS_TX} from './playas-textos.mjs';
+
 export const ORIGIN = 'https://enonda.app';
 
 // Preguntas frecuentes del festival en inglés y portugués (las mismas que en español, en scripts/seo-pages.mjs).
@@ -44,6 +46,7 @@ export const LANGS = {
         title: 'Free things to do in Maldonado and Punta del Este · ONDA',
         lead: 'Free events and activities in the Maldonado department: Punta del Este, Maldonado, San Carlos, Piriápolis and more. Some need booking; the source says so.',
         empty: 'No free plans listed right now. Check the full calendar.'},
+      playa: PLAYAS_TX.en.guia,
       agenda: {slug: 'en/events-punta-del-este-maldonado', nav: 'Calendar', h1: 'Events in Punta del Este and Maldonado',
         title: 'Events in Punta del Este and Maldonado: full calendar · ONDA',
         lead: 'Every upcoming plan this season in Punta del Este, Maldonado, La Barra, José Ignacio, Punta Ballena, Piriápolis and San Carlos, day by day, with venue, price and source.',
@@ -150,9 +153,9 @@ export const LANGS = {
       ['>ESPECIALES DE LA TEMPORADA<', '>SEASON SPECIALS<'],
       ['<span class="especial-fecha">30 dic al 2 ene</span><strong>Año Nuevo en Punta del Este</strong><span class="especial-texto">Fiestas, brindis y qué hacer esos días.</span>', '<span class="especial-fecha">Dec 30 to Jan 2</span><strong>New Year\'s Eve in Punta del Este</strong><span class="especial-texto">Parties, the midnight toast and what to do (in Spanish).</span>'],
       ['<span class="especial-fecha">27 dic al 27 feb</span><strong>Festival Medio y Medio</strong><span class="especial-texto">Los shows noche por noche en Punta Ballena.</span>', '<span class="especial-fecha">Dec 27 to Feb 27</span><strong>Medio y Medio festival</strong><span class="especial-texto">Every night\'s show in Punta Ballena.</span>'],
-      ['data-hasta="2027-03-31">La playa hoy</a>', 'data-hasta="2027-03-31" hreflang="es">The beach today (in Spanish)</a>'],
-      ['href="/playas-punta-del-este/">La playa</a>', 'href="/playas-punta-del-este/" hreflang="es">The beach (in Spanish)</a>'],
-      ['<span class="especial-fecha">Todo el verano</span><strong>La playa hoy</strong><span class="especial-texto">Cómo está el mar, el atardecer y planes en paradores.</span>', '<span class="especial-fecha">All summer</span><strong>The beach today</strong><span class="especial-texto">Sea conditions, sunset time and beach-bar plans (in Spanish).</span>'],
+      ['data-hasta="2027-03-31">La playa hoy</a>', 'data-hasta="2027-03-31">The beach today</a>'],
+      ['href="/playas-punta-del-este/">La playa</a>', 'href="/en/beaches-punta-del-este/">The beach</a>'],
+      ['<span class="especial-fecha">Todo el verano</span><strong>La playa hoy</strong><span class="especial-texto">Cómo está el mar, el atardecer y planes en paradores.</span>', '<span class="especial-fecha">All summer</span><strong>The beach today</strong><span class="especial-texto">Sea conditions, sunset time and beach-bar plans.</span>'],
       ['Privacidad y créditos', 'Privacy and credits'],
       ['Usamos Google Analytics para medir el uso del sitio.', 'We use Google Analytics to measure how the site is used.'],
       ['partner-sites?hl=es">Cómo usa Google los datos de sitios asociados ↗', 'partner-sites?hl=en">How Google uses data from partner sites ↗'],
@@ -176,6 +179,7 @@ export const LANGS = {
         title: 'Programas grátis em Maldonado e Punta del Este · ONDA',
         lead: 'Eventos e atividades grátis no departamento de Maldonado: Punta del Este, Maldonado, San Carlos, Piriápolis e mais. Alguns pedem reserva; a fonte indica.',
         empty: 'Agora não há programas grátis. Veja a agenda completa.'},
+      playa: PLAYAS_TX.pt.guia,
       agenda: {slug: 'pt/agenda-de-eventos-punta-del-este-maldonado', nav: 'Agenda', h1: 'Agenda de eventos em Punta del Este e Maldonado',
         title: 'Agenda de eventos em Punta del Este e Maldonado · ONDA',
         lead: 'Todos os programas da temporada em Punta del Este, Maldonado, La Barra, José Ignacio, Punta Ballena, Piriápolis e San Carlos, dia a dia, com lugar, preço e fonte.',
@@ -282,9 +286,9 @@ export const LANGS = {
       ['>ESPECIALES DE LA TEMPORADA<', '>ESPECIAIS DA TEMPORADA<'],
       ['<span class="especial-fecha">30 dic al 2 ene</span><strong>Año Nuevo en Punta del Este</strong><span class="especial-texto">Fiestas, brindis y qué hacer esos días.</span>', '<span class="especial-fecha">30 dez a 2 jan</span><strong>Réveillon em Punta del Este</strong><span class="especial-texto">Festas, o brinde e o que fazer (em espanhol).</span>'],
       ['<span class="especial-fecha">27 dic al 27 feb</span><strong>Festival Medio y Medio</strong><span class="especial-texto">Los shows noche por noche en Punta Ballena.</span>', '<span class="especial-fecha">27 dez a 27 fev</span><strong>Festival Medio y Medio</strong><span class="especial-texto">Os shows noite a noite em Punta Ballena.</span>'],
-      ['data-hasta="2027-03-31">La playa hoy</a>', 'data-hasta="2027-03-31" hreflang="es">A praia hoje (em espanhol)</a>'],
-      ['href="/playas-punta-del-este/">La playa</a>', 'href="/playas-punta-del-este/" hreflang="es">A praia (em espanhol)</a>'],
-      ['<span class="especial-fecha">Todo el verano</span><strong>La playa hoy</strong><span class="especial-texto">Cómo está el mar, el atardecer y planes en paradores.</span>', '<span class="especial-fecha">Todo o verão</span><strong>A praia hoje</strong><span class="especial-texto">Como está o mar, o pôr do sol e planos em paradores (em espanhol).</span>'],
+      ['data-hasta="2027-03-31">La playa hoy</a>', 'data-hasta="2027-03-31">A praia hoje</a>'],
+      ['href="/playas-punta-del-este/">La playa</a>', 'href="/pt/praias-punta-del-este/">A praia</a>'],
+      ['<span class="especial-fecha">Todo el verano</span><strong>La playa hoy</strong><span class="especial-texto">Cómo está el mar, el atardecer y planes en paradores.</span>', '<span class="especial-fecha">Todo o verão</span><strong>A praia hoje</strong><span class="especial-texto">Como está o mar, o pôr do sol e programas em paradores.</span>'],
       ['Privacidad y créditos', 'Privacidade e créditos'],
       ['Usamos Google Analytics para medir el uso del sitio.', 'Usamos o Google Analytics para medir o uso do site.'],
       ['partner-sites?hl=es">Cómo usa Google los datos de sitios asociados ↗', 'partner-sites?hl=pt-BR">Como o Google usa dados de sites parceiros ↗'],

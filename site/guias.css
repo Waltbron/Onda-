@@ -307,4 +307,18 @@ h2{font-size:20px;margin:28px 0 10px;padding-bottom:6px;border-bottom:2px solid 
 .pl-fuentes ul{padding-left:18px}
 .pl-fuentes a{color:var(--gris)}
 .planes-playa{margin-top:36px}
+.elegir{margin:0 0 22px;padding:16px 18px;border:1.5px solid var(--tinta);border-radius:16px;background:#fff}
+.elegir h2{font:400 26px/1.1 "DM Serif Display",Georgia,serif;margin:0 0 4px}
+.elegir-ayuda{margin:0 0 10px;font-size:14px;color:var(--gris)}
+.elegir .pl-filtro{margin:0 -18px;padding-inline:18px}
+.sugeridas{margin-top:12px}
+.sug-titulo{margin:0 0 8px;font-size:12px;font-weight:800;letter-spacing:1.2px;text-transform:uppercase;color:var(--coral)}
+.sugeridas p:last-child{margin:8px 0 0;font-size:14px;font-weight:700}
+.pl-historia{margin:8px 0 0;font-size:14px;font-style:italic}
+.pl-historia span{font-style:normal;font-weight:800;margin-right:4px}
+.cuidado{margin:26px 0 0;padding:16px 18px;border-radius:16px;background:#E8F3EA}
+.cuidado h3{margin:0 0 4px;font:400 24px/1.1 "DM Serif Display",Georgia,serif;color:#1F5130}
+.cuidado-ayuda{margin:0 0 8px;font-size:14px}
+.cuidado ul{margin:0;padding-left:18px;display:grid;gap:8px;font-size:14.5px}
+.cuidado small,.cuidado small a{color:var(--gris)}
 @media(max-width:620px){.ph,.pl-cards{grid-template-columns:1fr}.ph-sol-hoy b{font-size:30px}}

@@ -197,3 +197,23 @@ test('Playa: amanecer y piques con etiquetas y fuentes conocidas', async () => {
     for (const p of paginas) assert.ok(/^[a-z0-9-]+$/.test(p), `${nombre}: página de Cleach`);
   }
 });
+
+test('Playa: la guía está completa en inglés y portugués', async () => {
+  const {PLAYAS, PLANES, CUIDADO, ETIQUETAS, HISTORIAS} = await import('../../scripts/playas.mjs');
+  const {PLAYAS_TX} = await import('../../scripts/playas-textos.mjs');
+  for (const lang of ['en', 'pt']) {
+    const X = PLAYAS_TX[lang];
+    for (const [k] of ETIQUETAS) assert.ok(X.etiquetas[k], `${lang}: etiqueta ${k}`);
+    for (const [zona, l] of PLAYAS) {
+      assert.ok(X.zonas[zona], `${lang}: zona ${zona}`);
+      for (const [nombre, slug, , pique] of l) {
+        if (pique) assert.ok(X.piques[nombre], `${lang}: pique de ${nombre}`);
+        if (Array.isArray(slug)) for (const [t] of slug) assert.ok(X.tramos[t], `${lang}: tramo ${t}`);
+      }
+    }
+    assert.equal(X.planes.length, PLANES.length, `${lang}: planes`);
+    assert.equal(X.cuidado.length, CUIDADO.length, `${lang}: cuidado`);
+    assert.ok(X.guia.slug.startsWith(lang + '/'), `${lang}: dirección`);
+  }
+  for (const [nombre, h] of Object.entries(HISTORIAS)) assert.ok(h.fuentes && h.fuentes.length && h.es, `${nombre}: historia sin fuente`);
+});
