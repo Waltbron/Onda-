@@ -321,6 +321,7 @@
           ${f.artistas.length ? `<p class="quien">${f.artistas.map(esc).join(' · ')}</p>` : ''}
         </div>
       </button>
+      ${f.ticketUrl ? `<a class="entradas" href="${esc(f.ticketUrl)}" target="_blank" rel="noopener">${t.comprarEn(esc(ticketera(f.ticketUrl)))} →</a>` : ''}
       ${corazon(f.id)}
     </div>`;
   }

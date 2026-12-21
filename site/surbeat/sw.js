@@ -1,7 +1,7 @@
 // Sur Beat: guarda la página en el teléfono para que abra sin señal.
 // La página y los estilos salen de lo guardado; las fiestas se piden a la red primero
 // y, si no hay señal, se muestran las últimas que se guardaron.
-const VERSION = 'surbeat-v2';
+const VERSION = 'surbeat-v3';
 const BASE = ['./', 'index.html', 'styles.css', 'app.js', 'config.json', 'manifest.webmanifest',
   'iconos/icono-192.png', 'iconos/icono-512.png', 'iconos/apple-touch-icon.png',
   'data/fiestas.json', 'data/lineups.json', 'data/entradas.json', 'data/escuchar.json'];
