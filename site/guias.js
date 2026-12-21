@@ -9,7 +9,7 @@ const ZONE=new Set(['Punta del Este','Maldonado','Punta Ballena','Piriápolis','
 const CLOSED=new Set(['cancelado','finalizado','retirado']);
 // Festival Medio y Medio (Punta Ballena): sus shows son los planes cargados con este lugar.
 const MYM='Medio y Medio';
-// Candlelight (conciertos a la luz de las velas, entradas en Fever): los planes cuyo título empieza con «Candlelight».
+// Candlelight (conciertos a la luz de las velas, entradas en Fever): página propia, sin nada en común con la del Medio y Medio.
 const CANDLE=/^Candlelight\b/i;
 const candle=e=>CANDLE.test(e.title||'');
 // Playa: planes en la arena, en paradores y beach houses, o al atardecer. Congresos y charlas en hoteles de playa no cuentan.
@@ -52,6 +52,8 @@ const ES={
  agendaNo:'Por ahora no hay planes cargados {zone}.',year:' de {y}',
  // Festival Medio y Medio: tarjeta de cada noche y su resumen.
  festYes:'El Festival Medio y Medio tiene {n} de shows en Punta Ballena {range}{year}.',
+ candleYes:'Candlelight tiene {n} a la luz de las velas en Punta del Este {range}{year}.',
+ candleNo:'Por ahora no hay funciones de Candlelight cargadas. La lista se completa a medida que salen las fechas.',concert:['concierto','conciertos'],
  festNo:'Por ahora no hay shows del Festival Medio y Medio cargados. La grilla se completa a medida que salen las fechas.',
  // Playa.
  illustration:'Ilustración ONDA',photoBy:'Foto: {c}',playaYes:'Hay {n} en la playa, en paradores o al atardecer {zone}, desde el {date}.',
@@ -61,8 +63,6 @@ const ES={
  opens:'Abre: {x}',tickets:'Entradas',addCal:'Agendar',gcal:'Google Calendar',whatsapp:'Compartir por WhatsApp',
  addCalLabel:'Agregar {x} al calendario (iPhone, Android, Outlook)',gcalLabel:'Agregar {x} a Google Calendar',
  whatsappLabel:'Compartir {x} por WhatsApp',ticketsLabel:'Entradas para {x} en RedTickets',ticketsLabelAt:'Entradas para {x} en {s}',
- candleYes:'Candlelight tiene {n} a la luz de las velas en Punta del Este {range}{year}.',
- candleNo:'Por ahora no hay funciones de Candlelight cargadas. La lista se completa a medida que salen las fechas.',concert:['concierto','conciertos'],
  // Agenda: buscador y filtros.
  search:'Buscar evento o lugar',all:'Todo',allAreas:'Todas las zonas',onlyFree:'Solo gratis',months_nav:'Ir a',
  area_este:'Punta del Este y Maldonado',area_barra:'La Barra y Manantiales',area_ignacio:'José Ignacio',area_piria:'Piriápolis y alrededores',area_otros:'Otras zonas',
@@ -156,11 +156,17 @@ function sections(kind,events,ref=today()){
   add(`${cap(longDate(w.first))} · el primer día del año`,rest.filter(e=>!multiDay(e)&&e.date===w.first));
   add(`${cap(longDate(w.to))} · el primer finde`,rest.filter(e=>!multiDay(e)&&e.date===w.to));
   add('Durante esos días',rest.filter(multiDay));
- }else if(kind==='medio-y-medio'||kind==='candlelight'){
-  const shows=list.filter(kind==='candlelight'?candle:e=>e.place===MYM);
+ }else if(kind==='medio-y-medio'){
+  const shows=list.filter(e=>e.place===MYM);
   for(const d of [...new Set(shows.map(e=>e.date))]){
    const [y,mo]=d.split('-').map(Number);
    out.push({title:dayTitle(d,ref),items:shows.filter(e=>e.date===d),group:`${cap(MONTHS[mo-1])} ${y}`,month:d.slice(0,7)});
+  }
+ }else if(kind==='candlelight'){
+  const shows=list.filter(candle);
+  for(const m of [...new Set(shows.map(e=>e.date.slice(0,7)))]){
+   const [y,mo]=m.split('-').map(Number);
+   out.push({title:`${cap(MONTHS[mo-1])} ${y}`,items:shows.filter(e=>e.date.slice(0,7)===m),month:m});
   }
  }else if(kind==='playa'){
   const l=list.filter(beach),many=l.filter(multiDay);
@@ -190,7 +196,7 @@ ${source?`<p class="plan-source">${fill(esc(TX.source),{s:source})}${e.checkedAt
 // para comprar, agendar y mandar por WhatsApp (site/share.js arma el calendario y el mensaje).
 const ORIGIN='https://enonda.app/';
 function lineup(e){
- const t=String(e.title||'').replace(/^(Medio y Medio|Candlelight):\s*/i,'');
+ const t=String(e.title||'').replace(/^Medio y Medio:\s*/i,'');
  const m=/^(.*?),\s*abre\s+(.+)$/i.exec(t);
  const head=m?m[1]:t;
  return {head:cap(head),opener:m?m[2]:''};
@@ -205,7 +211,7 @@ function show(e){
  return `<li class="show"><p class="show-fecha"><span class="show-dia">${d.getUTCDate()}</span><span class="show-mes">${esc(DAYS[d.getUTCDay()].slice(0,3))} · ${esc(MONTHS[d.getUTCMonth()].slice(0,3))}</span></p>
 <div class="show-info"><a class="show-titulo" href="${ficha}">${x}</a>
 ${opener?`<p class="show-abre">${esc(fill(TX.opens,{x:opener}))}</p>`:''}<p class="show-meta"><span class="show-hora">${esc(hour)}</span><span>${esc(price(e))}</span></p>
-<p class="show-acciones">${ticket?btn(ticket,'b-entradas',TX.tickets,/redtickets/i.test(ticket)||!e.sourceName?TX.ticketsLabel:fill(TX.ticketsLabelAt||TX.ticketsLabel,{s:e.sourceName}),true):''}${btn(ficha+'calendario.ics','b-cal',TX.addCal,TX.addCalLabel)}${gcal?btn(gcal,'b-cal',TX.gcal,TX.gcalLabel,true):''}${wa?btn(wa,'b-wa',TX.whatsapp,TX.whatsappLabel,true):''}</p></div></li>`;
+<p class="show-acciones">${ticket?btn(ticket,'b-entradas',TX.tickets,TX.ticketsLabel,true):''}${btn(ficha+'calendario.ics','b-cal',TX.addCal,TX.addCalLabel)}${gcal?btn(gcal,'b-cal',TX.gcal,TX.gcalLabel,true):''}${wa?btn(wa,'b-wa',TX.whatsapp,TX.whatsappLabel,true):''}</p></div></li>`;
 }
 // Fin de Año: cada plan es una tarjeta con la hora grande, lo que hay que saber antes de comprar y los mismos botones.
 // Las frases de relleno de las ticketeras no dicen nada del plan: no se muestran.
@@ -356,9 +362,24 @@ function renderBeach(list){
  if(open)html+='</ul></section>\n';
  return html;
 }
+// Candlelight: cada concierto es una tarjeta clara con la fecha, el programa, la hora, el precio y el botón de Fever.
+function candleCard(e){
+ const d=toDate(e.date),ficha=`/e/${encodeURIComponent(e.id)}/`,ticket=link(e.ticketUrl)||srcOf(e);
+ const name=String(e.title||'').replace(CANDLE,'').replace(/^:\s*/,'');
+ const hour=/^([01]\d|2[0-3]):[0-5]\d$/.test(e.time||'')?fill(TX.hour,{t:e.time}):'';
+ const more=(/^(Funciones a las [^.]+)\./.exec(e.note||'')||[])[1];
+ return `<li class="cl-card"><p class="cl-fecha"><b>${d.getUTCDate()}</b>${esc(DAYS[d.getUTCDay()].slice(0,3))} · ${esc(MONTHS[d.getUTCMonth()].slice(0,3))}</p>
+<div class="cl-info"><a class="cl-titulo" href="${ficha}">${esc(name)}</a>
+<p class="cl-meta">${esc(more||hour)}${more||hour?' · ':''}${esc(price(e))}</p>
+<p class="cl-acciones">${ticket?`<a class="cl-entradas" href="${esc(ticket)}" rel="noopener" target="_blank" aria-label="${esc(fill(TX.ticketsLabelAt||'Entradas para {x} en {s}',{x:name,s:e.sourceName||'Fever'}))}">${esc(TX.tickets)}</a>`:''}<a class="cl-cal" href="${ficha}calendario.ics">${esc(TX.addCal)}</a></p></div></li>`;
+}
+function renderCandle(list){
+ return list.map(s=>`<h2 class="cl-mes" id="mes-${s.month}">${esc(s.title)}</h2>\n<ul class="cl-lista">\n${s.items.map(candleCard).join('\n')}\n</ul>\n`).join('');
+}
 function render(kind,events,ref=today()){
+ if(kind==='candlelight')return renderCandle(sections(kind,events,ref));
  if(kind==='playa')return renderBeach(sections(kind,events,ref));
- if(kind==='medio-y-medio'||kind==='candlelight')return renderFestival(sections(kind,events,ref));
+ if(kind==='medio-y-medio')return renderFestival(sections(kind,events,ref));
  if(kind==='fin-de-ano')return renderNewYear(sections(kind,events,ref));
  if(kind==='agenda')return renderAgenda(sections(kind,events,ref));
  let html='',group=null;

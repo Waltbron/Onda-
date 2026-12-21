@@ -446,8 +446,32 @@ h2{font-size:20px;margin:28px 0 10px;padding-bottom:6px;border-bottom:2px solid 
  .pv-cards:has(.pv-card:only-child) .pv-card{flex-basis:100%}
 }
 
-/* ——— Candlelight (destacado): misma noche del festival, con velas dibujadas en la portada. ——— */
-.g-candle{--ambar:#FFC46B}
-.vl-dibujo .llama{transform-box:fill-box;transform-origin:50% 100%;animation:vl-titila 2.6s ease-in-out infinite alternate}
-@keyframes vl-titila{0%{transform:scale(1,1)}50%{transform:scale(.92,1.08)}100%{transform:scale(1.05,.95)}}
-@media (prefers-reduced-motion:reduce){.vl-dibujo .llama{animation:none}}
+/* ——— Candlelight (destacado): página propia. Cera, vino y luz de vela; no comparte estilos con el Medio y Medio. ——— */
+.g-candle{--cera:#F6EFE2;--vino:#2A1620;--vino-2:#3A2130;--llama:#E8A33C;--texto:#2A1620;background:var(--cera);color:var(--texto)}
+.cl-hero{position:relative;isolation:isolate;display:flex;align-items:flex-end;min-height:clamp(340px,60vh,540px);overflow:hidden;background:var(--vino)}
+.cl-velas{position:absolute;inset:0;z-index:-1;width:100%;height:100%}
+.cl-velas .llama{transform-box:fill-box;transform-origin:50% 100%;animation:cl-titila 2.6s ease-in-out infinite alternate}
+@keyframes cl-titila{0%{transform:scale(1,1)}50%{transform:scale(.92,1.08)}100%{transform:scale(1.05,.95)}}
+@media (prefers-reduced-motion:reduce){.cl-velas .llama{animation:none}}
+.cl-hero::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,rgba(42,22,32,0) 30%,rgba(42,22,32,.85) 100%)}
+.cl-copy{width:100%;max-width:760px;margin:0 auto;padding:70px 20px 34px;color:var(--cera)}
+.cl-kicker{margin:0;font-size:13px;font-weight:700;color:var(--llama)}
+.cl-hero h1{margin:8px 0 10px;font:400 clamp(38px,9vw,66px)/1.02 "DM Serif Display",Georgia,serif;color:var(--cera);text-wrap:balance}
+.cl-sub{margin:0 0 18px;max-width:34em;font-size:16px;line-height:1.5;color:#EADFCB}
+.cl-cta{display:flex;flex-wrap:wrap;gap:8px;margin:0}
+.cl-cta a{display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border-radius:999px;text-decoration:none;font-weight:700}
+.cl-go{background:var(--llama);color:var(--vino)}
+.cl-m{border:1px solid rgba(246,239,226,.6);color:var(--cera)}
+.g-candle .crumbs a,.g-candle .g-main a{color:#8A3B2A}
+#fechas{display:block;scroll-margin-top:110px}
+.cl-mes{margin:30px 0 12px;border:0;font:400 30px/1.1 "DM Serif Display",Georgia,serif;color:var(--vino);scroll-margin-top:110px}
+.cl-lista{list-style:none;margin:0;padding:0;display:grid;gap:12px}
+.cl-card{display:grid;grid-template-columns:70px minmax(0,1fr);gap:14px;padding:16px;border-radius:16px;background:#fff;border:1px solid #E6D9C2;box-shadow:0 2px 0 #E6D9C2}
+.cl-fecha{margin:0;text-align:center;font-size:11px;font-weight:700;text-transform:uppercase;color:#7A5A4A}
+.cl-fecha b{display:block;font:400 40px/1 "DM Serif Display",Georgia,serif;color:var(--llama)}
+.g-candle .cl-titulo{font:400 22px/1.15 "DM Serif Display",Georgia,serif;color:var(--vino);text-decoration:none;overflow-wrap:anywhere}
+.cl-meta{margin:6px 0 10px;font-size:14px;color:#5A4038}
+.cl-acciones{display:flex;flex-wrap:wrap;gap:8px;margin:0}
+.cl-acciones a{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border-radius:999px;font-weight:700;text-decoration:none}
+.g-candle .cl-entradas{background:var(--vino);color:var(--cera)}
+.g-candle .cl-cal{border:1px solid #CDBB9E;color:var(--vino)}

@@ -58,8 +58,8 @@ export const GUIDES = [
     empty: 'Por ahora no hay planes cargados. Volvé pronto.'},
   newYearGuide(G.newYear(TODAY).year),
   festivalGuide(),
-  candlelightGuide(),
   beachGuide(),
+  candlelightGuide(),
 ];
 
 // La playa: el estado del mar de cada playa lo muestra Cleach (cleach.app, solo enlaces: no copiamos sus datos).
@@ -220,9 +220,6 @@ function candlelightGuide() {
     title: 'Candlelight en Punta del Este: fechas, programas y entradas · ONDA',
     lead: 'Todas las fechas de Candlelight en Punta del Este: Vivaldi, Hans Zimmer, Queen y ABBA, Serrat, Adele, Taylor Swift y más, en cuarteto de cuerdas y a la luz de las velas. Con la hora, el precio y el botón para comprar en Fever.',
     empty: 'Por ahora no hay funciones de Candlelight cargadas. Mirá la agenda completa.',
-    hero: {draw: 'velas', kicker: 'Destacado ONDA · Punta del Este', h1: 'Candlelight a la luz de las velas',
-      go: 'Ver las fechas', months: 'Ir a', monthNames: MESES,
-      value: ['Cuarteto de cuerdas en vivo', 'Unos 60 minutos', 'Entradas en Fever']},
     faq: items => {
       const places = [...new Set(items.map(e => e.place).filter(Boolean))];
       const addr = items.find(e => e.address)?.address;
@@ -321,23 +318,37 @@ function zoneChips(items, areas) {
 `;
 }
 // Velas dibujadas para la portada de Candlelight: llamas que titilan apenas (se quedan quietas si el teléfono pide menos movimiento).
-const vela = (x, h, w, d) => `<g transform="translate(${x} ${300 - h})"><ellipse cx="${w / 2}" cy="-14" rx="${w * 1.6}" ry="${w * 2}" fill="url(#vl-halo)"/><rect width="${w}" height="${h + 120}" rx="3" fill="#F3E6CC"/><rect width="${w * .3}" height="${h + 120}" fill="#fff" opacity=".35"/><path class="llama" style="animation-delay:${d}s" d="M${w / 2} -26 C ${w / 2 + 7} -14, ${w / 2 + 5} -3, ${w / 2} -2 C ${w / 2 - 5} -3, ${w / 2 - 7} -14, ${w / 2} -26 Z" fill="#FFC46B"/></g>`;
-const VELAS = `<svg class="fest-foto vl-dibujo" viewBox="0 0 800 420" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false">
-<defs><radialGradient id="vl-fondo" cx=".5" cy=".75" r=".8"><stop offset="0" stop-color="#4A2A1A"/><stop offset=".5" stop-color="#1C1626"/><stop offset="1" stop-color="#0E0F1A"/></radialGradient>
-<radialGradient id="vl-halo"><stop offset="0" stop-color="#FFD58A" stop-opacity=".55"/><stop offset="1" stop-color="#FFD58A" stop-opacity="0"/></radialGradient></defs>
-<rect width="800" height="420" fill="url(#vl-fondo)"/>
+const vela = (x, h, w, d) => `<g transform="translate(${x} ${300 - h})"><ellipse cx="${w / 2}" cy="-14" rx="${w * 1.6}" ry="${w * 2}" fill="url(#cl-halo)"/><rect width="${w}" height="${h + 120}" rx="3" fill="#F3E6CC"/><rect width="${w * .3}" height="${h + 120}" fill="#fff" opacity=".35"/><path class="llama" style="animation-delay:${d}s" d="M${w / 2} -26 C ${w / 2 + 7} -14, ${w / 2 + 5} -3, ${w / 2} -2 C ${w / 2 - 5} -3, ${w / 2 - 7} -14, ${w / 2} -26 Z" fill="#FFC46B"/></g>`;
+const VELAS = `<svg class="cl-velas" viewBox="0 0 800 420" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false">
+<defs><radialGradient id="cl-fondo" cx=".5" cy=".75" r=".8"><stop offset="0" stop-color="#4A2A1A"/><stop offset=".5" stop-color="#1C1626"/><stop offset="1" stop-color="#0E0F1A"/></radialGradient>
+<radialGradient id="cl-halo"><stop offset="0" stop-color="#FFD58A" stop-opacity=".55"/><stop offset="1" stop-color="#FFD58A" stop-opacity="0"/></radialGradient></defs>
+<rect width="800" height="420" fill="url(#cl-fondo)"/>
 ${[[60, 60, 16, 0], [120, 110, 20, .7], [190, 40, 14, 1.4], [250, 150, 22, .3], [330, 80, 18, 1.1], [410, 175, 24, .5], [490, 95, 18, 1.6], [560, 140, 22, .9], [630, 55, 16, .2], [690, 120, 20, 1.3], [750, 70, 15, .6]].map(a => vela(...a)).join('')}
 </svg>`;
+// Portada de Candlelight: velas dibujadas y el texto encima. Propia, no usa nada de la del Medio y Medio.
+function candleHero(g, items) {
+  const ms = months(items);
+  return `<section class="cl-hero">
+${VELAS}
+<div class="cl-copy">
+<p class="cl-kicker">Destacado ONDA · Punta del Este</p>
+<h1>Candlelight a la luz de las velas</h1>
+<p class="cl-sub">Cuarteto de cuerdas en vivo, unos 60 minutos, rodeado de velas. Vivaldi, Hans Zimmer, Queen, Serrat, Adele y más.</p>
+<p class="cl-cta"><a class="cl-go" href="#fechas">Ver las fechas</a>${ms.length > 1 ? ms.map(m => `<a class="cl-m" href="#mes-${m}">${esc(MESES[+m.slice(5) - 1])}</a>`).join('') : ''}</p>
+</div>
+</section>
+`;
+}
 function hero(g, ms) {
   const H = g.hero;
   return `<section class="fest-hero">
-${H.draw === 'velas' ? VELAS : `<img class="fest-foto" src="${H.img720}" srcset="${H.img720} 720w, ${H.img} ${H.width}w" sizes="100vw" width="${H.width}" height="${H.height}" alt="${esc(H.alt)}" fetchpriority="high">`}
+<img class="fest-foto" src="${H.img720}" srcset="${H.img720} 720w, ${H.img} ${H.width}w" sizes="100vw" width="${H.width}" height="${H.height}" alt="${esc(H.alt)}" fetchpriority="high">
 <div class="fest-copy">
 <p class="fest-kicker">${esc(H.kicker)}</p>
 <h1>${esc(H.h1)}</h1>
 <p class="fest-cta"><a class="b-amber" href="#grilla">${esc(H.go)}</a>${ms.length > 1 ? `<span class="fest-meses" aria-label="${esc(H.months)}">${ms.map(m => `<a href="#mes-${m}">${esc(H.monthNames[+m.slice(5) - 1])}</a>`).join('')}</span>` : ''}</p>
 </div>
-${H.creditUrl ? `<p class="fest-credito"><a href="${esc(H.creditUrl)}" rel="noopener">${esc(H.credit)}</a></p>` : ''}
+<p class="fest-credito"><a href="${esc(H.creditUrl)}" rel="noopener">${esc(H.credit)}</a></p>
 </section>
 <svg class="fest-ondas" viewBox="0 0 1440 60" preserveAspectRatio="none" aria-hidden="true" focusable="false"><g fill="none" stroke-width="3.2" stroke-linecap="round">${WAVES}</g></svg>
 <ul class="fest-valor">${H.value.map(v => `<li>${esc(v)}</li>`).join('')}</ul>
@@ -410,18 +421,18 @@ ${faqLd ? `<script type="application/ld+json">${JSON.stringify(faqLd).replace(/<
 ${pack ? `<script>${pack}</script>\n` : ''}${g.hero ? '<script src="/share.js" defer></script>\n' : ''}<script src="/guias.js" defer></script>
 <script src="/sw-register.js" defer></script>
 </head>
-<body${g.hero ? ` class="${g.hero.theme === 'ny' ? 'g-ny' : g.hero.draw === 'velas' ? 'g-fest g-candle' : 'g-fest'}"` : g.kind === 'agenda' ? ' class="g-agenda"' : g.kind === 'playa' ? ' class="g-playa"' : ''}>
+<body${g.hero ? ` class="${g.hero.theme === 'ny' ? 'g-ny' : 'g-fest'}"` : g.kind === 'agenda' ? ' class="g-agenda"' : g.kind === 'playa' ? ' class="g-playa"' : g.kind === 'candlelight' ? ' class="g-candle"' : ''}>
 <header class="g-header">
 <a class="wordmark" href="${L.home}" aria-label="${esc(P.homeLabel)}"><img src="/favicon.svg" alt="" width="34" height="34"><span aria-hidden="true">NDA</span></a>
 <nav aria-label="${esc(P.navLabel)}">${nav}</nav>
 <nav class="lang-switch" aria-label="${esc(P.switchLabel)}">${langNav}</nav>
 </header>
-${g.hero ? g.hero.theme === 'ny' ? newYearHero(g, items, guiasFor(lang).AREAS) : hero(g, months(items)) : g.kind === 'playa' ? beachHero(g, lang) : ''}<main class="g-main">
+${g.hero ? g.hero.theme === 'ny' ? newYearHero(g, items, guiasFor(lang).AREAS) : hero(g, months(items)) : g.kind === 'playa' ? beachHero(g, lang) : g.kind === 'candlelight' ? candleHero(g, items) : ''}<main class="g-main">
 <p class="crumbs"><a href="${L.home}">ONDA</a> › ${esc(g.h1)}</p>
-${g.hero || g.kind === 'playa' ? '' : `<h1>${esc(g.h1)}</h1>\n`}<p class="lead">${esc(g.lead)}</p>
+${g.hero || g.kind === 'playa' || g.kind === 'candlelight' ? '' : `<h1>${esc(g.h1)}</h1>\n`}<p class="lead">${esc(g.lead)}</p>
 ${resumen ? `<p class="resumen" id="guia-resumen">${esc(resumen)}</p>\n` : ''}${g.links ? `<p class="g-links">${g.links.map(([t, u]) => `<a href="${esc(u)}" rel="noopener">${esc(t)}</a>`).join(' · ')}</p>\n` : ''}
 <p class="updated">${esc(P.updated).replace('{date}', `<span id="guia-fecha">${esc(guiasFor(lang).longDate(TODAY))}</span>`)}</p>
-${g.intro ? g.intro(TODAY, lang) : ''}${g.hero ? '<span id="grilla"></span>\n' : ''}${g.hero?.theme === 'ny' ? zoneChips(items, guiasFor(lang).AREAS) : ''}${g.kind === 'agenda' ? guiasFor(lang).tools(events, TODAY) : ''}${g.kind === 'playa' ? `<script type="application/json" id="pl-visuales">${JSON.stringify(visualesPlaya(items)).replace(/</g, '\\u003c')}</script>\n` : ''}<div id="guia-lista" data-kind="${g.kind}"${g.hero && g.hero.theme !== 'ny' ? ' class="festival-lista"' : ''}>
+${g.intro ? g.intro(TODAY, lang) : ''}${g.hero ? '<span id="grilla"></span>\n' : ''}${g.kind === 'candlelight' ? '<span id="fechas"></span>\n' : ''}${g.hero?.theme === 'ny' ? zoneChips(items, guiasFor(lang).AREAS) : ''}${g.kind === 'agenda' ? guiasFor(lang).tools(events, TODAY) : ''}${g.kind === 'playa' ? `<script type="application/json" id="pl-visuales">${JSON.stringify(visualesPlaya(items)).replace(/</g, '\\u003c')}</script>\n` : ''}<div id="guia-lista" data-kind="${g.kind}"${g.hero && g.hero.theme !== 'ny' ? ' class="festival-lista"' : ''}>
 ${list}</div>
 <p class="empty" id="guia-vacia"${hasPlans ? ' hidden' : ''}>${esc(g.empty)}</p>
 ${faq.length ? `<section class="faq"><h2>${esc(P.faq)}</h2>\n${faq.map(([q, a]) => `<h3>${esc(q)}</h3>\n<p>${esc(a)}</p>`).join('\n')}\n</section>\n` : ''}

@@ -237,7 +237,8 @@ test('Candlelight: solo los títulos que empiezan con Candlelight, por mes, con 
   assert.deepEqual(s.map(x => x.month), ['2027-01', '2027-02']);
   const html = G0.render('candlelight', list, '2026-12-21');
   assert.match(html, /id="mes-2027-01"/);
-  assert.match(html, />Vivaldi</);
+  assert.match(html, /class="cl-titulo"[^>]*>Vivaldi</);
+  assert.doesNotMatch(html, /class="show|shows"/);
   assert.match(html, /aria-label="Entradas para Vivaldi en Fever"/);
   assert.equal(G0.summary('candlelight', list, '2026-12-21'),
     'Candlelight tiene 2 conciertos a la luz de las velas en Punta del Este del sábado 9 de enero al sábado 6 de febrero.');
