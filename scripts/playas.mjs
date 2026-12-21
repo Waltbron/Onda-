@@ -26,6 +26,9 @@ export const FUENTES = {
   culture: ['Culture Trip · surf en Punta del Este', 'https://theculturetrip.com/south-america/uruguay/articles/the-best-surf-beaches-in-punta-del-este'],
   observador: ['El Observador · playas para surf', 'https://www.elobservador.com.uy/nota/las-cinco-mejores-playas-para-hacer-surf-en-maldonado-y-rocha-202162816450'],
   sanfran: ['InfoCasas · San Francisco', 'https://www.infocasas.com.uy/blog/?p=1533'],
+  costero: ['Intendencia de Maldonado · Recuperación del espacio costero', 'https://maldonado.gub.uy/recuperacion-del-espacio-costero'],
+  presidencia: ['Presidencia, 02/01/2018 · cuidar las playas', 'https://www.gub.uy/presidencia/comunicacion/noticias/gobierno-insta-veraneantes-cuidar-playas-proteger-ecosistemas-marinos-uruguay'],
+  fauna: ['Ministerio de Ambiente, 18/09/2023 · fauna en la playa', 'https://www.gub.uy/ministerio-ambiente/comunicacion/noticias/recomendaciones-ante-deteccion-casos-influenza-aviar-lobos-marinos'],
   gorriti: ['Lanchas a Isla Gorriti (servicio desde el puerto)', 'https://www.islagorriti.com/'],
   casapueblo: ['Casapueblo · Ceremonia al Sol', 'https://casapueblo.com.uy/ceremonia-al-sol/'],
   miradores: ['Uber Uruguay · miradores de Punta del Este', 'https://www.uber.com/es-UY/blog/mirador-punta-del-este'],
@@ -89,4 +92,17 @@ export const PLANES = [
     fuentes: ['wikiPiria', 'sanfran']},
 ];
 
+// Cuidemos la playa: buenas prácticas, cada una con su fuente oficial. [título, texto, fuentes]
+export const CUIDADO = [
+  ['Entrá por las bajadas', 'Las dunas frenan el viento y las olas y protegen la costa. Los atajos entre la arena las cortan: usá las pasarelas y los accesos habilitados.', ['costero', 'presidencia']],
+  ['La arena se queda', 'No te lleves arena, piedras ni conchillas: eso acelera la erosión, y sacar arena está penado por ley. Tampoco se entra a la playa con vehículos.', ['presidencia']],
+  ['Lo que traés, te lo llevás', 'Bolsas, botellas, latas y colillas vuelven con vos. En la Isla Gorriti, además, no se puede hacer fuego.', ['gorriti']],
+  ['Si ves un lobo marino o un animal herido', 'No te acerques, no lo toques ni le des de comer, y mantené a tu perro con correa y lejos. Avisá a las autoridades.', ['fauna']],
+  ['Perros, solo donde se puede', 'En Maldonado hay zonas habilitadas para ir con perro, marcadas en las tarjetas de cada playa. En el resto, mejor dejarlo en casa.', ['im']],
+];
+
 export const GUARDAVIDAS = 'Hay guardavidas en 94 puestos, de Solís Grande a José Ignacio, todos los días de 9:30 a 19:30 hasta el 31 de marzo. Bañate donde hay bandera.';
+
+// La historia de cada playa (texto de Javier con ChatGPT, revisado contra una fuente antes de publicar).
+// Clave: el nombre de la playa como en PLAYAS. {es, en, pt, fuentes: [[nombre, dirección]]}. Sin fuente, no se publica.
+export const HISTORIAS = {};
