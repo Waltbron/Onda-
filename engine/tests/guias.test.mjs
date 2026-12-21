@@ -153,3 +153,47 @@ test('Agenda: filas con datos para filtrar, varios días plegados y herramientas
   assert.match(tools, /href="#mes-2026-12"/);
   assert.equal(G0.tools([], '2026-12-16'), '');
 });
+
+test('Playa: paradores, beach houses, arena y atardeceres; sin congresos en hoteles de playa', () => {
+  const l = [
+    ev('parador', '2026-12-27', {place: 'Roll and Rock Beach House, Parada 8, Playa Brava', category: 'Fiestas'}),
+    ev('sunset', '2026-12-30', {title: 'Sunset en La Rinconada', city: 'Piriápolis', place: 'La Rinconada'}),
+    ev('boliche', '2026-12-24', {title: 'Navidad en La Rinconada', city: 'Piriápolis', place: 'La Rinconada'}),
+    ev('huella', '2027-02-04', {place: 'Parador La Huella', city: 'José Ignacio'}),
+    ev('nado', '2026-12-23', {place: 'Muelle de Mailhos, Playa Mansa', category: 'Deporte'}),
+    ev('congreso', '2027-02-27', {place: 'Solanas Vacation Club Crystal Beach', category: 'Encuentros'}),
+    ev('sala', '2026-12-27', {place: 'Cantegril'}),
+    ev('pasado', '2026-12-01', {place: 'Playa Mansa'}),
+  ];
+  const s = G.sections('playa', l, '2026-12-21');
+  assert.deepEqual(s.flatMap(x => x.items.map(e => e.id)), ['nado', 'parador', 'sunset', 'huella']);
+  assert.deepEqual([...new Set(s.map(x => x.group))], ['Diciembre 2026', 'Febrero 2027']);
+  assert.match(G0.summary('playa', l, '2026-12-21'), /^Hay 4 planes en la playa/);
+  assert.match(G0.summary('playa', [], '2026-12-21'), /^Por ahora no hay planes de playa/);
+});
+
+test('Playa: hora del atardecer en Punta del Este, calculada sin internet', () => {
+  // timeanddate.com: 5/12/2025, 19:42 en Punta del Este.
+  const min = t => +t.slice(0, 2) * 60 + +t.slice(3);
+  assert.ok(Math.abs(min(G0.sunset('2025-12-05')) - min('19:42')) <= 2);
+  assert.ok(min(G0.sunset('2027-06-21')) < min('18:00'));
+  const x = G0.sun('2026-12-21');
+  assert.match(x.today, /^Hoy el sol se pone a las 19:5\d$/);
+  assert.equal((x.html.match(/<li>/g) || []).length, 6);
+});
+
+test('Playa: amanecer y piques con etiquetas y fuentes conocidas', async () => {
+  const min = t => +t.slice(0, 2) * 60 + +t.slice(3);
+  // timeanddate.com: 5/12/2025, amanece 5:18 en Punta del Este.
+  assert.ok(Math.abs(min(G0.sunrise('2025-12-05')) - min('05:18')) <= 2);
+  const {PLAYAS, PLANES, ETIQUETAS, FUENTES} = await import('../../scripts/playas.mjs');
+  for (const p of PLANES) for (const f of p.fuentes) assert.ok(FUENTES[f], `${p.titulo}: fuente ${f}`);
+  const tags = new Set(ETIQUETAS.map(x => x[0]));
+  for (const [, list] of PLAYAS) for (const [nombre, slug, t, pique, fuentes] of list) {
+    for (const k of t.split(' ').filter(Boolean)) assert.ok(tags.has(k), `${nombre}: etiqueta ${k}`);
+    for (const f of fuentes) assert.ok(FUENTES[f], `${nombre}: fuente ${f}`);
+    assert.ok(!pique || fuentes.length, `${nombre}: pique sin fuente`);
+    const paginas = slug === null ? [] : Array.isArray(slug) ? slug.map(x => x[1]) : [slug];
+    for (const p of paginas) assert.ok(/^[a-z0-9-]+$/.test(p), `${nombre}: página de Cleach`);
+  }
+});

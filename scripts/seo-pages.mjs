@@ -7,6 +7,7 @@ import path from 'node:path';
 import {runInNewContext} from 'node:vm';
 import {INDEXAR_EN_GOOGLE} from './indexacion.mjs';
 import {LANGS} from './idiomas-textos.mjs';
+import {CLEACH, CLEACH_LOGO, ETIQUETAS, FUENTES, PLAYAS, PLANES, GUARDAVIDAS} from './playas.mjs';
 
 const ROOT = path.resolve(path.dirname(new URL(import.meta.url).pathname), '..');
 const SITE = path.join(ROOT, 'site');
@@ -56,7 +57,61 @@ export const GUIDES = [
     empty: 'Por ahora no hay planes cargados. Volvé pronto.'},
   newYearGuide(G.newYear(TODAY).year),
   festivalGuide(),
+  beachGuide(),
 ];
+
+// La playa: el estado del mar de cada playa lo muestra Cleach (cleach.app, solo enlaces: no copiamos sus datos).
+// El pique de cada playa, sus etiquetas y sus fuentes viven en scripts/playas.mjs; el amanecer y el atardecer
+// los calcula site/guias.js; los planes salen de la agenda (paradores, beach houses, sunsets).
+function beachGuide() {
+  return {slug: 'playas-punta-del-este', kind: 'playa', nav: 'Playa', h1: 'La playa en Punta del Este',
+    title: 'Playas de Punta del Este: el pique de cada una, estado del mar y atardecer · ONDA',
+    lead: 'El pique de cada playa de Punta del Este, La Barra, José Ignacio, Punta Ballena y Piriápolis: dónde el agua es calma, dónde hay surf, dónde ir con perro o con silla anfibia, a qué hora sale y se pone el sol, y los planes frente al mar.',
+    empty: 'Por ahora no hay planes de playa cargados. Mirá la agenda completa.',
+    intro: ref => beachIntro(ref)};
+}
+const credito = logo => logo
+  ? `Estado del mar por <img src="/assets/cleach-logo.png" alt="Cleach" width="40" height="37">`
+  : `Estado del mar por <b>Cleach</b>`;
+const menos15 = t => {const m = +t.slice(0, 2) * 60 + +t.slice(3) - 15; return `${String(Math.floor(m / 60)).padStart(2, '0')}:${String(m % 60).padStart(2, '0')}`;};
+function beachIntro(ref) {
+  const sun = G.sun(ref), planes = G.sections('playa', events, ref).flatMap(s => s.items);
+  const tags = t => t.split(' ').filter(Boolean);
+  const label = Object.fromEntries(ETIQUETAS);
+  const usadas = ETIQUETAS.filter(([k]) => PLAYAS.some(([, l]) => l.some(p => tags(p[2]).includes(k))));
+  const mar = (slug, txt) => `<a href="${CLEACH}/playas/${slug}" target="_blank" rel="noopener">${esc(txt)}</a>`;
+  const card = ([nombre, slug, t, pique, , lugar]) => {
+    const enOnda = lugar ? planes.filter(e => lugar.test(e.place || '') && e.city !== 'José Ignacio')
+      .sort((a, b) => a.date.localeCompare(b.date)).slice(0, 2) : [];
+    const tramos = Array.isArray(slug);
+    return `<li class="pl-card" data-tags="${esc(t)}"><div class="pl-top"><h4>${esc(nombre)}</h4>${typeof slug === 'string' ? `<a class="pl-mar" href="${CLEACH}/playas/${slug}" target="_blank" rel="noopener">Mar hoy <span aria-hidden="true">↗</span></a>` : ''}</div>
+${tags(t).length ? `<p class="pl-tags">${tags(t).map(k => `<span class="t-${k}">${esc(label[k])}</span>`).join('')}</p>\n` : ''}${pique ? `<p class="pl-pique">${esc(pique)}</p>\n` : ''}${tramos ? `<p class="pl-tramos"><span>Mar hoy en Cleach:</span> ${slug.map(([n, s]) => mar(s, n)).join('')}</p>\n` : ''}${enOnda.length ? `<p class="pl-onda"><span>En la agenda</span> ${enOnda.map(e => `<a href="/e/${encodeURIComponent(e.id)}/">${esc(e.title)}</a> <small>${esc(G.longDate(e.date).replace(/^\S+ /, ''))}</small>`).join(' · ')}</p>` : ''}</li>`;
+  };
+  const fuentesDe = PLAYAS.flatMap(([, l]) => l).filter(p => p[4].length)
+    .map(p => `<li><b>${esc(p[0])}:</b> ${p[4].map(f => `<a href="${esc(FUENTES[f][1])}" rel="nofollow noopener">${esc(FUENTES[f][0])}</a>`).join(', ')}</li>`).join('');
+  return `<section class="ph">
+<div class="ph-cleach"><p class="ph-credito">${credito(CLEACH_LOGO)}</p>
+<p class="ph-texto">Olas, viento, temperatura, índice UV y avisos de la gente, playa por playa.</p>
+<a class="b-cleach" href="${CLEACH}/destino/uruguay/" target="_blank" rel="noopener">Ver las playas en Cleach <span aria-hidden="true">↗</span></a></div>
+<div class="ph-sol"><p class="ph-sol-hoy"><span><small>Amanece</small><b id="sol-sale">${esc(sun.rise.replace(/^\D+/, ''))}</b></span><span><small>Se pone</small><b id="sol-hoy">${esc(sun.today.replace(/^\D+/, ''))}</b></span></p>
+<ol class="ph-dias" id="sol-dias">${sun.html}</ol>
+<p class="ph-nota">En la Mansa, Solanas y Punta Ballena el sol cae sobre el agua.</p></div>
+</section>
+<p class="ph-guardavidas">${esc(GUARDAVIDAS)}</p>
+<section class="planes-mar"><h2>Planes con el mar de fondo</h2>
+${PLANES.map(p => `<article class="pm"><p class="pm-kicker">${esc(p.kicker)}</p><h3>${esc(p.titulo)}</h3>
+<p class="pm-texto">${esc(p.texto)}</p>
+<dl class="pm-datos">${p.ceremonia ? `<div><dt>Hoy</dt><dd>cerca de las <b id="sol-ceremonia">${esc(menos15(sun.today.replace(/^\D+/, '')))}</b></dd></div>` : ''}${p.datos.map(([k, v]) => `<div><dt>${esc(k)}</dt><dd>${esc(v)}</dd></div>`).join('')}</dl>
+<p class="pm-fuente">Fuente: ${p.fuentes.map(f => `<a href="${esc(FUENTES[f][1])}" rel="nofollow noopener">${esc(FUENTES[f][0])}</a>`).join(', ')}. Precios y horarios leídos el 21/12/2026.</p></article>`).join('\n')}
+</section>
+<section class="playas" id="piques"><h2>El pique de cada playa</h2>
+<div class="pl-filtro" id="pl-filtro" role="group" aria-label="Filtrar playas" hidden><button type="button" data-t="" aria-pressed="true">Todas</button>${usadas.map(([k, l]) => `<button type="button" data-t="${k}" aria-pressed="false">${esc(l)}</button>`).join('')}</div>
+${PLAYAS.map(([zona, l]) => `<div class="pl-zona"><h3>${esc(zona)}</h3>\n<ul class="pl-cards">\n${l.map(card).join('\n')}\n</ul></div>`).join('\n')}
+<details class="pl-fuentes"><summary>De dónde sale cada dato</summary><p>El estado del mar de cada día lo mide Cleach. Lo demás lo revisamos el 21 de diciembre de 2026; las zonas para perros y la playa accesible pueden cambiar cada verano. Guardavidas: <a href="${esc(FUENTES.guardavidas[1])}" rel="nofollow noopener">${esc(FUENTES.guardavidas[0])}</a>.</p><ul>${fuentesDe}</ul></details>
+</section>
+<h2 class="planes-playa">Planes de playa y atardecer</h2>
+`;
+}
 
 // Festival Medio y Medio, temporada 2027 (27/12/2026 al 27/2/2027). La grilla sale de los planes con lugar
 // "Medio y Medio" (site/guias.js). Para la temporada siguiente: cambiar SEASON y revisar los textos fijos de acá.
@@ -242,7 +297,7 @@ ${faqLd ? `<script type="application/ld+json">${JSON.stringify(faqLd).replace(/<
 ${pack ? `<script>${pack}</script>\n` : ''}${g.hero ? '<script src="/share.js" defer></script>\n' : ''}<script src="/guias.js" defer></script>
 <script src="/sw-register.js" defer></script>
 </head>
-<body${g.hero ? ` class="${g.hero.theme === 'ny' ? 'g-ny' : 'g-fest'}"` : g.kind === 'agenda' ? ' class="g-agenda"' : ''}>
+<body${g.hero ? ` class="${g.hero.theme === 'ny' ? 'g-ny' : 'g-fest'}"` : g.kind === 'agenda' ? ' class="g-agenda"' : g.kind === 'playa' ? ' class="g-playa"' : ''}>
 <header class="g-header">
 <a class="wordmark" href="${L.home}" aria-label="${esc(P.homeLabel)}"><img src="/favicon.svg" alt="" width="34" height="34"><span aria-hidden="true">NDA</span></a>
 <nav aria-label="${esc(P.navLabel)}">${nav}</nav>
@@ -253,7 +308,7 @@ ${g.hero ? g.hero.theme === 'ny' ? newYearHero(g, items, guiasFor(lang).AREAS) :
 ${g.hero ? '' : `<h1>${esc(g.h1)}</h1>\n`}<p class="lead">${esc(g.lead)}</p>
 ${resumen ? `<p class="resumen" id="guia-resumen">${esc(resumen)}</p>\n` : ''}${g.links ? `<p class="g-links">${g.links.map(([t, u]) => `<a href="${esc(u)}" rel="noopener">${esc(t)}</a>`).join(' · ')}</p>\n` : ''}
 <p class="updated">${esc(P.updated).replace('{date}', `<span id="guia-fecha">${esc(guiasFor(lang).longDate(TODAY))}</span>`)}</p>
-${g.hero ? '<span id="grilla"></span>\n' : ''}${g.hero?.theme === 'ny' ? zoneChips(items, guiasFor(lang).AREAS) : ''}${g.kind === 'agenda' ? guiasFor(lang).tools(events, TODAY) : ''}<div id="guia-lista" data-kind="${g.kind}"${g.hero && g.hero.theme !== 'ny' ? ' class="festival-lista"' : ''}>
+${g.intro ? g.intro(TODAY) : ''}${g.hero ? '<span id="grilla"></span>\n' : ''}${g.hero?.theme === 'ny' ? zoneChips(items, guiasFor(lang).AREAS) : ''}${g.kind === 'agenda' ? guiasFor(lang).tools(events, TODAY) : ''}<div id="guia-lista" data-kind="${g.kind}"${g.hero && g.hero.theme !== 'ny' ? ' class="festival-lista"' : ''}>
 ${list}</div>
 <p class="empty" id="guia-vacia"${hasPlans ? ' hidden' : ''}>${esc(g.empty)}</p>
 ${faq.length ? `<section class="faq"><h2>${esc(P.faq)}</h2>\n${faq.map(([q, a]) => `<h3>${esc(q)}</h3>\n<p>${esc(a)}</p>`).join('\n')}\n</section>\n` : ''}

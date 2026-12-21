@@ -9,6 +9,23 @@ const ZONE=new Set(['Punta del Este','Maldonado','Punta Ballena','Piriápolis','
 const CLOSED=new Set(['cancelado','finalizado','retirado']);
 // Festival Medio y Medio (Punta Ballena): sus shows son los planes cargados con este lugar.
 const MYM='Medio y Medio';
+// Playa: planes en la arena, en paradores y beach houses, o al atardecer. Congresos y charlas en hoteles de playa no cuentan.
+const BEACH_PLACE=/\b(playa|parador|beach|muelle|bah[ií]a)\b/i;
+const BEACH_TITLE=/\b(sunset|atardecer|puesta de sol|playa|beach|nado|surf|kayak|paddle)\b/i;
+const beach=e=>e.category!=='Encuentros'&&(BEACH_PLACE.test(e.place||'')||BEACH_TITLE.test(e.title||''));
+// Hora de la puesta del sol en Punta del Este (cálculo de la NOAA, sin pedir nada a ningún servidor).
+// Uruguay no cambia la hora en verano: UTC-3 todo el año. Error de un par de minutos, como cualquier tabla.
+function sunTime(ymd,rise,lat=-34.9667,lon=-54.95){
+ const [y,m,d]=ymd.split('-').map(Number),rad=Math.PI/180;
+ const n=Math.round((Date.UTC(y,m-1,d)-Date.UTC(y,0,0))/864e5),len=(Date.UTC(y+1,0,0)-Date.UTC(y,0,0))/864e5;
+ const g=2*Math.PI/len*(n-1);
+ const eqt=229.18*(.000075+.001868*Math.cos(g)-.032077*Math.sin(g)-.014615*Math.cos(2*g)-.040849*Math.sin(2*g));
+ const decl=.006918-.399912*Math.cos(g)+.070257*Math.sin(g)-.006758*Math.cos(2*g)+.000907*Math.sin(2*g)-.002697*Math.cos(3*g)+.00148*Math.sin(3*g);
+ const ha=Math.acos(Math.cos(90.833*rad)/(Math.cos(lat*rad)*Math.cos(decl))-Math.tan(lat*rad)*Math.tan(decl))/rad;
+ const t=Math.round(720-4*(lon+(rise?ha:-ha))-eqt-180);
+ return String(Math.floor(t/60)).padStart(2,'0')+':'+String(t%60).padStart(2,'0');
+}
+const sunset=ymd=>sunTime(ymd,false),sunrise=ymd=>sunTime(ymd,true);
 // Textos en español. Las páginas en inglés y portugués traen su paquete (site/i18n/en.js, pt.js) en ONDA_I18N.guias;
 // lo que falte en el paquete sale en español.
 const ES={
@@ -33,6 +50,10 @@ const ES={
  // Festival Medio y Medio: tarjeta de cada noche y su resumen.
  festYes:'El Festival Medio y Medio tiene {n} de shows en Punta Ballena {range}{year}.',
  festNo:'Por ahora no hay shows del Festival Medio y Medio cargados. La grilla se completa a medida que salen las fechas.',
+ // Playa.
+ playaYes:'Hay {n} en la playa, en paradores o al atardecer {zone}, desde el {date}.',
+ playaNo:'Por ahora no hay planes de playa cargados. La lista se completa a medida que salen.',
+ sunToday:'Hoy el sol se pone a las {t}',riseToday:'Amanece a las {t}',sunDay:'{day} {d}',
  night:['noche','noches'],on:'el {a}',fromTo:'del {a} al {b}',
  opens:'Abre: {x}',tickets:'Entradas',addCal:'Agendar',gcal:'Google Calendar',whatsapp:'Compartir por WhatsApp',
  addCalLabel:'Agregar {x} al calendario (iPhone, Android, Outlook)',gcalLabel:'Agregar {x} a Google Calendar',
@@ -131,6 +152,13 @@ function sections(kind,events,ref=today()){
   for(const d of [...new Set(shows.map(e=>e.date))]){
    const [y,mo]=d.split('-').map(Number);
    out.push({title:dayTitle(d,ref),items:shows.filter(e=>e.date===d),group:`${cap(MONTHS[mo-1])} ${y}`,month:d.slice(0,7)});
+  }
+ }else if(kind==='playa'){
+  const l=list.filter(beach),many=l.filter(multiDay);
+  if(many.length)out.push({title:TX.multi,items:many});
+  for(const d of [...new Set(l.filter(e=>!multiDay(e)).map(e=>e.date))]){
+   const [y,mo]=d.split('-').map(Number);
+   out.push({title:dayTitle(d,ref),items:l.filter(e=>!multiDay(e)&&e.date===d),group:`${cap(MONTHS[mo-1])} ${y}`});
   }
  }else if(kind==='gratis'){
   const free=list.filter(e=>e.priceTier==='gratis');
@@ -333,6 +361,10 @@ function summary(kind,events,ref=today()){
   const nights=new Set(shows.map(e=>e.date)).size,first=shows[0].date,last=shows.reduce((m,e)=>e.date>m?e.date:m,first);
   return fill(TX.festYes,{n:plural(nights,TX.night),range:first===last?fill(TX.on,{a:longDate(first)}):fill(TX.fromTo,{a:longDate(first),b:longDate(last)}),year:last.slice(0,4)!==first.slice(0,4)?fill(TX.year,{y:last.slice(0,4)}):''});
  }
+ if(kind==='playa'){
+  const l=list.filter(beach);
+  return l.length?fill(TX.playaYes,{n:plural(l.length,TX.plan),zone,date:longDate(ref)}):TX.playaNo;
+ }
  if(kind==='agenda'){
   if(!list.length)return fill(TX.agendaNo,{zone});
   const last=list.reduce((m,e)=>end(e)>m?end(e):m,ref);
@@ -342,7 +374,13 @@ function summary(kind,events,ref=today()){
  return '';
 }
 
-const api={tools,AREAS,areaOf,ZONE,today,longDate,newYear,current,sections,render,count,summary,lineup};
+// Atardeceres: hoy y los seis días que siguen.
+function sun(ref=today()){
+ const days=[0,1,2,3,4,5,6].map(i=>addDays(ref,i));
+ return {today:fill(TX.sunToday,{t:sunset(ref)}),rise:fill(TX.riseToday,{t:sunrise(ref)}),
+  html:days.slice(1).map(d=>{const x=toDate(d);return `<li><span>${esc(fill(TX.sunDay,{day:DAYS[x.getUTCDay()].slice(0,3),d:x.getUTCDate()}))}</span> <b>${sunset(d)}</b></li>`}).join('')};
+}
+const api={sun,sunset,sunrise,beach,tools,AREAS,areaOf,ZONE,today,longDate,newYear,current,sections,render,count,summary,lineup};
 root.ONDAGuias=Object.freeze(api);
 
 // En el navegador: mostrar al instante la agenda guardada en el dispositivo y, por detrás,
@@ -383,6 +421,15 @@ if(typeof document!=='undefined'){
   bar.querySelector('#ag-q').addEventListener('input',sift);
   bar.addEventListener('click',ev=>{const b=ev.target.closest('button');if(!b)return;const g=b.dataset.g;pick[g]=g==='gratis'&&pick[g]?'':b.dataset.v;sift()});
  }
+ // Playa: la hora del atardecer se calcula en el teléfono con la fecha del día.
+ const sol=document.getElementById('sol-hoy');
+ if(sol){const x=sun();sol.textContent=sunset(today());const r=document.getElementById('sol-sale');if(r)r.textContent=sunrise(today());const cer=document.getElementById('sol-ceremonia');if(cer){const t=sunset(today()),m=+t.slice(0,2)*60+ +t.slice(3)-15;cer.textContent=String(Math.floor(m/60)).padStart(2,'0')+':'+String(m%60).padStart(2,'0')}const l=document.getElementById('sol-dias');if(l)l.innerHTML=x.html}
+ // Playa: los botones de perfil dejan a la vista solo las playas con esa etiqueta.
+ const pf=document.getElementById('pl-filtro');
+ if(pf){pf.hidden=false;pf.addEventListener('click',ev=>{const b=ev.target.closest('button');if(!b)return;const t=b.dataset.t;
+  for(const x of pf.querySelectorAll('button'))x.setAttribute('aria-pressed',String(x===b));
+  for(const c of document.querySelectorAll('.pl-card'))c.hidden=!!t&&!(' '+c.dataset.tags+' ').includes(' '+t+' ');
+  for(const z of document.querySelectorAll('.pl-zona'))z.hidden=!z.querySelector('.pl-card:not([hidden])')})}
  const box=document.getElementById('guia-lista');
  if(box&&box.dataset.kind&&typeof fetch==='function'){
   let shown='';
