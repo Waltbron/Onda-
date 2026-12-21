@@ -76,6 +76,9 @@ const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&': '&amp;', '<': '
 
 const isoTime = t => (/^([01]\d|2[0-3]):[0-5]\d$/.test(t || '') ? t : '');
 const httpsUrl = u => (typeof u === 'string' && /^https?:\/\/[^\s<>"']+$/i.test(u) ? u : null);
+// Un archivo de datos abiertos (.yaml o .json en GitHub) no es una página para la gente: va la del organizador.
+const DATOS = /^https:\/\/github\.com\/[^/]+\/[^/]+\/blob\/[^?#]+\.(ya?ml|json)$/i;
+const fuenteDe = e => DATOS.test(e.sourceUrl || '') ? httpsUrl(e.organizerUrl) : httpsUrl(e.sourceUrl);
 function priceText(e) {
   if (e.priceTier === 'gratis') return /reserva/i.test(e.cost || '') ? 'Gratis · requiere reserva' : 'Gratis';
   if ((e.priceTier === 'pago' || e.priceTier === 'mixto') && e.cost && !/a confirmar|consultar/i.test(e.cost)) return e.cost;
@@ -98,11 +101,11 @@ function eventLd(e, url, image) {
   };
   if (e.endDate || e.endTime) ld.endDate = at(e.endDate || e.date, e.endTime);
   if (e.city === 'La Paloma') ld.location.address.addressRegion = 'Rocha';
-  if (e.priceTier === 'gratis') { ld.isAccessibleForFree = true; ld.offers = {'@type': 'Offer', price: 0, priceCurrency: 'UYU', url: httpsUrl(e.ticketUrl) || httpsUrl(e.sourceUrl) || url, availability: 'https://schema.org/InStock'}; }
+  if (e.priceTier === 'gratis') { ld.isAccessibleForFree = true; ld.offers = {'@type': 'Offer', price: 0, priceCurrency: 'UYU', url: httpsUrl(e.ticketUrl) || fuenteDe(e) || url, availability: 'https://schema.org/InStock'}; }
   else {
     const precio = precioDeOferta(e);
     const ofertaUrl = httpsUrl(e.ticketUrl);
-    if (precio) ld.offers = {'@type': 'Offer', ...precio, url: ofertaUrl || httpsUrl(e.sourceUrl) || url, availability: 'https://schema.org/InStock'};
+    if (precio) ld.offers = {'@type': 'Offer', ...precio, url: ofertaUrl || fuenteDe(e) || url, availability: 'https://schema.org/InStock'};
     else if (ofertaUrl) ld.offers = {'@type': 'Offer', url: ofertaUrl};
   }
   const organizador = organizadorDe(e);
@@ -122,7 +125,10 @@ function page(e) {
   const desc = [when, placeLabel(e), /a confirmar/i.test(priceText(e)) ? '' : priceText(e)].filter(Boolean).join(' · ') + '. ' + (short || 'Mirá el plan en ONDA, la agenda del Este.');
   const title = `${e.title} · ${dateLabel(e)}${e.city ? ' · ' + e.city : ''} · ONDA`;
   const ld = upcoming(e) ? eventLd(e, url, image) : null;
-  const src = httpsUrl(e.sourceUrl);
+  // Fuente que es un archivo de datos abiertos (.yaml o .json en GitHub): el botón lleva a la publicación del
+  // organizador y el crédito de los datos (con su licencia) enlaza al proyecto, no al archivo.
+  const datos = /^https:\/\/github\.com\/([^/]+\/[^/]+)\/blob\/[^?#]+\.(ya?ml|json)$/i.exec(e.sourceUrl || '');
+  const src = datos ? httpsUrl(e.organizerUrl) || httpsUrl(e.ticketUrl) : httpsUrl(e.sourceUrl);
   const access = tickets_.access(e);
   const out = (href, label, cls = '') => `<a${cls ? ` class="${cls}"` : ''} href="${esc(href)}" rel="nofollow noopener" target="_blank">${label}</a>`;
   const price = e.priceTier === 'gratis' ? priceText(e) : e.cost || priceText(e);
@@ -181,9 +187,9 @@ ${upcoming(e) ? `${out(share.whatsapp(e, ORIGIN + '/'), 'Compartir por WhatsApp 
 <a href="calendario.ics" rel="nofollow">Agregar al calendario</a>
 ${out(share.calendarGoogle(e, ORIGIN + '/'), 'Google Calendar ↗')}` : ''}
 ${out(share.directions(e), 'Cómo llegar ↗')}
-${src ? out(src, 'Fuente original ↗') : ''}
+${src ? out(src, datos ? 'Publicación del organizador ↗' : 'Fuente original ↗') : ''}
 </div>
-<p class="f-source">${esc(['Fuente: ' + (e.sourceName || 'no informada'), e.checkedAt ? 'revisado el ' + e.checkedAt.split('-').reverse().join('/') : ''].filter(Boolean).join(' · '))}. La publicación original es la referencia para reprogramaciones, suspensión o cambios de precio. ONDA no vende entradas.</p>
+<p class="f-source">${esc(['Fuente: ' + (e.sourceName || 'no informada'), e.checkedAt ? 'revisado el ' + e.checkedAt.split('-').reverse().join('/') : ''].filter(Boolean).join(' · '))}. La publicación original es la referencia para reprogramaciones, suspensión o cambios de precio. ONDA no vende entradas.${datos ? ` Datos abiertos de <a href="https://github.com/${esc(datos[1])}" rel="nofollow noopener">${esc(datos[1].split('/')[1])}</a>.` : ''}</p>
 <div class="f-links"><a class="more" href="${esc(app)}">Ver en la agenda de ONDA</a></div>
 ${upcoming(e) && e.category === 'Fiestas' ? `<details class="vuelta"><summary>¿Cómo volvés?</summary><p>En temporada, a la salida de una fiesta los autos pueden demorar y salir caros. Conviene dejar la vuelta resuelta antes de ir.</p><p class="vuelta-acciones"><a href="https://wa.me/?text=${encodeURIComponent(`¿Cómo volvemos de ${e.title} (${placeLabel(e)})? ¿Quién maneja, quién pide auto y a qué hora salimos?`)}" rel="noopener" target="_blank">Coordinar con el grupo</a><a href="https://repartija.app/" rel="noopener" target="_blank">Dividir el viaje en Repartija</a></p></details>` : ''}
 </main>

@@ -401,3 +401,9 @@ h2{font-size:20px;margin:28px 0 10px;padding-bottom:6px;border-bottom:2px solid 
 .pp-hero .pf figcaption{z-index:2;top:6px;bottom:auto}
 .pp-planes li{border:0;border-left:4px solid var(--coral);box-shadow:0 1px 3px rgba(11,34,54,.08)}
 @media(max-width:620px){.pm{grid-template-columns:1fr;gap:10px}.pl-zona-cab .pf{aspect-ratio:16/9}.ph-sol::before{width:56px;height:56px}}
+/* Cada plan de las guías es una tarjeta que lleva entera a su ficha en ONDA; el enlace a la fuente queda encima */
+.plan{position:relative}
+.plan-title::after,.pp-planes li>a::after{content:"";position:absolute;inset:0}
+.plan-source a{position:relative;z-index:1}
+.pp-planes li{position:relative}
+.plan:hover .plan-title{color:var(--cobalto)}

@@ -75,6 +75,10 @@ const shortDate=ymd=>{const d=toDate(ymd);return fill(TX.shortDate,{day:DAYS[d.g
 const cap=s=>s.charAt(0).toUpperCase()+s.slice(1);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const link=u=>typeof u==='string'&&/^https?:\/\/[^\s<>"']+$/i.test(u)?u:null;
+// Si la fuente es un archivo de datos abiertos (un .yaml o .json en GitHub), no se manda a la gente al código:
+// el crédito queda como texto y la tarjeta lleva a la ficha, que tiene el enlace al organizador.
+const DATOS=/^https:\/\/github\.com\/[^/]+\/[^/]+\/blob\/[^?#]+\.(ya?ml|json)$/i;
+const srcOf=e=>DATOS.test(e.sourceUrl||'')?null:link(e.sourceUrl);
 const today=()=>new Intl.DateTimeFormat('en-CA',{timeZone:'America/Montevideo'}).format(new Date());
 const end=e=>e.endDate&&e.endDate>e.date?e.endDate:e.date;
 const multiDay=e=>end(e)>e.date;
@@ -171,7 +175,7 @@ function sections(kind,events,ref=today()){
 }
 
 function item(e){
- const src=link(e.sourceUrl);
+ const src=srcOf(e);
  const source=e.sourceName?(src?`<a href="${esc(src)}" rel="nofollow noopener">${esc(e.sourceName)}</a>`:esc(e.sourceName)):'';
  return `<li class="plan"><a class="plan-title" href="/e/${encodeURIComponent(e.id)}/">${esc(e.title)}</a>
 <p class="plan-meta"><span>${esc(when(e))}</span><span>${esc(place(e))}</span><span>${esc(TX.categories[e.category]||e.category||'')}</span><span>${esc(price(e))}</span></p>
@@ -188,7 +192,7 @@ function lineup(e){
 }
 function show(e){
  const d=toDate(e.date),{head,opener}=lineup(e),ficha=`/e/${encodeURIComponent(e.id)}/`;
- const S=root.ONDAShare,ticket=link(e.ticketUrl)||link(e.sourceUrl);
+ const S=root.ONDAShare,ticket=link(e.ticketUrl)||srcOf(e)||link(e.organizerUrl);
  const safe=f=>{try{return S?f():null}catch{return null}};
  const gcal=safe(()=>S.calendarGoogle(e,ORIGIN)),wa=safe(()=>S.whatsapp(e,ORIGIN));
  const x=esc(head),hour=/^([01]\d|2[0-3]):[0-5]\d$/.test(e.time||'')?fill(TX.hour,{t:e.time}):'';
@@ -223,7 +227,7 @@ function compare(list){
  return `<details class="tabla31"><summary>Comparar las ${l.length} fiestas del 31</summary><div class="tabla-caja"><table><thead><tr><th>Fiesta</th><th>Hora</th><th>Edad</th><th>Precio</th></tr></thead><tbody>${rows}</tbody></table></div><p>«—» significa que todavía no está confirmado. Chequealo en la fuente.</p></details>\n`;
 }
 function party(e){
- const ficha=`/e/${encodeURIComponent(e.id)}/`,S=root.ONDAShare,ticket=link(e.ticketUrl)||link(e.sourceUrl),src=link(e.sourceUrl);
+ const ficha=`/e/${encodeURIComponent(e.id)}/`,S=root.ONDAShare,ticket=link(e.ticketUrl)||srcOf(e)||link(e.organizerUrl),src=srcOf(e);
  const safe=f=>{try{return S?f():null}catch{return null}};
  const gcal=safe(()=>S.calendarGoogle(e,ORIGIN)),wa=safe(()=>S.whatsapp(e,ORIGIN));
  const desc=e.description&&!GENERIC.test(e.description)?e.description:'';
@@ -264,7 +268,7 @@ const matches=(hay,q)=>words(q).split(' ').filter(w=>w&&!SKIP.has(w)).every(w=>(
 function row(e){
  const cost=price(e),hm=/^([01]\d|2[0-3]):[0-5]\d$/.test(e.time||'')?e.time:'';
  const cls=e.priceTier==='gratis'?'p-gratis':cost===TX.tbc?'p-nose':'p-pago';
- const src=link(e.sourceUrl);
+ const src=srcOf(e);
  const source=e.sourceName?(src?`<a href="${esc(src)}" rel="nofollow noopener">${esc(e.sourceName)}</a>`:esc(e.sourceName)):'';
  return `<li class="fila" data-cat="${CATS[e.category]||'otros'}" data-zona="${areaOf(e.city)}" data-gratis="${e.priceTier==='gratis'?1:0}" data-q="${esc(haystack(e))}">
 <p class="fila-hora">${multiDay(e)?esc(shortDate(end(e)).replace(/^\S+ /,'→ ')):hm?esc(hm):'·'}</p>

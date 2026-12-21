@@ -35,3 +35,12 @@ test('error de API degrada fuente y no publica un catálogo nuevo',async()=>{
  const r=await fetchOpenSports(source,{},async()=>({ok:false,status:403}),'2026-11-21T21:00:00Z');
  assert.equal(r.ok,false);assert.equal(r.candidates,undefined);
 });
+
+test('el precio sale de la descripción de la fuente: gratis, un monto o nada', () => {
+  const base = d => `name: Nado de prueba\ndate: 2026-12-23\ntime: "21:00"\nsport: swim\ncity: Punta del Este\nvenue: Playa Mansa\nlinks:\n  instagram: https://www.instagram.com/p/abc/\ndescription:\n  es: "${d}"\n`;
+  const c = d => sportsCandidate({path: 'events/2026/nado-maldonado.yaml', content: base(d)}, {id: 'events-uy-deportes', name: 'x'}, '2026-12-21T12:00:00Z');
+  assert.equal(c('Salida a las 21. Es gratis, con inscripción obligatoria.').priceTier, 'gratis');
+  assert.equal(c('Cuesta $1.650; inscripción hasta el 15 de diciembre.').cost, '$ 1.650');
+  assert.equal(c('La inscripción cuesta $1.650, en TicketFácil, hasta el 16 de febrero.').cost, '$ 1.650');
+  assert.equal(c('Salida a las 21 desde el muelle.').priceTier, undefined);
+});

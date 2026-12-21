@@ -36,12 +36,24 @@ export function sportsCandidate(file,source,now){
   const official=safe(item.links.site)||safe(item.links.instagram)||safe(item.links.facebook);
   if(!official)return null;
   const ticket=safe(item.links.register);
+  // Precio: solo lo que dice la descripción en español de la propia fuente. «Es gratis» → Gratis;
+  // «Cuesta $1.650…» o «De 20 a 50 dólares…» → ese texto; si no dice nada, queda «Precio a confirmar».
+  const es=String(item.description.es||'');
+  let price={};
+  if(/\b(es|son|será) gratis\b|\bgratuit[oa]s?\b|\bentrada libre\b/i.test(es)&&!/\bno es gratis\b/i.test(es))price={priceTier:'gratis',cost:'Gratis'};
+  else{
+    const frase=es.split(/(?<=\.)\s+/).find(f=>/\bcuesta\b|\bdólares\b|\$\s?\d/i.test(f));
+    if(frase){
+      let t=frase.replace(/^.*?\bcuesta\s+/i,'').split(/;|,\s+en\s+/)[0].replace(/\.$/,'').replace(/\$(\d)/g,'$ $1').trim();
+      if(t.length>=2&&t.length<=120)price={priceTier:'pago',cost:t.charAt(0).toUpperCase()+t.slice(1)};
+    }
+  }
   const sourceUrl='https://github.com/'+REPO+'/blob/main/'+file.path;
   const dist=String(item.distances||'').replace(/^\[|\]$/g,'').trim();
   const detail=[dist?'Modalidades/distancias: '+dist+'.':'',item.organizer?'Organiza: '+item.organizer+'.':''].filter(Boolean).join(' ');
   return {sourceId:source.id,sourceName:source.name,sourceItemId:file.path,sourceUrl,title:name,
     date,endDate,time,endTime:null,place:venue,city:item.city,category:'Deporte',kind:'evento',
-    tags:['deporte',...tags],ticketUrl:ticket,organizerUrl:official,
+    tags:['deporte',...tags],ticketUrl:ticket,organizerUrl:official,...price,
     description:detail||'Actividad deportiva en '+item.city+'.',
     note:'Datos de events.uy contributors (CC BY 4.0), revisados por esa comunidad. Confirmá horarios, inscripciones y cambios con el organizador.',
     sourceVerification:'upstream-reviewed-cc-by-4.0',confidence:'B',

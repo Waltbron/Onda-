@@ -217,3 +217,11 @@ test('Playa: la guía está completa en inglés y portugués', async () => {
   }
   for (const [nombre, h] of Object.entries(HISTORIAS)) assert.ok(h.fuentes && h.fuentes.length && h.es, `${nombre}: historia sin fuente`);
 });
+
+test('una fuente que es un archivo de datos no manda a la gente al código', () => {
+  const e = ev('datos', '2026-12-23', {sourceName: 'events.uy', sourceUrl: 'https://github.com/a/b/blob/main/events/2026/x.yaml', organizerUrl: 'https://www.instagram.com/p/abc/'});
+  const h = G0.render('agenda', [e], '2026-12-16');
+  assert.doesNotMatch(h, /blob\/main/);
+  assert.match(h, /events\.uy/);
+  assert.match(h, /href="\/e\/datos\/"/);
+});
