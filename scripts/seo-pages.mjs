@@ -91,6 +91,10 @@ const PLAYA_EXTRA = {
     cuidadoAyuda: 'A praia é de todos e vamos continuar usando. Cinco coisas simples que fazem a diferença.'}};
 // Lo que se elige arriba: perfiles para decidir, en el orden en que la gente suele pensar el día.
 const ELEGIR = ['ninos', 'calma', 'surf', 'perro', 'atardecer', 'fiesta', 'paseo', 'accesible', 'deporte', 'pesca', 'nudista'];
+// Una página por playa: /playas-punta-del-este/<playa>/ (y en inglés y portugués bajo su guía).
+export const slugPlaya = n => n.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+export const guiaPlaya = lang => lang === 'es' ? 'playas-punta-del-este' : PLAYAS_TX[lang].guia.slug;
+const conPagina = p => !!p[3];
 const menos15 = t => {const m = +t.slice(0, 2) * 60 + +t.slice(3) - 15; return `${String(Math.floor(m / 60)).padStart(2, '0')}:${String(m % 60).padStart(2, '0')}`;};
 function beachIntro(ref, lang = 'es') {
   const X = lang === 'es' ? null : PLAYAS_TX[lang];
@@ -106,7 +110,7 @@ function beachIntro(ref, lang = 'es') {
       .sort((a, b) => a.date.localeCompare(b.date)).slice(0, 2) : [];
     const h = HISTORIAS[nombre] && HISTORIAS[nombre][lang];
     const texto = X ? (X.piques[nombre] || pique) : pique;
-    return `<li class="pl-card" data-tags="${esc(t)}"><div class="pl-top"><h4>${esc(tx('nombres', nombre))}</h4>${typeof slug === 'string' ? `<a class="pl-mar" href="${CLEACH}/playas/${slug}" target="_blank" rel="noopener">${esc(U.marHoy)} <span aria-hidden="true">↗</span></a>` : ''}</div>
+    return `<li class="pl-card" data-tags="${esc(t)}"><div class="pl-top"><h4>${pique ? `<a href="/${guiaPlaya(lang)}/${slugPlaya(nombre)}/">${esc(tx('nombres', nombre))}</a>` : esc(tx('nombres', nombre))}</h4>${typeof slug === 'string' ? `<a class="pl-mar" href="${CLEACH}/playas/${slug}" target="_blank" rel="noopener">${esc(U.marHoy)} <span aria-hidden="true">↗</span></a>` : ''}</div>
 ${tags(t).length ? `<p class="pl-tags">${tags(t).map(k => `<span class="t-${k}">${esc(label[k])}</span>`).join('')}</p>\n` : ''}${texto ? `<p class="pl-pique">${esc(texto)}</p>\n` : ''}${h ? `<p class="pl-historia"><span>${esc(U.historia)}</span> ${esc(h)}</p>\n` : ''}${Array.isArray(slug) ? `<p class="pl-tramos"><span>${esc(U.marHoyEn)}</span> ${slug.map(([n, s]) => `<a href="${CLEACH}/playas/${s}" target="_blank" rel="noopener">${esc(tx('tramos', n))}</a>`).join('')}</p>\n` : ''}${enOnda.length ? `<p class="pl-onda"><span>${esc(U.agenda)}</span> ${enOnda.map(e => `<a href="/e/${encodeURIComponent(e.id)}/">${esc(e.title)}</a> <small>${esc(GL.longDate(e.date).replace(/^\S+,? /, ''))}</small>`).join(' · ')}</p>` : ''}</li>`;
   };
   const fuentesDe = PLAYAS.flatMap(([, l]) => l).filter(p => p[4].length || HISTORIAS[p[0]])
@@ -356,6 +360,91 @@ ${faq.length ? `<section class="faq"><h2>${esc(P.faq)}</h2>\n${faq.map(([q, a]) 
 `;
 }
 
+// Página de cada playa: el pique, sus perfiles, el estado del mar en Cleach y «Playa y después»:
+// lo que hay hoy en la zona (o lo próximo), sacado de la agenda en cada publicación diaria.
+const ZONA_AREA = {'Punta del Este': 'este', 'La Barra y Manantiales': 'barra', 'José Ignacio': 'ignacio', 'Pinares, Solanas y Punta Ballena': 'este', 'Piriápolis y alrededores': 'piria'};
+const PAGINA_TX = {
+  es: {title: n => `${n}, Punta del Este y alrededores: cómo es y qué hacer después · ONDA`, despues: 'Playa y después', hoyZona: 'Hoy cerca', proximos: 'Lo próximo cerca',
+    nada: 'Por ahora no hay planes cargados cerca. Mirá la agenda completa.', volver: 'Todas las playas', zona: 'Zona', ver: 'Ver la agenda completa'},
+  en: {title: n => `${n}, Punta del Este area: what it is like and what to do after · ONDA`, despues: 'Beach and after', hoyZona: 'Today nearby', proximos: 'Coming up nearby',
+    nada: 'No plans listed nearby yet. Check the full calendar.', volver: 'All beaches', zona: 'Area', ver: 'See the full calendar'},
+  pt: {title: n => `${n}, região de Punta del Este: como é e o que fazer depois · ONDA`, despues: 'Praia e depois', hoyZona: 'Hoje perto', proximos: 'Em breve perto',
+    nada: 'Por enquanto não há programas perto. Veja a agenda completa.', volver: 'Todas as praias', zona: 'Região', ver: 'Ver a agenda completa'}};
+export function beachPage(zona, p, lang) {
+  const [nombre, slug, t, pique0] = p;
+  const X = lang === 'es' ? null : PLAYAS_TX[lang], L = LANGS[lang], GL = guiasFor(lang), P = PAGINA_TX[lang];
+  const U = {...PLAYA_ES, ...(X ? X.ui : {})};
+  const label = {...Object.fromEntries(ETIQUETAS), ...(X ? X.etiquetas : {})};
+  const tx = (grupo, k) => (X && X[grupo][k]) || k;
+  const name = tx('nombres', nombre), pique = X ? (X.piques[nombre] || pique0) : pique0;
+  const h = HISTORIAS[nombre] && HISTORIAS[nombre][lang];
+  const url = `${ORIGIN}/${guiaPlaya(lang)}/${slugPlaya(nombre)}/`;
+  const alts = Object.keys(LANGS).map(k => ({hreflang: LANGS[k].hreflang, label: LANGS[k].label, htmlLang: LANGS[k].htmlLang, url: `${ORIGIN}/${guiaPlaya(k)}/${slugPlaya(nombre)}/`}));
+  const area = ZONA_AREA[zona];
+  const vig = GL.current(events, TODAY).filter(e => GL.areaOf(e.city) === area);
+  const hoy = vig.filter(e => e.date <= TODAY && (e.endDate || e.date) >= TODAY).slice(0, 6);
+  const prox = hoy.length ? [] : vig.filter(e => e.date > TODAY).slice(0, 5);
+  const fila = e => `<li><a href="/e/${encodeURIComponent(e.id)}/">${esc(e.title)}</a><small>${esc(GL.when(e))} · ${esc(GL.place(e))} · ${esc(GL.price(e))}</small></li>`;
+  const cleach = typeof slug === 'string' ? `<a class="b-cleach" href="${CLEACH}/playas/${slug}" target="_blank" rel="noopener">${esc(U.marHoy)}, Cleach <span aria-hidden="true">↗</span></a>`
+    : Array.isArray(slug) ? `<p class="pl-tramos"><span>${esc(U.marHoyEn)}</span> ${slug.map(([n, s]) => `<a href="${CLEACH}/playas/${s}" target="_blank" rel="noopener">${esc(tx('tramos', n))}</a>`).join('')}</p>` : '';
+  const credito = CLEACH_LOGO ? `${esc(U.por)} <img src="/assets/cleach-logo.png" alt="Cleach" width="40" height="37">` : `${esc(U.por)} <b>Cleach</b>`;
+  const ld = {'@context': 'https://schema.org', '@type': 'Beach', name, description: pique, url, inLanguage: L.htmlLang,
+    containedInPlace: {'@type': 'Place', name: tx('zonas', zona) + ', Maldonado, Uruguay'}};
+  const titulo = P.title(name);
+  return `<!doctype html>
+<html lang="${L.htmlLang}">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#FAF7EF">
+<title>${esc(titulo)}</title>
+<meta name="description" content="${esc(pique)}">
+<meta name="robots" content="${INDEXAR_EN_GOOGLE ? 'index, follow' : 'noindex, follow'}">
+<link rel="canonical" href="${url}">
+${alts.map(a => `<link rel="alternate" hreflang="${a.hreflang}" href="${a.url}">`).join('\n')}
+<link rel="alternate" hreflang="x-default" href="${alts[0].url}">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="ONDA">
+<meta property="og:locale" content="${L.ogLocale}">
+<meta property="og:url" content="${url}">
+<meta property="og:title" content="${esc(name)}">
+<meta property="og:description" content="${esc(pique)}">
+<meta property="og:image" content="${ORIGIN}/assets/og-onda.jpg">
+<link rel="icon" type="image/svg+xml" href="/favicon.svg">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&display=swap">
+<link rel="stylesheet" href="/guias.css?v=fb1">
+<script type="application/ld+json">${JSON.stringify(ld).replace(/</g, '\\u003c')}</script>
+<script src="/sw-register.js" defer></script>
+</head>
+<body class="g-playa">
+<header class="g-header">
+<a class="wordmark" href="${L.home}" aria-label="ONDA"><img src="/favicon.svg" alt="" width="34" height="34"><span aria-hidden="true">NDA</span></a>
+<nav aria-label="${esc(P.volver)}"><a href="/${guiaPlaya(lang)}/">${esc(P.volver)}</a></nav>
+<nav class="lang-switch" aria-label="${esc(L.switchLabel || 'Idioma')}">${alts.map(a => `<a href="${a.url.slice(ORIGIN.length)}" hreflang="${a.hreflang}" lang="${a.htmlLang}"${a.hreflang === L.hreflang ? ' aria-current="page"' : ''}>${a.label}</a>`).join('')}</nav>
+</header>
+<main class="g-main playa-pagina">
+<p class="crumbs"><a href="${L.home}">ONDA</a> › <a href="/${guiaPlaya(lang)}/">${esc(X ? X.guia.h1 : 'La playa en Punta del Este')}</a> › ${esc(name)}</p>
+<p class="pp-zona">${esc(tx('zonas', zona))}</p>
+<h1>${esc(name)}</h1>
+${t ? `<p class="pl-tags">${t.split(' ').filter(Boolean).map(k => `<span class="t-${k}">${esc(label[k])}</span>`).join('')}</p>\n` : ''}<p class="pp-pique">${esc(pique)}</p>
+${h ? `<p class="pl-historia"><span>${esc(U.historia)}</span> ${esc(h)}</p>\n` : ''}<div class="ph-cleach pp-cleach"><p class="ph-credito">${credito}</p>
+<p class="ph-texto">${esc(U.mar)}</p>
+${cleach}</div>
+<section class="pp-despues"><h2>${esc(P.despues)}</h2>
+<h3>${esc(hoy.length ? P.hoyZona : P.proximos)}</h3>
+${hoy.length || prox.length ? `<ul class="pp-planes">${(hoy.length ? hoy : prox).map(fila).join('')}</ul>` : `<p>${esc(P.nada)}</p>`}
+<p><a href="${L.home}#agenda">${esc(P.ver)}</a></p>
+</section>
+<p class="cta"><a href="/${guiaPlaya(lang)}/#piques">${esc(P.volver)}</a></p>
+</main>
+<footer class="g-footer"><p><a href="/">ONDA</a> · ${esc(U.por)} <a href="${CLEACH}" rel="noopener">Cleach</a></p></footer>
+</body>
+</html>
+`;
+}
+export const playasConPagina = () => PLAYAS.flatMap(([zona, l]) => l.filter(conPagina).map(p => [zona, p]));
+
 if (import.meta.url === `file://${process.argv[1]}`) {
   const counts = [];
   for (const lang of Object.keys(LANGS)) {
@@ -376,8 +465,15 @@ if (import.meta.url === `file://${process.argv[1]}`) {
     .sort((a, b) => a.date.localeCompare(b.date) || a.id.localeCompare(b.id));
   // Portada y guías van en los tres idiomas, cada una con sus versiones (hreflang); las fichas, en español.
   const homeAlternates = Object.values(LANGS).map(l => ({hreflang: l.hreflang, url: ORIGIN + l.home}));
+  for (const lang of Object.keys(LANGS)) for (const [zona, p] of playasConPagina()) {
+    const dir = path.join(SITE, guiaPlaya(lang), slugPlaya(p[0]));
+    fs.mkdirSync(dir, {recursive: true});
+    fs.writeFileSync(path.join(dir, 'index.html'), beachPage(zona, p, lang));
+  }
+  const playaAlts = n => Object.keys(LANGS).map(k => ({hreflang: LANGS[k].hreflang, url: `${ORIGIN}/${guiaPlaya(k)}/${slugPlaya(n)}/`}));
   const urls = [...homeAlternates.map(a => ({loc: a.url, lastmod: TODAY, freq: 'daily', alternates: homeAlternates})),
     ...GUIDES.flatMap(g => guideAlternates(g.kind).map(a => ({loc: a.url, lastmod: TODAY, freq: 'daily', alternates: guideAlternates(g.kind)}))),
+    ...playasConPagina().flatMap(([, p]) => playaAlts(p[0]).map(a => ({loc: a.url, lastmod: TODAY, freq: 'daily', alternates: playaAlts(p[0])}))),
     ...fichas.map(e => ({loc: `${ORIGIN}/e/${e.id}/`, lastmod: /^\d{4}-\d{2}-\d{2}$/.test(e.checkedAt || '') ? e.checkedAt : TODAY, freq: 'weekly'}))];
   fs.writeFileSync(path.join(SITE, 'sitemap.xml'), `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">

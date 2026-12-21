@@ -322,3 +322,15 @@ h2{font-size:20px;margin:28px 0 10px;padding-bottom:6px;border-bottom:2px solid 
 .cuidado ul{margin:0;padding-left:18px;display:grid;gap:8px;font-size:14.5px}
 .cuidado small,.cuidado small a{color:var(--gris)}
 @media(max-width:620px){.ph,.pl-cards{grid-template-columns:1fr}.ph-sol-hoy b{font-size:30px}}
+.pl-card h4 a{color:inherit;text-decoration:none}.pl-card h4 a:hover{text-decoration:underline}
+.playa-pagina h1{margin:2px 0 8px}
+.pp-zona{margin:8px 0 0;font-size:12px;font-weight:800;letter-spacing:1.2px;text-transform:uppercase;color:var(--cobalto)}
+.pp-pique{font-size:18px;line-height:1.55;margin:0 0 14px;max-width:62ch}
+.pp-cleach{border-radius:16px;padding:16px 18px;margin:16px 0}
+.pp-cleach .pl-tramos span{color:#CDEBE6}
+.pp-despues h2{font:400 28px/1.1 "DM Serif Display",Georgia,serif;margin:26px 0 4px}
+.pp-despues h3{margin:0 0 8px;font-size:13px;font-weight:800;color:var(--coral)}
+.pp-planes{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.pp-planes li{background:#fff;border:1px solid var(--linea);border-radius:12px;padding:10px 14px}
+.pp-planes a{font-weight:700;color:var(--tinta);text-decoration:none;display:block}
+.pp-planes small{color:var(--gris);font-size:13px}

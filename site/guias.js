@@ -380,7 +380,7 @@ function sun(ref=today()){
  return {today:fill(TX.sunToday,{t:sunset(ref)}),rise:fill(TX.riseToday,{t:sunrise(ref)}),
   html:days.slice(1).map(d=>{const x=toDate(d);return `<li><span>${esc(fill(TX.sunDay,{day:DAYS[x.getUTCDay()].slice(0,3),d:x.getUTCDate()}))}</span> <b>${sunset(d)}</b></li>`}).join('')};
 }
-const api={sun,sunset,sunrise,beach,tools,AREAS,areaOf,ZONE,today,longDate,newYear,current,sections,render,count,summary,lineup};
+const api={when,place,price,sun,sunset,sunrise,beach,tools,AREAS,areaOf,ZONE,today,longDate,newYear,current,sections,render,count,summary,lineup};
 root.ONDAGuias=Object.freeze(api);
 
 // En el navegador: mostrar al instante la agenda guardada en el dispositivo y, por detrás,
