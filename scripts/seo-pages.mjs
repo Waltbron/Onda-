@@ -58,6 +58,7 @@ export const GUIDES = [
     empty: 'Por ahora no hay planes cargados. Volvé pronto.'},
   newYearGuide(G.newYear(TODAY).year),
   festivalGuide(),
+  candlelightGuide(),
   beachGuide(),
 ];
 
@@ -210,6 +211,35 @@ function festivalGuide() {
     }};
 }
 
+// Candlelight en Punta del Este: conciertos a la luz de las velas con entradas en Fever.
+// Portada dibujada (velas sobre fondo oscuro): sin fotos de Fever hasta que den permiso por escrito.
+// Las respuestas salen de los datos de cada función (Fever, leídos el 17/12/2026); si cambian, cambian solas.
+function candlelightGuide() {
+  return {slug: 'candlelight-punta-del-este', kind: 'candlelight', nav: 'Candlelight',
+    h1: 'Candlelight en Punta del Este: conciertos a la luz de las velas',
+    title: 'Candlelight en Punta del Este: fechas, programas y entradas · ONDA',
+    lead: 'Todas las fechas de Candlelight en Punta del Este: Vivaldi, Hans Zimmer, Queen y ABBA, Serrat, Adele, Taylor Swift y más, en cuarteto de cuerdas y a la luz de las velas. Con la hora, el precio y el botón para comprar en Fever.',
+    empty: 'Por ahora no hay funciones de Candlelight cargadas. Mirá la agenda completa.',
+    hero: {draw: 'velas', kicker: 'Destacado ONDA · Punta del Este', h1: 'Candlelight a la luz de las velas',
+      go: 'Ver las fechas', months: 'Ir a', monthNames: MESES,
+      value: ['Cuarteto de cuerdas en vivo', 'Unos 60 minutos', 'Entradas en Fever']},
+    faq: items => {
+      const places = [...new Set(items.map(e => e.place).filter(Boolean))];
+      const addr = items.find(e => e.address)?.address;
+      const uyu = items.map(e => +(/UYU\s?([\d.]+)/.exec(e.cost || '') || [])[1]?.replace(/\./g, '')).filter(n => n > 0);
+      const shows = [...new Set(items.map(e => e.title.replace(/^Candlelight:\s*/, '')))];
+      const kids = items.map(e => /Desde (\d+) años \(menores de (\d+) con un adulto\)/.exec(e.note || '')).find(Boolean);
+      return [
+        ['¿Qué es Candlelight?', 'Conciertos en vivo a la luz de las velas, con música clásica y versiones de pop, rock y bandas de película. En Punta del Este los toca el Cuarteto Ciudadela, en cuarteto de cuerdas, y cada concierto dura unos 60 minutos.'],
+        ...(shows.length ? [['¿Qué programas hay esta temporada?', shows.join('; ') + '.']] : []),
+        ...(places.length ? [['¿Dónde es?', `En el ${places.join(' y ')}${addr ? `, ${addr}` : ''}.`]] : []),
+        ...(uyu.length ? [['¿Cuánto salen las entradas?', `Desde UYU ${Math.min(...uyu).toLocaleString('es-UY')}. El precio sube según la zona de la sala; se elige al comprar en Fever.`]] : []),
+        ['¿A qué hora conviene llegar?', 'Las puertas abren 30 minutos antes y no se puede entrar una vez empezada la función. Algunas fechas tienen dos funciones: la hora de cada una está en su ficha.'],
+        ...(kids ? [['¿Pueden ir niños?', `Sí, desde los ${kids[1]} años. Los menores de ${kids[2]} van con un adulto.`]] : []),
+      ];
+    }};
+}
+
 // Fin de Año y Año Nuevo: del 30/12 al 2/1. El año del título cambia solo el 3 de enero.
 function newYearGuide(y) {
   return {slug: 'ano-nuevo-punta-del-este', kind: 'fin-de-ano', nav: 'Año Nuevo', h1: `Fin de Año y Año Nuevo ${y} en Punta del Este`,
@@ -290,16 +320,24 @@ function zoneChips(items, areas) {
   return `<div class="ny-zonas" id="zonas" role="group" aria-label="Filtrar por zona" hidden><button type="button" data-zona="todas" aria-pressed="true">Todas las zonas</button>${present.map(a => `<button type="button" data-zona="${a[0]}" aria-pressed="false">${esc(a[1])}</button>`).join('')}</div>
 `;
 }
+// Velas dibujadas para la portada de Candlelight: llamas que titilan apenas (se quedan quietas si el teléfono pide menos movimiento).
+const vela = (x, h, w, d) => `<g transform="translate(${x} ${300 - h})"><ellipse cx="${w / 2}" cy="-14" rx="${w * 1.6}" ry="${w * 2}" fill="url(#vl-halo)"/><rect width="${w}" height="${h + 120}" rx="3" fill="#F3E6CC"/><rect width="${w * .3}" height="${h + 120}" fill="#fff" opacity=".35"/><path class="llama" style="animation-delay:${d}s" d="M${w / 2} -26 C ${w / 2 + 7} -14, ${w / 2 + 5} -3, ${w / 2} -2 C ${w / 2 - 5} -3, ${w / 2 - 7} -14, ${w / 2} -26 Z" fill="#FFC46B"/></g>`;
+const VELAS = `<svg class="fest-foto vl-dibujo" viewBox="0 0 800 420" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false">
+<defs><radialGradient id="vl-fondo" cx=".5" cy=".75" r=".8"><stop offset="0" stop-color="#4A2A1A"/><stop offset=".5" stop-color="#1C1626"/><stop offset="1" stop-color="#0E0F1A"/></radialGradient>
+<radialGradient id="vl-halo"><stop offset="0" stop-color="#FFD58A" stop-opacity=".55"/><stop offset="1" stop-color="#FFD58A" stop-opacity="0"/></radialGradient></defs>
+<rect width="800" height="420" fill="url(#vl-fondo)"/>
+${[[60, 60, 16, 0], [120, 110, 20, .7], [190, 40, 14, 1.4], [250, 150, 22, .3], [330, 80, 18, 1.1], [410, 175, 24, .5], [490, 95, 18, 1.6], [560, 140, 22, .9], [630, 55, 16, .2], [690, 120, 20, 1.3], [750, 70, 15, .6]].map(a => vela(...a)).join('')}
+</svg>`;
 function hero(g, ms) {
   const H = g.hero;
   return `<section class="fest-hero">
-<img class="fest-foto" src="${H.img720}" srcset="${H.img720} 720w, ${H.img} ${H.width}w" sizes="100vw" width="${H.width}" height="${H.height}" alt="${esc(H.alt)}" fetchpriority="high">
+${H.draw === 'velas' ? VELAS : `<img class="fest-foto" src="${H.img720}" srcset="${H.img720} 720w, ${H.img} ${H.width}w" sizes="100vw" width="${H.width}" height="${H.height}" alt="${esc(H.alt)}" fetchpriority="high">`}
 <div class="fest-copy">
 <p class="fest-kicker">${esc(H.kicker)}</p>
 <h1>${esc(H.h1)}</h1>
 <p class="fest-cta"><a class="b-amber" href="#grilla">${esc(H.go)}</a>${ms.length > 1 ? `<span class="fest-meses" aria-label="${esc(H.months)}">${ms.map(m => `<a href="#mes-${m}">${esc(H.monthNames[+m.slice(5) - 1])}</a>`).join('')}</span>` : ''}</p>
 </div>
-<p class="fest-credito"><a href="${esc(H.creditUrl)}" rel="noopener">${esc(H.credit)}</a></p>
+${H.creditUrl ? `<p class="fest-credito"><a href="${esc(H.creditUrl)}" rel="noopener">${esc(H.credit)}</a></p>` : ''}
 </section>
 <svg class="fest-ondas" viewBox="0 0 1440 60" preserveAspectRatio="none" aria-hidden="true" focusable="false"><g fill="none" stroke-width="3.2" stroke-linecap="round">${WAVES}</g></svg>
 <ul class="fest-valor">${H.value.map(v => `<li>${esc(v)}</li>`).join('')}</ul>
@@ -366,13 +404,13 @@ ${g.kind === 'playa' ? '<link rel="preload" as="image" href="/assets/playa/puert
 <link rel="icon" type="image/svg+xml" href="/favicon.svg">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&display=swap">
-<link rel="stylesheet" href="/guias.css?v=pl4">
+<link rel="stylesheet" href="/guias.css?v=pl4c">
 <script type="application/ld+json">${JSON.stringify(ld).replace(/</g, '\\u003c')}</script>
 ${faqLd ? `<script type="application/ld+json">${JSON.stringify(faqLd).replace(/</g, '\\u003c')}</script>\n` : ''}
 ${pack ? `<script>${pack}</script>\n` : ''}${g.hero ? '<script src="/share.js" defer></script>\n' : ''}<script src="/guias.js" defer></script>
 <script src="/sw-register.js" defer></script>
 </head>
-<body${g.hero ? ` class="${g.hero.theme === 'ny' ? 'g-ny' : 'g-fest'}"` : g.kind === 'agenda' ? ' class="g-agenda"' : g.kind === 'playa' ? ' class="g-playa"' : ''}>
+<body${g.hero ? ` class="${g.hero.theme === 'ny' ? 'g-ny' : g.hero.draw === 'velas' ? 'g-fest g-candle' : 'g-fest'}"` : g.kind === 'agenda' ? ' class="g-agenda"' : g.kind === 'playa' ? ' class="g-playa"' : ''}>
 <header class="g-header">
 <a class="wordmark" href="${L.home}" aria-label="${esc(P.homeLabel)}"><img src="/favicon.svg" alt="" width="34" height="34"><span aria-hidden="true">NDA</span></a>
 <nav aria-label="${esc(P.navLabel)}">${nav}</nav>
@@ -451,7 +489,7 @@ ${alts.map(a => `<link rel="alternate" hreflang="${a.hreflang}" href="${a.url}">
 <link rel="icon" type="image/svg+xml" href="/favicon.svg">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&display=swap">
-<link rel="stylesheet" href="/guias.css?v=pl4">
+<link rel="stylesheet" href="/guias.css?v=pl4c">
 <script type="application/ld+json">${JSON.stringify(ld).replace(/</g, '\\u003c')}</script>
 <script src="/sw-register.js" defer></script>
 </head>

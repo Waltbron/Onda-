@@ -9,6 +9,9 @@ const ZONE=new Set(['Punta del Este','Maldonado','Punta Ballena','Piriápolis','
 const CLOSED=new Set(['cancelado','finalizado','retirado']);
 // Festival Medio y Medio (Punta Ballena): sus shows son los planes cargados con este lugar.
 const MYM='Medio y Medio';
+// Candlelight (conciertos a la luz de las velas, entradas en Fever): los planes cuyo título empieza con «Candlelight».
+const CANDLE=/^Candlelight\b/i;
+const candle=e=>CANDLE.test(e.title||'');
 // Playa: planes en la arena, en paradores y beach houses, o al atardecer. Congresos y charlas en hoteles de playa no cuentan.
 const BEACH_PLACE=/\b(playa|parador|beach|muelle|bah[ií]a)\b/i;
 const BEACH_TITLE=/\b(sunset|atardecer|puesta de sol|playa|beach|nado|surf|kayak|paddle)\b/i;
@@ -57,7 +60,9 @@ const ES={
  night:['noche','noches'],on:'el {a}',fromTo:'del {a} al {b}',
  opens:'Abre: {x}',tickets:'Entradas',addCal:'Agendar',gcal:'Google Calendar',whatsapp:'Compartir por WhatsApp',
  addCalLabel:'Agregar {x} al calendario (iPhone, Android, Outlook)',gcalLabel:'Agregar {x} a Google Calendar',
- whatsappLabel:'Compartir {x} por WhatsApp',ticketsLabel:'Entradas para {x} en RedTickets',
+ whatsappLabel:'Compartir {x} por WhatsApp',ticketsLabel:'Entradas para {x} en RedTickets',ticketsLabelAt:'Entradas para {x} en {s}',
+ candleYes:'Candlelight tiene {n} a la luz de las velas en Punta del Este {range}{year}.',
+ candleNo:'Por ahora no hay funciones de Candlelight cargadas. La lista se completa a medida que salen las fechas.',concert:['concierto','conciertos'],
  // Agenda: buscador y filtros.
  search:'Buscar evento o lugar',all:'Todo',allAreas:'Todas las zonas',onlyFree:'Solo gratis',months_nav:'Ir a',
  area_este:'Punta del Este y Maldonado',area_barra:'La Barra y Manantiales',area_ignacio:'José Ignacio',area_piria:'Piriápolis y alrededores',area_otros:'Otras zonas',
@@ -151,8 +156,8 @@ function sections(kind,events,ref=today()){
   add(`${cap(longDate(w.first))} · el primer día del año`,rest.filter(e=>!multiDay(e)&&e.date===w.first));
   add(`${cap(longDate(w.to))} · el primer finde`,rest.filter(e=>!multiDay(e)&&e.date===w.to));
   add('Durante esos días',rest.filter(multiDay));
- }else if(kind==='medio-y-medio'){
-  const shows=list.filter(e=>e.place===MYM);
+ }else if(kind==='medio-y-medio'||kind==='candlelight'){
+  const shows=list.filter(kind==='candlelight'?candle:e=>e.place===MYM);
   for(const d of [...new Set(shows.map(e=>e.date))]){
    const [y,mo]=d.split('-').map(Number);
    out.push({title:dayTitle(d,ref),items:shows.filter(e=>e.date===d),group:`${cap(MONTHS[mo-1])} ${y}`,month:d.slice(0,7)});
@@ -185,7 +190,7 @@ ${source?`<p class="plan-source">${fill(esc(TX.source),{s:source})}${e.checkedAt
 // para comprar, agendar y mandar por WhatsApp (site/share.js arma el calendario y el mensaje).
 const ORIGIN='https://enonda.app/';
 function lineup(e){
- const t=String(e.title||'').replace(/^Medio y Medio:\s*/i,'');
+ const t=String(e.title||'').replace(/^(Medio y Medio|Candlelight):\s*/i,'');
  const m=/^(.*?),\s*abre\s+(.+)$/i.exec(t);
  const head=m?m[1]:t;
  return {head:cap(head),opener:m?m[2]:''};
@@ -200,7 +205,7 @@ function show(e){
  return `<li class="show"><p class="show-fecha"><span class="show-dia">${d.getUTCDate()}</span><span class="show-mes">${esc(DAYS[d.getUTCDay()].slice(0,3))} · ${esc(MONTHS[d.getUTCMonth()].slice(0,3))}</span></p>
 <div class="show-info"><a class="show-titulo" href="${ficha}">${x}</a>
 ${opener?`<p class="show-abre">${esc(fill(TX.opens,{x:opener}))}</p>`:''}<p class="show-meta"><span class="show-hora">${esc(hour)}</span><span>${esc(price(e))}</span></p>
-<p class="show-acciones">${ticket?btn(ticket,'b-entradas',TX.tickets,TX.ticketsLabel,true):''}${btn(ficha+'calendario.ics','b-cal',TX.addCal,TX.addCalLabel)}${gcal?btn(gcal,'b-cal',TX.gcal,TX.gcalLabel,true):''}${wa?btn(wa,'b-wa',TX.whatsapp,TX.whatsappLabel,true):''}</p></div></li>`;
+<p class="show-acciones">${ticket?btn(ticket,'b-entradas',TX.tickets,/redtickets/i.test(ticket)||!e.sourceName?TX.ticketsLabel:fill(TX.ticketsLabelAt||TX.ticketsLabel,{s:e.sourceName}),true):''}${btn(ficha+'calendario.ics','b-cal',TX.addCal,TX.addCalLabel)}${gcal?btn(gcal,'b-cal',TX.gcal,TX.gcalLabel,true):''}${wa?btn(wa,'b-wa',TX.whatsapp,TX.whatsappLabel,true):''}</p></div></li>`;
 }
 // Fin de Año: cada plan es una tarjeta con la hora grande, lo que hay que saber antes de comprar y los mismos botones.
 // Las frases de relleno de las ticketeras no dicen nada del plan: no se muestran.
@@ -353,7 +358,7 @@ function renderBeach(list){
 }
 function render(kind,events,ref=today()){
  if(kind==='playa')return renderBeach(sections(kind,events,ref));
- if(kind==='medio-y-medio')return renderFestival(sections(kind,events,ref));
+ if(kind==='medio-y-medio'||kind==='candlelight')return renderFestival(sections(kind,events,ref));
  if(kind==='fin-de-ano')return renderNewYear(sections(kind,events,ref));
  if(kind==='agenda')return renderAgenda(sections(kind,events,ref));
  let html='',group=null;
@@ -398,6 +403,12 @@ function summary(kind,events,ref=today()){
   if(!shows.length)return TX.festNo;
   const nights=new Set(shows.map(e=>e.date)).size,first=shows[0].date,last=shows.reduce((m,e)=>e.date>m?e.date:m,first);
   return fill(TX.festYes,{n:plural(nights,TX.night),range:first===last?fill(TX.on,{a:longDate(first)}):fill(TX.fromTo,{a:longDate(first),b:longDate(last)}),year:last.slice(0,4)!==first.slice(0,4)?fill(TX.year,{y:last.slice(0,4)}):''});
+ }
+ if(kind==='candlelight'){
+  const shows=list.filter(candle);
+  if(!shows.length)return TX.candleNo;
+  const first=shows[0].date,last=shows.reduce((m,e)=>e.date>m?e.date:m,first);
+  return fill(TX.candleYes,{n:plural(shows.length,TX.concert),range:first===last?fill(TX.on,{a:longDate(first)}):fill(TX.fromTo,{a:longDate(first),b:longDate(last)}),year:last.slice(0,4)!==first.slice(0,4)?fill(TX.year,{y:last.slice(0,4)}):''});
  }
  if(kind==='playa'){
   const l=list.filter(beach);

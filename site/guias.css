@@ -445,3 +445,9 @@ h2{font-size:20px;margin:28px 0 10px;padding-bottom:6px;border-bottom:2px solid 
  .pv-card{flex:0 0 78%;scroll-snap-align:start}
  .pv-cards:has(.pv-card:only-child) .pv-card{flex-basis:100%}
 }
+
+/* ——— Candlelight (destacado): misma noche del festival, con velas dibujadas en la portada. ——— */
+.g-candle{--ambar:#FFC46B}
+.vl-dibujo .llama{transform-box:fill-box;transform-origin:50% 100%;animation:vl-titila 2.6s ease-in-out infinite alternate}
+@keyframes vl-titila{0%{transform:scale(1,1)}50%{transform:scale(.92,1.08)}100%{transform:scale(1.05,.95)}}
+@media (prefers-reduced-motion:reduce){.vl-dibujo .llama{animation:none}}
