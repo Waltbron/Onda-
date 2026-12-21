@@ -1,11 +1,11 @@
 {
   "version": "3.0",
-  "at": "2026-12-21T02:27:16.579Z",
+  "at": "2026-12-21T20:23:01.736Z",
   "mode": "live",
   "status": "ok",
   "activeConnectors": 2,
   "automaticUpdatesEnabled": true,
-  "publishedChanges": 0,
+  "publishedChanges": 1,
   "publicItems": 288,
   "sources": [
     {
@@ -25,7 +25,7 @@
       "status": "ok",
       "found": 16,
       "new": 0,
-      "modified": 0,
+      "modified": 1,
       "duplicates": 0,
       "held": 0,
       "error": null
@@ -104,6 +104,22 @@
       "why": "publicación no autorizada"
     }
   ],
-  "changes": [],
+  "changes": [
+    {
+      "type": "modified",
+      "id": "la-ruta-de-jose-ignacio-2027-02-07",
+      "sourceId": "events-uy-deportes",
+      "diff": {
+        "cost": {
+          "before": "Consultar en fuente",
+          "after": "$ 1.360, incluye remera, medalla, hidratación y chip, y es desde los 15 años"
+        },
+        "priceTier": {
+          "before": "sin-informar",
+          "after": "pago"
+        }
+      }
+    }
+  ],
   "notSeenIsNotCancellation": true
 }
