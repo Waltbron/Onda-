@@ -4,9 +4,9 @@
 // Las reglas de perros y la playa accesible pueden cambiar de una temporada a otra: van con su fuente y su fecha.
 
 export const CLEACH = 'https://www.cleach.app';
-// Mientras Cleach no diga que podemos usar su logo, en enonda.app el crédito va en texto. Su sitio dice
+// Logo de Cleach como crédito, puesto el 21/12/2026 por decisión de Javier. Para sacarlo: false acá (queda en texto). Su sitio dice
 // «© 2026 Cleach. Todos los derechos reservados.» y no tiene página de marca (revisado 21/12/2026).
-export const CLEACH_LOGO = false;
+export const CLEACH_LOGO = true;
 
 export const ETIQUETAS = [
   ['calma', 'Agua calma'], ['ninos', 'Con niños'], ['surf', 'Surf'], ['atardecer', 'Atardecer'], ['perro', 'Con perro'],
