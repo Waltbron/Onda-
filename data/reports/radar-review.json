@@ -1,12 +1,12 @@
 {
   "schemaVersion": "1.0",
-  "at": "2026-12-21T19:49:13.066Z",
+  "at": "2026-12-22T03:17:50.669Z",
   "mode": "review-only",
   "published": false,
   "sourceFiles": 31,
   "total": 238,
-  "pending": 105,
-  "expired": 116,
+  "pending": 104,
+  "expired": 117,
   "possibleDuplicates": 17,
   "invalid": 0,
   "leads": [
@@ -3386,7 +3386,7 @@
       "venue": "Natural y Popular (El Popu)",
       "category": "Música",
       "sourceUrl": "https://www.instagram.com/p/Dg5hrLVRLsW/",
-      "status": "pendiente-de-verificar",
+      "status": "vencido",
       "sourceFile": "inbox-2026-12-16-casa-ajena.json",
       "tags": [
         "electronica",
