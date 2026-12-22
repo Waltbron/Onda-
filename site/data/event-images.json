@@ -124,5 +124,12 @@
     "imageAlt": "Afiche de la gira Taracá de Jorge Drexler en Open Park",
     "imageCredit": "Foto cedida a Montevideo Portal",
     "imageSourceUrl": "https://www.montevideo.com.uy/Tiempo-libre/Jorge-Drexler-presenta-su-nuevo-disco-Taraca-en-Maldonado-los-detalles-uc982112"
+  },
+  "maca-ballet-nacional-sodre-2026-12-23": {
+    "imageUrl": "https://entradas.macamuseo.org/evento/ballet-nacional-sodre/og?v=3ba2369fbc",
+    "imageType": "poster",
+    "imageAlt": "Afiche de «Ballet Nacional SODRE»",
+    "imageCredit": "MACA · agenda oficial",
+    "imageSourceUrl": "https://entradas.macamuseo.org/evento/ballet-nacional-sodre"
   }
 }

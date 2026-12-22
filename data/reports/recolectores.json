@@ -1,9 +1,16 @@
 {
-  "generadoEn": "2026-12-22T03:15:23.766Z",
+  "generadoEn": "2026-12-22T17:30:00.665Z",
   "hoy": "2026-12-22",
   "modo": "recoleccion",
   "nuevas": 0,
-  "publicadas": [],
+  "publicadas": [
+    {
+      "id": "maca-ballet-nacional-sodre-2026-12-23",
+      "title": "Ballet Nacional SODRE",
+      "date": "2026-12-23",
+      "time": "20:30"
+    }
+  ],
   "conDudas": [],
   "recolectores": [
     {
