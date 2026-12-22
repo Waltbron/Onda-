@@ -1,0 +1,22 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//ONDA//Agenda del Este//ES
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:maca-ballet-nacional-sodre-2026-12-23@enonda.app
+DTSTAMP:20261222T120000Z
+DTSTART:20261223T233000Z
+DTEND:20261224T010000Z
+SUMMARY:Ballet Nacional SODRE
+LOCATION:Parque MACA\, MACA\, Ruta 104 km 4\,5\, Manantiales\, Maldonado\, 
+ Uruguay
+DESCRIPTION:Entrada libre y gratuita\, con reserva previa. Un evento del MA
+ CA · Museo de Arte Contemporáneo Atchugarry\, en Manantiales\, Maldonado
+ .\nPrecio: Gratis · requiere reserva\nFicha en ONDA: https://enonda.app/e
+ /maca-ballet-nacional-sodre-2026-12-23/\nConfirmá horario y entradas con 
+ el organizador antes de salir.
+URL:https://enonda.app/e/maca-ballet-nacional-sodre-2026-12-23/
+STATUS:CONFIRMED
+END:VEVENT
+END:VCALENDAR
