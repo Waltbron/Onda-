@@ -1,12 +1,12 @@
 {
   "version": "3.0",
-  "at": "2026-12-21T20:23:01.736Z",
+  "at": "2026-12-22T04:03:20.215Z",
   "mode": "live",
   "status": "ok",
   "activeConnectors": 2,
   "automaticUpdatesEnabled": true,
   "publishedChanges": 1,
-  "publicItems": 288,
+  "publicItems": 289,
   "sources": [
     {
       "sourceId": "idm-actividades",
@@ -23,9 +23,9 @@
       "sourceId": "events-uy-deportes",
       "name": "events.uy contributors · Deportes (CC BY 4.0)",
       "status": "ok",
-      "found": 16,
-      "new": 0,
-      "modified": 1,
+      "found": 17,
+      "new": 1,
+      "modified": 0,
       "duplicates": 0,
       "held": 0,
       "error": null
@@ -106,19 +106,9 @@
   ],
   "changes": [
     {
-      "type": "modified",
-      "id": "la-ruta-de-jose-ignacio-2027-02-07",
-      "sourceId": "events-uy-deportes",
-      "diff": {
-        "cost": {
-          "before": "Consultar en fuente",
-          "after": "$ 1.360, incluye remera, medalla, hidratación y chip, y es desde los 15 años"
-        },
-        "priceTier": {
-          "before": "sin-informar",
-          "after": "pago"
-        }
-      }
+      "type": "new",
+      "id": "acuatlon-la-barra-2027-01-23",
+      "sourceId": "events-uy-deportes"
     }
   ],
   "notSeenIsNotCancellation": true
