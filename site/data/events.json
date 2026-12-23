@@ -30,7 +30,8 @@
     "confidence": "A",
     "status": "verificado",
     "imageUrl": null,
-    "timezone": "America/Montevideo"
+    "timezone": "America/Montevideo",
+    "techo": true
   },
   {
     "id": "maldonado-muestra-raices-2026",
@@ -63,7 +64,8 @@
     "confidence": "A",
     "status": "verificado",
     "imageUrl": null,
-    "timezone": "America/Montevideo"
+    "timezone": "America/Montevideo",
+    "techo": true
   },
   {
     "id": "cumbiancha-primavera-2026",
@@ -96,7 +98,8 @@
     "status": "verificado",
     "confidence": "A",
     "imageUrl": null,
-    "timezone": "America/Montevideo"
+    "timezone": "America/Montevideo",
+    "techo": true
   },
   {
     "id": "indie-pde-oct-2026",
@@ -162,7 +165,8 @@
     "status": "verificado",
     "confidence": "A",
     "imageUrl": null,
-    "timezone": "America/Montevideo"
+    "timezone": "America/Montevideo",
+    "techo": true
   },
   {
     "id": "escuelas-atletismo-2026",
@@ -229,7 +233,8 @@
     "status": "verificado",
     "confidence": "A",
     "imageUrl": null,
-    "timezone": "America/Montevideo"
+    "timezone": "America/Montevideo",
+    "techo": true
   },
   {
     "id": "cuchilleria-este-2026",
@@ -536,7 +541,8 @@
     "status": "verificado",
     "confidence": "A",
     "imageUrl": null,
-    "timezone": "America/Montevideo"
+    "timezone": "America/Montevideo",
+    "techo": true
   },
   {
     "id": "autos-legendarios-2026",
@@ -801,7 +807,8 @@
     "status": "verificado",
     "confidence": "A",
     "imageUrl": null,
-    "timezone": "America/Montevideo"
+    "timezone": "America/Montevideo",
+    "techo": true
   },
   {
     "id": "maca-danza-nadia-mara-2026",
@@ -867,7 +874,8 @@
     "status": "verificado",
     "confidence": "A",
     "imageUrl": null,
-    "timezone": "America/Montevideo"
+    "timezone": "America/Montevideo",
+    "techo": true
   },
   {
     "id": "mala-halloween-2026",
@@ -900,7 +908,8 @@
     "status": "verificado",
     "confidence": "A",
     "imageUrl": null,
-    "timezone": "America/Montevideo"
+    "timezone": "America/Montevideo",
+    "techo": true
   },
   {
     "id": "carrera-del-viento-carape-2026",
@@ -967,7 +976,8 @@
     "status": "verificado",
     "confidence": "A",
     "imageUrl": null,
-    "timezone": "America/Montevideo"
+    "timezone": "America/Montevideo",
+    "techo": true
   },
   {
     "id": "idm-fiesta-churrinche-pueblo-eden-2026",
@@ -1099,7 +1109,8 @@
     "confidence": "A",
     "status": "verificado",
     "imageUrl": null,
-    "timezone": "America/Montevideo"
+    "timezone": "America/Montevideo",
+    "techo": true
   },
   {
     "kind": "evento",
@@ -1227,7 +1238,8 @@
     "cost": "Entrada libre · reserva",
     "priceTier": "gratis",
     "description": "Concierto de canciones brasileñas y latinoamericanas, guitarra de siete cuerdas, mandolina y poesía.",
-    "note": "Entrada libre, con reservas en el canal oficial del MACA."
+    "note": "Entrada libre, con reservas en el canal oficial del MACA.",
+    "techo": true
   },
   {
     "kind": "evento",
@@ -1292,7 +1304,8 @@
     "confidence": "A",
     "status": "verificado",
     "imageUrl": null,
-    "timezone": "America/Montevideo"
+    "timezone": "America/Montevideo",
+    "techo": true
   },
   {
     "id": "maca-funcion-embutido-20261112",
@@ -1358,7 +1371,8 @@
     "status": "verificado",
     "imageUrl": null,
     "timezone": "America/Montevideo",
-    "ageRestriction": "+30"
+    "ageRestriction": "+30",
+    "techo": true
   },
   {
     "id": "piriapolis-motor-show-20261114",
@@ -1424,7 +1438,8 @@
     "status": "verificado",
     "imageUrl": null,
     "timezone": "America/Montevideo",
-    "ageRestriction": "+18"
+    "ageRestriction": "+18",
+    "techo": true
   },
   {
     "id": "maca-cine-un-dia-para-sonar-20261120",
@@ -1590,7 +1605,8 @@
     "confidence": "A",
     "status": "verificado",
     "imageUrl": null,
-    "timezone": "America/Montevideo"
+    "timezone": "America/Montevideo",
+    "techo": true
   },
   {
     "kind": "evento",
@@ -1624,7 +1640,8 @@
     "endDate": "2026-11-11",
     "time": "15:30",
     "category": "Cultura",
-    "description": "Dos documentales vinculados a la experiencia de visitar MACA y a la obra de Pablo Atchugarry. Entrada gratuita por orden de llegada."
+    "description": "Dos documentales vinculados a la experiencia de visitar MACA y a la obra de Pablo Atchugarry. Entrada gratuita por orden de llegada.",
+    "techo": true
   },
   {
     "kind": "evento",
@@ -1658,7 +1675,8 @@
     "endDate": "2026-11-13",
     "time": "15:30",
     "category": "Cultura",
-    "description": "Documental de Eliana Recchia sobre niños que descubren el arte y el entorno de la Fundación Pablo Atchugarry."
+    "description": "Documental de Eliana Recchia sobre niños que descubren el arte y el entorno de la Fundación Pablo Atchugarry.",
+    "techo": true
   },
   {
     "kind": "evento",
@@ -1692,7 +1710,8 @@
     "endDate": "2026-11-15",
     "time": "14:00",
     "category": "Cultura",
-    "description": "Proyección del documental Dios es una palabra y encuentro de creación e intercambio con Andrés Waksman."
+    "description": "Proyección del documental Dios es una palabra y encuentro de creación e intercambio con Andrés Waksman.",
+    "techo": true
   },
   {
     "kind": "evento",
@@ -1725,7 +1744,8 @@
     "endDate": "2026-11-15",
     "time": "16:00",
     "category": "Cultura",
-    "description": "Documental de Lucía Gaviglio Salkind y Andrés Varela sobre un proceso de adaptación y recuperación de la autonomía."
+    "description": "Documental de Lucía Gaviglio Salkind y Andrés Varela sobre un proceso de adaptación y recuperación de la autonomía.",
+    "techo": true
   },
   {
     "kind": "evento",
@@ -1758,7 +1778,8 @@
     "endDate": "2026-11-19",
     "time": "20:00",
     "category": "Cultura",
-    "description": "Comedia dramática de la Compañía Ordinaria, con libro y dirección de Shumi Gauto. Apta para mayores de 12 años."
+    "description": "Comedia dramática de la Compañía Ordinaria, con libro y dirección de Shumi Gauto. Apta para mayores de 12 años.",
+    "techo": true
   },
   {
     "kind": "evento",
@@ -1791,7 +1812,8 @@
     "endDate": "2026-11-26",
     "time": "20:00",
     "category": "Cultura",
-    "description": "Nueva función de la comedia dramática de la Compañía Ordinaria, dirigida por Shumi Gauto. Apta para mayores de 12 años."
+    "description": "Nueva función de la comedia dramática de la Compañía Ordinaria, dirigida por Shumi Gauto. Apta para mayores de 12 años.",
+    "techo": true
   },
   {
     "kind": "evento",
@@ -1826,7 +1848,8 @@
     "endDate": "2026-11-28",
     "time": "18:30",
     "category": "Música",
-    "description": "Las Rodetts recorren diversos estilos musicales junto a piano, bajo, batería y guitarra en Teatro MACA."
+    "description": "Las Rodetts recorren diversos estilos musicales junto a piano, bajo, batería y guitarra en Teatro MACA.",
+    "techo": true
   },
   {
     "kind": "evento",
@@ -1860,7 +1883,8 @@
     "endDate": "2026-11-29",
     "time": "16:00",
     "category": "Cultura",
-    "description": "Selección de cortometrajes de animación para público infantil, entre ellos Los carpinchos y Dos pajaritos."
+    "description": "Selección de cortometrajes de animación para público infantil, entre ellos Los carpinchos y Dos pajaritos.",
+    "techo": true
   },
   {
     "id": "idm-festival-guitarra-maldonado-20261126",
@@ -2065,7 +2089,8 @@
     "confidence": "A",
     "status": "verificado",
     "imageUrl": null,
-    "timezone": "America/Montevideo"
+    "timezone": "America/Montevideo",
+    "techo": true
   },
   {
     "id": "idm-feria-turismo-rural-natural-20261124",
@@ -2356,7 +2381,8 @@
     "description": "Feria internacional de arte en el Centro de Convenciones.",
     "sourceName": "Modo Punta",
     "sourceUrl": "https://modopunta.com/en/events-parties-punta-del-este-summer-2026-27/",
-    "endDate": "2027-01-10"
+    "endDate": "2027-01-10",
+    "techo": true
   },
   {
     "kind": "evento",
@@ -2389,7 +2415,8 @@
     "description": "Encuentro de diseño en el Centro de Convenciones de Punta del Este.",
     "sourceName": "Modo Punta",
     "sourceUrl": "https://modopunta.com/en/events-parties-punta-del-este-summer-2026-27/",
-    "endDate": "2027-01-21"
+    "endDate": "2027-01-21",
+    "techo": true
   },
   {
     "id": "ruckenwind-invitational-polo-2026-12-10",
@@ -2458,7 +2485,8 @@
     "status": "verificado",
     "imageUrl": null,
     "timezone": "America/Montevideo",
-    "ageRestriction": null
+    "ageRestriction": null,
+    "techo": true
   },
   {
     "id": "lo-que-vivi-en-la-azotea-carlos-perciavalle-2026-12-11",
@@ -2561,7 +2589,8 @@
     "status": "verificado",
     "imageUrl": null,
     "timezone": "America/Montevideo",
-    "ageRestriction": null
+    "ageRestriction": null,
+    "techo": true
   },
   {
     "id": "christmas-cup-polo-2026-12-17",
@@ -3131,7 +3160,8 @@
     "status": "verificado",
     "imageUrl": null,
     "timezone": "America/Montevideo",
-    "ageRestriction": null
+    "ageRestriction": null,
+    "techo": true
   },
   {
     "id": "my-tribe-closing-2027-01-08",
@@ -3470,7 +3500,8 @@
     "status": "verificado",
     "imageUrl": null,
     "timezone": "America/Montevideo",
-    "ageRestriction": null
+    "ageRestriction": null,
+    "techo": true
   },
   {
     "id": "musica-en-el-faro-escalandrum-2027-02-04",
@@ -3608,7 +3639,8 @@
     "status": "verificado",
     "imageUrl": null,
     "timezone": "America/Montevideo",
-    "ageRestriction": null
+    "ageRestriction": null,
+    "techo": true
   },
   {
     "id": "29-festival-internacional-de-cine-de-punta-del-este-2027-02-20",
@@ -3931,7 +3963,8 @@
     "confidence": "B",
     "status": "verificado",
     "imageUrl": null,
-    "timezone": "America/Montevideo"
+    "timezone": "America/Montevideo",
+    "techo": true
   },
   {
     "id": "redtickets-la-juanita-innellea-chapa-castelo-y-bob-tosh-2026-12-28",
@@ -4027,15 +4060,15 @@
     "confidence": "B",
     "status": "verificado",
     "imageUrl": null,
-    "timezone": "America/Montevideo"
+    "timezone": "America/Montevideo",
+    "techo": true
   },
   {
     "id": "redtickets-ano-nuevo-en-el-mar-2026-12-31",
-    "title": "Año Nuevo en el Mar",
+    "title": "Año Nuevo en el Mar · salida del 31",
     "kind": "evento",
     "category": "Fiestas",
     "date": "2026-12-31",
-    "endDate": "2027-01-01",
     "time": "16:00",
     "endTime": "20:00",
     "city": "Punta del Este",
@@ -4043,8 +4076,8 @@
     "address": "Puerto de Punta del Este, Punta del Este, Maldonado, Uruguay",
     "cost": "Desde USD 80 (primer lote)",
     "priceTier": "pago",
-    "description": "Fiesta en barco: el Oceanía sale del puerto de Punta del Este, con Pam Mac Allister. Dos salidas, 31/12 y 1/1, de 16:00 a 20:00. Mayores de 18.",
-    "note": "Fecha y lugar según RedTickets (consultado el 12/12/2026). Son dos salidas, el 31/12 y el 1/1, cada una de 16:00 a 20:00; mayores de 18. Precio según Búsqueda (12/12/2026). Datos según Búsqueda (consultado el 13/12/2026).",
+    "description": "Fiesta en barco: el Oceanía sale del puerto de Punta del Este el 31 de diciembre, con Pam Mac Allister. Abre a las 16:00, zarpa 16:30, atardecer en la isla y vuelta a las 20:00. Hay otra salida el 1 de enero, con entrada aparte. Mayores de 18.",
+    "note": "Fecha, horario y precio según RedTickets (consultado el 23/12/2026): una salida por día, cada una con su entrada. Abre 16:00, zarpa 16:30, vuelve 20:00. Mayores de 18. Pack de las dos fechas desde USD 140 (primer lote).",
     "weatherSensitive": true,
     "rainNote": null,
     "tags": [
@@ -4053,7 +4086,39 @@
     ],
     "sourceName": "RedTickets",
     "sourceUrl": "https://redtickets.uy/evento/ANO-NUEVO-EN-EL-MAR/34109/",
-    "checkedAt": "2026-12-11",
+    "checkedAt": "2026-12-23",
+    "ticketUrl": "https://redtickets.uy/evento/ANO-NUEVO-EN-EL-MAR/34109/",
+    "ticketera": "RedTickets",
+    "confidence": "B",
+    "status": "verificado",
+    "imageUrl": null,
+    "timezone": "America/Montevideo",
+    "ageRestriction": "18+"
+  },
+  {
+    "id": "redtickets-ano-nuevo-en-el-mar-2027-01-01",
+    "title": "Año Nuevo en el Mar · salida del 1 de enero",
+    "kind": "evento",
+    "category": "Fiestas",
+    "date": "2027-01-01",
+    "time": "16:00",
+    "endTime": "20:00",
+    "city": "Punta del Este",
+    "place": "Puerto de Punta del Este",
+    "address": "Puerto de Punta del Este, Punta del Este, Maldonado, Uruguay",
+    "cost": "Desde USD 80 (primer lote)",
+    "priceTier": "pago",
+    "description": "Fiesta en barco: el Oceanía sale del puerto de Punta del Este el 1 de enero, con Pam Mac Allister. Abre a las 16:00, zarpa 16:30, atardecer en la isla y vuelta a las 20:00. Hay otra salida el 31 de diciembre, con entrada aparte. Mayores de 18.",
+    "note": "Fecha, horario y precio según RedTickets (consultado el 23/12/2026): una salida por día, cada una con su entrada. Abre 16:00, zarpa 16:30, vuelve 20:00. Mayores de 18. Pack de las dos fechas desde USD 140 (primer lote).",
+    "weatherSensitive": true,
+    "rainNote": null,
+    "tags": [
+      "fiesta",
+      "noche"
+    ],
+    "sourceName": "RedTickets",
+    "sourceUrl": "https://redtickets.uy/evento/ANO-NUEVO-EN-EL-MAR/34109/",
+    "checkedAt": "2026-12-23",
     "ticketUrl": "https://redtickets.uy/evento/ANO-NUEVO-EN-EL-MAR/34109/",
     "ticketera": "RedTickets",
     "confidence": "B",
@@ -4092,7 +4157,8 @@
     "confidence": "B",
     "status": "verificado",
     "imageUrl": null,
-    "timezone": "America/Montevideo"
+    "timezone": "America/Montevideo",
+    "techo": true
   },
   {
     "id": "redtickets-punta-del-este-fip-gold-2027-padel-2027-01-04",
@@ -4186,7 +4252,8 @@
     "confidence": "B",
     "status": "verificado",
     "imageUrl": null,
-    "timezone": "America/Montevideo"
+    "timezone": "America/Montevideo",
+    "techo": true
   },
   {
     "id": "redtickets-pablo-novak-pablo-canta-de-chico-2027-01-05",
@@ -4250,7 +4317,8 @@
     "confidence": "B",
     "status": "verificado",
     "imageUrl": null,
-    "timezone": "America/Montevideo"
+    "timezone": "America/Montevideo",
+    "techo": true
   },
   {
     "id": "redtickets-festival-bum-bum-punta-del-este-2027-01-06",
@@ -4282,7 +4350,8 @@
     "confidence": "B",
     "status": "verificado",
     "imageUrl": null,
-    "timezone": "America/Montevideo"
+    "timezone": "America/Montevideo",
+    "techo": true
   },
   {
     "id": "redtickets-martes-on-fire-el-club-de-los-musicos-2027-01-06",
@@ -4345,7 +4414,8 @@
     "confidence": "B",
     "status": "verificado",
     "imageUrl": null,
-    "timezone": "America/Montevideo"
+    "timezone": "America/Montevideo",
+    "techo": true
   },
   {
     "id": "redtickets-polenta-8-de-enero-2027-01-08",
@@ -4377,7 +4447,8 @@
     "confidence": "B",
     "status": "verificado",
     "imageUrl": null,
-    "timezone": "America/Montevideo"
+    "timezone": "America/Montevideo",
+    "techo": true
   },
   {
     "id": "redtickets-sebastian-wainraich-intimo-2027-01-09",
@@ -4408,7 +4479,8 @@
     "confidence": "B",
     "status": "verificado",
     "imageUrl": null,
-    "timezone": "America/Montevideo"
+    "timezone": "America/Montevideo",
+    "techo": true
   },
   {
     "id": "redtickets-oversize-xxl-2027-01-09",
@@ -4440,7 +4512,8 @@
     "confidence": "B",
     "status": "verificado",
     "imageUrl": null,
-    "timezone": "America/Montevideo"
+    "timezone": "America/Montevideo",
+    "techo": true
   },
   {
     "id": "redtickets-estanislao-bachrach-en-punta-del-este-2027-01-10",
@@ -4474,7 +4547,8 @@
     "confidence": "A",
     "status": "verificado",
     "imageUrl": null,
-    "timezone": "America/Montevideo"
+    "timezone": "America/Montevideo",
+    "techo": true
   },
   {
     "id": "redtickets-pablo-molinari-demasiado-2027-01-12",
@@ -4505,7 +4579,8 @@
     "confidence": "B",
     "status": "verificado",
     "imageUrl": null,
-    "timezone": "America/Montevideo"
+    "timezone": "America/Montevideo",
+    "techo": true
   },
   {
     "id": "redtickets-dominic-miller-en-narakan-2027-01-12",
@@ -4568,7 +4643,8 @@
     "confidence": "B",
     "status": "verificado",
     "imageUrl": null,
-    "timezone": "America/Montevideo"
+    "timezone": "America/Montevideo",
+    "techo": true
   },
   {
     "id": "redtickets-juampi-gonzalez-oveja-negra-2027-01-15",
@@ -4599,7 +4675,8 @@
     "confidence": "B",
     "status": "verificado",
     "imageUrl": null,
-    "timezone": "America/Montevideo"
+    "timezone": "America/Montevideo",
+    "techo": true
   },
   {
     "id": "redtickets-cinema-lirico-heroe-lirico-pop-2027-01-16",
@@ -4631,7 +4708,8 @@
     "confidence": "B",
     "status": "verificado",
     "imageUrl": null,
-    "timezone": "America/Montevideo"
+    "timezone": "America/Montevideo",
+    "techo": true
   },
   {
     "id": "redtickets-rodri-suarez-una-madre-insoportable-2027-01-17",
@@ -4662,7 +4740,8 @@
     "confidence": "B",
     "status": "verificado",
     "imageUrl": null,
-    "timezone": "America/Montevideo"
+    "timezone": "America/Montevideo",
+    "techo": true
   },
   {
     "id": "redtickets-ave-fenix-punta-del-este-2027-01-22",
@@ -4693,7 +4772,8 @@
     "confidence": "B",
     "status": "verificado",
     "imageUrl": null,
-    "timezone": "America/Montevideo"
+    "timezone": "America/Montevideo",
+    "techo": true
   },
   {
     "id": "redtickets-playme-summer-2027-2027-01-23",
@@ -4756,7 +4836,8 @@
     "confidence": "B",
     "status": "verificado",
     "imageUrl": null,
-    "timezone": "America/Montevideo"
+    "timezone": "America/Montevideo",
+    "techo": true
   },
   {
     "id": "redtickets-la-musica-de-las-ideas-sergio-feferovich-2027-02-06",
@@ -4787,7 +4868,8 @@
     "confidence": "B",
     "status": "verificado",
     "imageUrl": null,
-    "timezone": "America/Montevideo"
+    "timezone": "America/Montevideo",
+    "techo": true
   },
   {
     "id": "redtickets-dalia-gutmann-no-me-calmo-nada-2027-02-10",
@@ -4818,7 +4900,8 @@
     "confidence": "B",
     "status": "verificado",
     "imageUrl": null,
-    "timezone": "America/Montevideo"
+    "timezone": "America/Montevideo",
+    "techo": true
   },
   {
     "id": "redtickets-retiro-de-conexion-y-sanacion-con-noelia-pace-2027-02-12",
@@ -4974,7 +5057,8 @@
     "confidence": "B",
     "status": "verificado",
     "imageUrl": null,
-    "timezone": "America/Montevideo"
+    "timezone": "America/Montevideo",
+    "techo": true
   },
   {
     "id": "redtickets-mike-chouhy-ruido-de-mate-2026-12-11",
@@ -5007,7 +5091,8 @@
     "confidence": "A",
     "status": "verificado",
     "imageUrl": null,
-    "timezone": "America/Montevideo"
+    "timezone": "America/Montevideo",
+    "techo": true
   },
   {
     "id": "redtickets-impropio-fin-de-ano-2026-12-27",
@@ -5038,7 +5123,8 @@
     "confidence": "B",
     "status": "verificado",
     "imageUrl": null,
-    "timezone": "America/Montevideo"
+    "timezone": "America/Montevideo",
+    "techo": true
   },
   {
     "id": "redtickets-la-fiesta-punta-reveillon-2027-2026-12-31",
@@ -5133,7 +5219,8 @@
     "confidence": "B",
     "status": "verificado",
     "imageUrl": null,
-    "timezone": "America/Montevideo"
+    "timezone": "America/Montevideo",
+    "techo": true
   },
   {
     "id": "redtickets-escandalito-open-bar-2027-01-05",
@@ -5292,7 +5379,8 @@
     "confidence": "B",
     "status": "verificado",
     "imageUrl": null,
-    "timezone": "America/Montevideo"
+    "timezone": "America/Montevideo",
+    "techo": true
   },
   {
     "id": "redtickets-dia-de-la-danza-2027-04-01",
@@ -5514,7 +5602,8 @@
     "confidence": "B",
     "status": "verificado",
     "imageUrl": null,
-    "timezone": "America/Montevideo"
+    "timezone": "America/Montevideo",
+    "techo": true
   },
   {
     "id": "redtickets-navidad-en-la-rinconada-2026-12-24",
@@ -8854,7 +8943,8 @@
       }
     ],
     "externalStatus": "",
-    "sourceVerification": "upstream-reviewed-cc-by-4.0"
+    "sourceVerification": "upstream-reviewed-cc-by-4.0",
+    "techo": true
   },
   {
     "id": "recorre-maldonado-etapa-maldonado-2026-11-28",
