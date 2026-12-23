@@ -526,8 +526,8 @@
   },
   "redtickets-medio-y-medio-cruzando-el-charco-2027-01-02": {
     "imageUrl": "https://files.redtickets.uy/imagenes/02ada2f9-43e7-4375-879c-8d419d76073d_Event_35217.jpg",
-    "imageType": "photo",
-    "imageAlt": "Imagen publicada para Medio y Medio: Cruzando el Charco, abre Ale Kurz",
+    "imageType": "reference",
+    "imageAlt": "Imagen referencial de Medio y Medio: Cruzando el Charco, abre Ale Kurz",
     "imageCredit": "RedTickets",
     "imageSourceUrl": "https://redtickets.uy/evento/CRUZANDO-EL-CHARCO/35217/"
   },
@@ -575,8 +575,8 @@
   },
   "redtickets-medio-y-medio-ratones-paranoicos-40-anos-2027-01-09": {
     "imageUrl": "https://files.redtickets.uy/imagenes/87540057-700b-41ed-97e9-994555cdabbd_Event_35224.jpg",
-    "imageType": "photo",
-    "imageAlt": "Imagen publicada para Medio y Medio: Ratones Paranoicos (40 años), abre Joaco Burgos",
+    "imageType": "reference",
+    "imageAlt": "Imagen referencial de Medio y Medio: Ratones Paranoicos (40 años), abre Joaco Burgos",
     "imageCredit": "RedTickets",
     "imageSourceUrl": "https://redtickets.uy/evento/RATONES-PARANOICOS--40-ANOS/35224/"
   },
@@ -603,8 +603,8 @@
   },
   "redtickets-medio-y-medio-el-plan-de-la-mariposa-2027-01-16": {
     "imageUrl": "https://files.redtickets.uy/imagenes/6d524519-3c2b-4dcc-ae3c-ff74f3e95af3_Event_35229.jpg",
-    "imageType": "photo",
-    "imageAlt": "Imagen publicada para Medio y Medio: El Plan de la Mariposa, abre Diego González",
+    "imageType": "reference",
+    "imageAlt": "Imagen referencial de Medio y Medio: El Plan de la Mariposa, abre Diego González",
     "imageCredit": "RedTickets",
     "imageSourceUrl": "https://redtickets.uy/evento/EL-PLAN-DE-LA-MARIPOSA/35229/"
   },
@@ -631,8 +631,8 @@
   },
   "redtickets-medio-y-medio-conociendo-rusia-y-mateo-2027-01-23": {
     "imageUrl": "https://files.redtickets.uy/imagenes/d8db0eb4-0129-45a9-be5f-4baf6f4941fc_Event_35242.jpg",
-    "imageType": "photo",
-    "imageAlt": "Imagen publicada para Medio y Medio: Conociendo Rusia, abre Delfina Cheb",
+    "imageType": "reference",
+    "imageAlt": "Imagen referencial de Medio y Medio: Conociendo Rusia, abre Delfina Cheb",
     "imageCredit": "RedTickets",
     "imageSourceUrl": "https://redtickets.uy/evento/CONOCIENDO-RUSIA--MATEO/35242/"
   },
@@ -652,8 +652,8 @@
   },
   "redtickets-medio-y-medio-moska-aristimuno-buscaglia-2027-01-28": {
     "imageUrl": "https://files.redtickets.uy/imagenes/2af86c7b-e04e-441a-b473-afc943dfe25d_Event_35232.jpg",
-    "imageType": "photo",
-    "imageAlt": "Imagen publicada para Medio y Medio: Moska + Aristimuño + Buscaglia, abre Isabel Lenoir",
+    "imageType": "reference",
+    "imageAlt": "Imagen referencial de Medio y Medio: Moska + Aristimuño + Buscaglia, abre Isabel Lenoir",
     "imageCredit": "RedTickets",
     "imageSourceUrl": "https://redtickets.uy/evento/MOSKA---ARISTIMUNO---BUSCAGLIA/35232/"
   },
@@ -670,5 +670,138 @@
     "imageAlt": "Imagen publicada para Medio y Medio: Silvestre y La Naranja + Daniela Spalla",
     "imageCredit": "RedTickets",
     "imageSourceUrl": "https://redtickets.uy/evento/SILVESTRE-Y-LA-NARANJA---DANIELA-SPALLA/35239/"
+  },
+  "redtickets-medio-y-medio-leon-gieco-2027-02-06": {
+    "imageUrl": "https://files.redtickets.uy/imagenes/a78217d4-352b-40c0-91a5-e99ae4609b43_Event_35263.jpg",
+    "imageType": "photo",
+    "imageAlt": "Imagen publicada para Medio y Medio: León Gieco, abre Florencia Núñez",
+    "imageCredit": "RedTickets",
+    "imageSourceUrl": "https://redtickets.uy/evento/LEON-GIECO/35263/"
+  },
+  "redtickets-medio-y-medio-alejandro-lerner-2027-02-07": {
+    "imageUrl": "https://files.redtickets.uy/imagenes/cf8e62c0-a75f-4483-ac52-730ca95f00a7_Event_35264.jpg",
+    "imageType": "photo",
+    "imageAlt": "Imagen publicada para Medio y Medio: Alejandro Lerner",
+    "imageCredit": "RedTickets",
+    "imageSourceUrl": "https://redtickets.uy/evento/ALEJANDRO-LERNER/35264/"
+  },
+  "redtickets-medio-y-medio-chacho-ramos-y-los-amos-del-swing-2027-02-10": {
+    "imageUrl": "https://files.redtickets.uy/imagenes/5920f50c-589d-44c2-a839-6f4b3360c55c_Event_35254.jpg",
+    "imageType": "photo",
+    "imageAlt": "Imagen publicada para Medio y Medio: Chacho Ramos y Los Amos del Swing",
+    "imageCredit": "RedTickets",
+    "imageSourceUrl": "https://redtickets.uy/evento/CHACHO-RAMOS-Y-LOS-AMOS-DEL-SWING/35254/"
+  },
+  "redtickets-medio-y-medio-lenine-presenta-eita-2027-02-13": {
+    "imageUrl": "https://files.redtickets.uy/imagenes/09afac1a-5008-471e-a504-23914a3976b2_Event_35257.jpg",
+    "imageType": "photo",
+    "imageAlt": "Imagen publicada para Medio y Medio: Lenine presenta Eita",
+    "imageCredit": "RedTickets",
+    "imageSourceUrl": "https://redtickets.uy/evento/LENINE-presenta-EITA/35257/"
+  },
+  "redtickets-medio-y-medio-ete-y-los-problems-nina-lobo-2027-02-11": {
+    "imageUrl": "https://files.redtickets.uy/imagenes/43209ec3-eb02-4ebc-ae26-c9e86ccdc397_Event_35256.jpg",
+    "imageType": "photo",
+    "imageAlt": "Imagen publicada para Medio y Medio: Eté y Los Problems + Niña Lobo",
+    "imageCredit": "RedTickets",
+    "imageSourceUrl": "https://redtickets.uy/evento/ETE-Y-LOS-PROBLEMS---NINA-LOBO/35256/"
+  },
+  "redtickets-medio-y-medio-el-mato-a-un-policia-motorizado-boom-boom-kid-2027-02-19": {
+    "imageUrl": "https://files.redtickets.uy/imagenes/4d347c8e-7309-4ab5-a238-b11c0efdb919_Event_35260.jpg",
+    "imageType": "photo",
+    "imageAlt": "Imagen publicada para Medio y Medio: Él Mató a un Policía Motorizado + Boom Boom Kid",
+    "imageCredit": "RedTickets",
+    "imageSourceUrl": "https://redtickets.uy/evento/EL-MATO-A-UN-POLICIA-MOTORIZADO---Boom-Boom-Kid/35260/"
+  },
+  "redtickets-medio-y-medio-la-delio-valdez-2027-02-27": {
+    "imageUrl": "https://files.redtickets.uy/imagenes/e4ef182b-9e0c-4f8a-a4c9-2ab76cfd0a8f_Event_35266.jpg",
+    "imageType": "photo",
+    "imageAlt": "Imagen publicada para Medio y Medio: La Delio Valdez",
+    "imageCredit": "RedTickets",
+    "imageSourceUrl": "https://redtickets.uy/evento/LA-DELIO-VALDEZ/35266/"
+  },
+  "redtickets-medio-y-medio-ratones-paranoicos-40-anos-2027-01-10": {
+    "imageUrl": "https://files.redtickets.uy/imagenes/87540057-700b-41ed-97e9-994555cdabbd_Event_35224.jpg",
+    "imageType": "reference",
+    "imageAlt": "Imagen referencial de Medio y Medio: Ratones Paranoicos (40 años), abre Passiflorx",
+    "imageCredit": "RedTickets",
+    "imageSourceUrl": "https://redtickets.uy/evento/RATONES-PARANOICOS--40-ANOS/35224/"
+  },
+  "redtickets-medio-y-medio-cruzando-el-charco-2027-01-03": {
+    "imageUrl": "https://files.redtickets.uy/imagenes/02ada2f9-43e7-4375-879c-8d419d76073d_Event_35217.jpg",
+    "imageType": "reference",
+    "imageAlt": "Imagen referencial de Medio y Medio: Cruzando el Charco, abre Mia Folino",
+    "imageCredit": "RedTickets",
+    "imageSourceUrl": "https://redtickets.uy/evento/CRUZANDO-EL-CHARCO/35217/"
+  },
+  "redtickets-medio-y-medio-moska-aristimuno-buscaglia-2027-01-29": {
+    "imageUrl": "https://files.redtickets.uy/imagenes/2af86c7b-e04e-441a-b473-afc943dfe25d_Event_35232.jpg",
+    "imageType": "reference",
+    "imageAlt": "Imagen referencial de Medio y Medio: Moska + Aristimuño + Buscaglia, abre Isabel Lenoir",
+    "imageCredit": "RedTickets",
+    "imageSourceUrl": "https://redtickets.uy/evento/MOSKA---ARISTIMUNO---BUSCAGLIA/35232/"
+  },
+  "redtickets-medio-y-medio-conociendo-rusia-y-mateo-2027-01-24": {
+    "imageUrl": "https://files.redtickets.uy/imagenes/d8db0eb4-0129-45a9-be5f-4baf6f4941fc_Event_35242.jpg",
+    "imageType": "reference",
+    "imageAlt": "Imagen referencial de Medio y Medio: Conociendo Rusia, abre Delfina Cheb",
+    "imageCredit": "RedTickets",
+    "imageSourceUrl": "https://redtickets.uy/evento/CONOCIENDO-RUSIA--MATEO/35242/"
+  },
+  "redtickets-medio-y-medio-el-plan-de-la-mariposa-2027-01-17": {
+    "imageUrl": "https://files.redtickets.uy/imagenes/6d524519-3c2b-4dcc-ae3c-ff74f3e95af3_Event_35229.jpg",
+    "imageType": "reference",
+    "imageAlt": "Imagen referencial de Medio y Medio: El Plan de la Mariposa, abre Diego González",
+    "imageCredit": "RedTickets",
+    "imageSourceUrl": "https://redtickets.uy/evento/EL-PLAN-DE-LA-MARIPOSA/35229/"
+  },
+  "redtickets-medio-y-medio-show-sorpresa-2027-02-26": {
+    "imageUrl": "https://files.redtickets.uy/imagenes/38b9b355-0547-4b58-bd17-12100d0fff8a_Event_35262.jpg",
+    "imageType": "reference",
+    "imageAlt": "Imagen referencial de Medio y Medio: show sorpresa, abre Hipnótica",
+    "imageCredit": "RedTickets",
+    "imageSourceUrl": "https://redtickets.uy/evento/XXXX--SHOW-SORPRESA/35262/"
+  },
+  "redtickets-medio-y-medio-show-sorpresa-2027-02-25": {
+    "imageUrl": "https://files.redtickets.uy/imagenes/38b9b355-0547-4b58-bd17-12100d0fff8a_Event_35262.jpg",
+    "imageType": "reference",
+    "imageAlt": "Imagen referencial de Medio y Medio: show sorpresa, abre Hipnótica",
+    "imageCredit": "RedTickets",
+    "imageSourceUrl": "https://redtickets.uy/evento/XXXX--SHOW-SORPRESA/35262/"
+  },
+  "redtickets-bhe-human-2027-congreso-de-biohacking-y-longevidad-2027-02-27": {
+    "imageUrl": "https://files.redtickets.uy/imagenes/aaf98307-deaf-462e-ab53-0f0f6cc0393a_Event_35328.jpg",
+    "imageType": "photo",
+    "imageAlt": "Imagen publicada para BHE Human 2027 · congreso de biohacking y longevidad",
+    "imageCredit": "RedTickets",
+    "imageSourceUrl": "https://redtickets.uy/evento/BHE-HUMAN-2027--3er-Congreso-Internacional-de-Biohacking-y-Longevidad/35328/"
+  },
+  "redtickets-la-ruta-de-jose-ignacio-carrera-5k-y-10k-2027-02-07": {
+    "imageUrl": "https://files.redtickets.uy/imagenes/7373110b-ab6d-4319-ae74-aa865d888d4e_Event_35130.jpg",
+    "imageType": "photo",
+    "imageAlt": "Imagen publicada para La Ruta de José Ignacio · carrera 5K y 10K",
+    "imageCredit": "RedTickets",
+    "imageSourceUrl": "https://redtickets.uy/evento/La-Ruta-de-Jose-Ignacio--Las-Musas/35130/"
+  },
+  "redtickets-primer-sabado-del-ano-la-rinconada-2027-01-02": {
+    "imageUrl": "https://files.redtickets.uy/imagenes/debe8e91-f910-4e0c-9dde-b0f146437a66_Event_35639.jpg",
+    "imageType": "photo",
+    "imageAlt": "Imagen publicada para Primer Sábado del Año en La Rinconada",
+    "imageCredit": "RedTickets",
+    "imageSourceUrl": "https://redtickets.uy/evento/Primer-Sabado-Del-Ano---La-Rinconada/35639/"
+  },
+  "redtickets-fiesta-cachengue-la-rinconada-2027-01-01": {
+    "imageUrl": "https://files.redtickets.uy/imagenes/ed62e3d0-9bb8-4417-85f2-4fe0fe46c1eb_Event_35634.jpg",
+    "imageType": "photo",
+    "imageAlt": "Imagen publicada para Fiesta Cachengue en La Rinconada",
+    "imageCredit": "RedTickets",
+    "imageSourceUrl": "https://redtickets.uy/evento/Fiesta-Cachengue--La-Rinconada/35634/"
+  },
+  "redtickets-primer-fiesta-plus-15-la-rinconada-2027-01-05": {
+    "imageUrl": "https://files.redtickets.uy/imagenes/a5fe5357-cf06-4e04-94f0-28c643dbc752_Event_35705.jpg",
+    "imageType": "photo",
+    "imageAlt": "Imagen publicada para Primera Fiesta Plus 15 en La Rinconada",
+    "imageCredit": "RedTickets",
+    "imageSourceUrl": "https://redtickets.uy/evento/Primer-Fiesta-PLUS-15---La-Rinconada/35705/"
   }
 }
