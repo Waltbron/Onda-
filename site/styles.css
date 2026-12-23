@@ -344,3 +344,4 @@
 .card-credit{position:absolute;z-index:4;right:5px;bottom:5px;max-width:calc(100% - 10px);padding:2px 5px;border-radius:4px;background:rgba(19,27,44,.62);color:#f9f6ee;font:700 8px/1.25 var(--sans);letter-spacing:.1px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;pointer-events:none}
 .rec-poster .card-credit{font-size:9px;right:12px;bottom:38px;max-width:70%}
 .event-visual .card-credit{left:4px;right:4px;bottom:4px;text-align:center;font-size:7.5px}
+.event-card.media-banner .event-visual .card-credit{left:auto;right:6px;bottom:6px;max-width:60%;font-size:8px}
