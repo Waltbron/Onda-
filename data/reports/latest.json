@@ -1,8 +1,8 @@
 {
   "version": "3.0",
-  "at": "2026-12-23T03:29:43.799Z",
+  "at": "2026-12-23T18:03:26.861Z",
   "mode": "live",
-  "status": "atención",
+  "status": "ok",
   "activeConnectors": 2,
   "automaticUpdatesEnabled": true,
   "publishedChanges": 0,
@@ -33,22 +33,16 @@
     {
       "sourceId": "tickantel-maldonado",
       "name": "Tickantel · espectáculos en Maldonado",
-      "status": "degradada",
+      "status": "ok",
       "found": 0,
       "new": 0,
       "modified": 0,
       "duplicates": 0,
       "held": 0,
-      "error": "fetch failed"
+      "error": null
     }
   ],
   "issues": [
-    {
-      "type": "pending-review",
-      "sourceId": "idm-actividades",
-      "id": "la-orquesta-departamental-invita-a-sumarse-a-sus-presentaciones-2026-12-22",
-      "why": "publicación no autorizada"
-    },
     {
       "type": "pending-review",
       "sourceId": "idm-actividades",
@@ -82,13 +76,13 @@
     {
       "type": "pending-review",
       "sourceId": "idm-actividades",
-      "id": "travesia-a-nado-a-isla-gorriti-2027-01-09",
+      "id": "son-de-sierra-2027-01-09",
       "why": "publicación no autorizada"
     },
     {
       "type": "pending-review",
       "sourceId": "idm-actividades",
-      "id": "son-de-sierra-2027-01-09",
+      "id": "travesia-a-nado-a-isla-gorriti-2027-01-09",
       "why": "publicación no autorizada"
     },
     {
@@ -101,6 +95,12 @@
       "type": "pending-review",
       "sourceId": "idm-actividades",
       "id": "travesia-a-nado-isla-gorriti-2027-02-06",
+      "why": "publicación no autorizada"
+    },
+    {
+      "type": "pending-review",
+      "sourceId": "idm-actividades",
+      "id": "encuentro-de-tambores-en-punta-del-este-2027-02-08",
       "why": "publicación no autorizada"
     }
   ],
