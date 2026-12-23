@@ -1,14 +1,14 @@
 # ONDA · Tablero de revisión
 
-Actualizado: 22/12/2026, 14:32 (hora de Uruguay). Se rehace solo cada vez que corren los buscadores (07:10 y 19:10).
+Actualizado: 22/12/2026, 23:12 (hora de Uruguay). Se rehace solo cada vez que corren los buscadores (07:10 y 19:10).
 
 Nada de esta lista está publicado en enonda.app. Para cargar algo, decile a Claude cuál (por ejemplo: «cargá del tablero el 27/12 de Colyn»).
 
-## Con dudas (0)
+## Con dudas (1)
 
 Son del MACA, que se carga solo, pero algo no cerró (fecha rara, posible duplicado o sin hora). Por eso no salieron.
 
-Nada con dudas por ahora.
+- **10/01 · Inauguración: “Esculpir la luz”, de Pablo Atchugarry, y “José Gurvich, 100 años”** · Museo de Arte Contemporáneo Atchugarry — Museo MACA · [ver fuente](https://entradas.macamuseo.org/evento/inauguracion-esculpir-la-luz-de-pablo-atchugarry-y-jose-gurvich-100-anos) · _posible duplicado de «Medio y Medio: Ratones Paranoicos (40 años), abre Passiflorx»_
 
 ## Para revisar (77)
 

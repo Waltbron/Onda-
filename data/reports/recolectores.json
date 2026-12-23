@@ -1,24 +1,23 @@
 {
-  "generadoEn": "2026-12-22T17:30:00.665Z",
+  "generadoEn": "2026-12-23T02:09:19.606Z",
   "hoy": "2026-12-22",
   "modo": "recoleccion",
-  "nuevas": 0,
-  "publicadas": [
+  "nuevas": 1,
+  "publicadas": [],
+  "conDudas": [
     {
-      "id": "maca-ballet-nacional-sodre-2026-12-23",
-      "title": "Ballet Nacional SODRE",
-      "date": "2026-12-23",
-      "time": "20:30"
+      "title": "Inauguración: “Esculpir la luz”, de Pablo Atchugarry, y “José Gurvich, 100 años”",
+      "date": "2027-01-10",
+      "duda": "posible duplicado de «Medio y Medio: Ratones Paranoicos (40 años), abre Passiflorx»"
     }
   ],
-  "conDudas": [],
   "recolectores": [
     {
       "id": "entraste",
       "nombre": "Entraste",
       "robots": "allow: /",
-      "encontradas": 17,
-      "fueraDeZona": 9,
+      "encontradas": 16,
+      "fueraDeZona": 10,
       "rechazadas": 0,
       "errores": [],
       "paginas": 31
@@ -47,11 +46,11 @@
       "id": "maca-entradas",
       "nombre": "MACA · entradas",
       "robots": "allow: /",
-      "encontradas": 2,
+      "encontradas": 3,
       "fueraDeZona": 0,
       "rechazadas": 0,
       "errores": [],
-      "paginas": 3
+      "paginas": 4
     },
     {
       "id": "agenda-del-este",
@@ -67,11 +66,11 @@
       "id": "portal-bosque",
       "nombre": "Portal Bosque",
       "robots": "allow: /",
-      "encontradas": 4,
+      "encontradas": 0,
       "fueraDeZona": 0,
       "rechazadas": 2,
       "errores": [],
-      "paginas": 7
+      "paginas": 3
     }
   ]
 }
