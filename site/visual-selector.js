@@ -27,6 +27,11 @@ const EXPERIENCE_ONLY=new Set([
 'onda_bienestar_paseo_perro_mansa_01'
 ]);
 const usage=id=>EVENT_ONLY.has(id)?'evento':EXPERIENCE_ONLY.has(id)?'experiencia':'ambos';
+// Imágenes genéricas que son fotos de uso libre: llevan autor y licencia al pie, como pide la licencia.
+const FREE_PHOTOS=Object.freeze({
+ onda_deporte_polo_partido_foto_01:{credit:'Clément Bucco-Lechat · CC BY-SA 3.0',
+  sourceUrl:'https://commons.wikimedia.org/wiki/File:Jaeger-LeCoultre_Polo_Masters_2013_-_31082013_-_Match_Lynx_Energy_vs_Legacy_26.jpg'}
+});
 function candidates(e){
  const category=normal(e.category),name=normal(e.title),tags=normal(Array.isArray(e.tags)?e.tags.join(' '):'');
  const info=[name,normal(e.description),tags].join(' '),venue=normal(e.place),local=[venue,normal(e.city),normal(e.address)].join(' ');
@@ -36,6 +41,9 @@ function candidates(e){
    if(usage(id)==='experiencia')return;
    const entry={id,src:'./assets/editorial/'+id+'.webp',score,scope,usage:usage(id),
      contextual:scope==='sede',about:description,caption:description+'. Ilustración conceptual ONDA, no es fotografía, cartel ni acreditación del evento.'};
+   const free=FREE_PHOTOS[id];
+   if(free)Object.assign(entry,{credit:free.credit,sourceUrl:free.sourceUrl,freePhoto:true,
+     caption:description+'. Foto ilustrativa de uso libre; no es de este evento.'});
    const prev=arr.findIndex(x=>x.id===id);
    if(prev<0)arr.push(entry);else if(arr[prev].score<score)arr[prev]=entry;
  }
@@ -73,6 +81,12 @@ function candidates(e){
  if(sport&&matches(local,/la barra/)&&matches(info,/\b(skate|skateboard)\b/))
   add('onda_deporte_skate_la_barra_01',100,'sede','Skate en La Barra');
  // Formatos sin identificación de sede.
+ // Polo: foto genérica de un partido (uso libre); el nombre del club de la sede no cuenta.
+ if(sport&&matches(name+' '+tags,/\bpolo\b/))
+  add('onda_deporte_polo_partido_foto_01',98,'formato','Partido de polo');
+ // After, sunset o fiesta al atardecer: escena ONDA de atardecer, sin sede reconocible.
+ if(music&&matches(info,/\b(after|afters|sunset|atardecer|puesta de sol|day party)\b/)&&!matches(local,/casapueblo/))
+  add('onda_fiesta_atardecer_after_01',86,'formato','Fiesta al atardecer');
 
  // Nuevas escenas aprobadas: compatibilidad de formato, sede y geografía.
  const formatId=root.ONDAFormats?.classify(e)?.id;
@@ -136,7 +150,7 @@ function candidates(e){
  // Selección flexible: el ambiente ilustra la actividad, no asegura artista, escenario ni fecha.
  const ambient={
   musica:['onda_musica_acustico_jardin_01','onda_musica_concierto_vocal_femenina_01','onda_evento_jazz_ensamble_vivo_01'],
-  fiestas:['onda_lifestyle_patio_nocturno_la_barra_01'],
+  fiestas:['onda_lifestyle_patio_nocturno_la_barra_01','onda_fiesta_atardecer_after_01'],
   cultura:['onda_cultura_exposicion_pintura_sala_historica_01','onda_evento_charla_conferencia_generica_01','onda_cultura_taller_creativo_mosaicos_01'],
   gastronomia:['onda_gastronomia_feria_rambla_piriapolis_01','onda_gastronomia_paella_gigante_piriapolis_01'],
   'aire libre':['onda_naturaleza_caminata_dunas_pasarela_01'],

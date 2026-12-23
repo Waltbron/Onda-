@@ -55,8 +55,8 @@ function cover(e) {
   if (!v || !v.src) return '';
   const photo = v.scope === 'foto';
   const src = v.src.replace(/^\.\//, '/');
-  const label = photo ? `Imagen: ${v.credit}` : v.scope === 'identidad' ? 'Portada ONDA · no es el afiche oficial' : 'Imagen ilustrativa · no es fotografía del evento';
-  const link = photo && httpsUrl(v.sourceUrl);
+  const label = photo ? `Imagen: ${v.credit}` : v.freePhoto ? `Foto ilustrativa de uso libre · ${v.credit}` : v.scope === 'identidad' ? 'Portada ONDA · no es el afiche oficial' : 'Imagen ilustrativa · no es fotografía del evento';
+  const link = (photo || v.freePhoto) && httpsUrl(v.sourceUrl);
   return `<figure class="f-visual${photo && v.imageType === 'poster' ? ' poster' : ''}"><img${photo ? ' class="onda-photo"' : ''} src="${esc(src)}" alt="${esc(v.caption || e.title)}" onerror="this.parentNode.remove()"><figcaption>${link ? `<a href="${esc(link)}" rel="nofollow noopener" target="_blank">${esc(label)}</a>` : esc(label)}</figcaption></figure>`;
 }
 const tickets_ = (() => {

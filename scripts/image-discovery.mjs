@@ -8,8 +8,12 @@ const load=path=>JSON.parse(readFileSync(new URL(path,root),'utf8'));
 const clean=s=>String(s??'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[^a-z0-9]+/g,' ').trim();
 const STOP=new Set('de del la las los el en un una por y para concierto evento festival internacional musica teatro cine maca punta este maldonado 2026 2027'.split(' '));
 const providers=['maldonado.gub.uy','macamuseo.org','passline.com','rseventosdeportivos.com','ironman.com','gfny.com','toururuguay.uy','rochacorre.uy','lolograste.uy','granfondoargentina.com','puntadeleste.gfny.com',
- 'entraste.com','ticketfacil.uy','elevenflow.app'];
+ 'entraste.com','ticketfacil.uy','elevenflow.app','redtickets.uy'];
 const safeUrl=s=>{try{const u=new URL(s);return u.protocol==='https:'&&!u.username&&!u.password?u:null}catch{return null}};
+// Fuentes con permiso escrito para usar sus fotos: se leen aunque su robots.txt pida lo contrario.
+// RedTickets: OK de la ticketera a Javier (16/12/2026) para usar sus fotos y tomar los datos de su web.
+const PERMISSION=['redtickets.uy'];
+export const hasPermission=s=>{const u=safeUrl(s);return !!u&&PERMISSION.some(p=>u.hostname===p||u.hostname.endsWith('.'+p))};
 export function validImageUrl(s){
  const u=safeUrl(s);
  if(!u)return false;
@@ -85,7 +89,7 @@ async function allowedByRobots(url){
  return txt!==null&&robotsAllows(txt,u.pathname+u.search);
 }
 async function inspect(event,url){
- if(!await allowedByRobots(url))return null;
+ if(!hasPermission(url)&&!await allowedByRobots(url))return null;
  const ctrl=new AbortController(),timeout=setTimeout(()=>ctrl.abort(),6500);
  try{
   const res=await fetch(url,{headers:{'Accept':'text/html','User-Agent':'ONDA-Lab/1.0 (event-card-image-discovery)'},signal:ctrl.signal});

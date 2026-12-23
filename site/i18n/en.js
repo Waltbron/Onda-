@@ -42,6 +42,8 @@ t:{
 "No encontramos una opción adecuada ahora.":"We couldn't find a good option right now.",
 "Buscando tu onda…":"Finding your vibe…","Probá «Próximos días» o «Tirame una onda». Nunca inventamos eventos para completar las tres recomendaciones.":"Try “Next few days” or “Show me something”. We never make up events to fill the three picks.",
 "{n} propuesta próxima":"{n} upcoming plan","{n} propuestas próximas":"{n} upcoming plans",
+"Foto: {c}":"Photo: {c}",
+"Foto ilustrativa de uso libre · {c}":"Illustrative free-license photo · {c}",
 "Imagen: {c}":"Image: {c}",
 "FECHA":"DATE","HORA":"TIME","LUGAR":"PLACE","PRECIO":"PRICE","Horario a confirmar":"Time to be confirmed",
 "Horario:":"Time:","Antes de salir:":"Before you go:",

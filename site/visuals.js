@@ -1,4 +1,4 @@
-// ONDA Lab · Catálogo de 48 escenas editoriales aprobadas (37 anteriores + 11 nuevas).
+// ONDA Lab · Catálogo de 50 escenas editoriales (48 aprobadas + polo de uso libre y atardecer).
 // El selector de formatos distingue imagen de la actividad, sede y escena de ambiente.
 (function(root){
   'use strict';
@@ -331,6 +331,20 @@
   "category": "Cultura",
   "place": "Museo histórico conceptual / Maldonado",
   "src": "./assets/editorial/onda_cultura_exposicion_pintura_sala_historica_01.webp"
+},
+{
+  "id": "onda_deporte_polo_partido_foto_01",
+  "title": "Partido de polo",
+  "category": "Deporte",
+  "place": "Foto de uso libre · Clément Bucco-Lechat, CC BY-SA 3.0",
+  "src": "./assets/editorial/onda_deporte_polo_partido_foto_01.webp"
+},
+{
+  "id": "onda_fiesta_atardecer_after_01",
+  "title": "Fiesta al atardecer",
+  "category": "Fiestas",
+  "place": "Escena conceptual ONDA",
+  "src": "./assets/editorial/onda_fiesta_atardecer_after_01.webp"
 },
 {
   "id": "onda_musica_ensamble_guitarra_clasica_01",

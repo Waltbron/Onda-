@@ -7,9 +7,9 @@ for(const f of ['format-registry.js','visual-selector.js','visuals.js'])runInNew
 const V=ctx.ONDAVisuals,select=ctx.ONDAVisual.select;
 const events=JSON.parse(readFileSync(new URL('../../site/data/events.json',import.meta.url),'utf8'));
 const e=(title,category='Cultura',place='Museo MACA',tags=[])=>({id:title,title,category,place,city:'Maldonado',tags,description:''});
-test('48 ilustraciones aprobadas con permisos de uso evento, experiencia o ambos',()=>{
- assert.equal(V.catalog.length,48);
- assert.equal(new Set(Array.from(V.catalog.map(x=>x.id))).size,48);
+test('50 imágenes de la biblioteca (48 ilustraciones aprobadas + polo de uso libre y atardecer) con permisos de uso evento, experiencia o ambos',()=>{
+ assert.equal(V.catalog.length,50);
+ assert.equal(new Set(Array.from(V.catalog.map(x=>x.id))).size,50);
  assert.ok(V.catalog.every(x=>['evento','experiencia','ambos'].includes(x.usage)));
  for(const x of V.catalog)assert.ok(existsSync(new URL('../../site/'+x.src.slice(2),import.meta.url)));
 });

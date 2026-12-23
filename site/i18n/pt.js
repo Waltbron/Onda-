@@ -42,6 +42,8 @@ t:{
 "No encontramos una opción adecuada ahora.":"Não encontramos uma boa opção agora.",
 "Buscando tu onda…":"Procurando sua onda…","Probá «Próximos días» o «Tirame una onda». Nunca inventamos eventos para completar las tres recomendaciones.":"Tente «Próximos dias» ou «Me mostra uma onda». Nunca inventamos eventos para completar as três sugestões.",
 "{n} propuesta próxima":"{n} programa próximo","{n} propuestas próximas":"{n} programas próximos",
+"Foto: {c}":"Foto: {c}",
+"Foto ilustrativa de uso libre · {c}":"Foto ilustrativa de uso livre · {c}",
 "Imagen: {c}":"Imagem: {c}",
 "FECHA":"DATA","HORA":"HORÁRIO","LUGAR":"LUGAR","PRECIO":"PREÇO","Horario a confirmar":"Horário a confirmar",
 "Horario:":"Horário:","Antes de salir:":"Antes de sair:",

@@ -370,12 +370,19 @@ export function visualesPlaya(items) {
   if (!elegirVisual) {
     const ctx = {}; ctx.globalThis = ctx;
     for (const f of ['format-registry.js', 'visual-selector.js', 'visuals.js']) runInNewContext(fs.readFileSync(path.join(SITE, f), 'utf8'), ctx);
-    elegirVisual = e => ctx.ONDAVisual.select({...e, imageUrl: null});
+    // Primero la foto de la fuente con su crédito (pedido de Javier, 23/12); si no hay, la imagen de ONDA.
+    let fotos = {};
+    try { fotos = JSON.parse(fs.readFileSync(path.join(SITE, 'data/event-images.json'), 'utf8')); } catch {}
+    elegirVisual = e => ctx.ONDAVisual.select(fotos[e.id] && !e.imageUrl ? {...e, ...fotos[e.id]} : e);
   }
   const out = {};
   for (const e of items) {
-    const v = elegirVisual(e), m = /^\.?\/assets\/editorial\/([\w.-]+\.webp)$/.exec(v?.src || '');
-    if (m) out[e.id] = {src: fs.existsSync(path.join(SITE, 'assets/editorial/480', m[1])) ? `/assets/editorial/480/${m[1]}` : `/assets/editorial/${m[1]}`};
+    const v = elegirVisual(e);
+    if (v?.scope === 'foto' && /^https:\/\//.test(v.src)) { out[e.id] = {src: v.src, foto: true, credit: v.credit, url: v.sourceUrl || null}; continue; }
+    const m = /^\.?\/assets\/editorial\/([\w.-]+\.webp)$/.exec(v?.src || '');
+    if (!m) continue;
+    out[e.id] = {src: fs.existsSync(path.join(SITE, 'assets/editorial/480', m[1])) ? `/assets/editorial/480/${m[1]}` : `/assets/editorial/${m[1]}`};
+    if (v.freePhoto) Object.assign(out[e.id], {foto: true, credit: v.credit, url: v.sourceUrl || null});
   }
   return out;
 }
