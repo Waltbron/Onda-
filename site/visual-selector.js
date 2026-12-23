@@ -150,7 +150,7 @@ function candidates(e){
  // Selección flexible: el ambiente ilustra la actividad, no asegura artista, escenario ni fecha.
  const ambient={
   musica:['onda_musica_acustico_jardin_01','onda_musica_concierto_vocal_femenina_01','onda_evento_jazz_ensamble_vivo_01'],
-  fiestas:['onda_lifestyle_patio_nocturno_la_barra_01','onda_fiesta_atardecer_after_01'],
+  fiestas:['onda_lifestyle_patio_nocturno_la_barra_01'],
   cultura:['onda_cultura_exposicion_pintura_sala_historica_01','onda_evento_charla_conferencia_generica_01','onda_cultura_taller_creativo_mosaicos_01'],
   gastronomia:['onda_gastronomia_feria_rambla_piriapolis_01','onda_gastronomia_paella_gigante_piriapolis_01'],
   'aire libre':['onda_naturaleza_caminata_dunas_pasarela_01'],
