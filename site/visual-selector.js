@@ -85,7 +85,7 @@ function candidates(e){
  if(sport&&matches(name+' '+tags,/\bpolo\b/))
   add('onda_deporte_polo_partido_foto_01',98,'formato','Partido de polo');
  // After, sunset o fiesta al atardecer: escena ONDA de atardecer, sin sede reconocible.
- if(music&&matches(info,/\b(after|afters|sunset|atardecer|puesta de sol|day party)\b/)&&!matches(local,/casapueblo/))
+ if(music&&matches(info,/\b(after|afters|sunset|atardecer|puesta de sol|day party)\b/)&&!matches(info,/\b(orquesta|sinfonic[oa]|filarmonic[oa]|coro|camerata)\b/)&&!matches(local,/casapueblo/))
   add('onda_fiesta_atardecer_after_01',86,'formato','Fiesta al atardecer');
 
  // Nuevas escenas aprobadas: compatibilidad de formato, sede y geografía.
