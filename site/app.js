@@ -265,7 +265,7 @@ function loadScript(src){return new Promise((ok,bad)=>{const s=document.createEl
 function loadMap(){if(globalThis.ONDAMapa)return Promise.resolve();if(!mapLoading){const css=document.createElement('link');css.rel='stylesheet';css.href='./vendor/leaflet/leaflet.css';document.head.append(css);mapLoading=loadScript('./vendor/leaflet/leaflet.js').then(()=>loadScript('./mapa.js'));mapLoading.catch(()=>{mapLoading=null})}return mapLoading}
 function zoneCounts(){const c=new Map();for(const e of agendaItems(true))if(e.city)c.set(e.city,(c.get(e.city)||0)+1);return [...c].sort((a,b)=>b[1]-a[1])}
 const plansLabel=n=>T(n===1?'{n} plan':'{n} planes',{n});
-function drawMap(){if(!globalThis.ONDAMapa)return;ONDAMapa.show($('mapCanvas'),$('mapNote'),zoneCounts(),{label:(z,n)=>z+' · '+plansLabel(n),outside:list=>T('Sin punto en el mapa: {z}',{z:list.map(([z,n])=>z+' ('+n+')').join(', ')}),onPick:zone=>{state.mapZone=zone;state.shown=9;renderAgenda();$('eventGrid').scrollIntoView({behavior:'smooth',block:'start'})}})}
+function drawMap(){if(!globalThis.ONDAMapa)return;$('mapNote').hidden=true;ONDAMapa.show($('mapCanvas'),$('mapZones'),zoneCounts(),{label:(z,n)=>z+' · '+plansLabel(n),onPick:zone=>{state.mapZone=zone;state.shown=9;renderAgenda();$('zoneActive').scrollIntoView({behavior:'smooth',block:'start'})}})}
 function toggleMap(){const panel=$('mapPanel'),btn=$('mapToggle');state.mapOpen=panel.hidden;panel.hidden=!state.mapOpen;btn.setAttribute('aria-expanded',String(state.mapOpen));btn.classList.toggle('active',state.mapOpen);
  if(!state.mapOpen)return;$('mapNote').hidden=false;$('mapNote').textContent=T('Cargando el mapa…');
  loadMap().then(drawMap).catch(()=>{$('mapNote').textContent=T('No pudimos cargar el mapa. Revisá la conexión y probá de nuevo.')})}
