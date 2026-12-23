@@ -1,6 +1,6 @@
 # ONDA · Tablero de revisión
 
-Actualizado: 22/12/2026, 23:12 (hora de Uruguay). Se rehace solo cada vez que corren los buscadores (07:10 y 19:10).
+Actualizado: 23/12/2026, 14:13 (hora de Uruguay). Se rehace solo cada vez que corren los buscadores (07:10 y 19:10).
 
 Nada de esta lista está publicado en enonda.app. Para cargar algo, decile a Claude cuál (por ejemplo: «cargá del tablero el 27/12 de Colyn»).
 
@@ -10,11 +10,10 @@ Son del MACA, que se carga solo, pero algo no cerró (fecha rara, posible duplic
 
 - **10/01 · Inauguración: “Esculpir la luz”, de Pablo Atchugarry, y “José Gurvich, 100 años”** · Museo de Arte Contemporáneo Atchugarry — Museo MACA · [ver fuente](https://entradas.macamuseo.org/evento/inauguracion-esculpir-la-luz-de-pablo-atchugarry-y-jose-gurvich-100-anos) · _posible duplicado de «Medio y Medio: Ratones Paranoicos (40 años), abre Passiflorx»_
 
-## Para revisar (77)
+## Para revisar (76)
 
 Planes que encontraron los buscadores y el radar en otras fuentes. Esperan tu visto bueno.
 
-- **22/12 · Torneos semanales de poker** · Poker Room · [ver fuente](https://agendadeleste.com/evento/torneos-semanales-de-poker-20261222-2000)
 - **23/12 · Concierto navideño de la Orquesta Departamental** · Plaza 19 de Abril · [ver fuente](https://maldonado.gub.uy/noticias/orquesta-departamental-invita-disfrutar-sus-clasicos-conciertos-navidenos)
 - **24/12 · NAVIDAD EN SOHO** · Punta del Este · [ver fuente](https://app.entraste.com/events/navidad-en-soho)
 - **24/12 · Navidad en The Grand Hotel** · The Grand Hotel Punta del Este · [ver fuente](https://www.passline.com/eventos/navidad-en-the-grand-hotel)

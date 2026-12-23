@@ -1,13 +1,13 @@
 {
   "schemaVersion": "1.0",
-  "at": "2026-12-23T02:12:00.402Z",
+  "at": "2026-12-23T17:13:59.605Z",
   "mode": "review-only",
   "published": false,
   "sourceFiles": 32,
   "total": 239,
-  "pending": 105,
-  "expired": 117,
-  "possibleDuplicates": 17,
+  "pending": 104,
+  "expired": 119,
+  "possibleDuplicates": 16,
   "invalid": 0,
   "leads": [
     {
@@ -2090,7 +2090,7 @@
       "venue": "Museo de Arte Contemporáneo Atchugarry — Parque MACA",
       "category": "Cultura",
       "sourceUrl": "https://entradas.macamuseo.org/evento/ballet-nacional-sodre",
-      "status": "posible-duplicado",
+      "status": "vencido",
       "sourceFile": "inbox-2026-12-12-recolectores.json",
       "tags": [
         "aire-libre"
@@ -2206,7 +2206,7 @@
       "venue": "Poker Room",
       "category": "Cultura",
       "sourceUrl": "https://agendadeleste.com/evento/torneos-semanales-de-poker-20261222-2000",
-      "status": "pendiente-de-verificar",
+      "status": "vencido",
       "sourceFile": "inbox-2026-12-12-recolectores.json",
       "tags": [],
       "sourceType": "otra-fuente",

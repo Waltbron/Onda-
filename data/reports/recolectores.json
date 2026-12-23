@@ -1,16 +1,10 @@
 {
-  "generadoEn": "2026-12-23T02:09:19.606Z",
-  "hoy": "2026-12-22",
+  "generadoEn": "2026-12-23T17:11:29.112Z",
+  "hoy": "2026-12-23",
   "modo": "recoleccion",
-  "nuevas": 1,
+  "nuevas": 0,
   "publicadas": [],
-  "conDudas": [
-    {
-      "title": "Inauguración: “Esculpir la luz”, de Pablo Atchugarry, y “José Gurvich, 100 años”",
-      "date": "2027-01-10",
-      "duda": "posible duplicado de «Medio y Medio: Ratones Paranoicos (40 años), abre Passiflorx»"
-    }
-  ],
+  "conDudas": [],
   "recolectores": [
     {
       "id": "entraste",
