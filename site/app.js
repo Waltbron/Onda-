@@ -127,7 +127,7 @@ function mediaClasses(visual){
 const CARD_SIZES={rec:'(max-width:720px) 83vw, 31vw',agenda:'(max-width:720px) 28vw, 10vw'};
 function artSrcset(src){const m=/^\.\/assets\/editorial\/([\w.-]+\.webp)$/.exec(src||'');return m?'./assets/editorial/480/'+m[1]+' 480w, '+src+' 840w':''}
 function artSizesAttr(src,sizes){const set=artSrcset(src);return set&&sizes?' srcset="'+escapeHtml(set)+'" sizes="'+escapeHtml(sizes)+'"':''}
-function creditText(visual){return visual&&visual.credit&&(visual.scope==='foto'||visual.freePhoto)?T('Foto: {c}',{c:visual.credit}):''}
+function creditText(visual){return visual&&visual.credit&&(visual.scope==='foto'||visual.freePhoto)?T(visual.imageType==='poster'?'Imagen: {c}':'Foto: {c}',{c:visual.credit}):''}
 function cardCredit(visual){const c=creditText(visual);return c?'<span class="card-credit">'+escapeHtml(c)+'</span>':''}
 function editorialCover(e,visual,sizes){
  const {curated,alternate,final}=visualBackups(e,visual);
