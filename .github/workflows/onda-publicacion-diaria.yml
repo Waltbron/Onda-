@@ -5,6 +5,7 @@ name: ONDA · Publicación diaria de enonda.app
 # y los eventos ya pasados dejen de mostrarse a Google.
 # Escribe la fecha en data/publicacion-diaria.json de la rama que publica Netlify;
 # ese push dispara un deploy de producción (unos 15 créditos de Netlify por día).
+# Antes de publicar prueba las fotos de las tarjetas y quita las rotas (scripts/revisar-imagenes.mjs).
 # Para apagarla: Actions > este flujo > "Disable workflow".
 
 on:
@@ -23,13 +24,20 @@ concurrency:
 jobs:
   publicar:
     runs-on: ubuntu-latest
-    timeout-minutes: 5
+    timeout-minutes: 8
     steps:
       - name: Rama que publica Netlify
         uses: actions/checkout@v4
         with:
           ref: chore/instalar-motor-v3-1
           persist-credentials: true
+      - name: Node 22
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Chequeo de imágenes de las tarjetas (nunca frena la publicación)
+        continue-on-error: true
+        run: node scripts/revisar-imagenes.mjs
       - name: Anotar la fecha de hoy en Uruguay
         run: |
           fecha="$(TZ=America/Montevideo date +%F)"
@@ -39,7 +47,7 @@ jobs:
         run: |
           git config user.name 'ONDA publicación diaria'
           git config user.email 'github-actions[bot]@users.noreply.github.com'
-          git add data/publicacion-diaria.json
+          git add data/publicacion-diaria.json data/estado-imagenes.json site/data/event-images.json 2>/dev/null || git add data/publicacion-diaria.json
           if git diff --cached --quiet; then
             echo "Ya estaba publicada la fecha $FECHA"
             exit 0
