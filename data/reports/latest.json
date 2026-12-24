@@ -1,6 +1,6 @@
 {
   "version": "3.0",
-  "at": "2026-12-24T03:34:46.155Z",
+  "at": "2026-12-24T17:52:32.429Z",
   "mode": "live",
   "status": "ok",
   "activeConnectors": 2,
@@ -43,12 +43,6 @@
     }
   ],
   "issues": [
-    {
-      "type": "pending-review",
-      "sourceId": "idm-actividades",
-      "id": "la-orquesta-departamental-invita-a-sumarse-a-sus-presentaciones-2026-12-23",
-      "why": "publicación no autorizada"
-    },
     {
       "type": "pending-review",
       "sourceId": "idm-actividades",
@@ -101,6 +95,12 @@
       "type": "pending-review",
       "sourceId": "idm-actividades",
       "id": "encuentro-de-tambores-en-punta-del-este-2027-02-08",
+      "why": "publicación no autorizada"
+    },
+    {
+      "type": "pending-review",
+      "sourceId": "idm-actividades",
+      "id": "desfile-en-piriapolis-2027-02-13",
       "why": "publicación no autorizada"
     }
   ],
