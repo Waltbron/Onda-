@@ -42,9 +42,10 @@
    "tipo": "listado",
    "url": "https://app.entraste.com/",
    "fichas": "/(evento|eventos|e|events)/",
-   "max": 30,
+   "max": 80,
    "activo": true,
-   "probar": true
+   "probar": true,
+   "nota": "24/12/2026: el listado tiene más de 50 eventos (muchos de Montevideo) y con max 30 se perdían fiestas del Este; subido a 80."
   },
   {
    "id": "cobraticket",
