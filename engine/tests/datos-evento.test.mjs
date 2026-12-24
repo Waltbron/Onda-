@@ -27,9 +27,20 @@ test('precio de oferta: solo planes pagos; gratis y mixtos van por otro lado', (
   assert.deepEqual(precioDeOferta({priceTier: 'pago', cost: 'Desde USD 100'}), {price: 100, priceCurrency: 'USD'});
 });
 
-test('organizador: solo cuando la fuente lo da', () => {
+test('organizador: solo cuando la fuente lo da, siempre con su web', () => {
   assert.equal(organizadorDe({sourceName: 'MACA · agenda oficial'}).name, 'MACA · Museo de Arte Contemporáneo Atchugarry');
+  assert.equal(organizadorDe({sourceName: 'MACA · reservas oficiales'}).url, 'https://macamuseo.org/');
   assert.deepEqual(organizadorDe({sourceName: 'events.uy', organizerUrl: 'https://www.rochacorre.uy/'}), {'@type': 'Organization', name: 'rochacorre.uy', url: 'https://www.rochacorre.uy/'});
   assert.equal(organizadorDe({sourceName: 'RedTickets'}), null);
   assert.equal(organizadorDe({sourceName: 'X', organizerUrl: 'javascript:alert(1)'}), null);
+});
+
+test('organizador: todo organizador publicado lleva url (pedido de Search Console)', async () => {
+  const fs = await import('node:fs');
+  const data = JSON.parse(fs.readFileSync(new URL('../../site/data/events.json', import.meta.url), 'utf8'));
+  const events = Array.isArray(data) ? data : data.events;
+  for (const e of events) {
+    const o = organizadorDe(e);
+    if (o) assert.match(o.url, /^https:\/\//, e.id);
+  }
 });

@@ -48,7 +48,8 @@ export function precioDeOferta(e) {
 // Organizador solo cuando se sabe: la agenda propia del MACA o el sitio del organizador que da la fuente.
 export function organizadorDe(e) {
   if (/^MACA\b/.test(e.sourceName || '')) {
-    return {'@type': 'Organization', name: 'MACA · Museo de Arte Contemporáneo Atchugarry'};
+    // La web del museo es la misma que usan las fichas de su agenda oficial (macamuseo.org).
+    return {'@type': 'Organization', name: 'MACA · Museo de Arte Contemporáneo Atchugarry', url: 'https://macamuseo.org/'};
   }
   const url = typeof e.organizerUrl === 'string' && /^https:\/\/[^\s<>"']+$/i.test(e.organizerUrl) ? e.organizerUrl : null;
   if (url) return {'@type': 'Organization', name: new URL(url).hostname.replace(/^www\./, ''), url};
