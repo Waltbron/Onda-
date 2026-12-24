@@ -957,5 +957,89 @@
     "imageAlt": "Imagen publicada para Pixel en 104",
     "imageCredit": "Entraste",
     "imageSourceUrl": "https://app.entraste.com/events/pixel"
+  },
+  "prensa-blavicio-first-chapter-open-park-2026-12-28": {
+    "imageUrl": "https://app.entraste.com/events/blavicio-1st-chapter-at-open-park/opengraph-image?f30f232fc873918e",
+    "imageType": "photo",
+    "imageAlt": "Imagen publicada para Blavicio · First Chapter en Open Park",
+    "imageCredit": "Entraste",
+    "imageSourceUrl": "https://app.entraste.com/events/blavicio-1st-chapter-at-open-park"
+  },
+  "entraste-gispy-life-soho-2026-12-28": {
+    "imageUrl": "https://app.entraste.com/events/gispy-life-2812/opengraph-image?f30f232fc873918e",
+    "imageType": "photo",
+    "imageAlt": "Imagen publicada para Gispy Life en Soho",
+    "imageCredit": "Entraste",
+    "imageSourceUrl": "https://app.entraste.com/events/gispy-life-2812"
+  },
+  "prensa-blavicio-second-chapter-open-park-2027-01-05": {
+    "imageUrl": "https://app.entraste.com/events/blavicio-5-de-enero/opengraph-image?f30f232fc873918e",
+    "imageType": "photo",
+    "imageAlt": "Imagen publicada para Blavicio · Second Chapter en Open Park",
+    "imageCredit": "La Nación",
+    "imageSourceUrl": "https://app.entraste.com/events/blavicio-5-de-enero"
+  },
+  "entraste-nye-en-soho-2026-12-31": {
+    "imageUrl": "https://app.entraste.com/events/nye-en-soho/opengraph-image?f30f232fc873918e",
+    "imageType": "photo",
+    "imageAlt": "Imagen publicada para NYE en Soho",
+    "imageCredit": "Entraste",
+    "imageSourceUrl": "https://app.entraste.com/events/nye-en-soho"
+  },
+  "entraste-imanol-theic-soho-2026-12-30": {
+    "imageUrl": "https://app.entraste.com/events/imanol-theic-3012/opengraph-image?f30f232fc873918e",
+    "imageType": "photo",
+    "imageAlt": "Imagen publicada para Imanol Theic en Soho",
+    "imageCredit": "Entraste",
+    "imageSourceUrl": "https://app.entraste.com/events/imanol-theic-3012"
+  },
+  "entraste-palito-bombon-104-2026-12-29": {
+    "imageUrl": "https://app.entraste.com/events/palito-bombon/opengraph-image?f30f232fc873918e",
+    "imageType": "photo",
+    "imageAlt": "Imagen publicada para Palito Bombón en 104",
+    "imageCredit": "Entraste",
+    "imageSourceUrl": "https://app.entraste.com/events/palito-bombon"
+  },
+  "entraste-space-is-a-dream-aguaverde-2027-01-06": {
+    "imageUrl": "https://app.entraste.com/events/spaces-is-a-dream-2027/opengraph-image?f30f232fc873918e",
+    "imageType": "photo",
+    "imageAlt": "Imagen publicada para Space is a Dream en Aguaverde",
+    "imageCredit": "Entraste",
+    "imageSourceUrl": "https://app.entraste.com/events/spaces-is-a-dream-2027"
+  },
+  "entraste-cafe-misterio-narbona-2027-01-06": {
+    "imageUrl": "https://app.entraste.com/events/cafe-misterio-2027/opengraph-image?f30f232fc873918e",
+    "imageType": "photo",
+    "imageAlt": "Imagen publicada para Café Misterio en Narbona",
+    "imageCredit": "Entraste",
+    "imageSourceUrl": "https://app.entraste.com/events/cafe-misterio-2027"
+  },
+  "entraste-blavicio-3rd-chapter-open-park-2027-01-16": {
+    "imageUrl": "https://app.entraste.com/events/blavicio-3rd-chapter-at-open-park/opengraph-image?f30f232fc873918e",
+    "imageType": "photo",
+    "imageAlt": "Imagen publicada para Blavicio · Third Chapter en Open Park",
+    "imageCredit": "Entraste",
+    "imageSourceUrl": "https://app.entraste.com/events/blavicio-3rd-chapter-at-open-park"
+  },
+  "entraste-martinez-brothers-seth-troxler-open-park-2027-02-06": {
+    "imageUrl": "https://app.entraste.com/events/key-presenta-the-martinez-brothers-seth-troxler/opengraph-image?f30f232fc873918e",
+    "imageType": "photo",
+    "imageAlt": "Imagen publicada para The Martínez Brothers y Seth Troxler en Open Park",
+    "imageCredit": "Entraste",
+    "imageSourceUrl": "https://app.entraste.com/events/key-presenta-the-martinez-brothers-seth-troxler"
+  },
+  "entraste-blavicio-4th-chapter-open-park-2027-01-23": {
+    "imageUrl": "https://app.entraste.com/events/blavicio-4st-chapter-at-open-park/opengraph-image?f30f232fc873918e",
+    "imageType": "photo",
+    "imageAlt": "Imagen publicada para Blavicio · Fourth Chapter en Open Park",
+    "imageCredit": "Entraste",
+    "imageSourceUrl": "https://app.entraste.com/events/blavicio-4st-chapter-at-open-park"
+  },
+  "entraste-key-mood-massano-open-park-2027-01-30": {
+    "imageUrl": "https://app.entraste.com/events/key-mood-wmassano-more/opengraph-image?f30f232fc873918e",
+    "imageType": "photo",
+    "imageAlt": "Imagen publicada para Key Mood con Massano en Open Park",
+    "imageCredit": "Entraste",
+    "imageSourceUrl": "https://app.entraste.com/events/key-mood-wmassano-more"
   }
 }
