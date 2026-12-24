@@ -168,14 +168,14 @@
    "tipo": "listado",
    "lector": "texto",
    "url": "https://www.portalbosque.com/",
-   "fichas": "^/actividad/",
+   "fichas": "^/(actividad|portaljam)/",
    "max": 12,
    "ciudad": "La Barra",
    "lugar": "Portal Bosque",
    "categoria": "Música",
    "activo": true,
    "probar": true,
-   "nota": "Sumado 16/12/2026 a pedido de Javier (se nos escapó la Portal Jam del 19/12). robots.txt permite /actividad/ (bloquea API, entradas y cuentas); sus términos no prohíben leer el sitio. Lee las fichas de la portada (actividades abiertas a visitantes). Va a revisión."
+   "nota": "Sumado 16/12/2026 a pedido de Javier (se nos escapó la Portal Jam del 19/12). robots.txt permite /actividad/ (bloquea API, entradas y cuentas); sus términos no prohíben leer el sitio. Lee las fichas de la portada (actividades abiertas a visitantes). Va a revisión. 24/12/2026: las Portal Jam nuevas están en /portaljam/ (no en /actividad/) y por eso no las leía; el patrón ahora toma las dos rutas. robots.txt no bloquea /portaljam/."
   },
   {
    "id": "instagram",
