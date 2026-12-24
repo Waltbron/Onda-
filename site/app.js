@@ -362,6 +362,12 @@ document.addEventListener('load',ev=>{
  if(card){card.classList.toggle('media-banner',layout==='banner');card.classList.toggle('media-side',layout==='side')}
 },true);
 // Foto rota: ilustración compatible -> serigrafía ONDA -> tarjeta tipográfica.
+// Respaldo automático: si una foto no carga, o carga como un cuadrito vacío, la tarjeta pasa sola
+// a la genérica del tipo, después a la de ONDA y al final a un mosaico ONDA hecho con CSS. Nunca queda en blanco.
+document.addEventListener('load',ev=>{
+ const img=ev.target;
+ if(img?.classList?.contains('event-art-img')&&img.naturalWidth>0&&img.naturalWidth<40&&img.naturalHeight<40)img.dispatchEvent(new Event('error'));
+},true);
 document.addEventListener('error',ev=>{
  const img=ev.target;
  if(!img?.classList?.contains('event-art-img'))return;

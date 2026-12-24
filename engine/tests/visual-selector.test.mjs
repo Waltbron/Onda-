@@ -202,3 +202,10 @@ test('MACA: afiche OG se muestra completo y distinto de fotografías recortables
  assert.match(app,/visual\.imageType==='poster'/);
  assert.match(app,/closest\('\.event-card'\)\?\.classList\.remove\('has-poster','media-banner','media-side'\)/);
 });
+
+test('banco por tipo: las fichas de música sin foto se reparten entre las variantes, no siempre la misma',()=>{
+ const counts={};
+ for(let i=0;i<60;i++){const v=select({id:'musica-'+i,title:'Show '+i,category:'Música',place:'Bar',city:'Maldonado',tags:[],description:''});counts[v.id]=(counts[v.id]||0)+1}
+ assert.ok(Object.keys(counts).length>=3,'usa al menos tres variantes');
+ assert.ok(Math.max(...Object.values(counts))<=30,'ninguna variante se lleva más de la mitad');
+});

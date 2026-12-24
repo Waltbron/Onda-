@@ -169,6 +169,8 @@ function candidates(e){
  };
  let pool=sport?(sports[formatId]||[]):(ambient[category]||[]);
  if(culture&&matches(info,/\b(monumento|inauguracion|homenaje)\b/))pool=pool.filter(id=>id!=='onda_cultura_exposicion_pintura_sala_historica_01');
+ // Banco por tipo: cada ficha arranca en una variante distinta según su id, para que no se repita siempre la primera.
+ if(pool.length>1){const k=stableHash(e.id)%pool.length;pool=pool.slice(k).concat(pool.slice(0,k))}
  for(const [i,id] of pool.entries())add(id,22-i,'ambiente','Escena conceptual de la actividad; no representa artistas, lugar ni evento concreto');
 
  return arr.sort((a,b)=>b.score-a.score||a.id.localeCompare(b.id));

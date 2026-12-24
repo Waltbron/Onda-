@@ -17,6 +17,7 @@
     "audit:coverage": "node scripts/coverage-audit.mjs",
     "sources:plan": "node scripts/source-plan.mjs",
     "audit:quality": "node scripts/catalog-health.mjs",
-    "images:discover": "node scripts/image-discovery.mjs --write"
+    "images:discover": "node scripts/image-discovery.mjs --write",
+    "images:check": "node scripts/revisar-imagenes.mjs"
   }
 }

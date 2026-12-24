@@ -103,6 +103,8 @@ async function inspect(event,url){
 }
 async function main(){
  const events=load('site/data/events.json'), prior=load('site/data/event-images.json');
+ // Fotos que el chequeo diario quitó por rotas: no se vuelven a agregar.
+ const rotas=new Set((()=>{try{return load('data/estado-imagenes.json').urlsRotas||[]}catch{return []}})());
  const today=new Intl.DateTimeFormat('en-CA',{timeZone:'America/Montevideo',year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date());
  const pages=e=>[e.sourceUrl,e.ticketUrl,e.organizerUrl].filter((u,j,arr)=>u&&arr.indexOf(u)===j&&eligiblePage(u));
  // Primero se filtra por página específica y después se limita, para que las fichas sin página propia no ocupen el cupo.
@@ -117,7 +119,7 @@ async function main(){
    for(const url of urls.slice(0,2)){
     checked++;
     const media=await inspect(e,url);
-    if(media){result[e.id]=media;added++;break}
+    if(media&&!rotas.has(media.imageUrl)){result[e.id]=media;added++;break}
    }
   }));
  }
