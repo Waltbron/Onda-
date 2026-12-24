@@ -44,7 +44,7 @@
     return [
       T('✨ Mirá este plan en ONDA'),
       '*'+String(e.title||T('Plan en el Este')).trim()+'*',
-      '📅 '+day+'/'+month+'/'+year+time,
+      '📅 '+(/^\d{4}-\d{2}-\d{2}$/.test(e.endDate||'')&&e.endDate>date&&(!time||Date.parse(e.endDate)-Date.parse(date)>86400000)?T('del {a} al {b}',{a:day+'/'+month,b:e.endDate.slice(8,10)+'/'+e.endDate.slice(5,7)+'/'+e.endDate.slice(0,4)}):day+'/'+month+'/'+year+time),
       '📍 '+place,
       e.cost?'🎟️ '+String(e.cost).trim():'',
       // El enlace a ONDA va primero: WhatsApp arma la vista previa con el primer enlace del mensaje.

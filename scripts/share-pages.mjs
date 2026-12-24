@@ -180,7 +180,7 @@ ${fact('Lugar', placeLabel(e))}
 ${fact('Precio', price)}
 </div>
 ${upcoming(e) ? '' : '<p class="empty">Este plan ya pasó. Mirá qué hay en la agenda.</p>'}
-<p class="f-note"><strong>Antes de salir:</strong> ${esc(e.note || 'Comprobá posibles cambios de horario y disponibilidad en la fuente.')}${e.weatherSensitive ? ' · Si es al aire libre, consultá el pronóstico.' : ''}</p>
+<p class="f-note"><strong>Antes de salir:</strong> ${esc(String(e.note || '').replace(/\s*\(consultad[oa] el \d{1,2}\/\d{1,2}\/\d{4}\)/g, '').replace(/,\s*consultad[oa] el \d{1,2}\/\d{1,2}\/\d{4}/g, '').trim() || 'Comprobá posibles cambios de horario y disponibilidad en la fuente.')}${e.weatherSensitive ? ' · Si es al aire libre, consultá el pronóstico.' : ''}</p>
 <div class="f-links">
 ${access.hasDirectTicket && upcoming(e) ? out(access.url, esc(access.label), 'primary') : ''}
 ${upcoming(e) ? `${out(share.whatsapp(e, ORIGIN + '/'), 'Compartir por WhatsApp ↗', 'wa')}
@@ -189,7 +189,7 @@ ${out(share.calendarGoogle(e, ORIGIN + '/'), 'Google Calendar ↗')}` : ''}
 ${out(share.directions(e), 'Cómo llegar ↗')}${upcoming(e) && share.bus(e) ? '\n' + out(share.bus(e), 'En ómnibus con AhiVoy ↗') : ''}
 ${src ? out(src, datos ? 'Publicación del organizador ↗' : 'Fuente original ↗') : ''}
 </div>
-<p class="f-source">${esc(['Fuente: ' + (e.sourceName || 'no informada'), e.checkedAt ? 'revisado el ' + e.checkedAt.split('-').reverse().join('/') : ''].filter(Boolean).join(' · '))}. La publicación original es la referencia para reprogramaciones, suspensión o cambios de precio. ONDA no vende entradas.${datos ? ` Datos abiertos de <a href="https://github.com/${esc(datos[1])}" rel="nofollow noopener">${esc(datos[1].split('/')[1])}</a>.` : ''}</p>
+<p class="f-source">${esc('Fuente: ' + (e.sourceName || 'no informada'))}. La publicación original es la referencia para reprogramaciones, suspensión o cambios de precio. ONDA no vende entradas.${datos ? ` Datos abiertos de <a href="https://github.com/${esc(datos[1])}" rel="nofollow noopener">${esc(datos[1].split('/')[1])}</a>.` : ''}</p>
 <div class="f-links"><a class="more" href="${esc(app)}">Ver en la agenda de ONDA</a></div>
 ${upcoming(e) && e.category === 'Fiestas' ? `<details class="vuelta"><summary>¿Cómo volvés?</summary><p>En temporada, a la salida de una fiesta los autos pueden demorar y salir caros. Conviene dejar la vuelta resuelta antes de ir.</p><p class="vuelta-acciones"><a href="https://wa.me/?text=${encodeURIComponent(`¿Cómo volvemos de ${e.title} (${placeLabel(e)})? ¿Quién maneja, quién pide auto y a qué hora salimos?`)}" rel="noopener" target="_blank">Coordinar con el grupo</a><a href="https://repartija.app/" rel="noopener" target="_blank">Dividir el viaje en Repartija</a></p></details>` : ''}
 </main>

@@ -200,7 +200,7 @@ function item(e){
  const source=e.sourceName?(src?`<a href="${esc(src)}" rel="nofollow noopener">${esc(e.sourceName)}</a>`:esc(e.sourceName)):'';
  return `<li class="plan"><a class="plan-title" href="/e/${encodeURIComponent(e.id)}/">${esc(e.title)}</a>
 <p class="plan-meta"><span>${esc(when(e))}</span><span>${esc(place(e))}</span><span>${esc(TX.categories[e.category]||e.category||'')}</span><span>${esc(price(e))}</span></p>
-${source?`<p class="plan-source">${fill(esc(TX.source),{s:source})}${e.checkedAt?esc(fill(TX.checked,{d:shortDate(e.checkedAt)})):''}</p>`:''}</li>`;
+${source?`<p class="plan-source">${fill(esc(TX.source),{s:source})}</p>`:''}</li>`;
 }
 // Festival: cada noche es una tarjeta con la fecha grande, quién toca, quién abre y los botones
 // para comprar, agendar y mandar por WhatsApp (site/share.js arma el calendario y el mensaje).
@@ -265,7 +265,7 @@ function party(e){
 <p class="card-lugar">${esc(place(e))}</p>
 ${desc?`<p class="card-desc">${esc(desc)}</p>\n`:''}<p class="card-datos"><span class="dato-precio${known?'':' sin-precio'}">${esc(cost)}</span>${age?`<span>${age}</span>`:''}${bar?'<span>Barra libre</span>':''}</p>
 <p class="card-acciones">${ticket?btn(ticket,'b-entradas',e.category==='Deporte'?'Ver info':TX.tickets,e.category==='Deporte'?'Información de {x}':'Entradas para {x}',true):''}${btn(ficha+'calendario.ics','b-cal',TX.addCal,TX.addCalLabel)}${gcal?btn(gcal,'b-cal',TX.gcal,TX.gcalLabel,true):''}${wa?btn(wa,'b-wa',TX.whatsapp,TX.whatsappLabel,true):''}</p>${ride(e)}
-${source?`<p class="card-fuente">${fill(esc(TX.source),{s:source})}${e.checkedAt?esc(fill(TX.checked,{d:shortDate(e.checkedAt)})):''}</p>`:''}</li>`;
+${source?`<p class="card-fuente">${fill(esc(TX.source),{s:source})}</p>`:''}</li>`;
 }
 function renderNewYear(list){
  return compare(list)+list.map(s=>`<section class="tramo"><h2>${esc(s.title)}</h2>\n<ul class="cards">\n${s.items.map(party).join('\n')}\n</ul></section>\n`).join('');
