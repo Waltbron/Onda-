@@ -1,12 +1,12 @@
 {
   "schemaVersion": "1.0",
-  "at": "2026-12-24T02:28:08.422Z",
+  "at": "2026-12-24T17:14:10.481Z",
   "mode": "review-only",
   "published": false,
-  "sourceFiles": 32,
-  "total": 239,
+  "sourceFiles": 33,
+  "total": 240,
   "pending": 104,
-  "expired": 119,
+  "expired": 120,
   "possibleDuplicates": 16,
   "invalid": 0,
   "leads": [
@@ -3157,7 +3157,7 @@
       "venue": "Plaza 19 de Abril",
       "category": "Música",
       "sourceUrl": "https://maldonado.gub.uy/noticias/orquesta-departamental-invita-disfrutar-sus-clasicos-conciertos-navidenos",
-      "status": "pendiente-de-verificar",
+      "status": "vencido",
       "sourceFile": "inbox-2026-12-12.json",
       "tags": [
         "musica-en-vivo",
@@ -3682,6 +3682,20 @@
       "status": "pendiente-de-verificar",
       "sourceFile": "inbox-2026-12-22-recolectores.json",
       "duda": "posible duplicado de «Medio y Medio: Ratones Paranoicos (40 años), abre Passiflorx»",
+      "tags": [],
+      "sourceType": "otra-fuente",
+      "ticketera": null
+    },
+    {
+      "key": "entraste-imanol-theic-30-12-2026-12-30",
+      "title": "Imanol Theic 30.12",
+      "date": "2026-12-30",
+      "city": "Punta del Este",
+      "venue": "",
+      "category": "Cultura",
+      "sourceUrl": "https://app.entraste.com/events/imanol-theic-3012",
+      "status": "pendiente-de-verificar",
+      "sourceFile": "inbox-2026-12-24-recolectores.json",
       "tags": [],
       "sourceType": "otra-fuente",
       "ticketera": null

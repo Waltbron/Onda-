@@ -1,0 +1,22 @@
+{
+  "schemaVersion": "1.0",
+  "project": "ONDA",
+  "generatedAt": "2026-12-24T17:11:36.849Z",
+  "generatedFrom": "recolectores-onda",
+  "ingestionStatus": "review-only",
+  "published": false,
+  "candidates": [
+    {
+      "key": "entraste-imanol-theic-30-12-2026-12-30",
+      "title": "Imanol Theic 30.12",
+      "date": "2026-12-30",
+      "venue": "",
+      "city": "Punta del Este",
+      "category": "Cultura",
+      "sourceUrl": "https://app.entraste.com/events/imanol-theic-3012",
+      "verificationStatus": "descubierto",
+      "publicationAllowed": false,
+      "notes": "23:59; recolector entraste; consulta 2026-12-24 14:11 UYT"
+    }
+  ]
+}
