@@ -1,0 +1,22 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//ONDA//Agenda del Este//ES
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:redtickets-taumaturgos-narakan-2027-01-26@enonda.app
+DTSTAMP:20261224T120000Z
+DTSTART:20270127T003000Z
+DTEND:20270127T023000Z
+SUMMARY:Taumaturgos · Lo que la piedra cuenta
+LOCATION:La Cava\, Pueblo Narakan\, Juan Díaz de Solís 678\, Pueblo Narak
+ an\, Punta del Este\, Maldonado\, Uruguay
+DESCRIPTION:Magia de cerca en La Cava de Narakan: relato\, magia\, mentalis
+ mo y humor\, con un mago distinto cada martes. Abre a las 20:30.\nPrecio: 
+ Precio a confirmar\nFicha en ONDA: https://enonda.app/e/redtickets-taumatu
+ rgos-narakan-2027-01-26/\nConfirmá horario y entradas con el organizador 
+ antes de salir.
+URL:https://enonda.app/e/redtickets-taumaturgos-narakan-2027-01-26/
+STATUS:CONFIRMED
+END:VEVENT
+END:VCALENDAR

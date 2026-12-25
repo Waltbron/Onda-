@@ -1,0 +1,22 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//ONDA//Agenda del Este//ES
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:redtickets-emil-montgomery-oxygene-big-bang-2027-01-15@enonda.app
+DTSTAMP:20261224T120000Z
+DTSTART:20270116T003000Z
+DTEND:20270116T023000Z
+SUMMARY:Emil Montgomery · Oxygène 50 Revisited
+LOCATION:Calle de los Eucaliptus\, Big Bang Nature Stays\, Sauce de Portezu
+ elo\, Maldonado\, Uruguay
+DESCRIPTION:Relectura en vivo de «Oxygène» de Jean-Michel Jarre\, con au
+ riculares binaurales. Mayores de 18.\nPrecio: Precio a confirmar\nFicha en
+  ONDA: https://enonda.app/e/redtickets-emil-montgomery-oxygene-big-bang-20
+ 27-01-15/\nConfirmá horario y entradas con el organizador antes de salir.
+URL:https://enonda.app/e/redtickets-emil-montgomery-oxygene-big-bang-2027-0
+ 1-15/
+STATUS:CONFIRMED
+END:VEVENT
+END:VCALENDAR

@@ -1,0 +1,20 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//ONDA//Agenda del Este//ES
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:venti-chinwezz-y-amigos-2027-01-08@enonda.app
+DTSTAMP:20261224T120000Z
+DTSTART:20270109T000000Z
+DTEND:20270109T020000Z
+SUMMARY:Chinwezz y amigos en Ferona
+LOCATION:Ferona\, Albatros\, La Juanita\, José Ignacio\, Maldonado\, Urugu
+ ay
+DESCRIPTION:Chinwezz y amigos en vivo en Ferona.\nPrecio: Precio a confirma
+ r\nFicha en ONDA: https://enonda.app/e/venti-chinwezz-y-amigos-2027-01-08/
+ \nConfirmá horario y entradas con el organizador antes de salir.
+URL:https://enonda.app/e/venti-chinwezz-y-amigos-2027-01-08/
+STATUS:CONFIRMED
+END:VEVENT
+END:VCALENDAR

@@ -1,0 +1,20 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//ONDA//Agenda del Este//ES
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:brothers-lovers-104-2027-01-02@enonda.app
+DTSTAMP:20261224T120000Z
+DTSTART:20270103T025900Z
+DTEND:20270103T045900Z
+SUMMARY:Lovers en 104
+LOCATION:Ruta 104 km 3\,5\, Manantiales\, Maldonado\, Uruguay
+DESCRIPTION:Fiesta Lovers\, de Brothers\, en el predio 104 de Manantiales.\
+ nPrecio: Precio a confirmar\nFicha en ONDA: https://enonda.app/e/brothers-
+ lovers-104-2027-01-02/\nConfirmá horario y entradas con el organizador an
+ tes de salir.
+URL:https://enonda.app/e/brothers-lovers-104-2027-01-02/
+STATUS:CONFIRMED
+END:VEVENT
+END:VCALENDAR

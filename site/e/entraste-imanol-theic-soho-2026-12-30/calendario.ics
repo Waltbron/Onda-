@@ -1,0 +1,19 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//ONDA//Agenda del Este//ES
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:entraste-imanol-theic-soho-2026-12-30@enonda.app
+DTSTAMP:20261224T120000Z
+DTSTART:20261231T025900Z
+DTEND:20261231T045900Z
+SUMMARY:Imanol Theic en Soho
+LOCATION:Soho\, Punta del Este\, Maldonado\, Uruguay
+DESCRIPTION:Imanol Theic en Soho.\nPrecio: Desde UYU 500 (primera tanda)\nF
+ icha en ONDA: https://enonda.app/e/entraste-imanol-theic-soho-2026-12-30/\
+ nConfirmá horario y entradas con el organizador antes de salir.
+URL:https://enonda.app/e/entraste-imanol-theic-soho-2026-12-30/
+STATUS:CONFIRMED
+END:VEVENT
+END:VCALENDAR

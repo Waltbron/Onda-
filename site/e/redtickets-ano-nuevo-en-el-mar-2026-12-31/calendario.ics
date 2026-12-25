@@ -5,16 +5,17 @@ CALSCALE:GREGORIAN
 METHOD:PUBLISH
 BEGIN:VEVENT
 UID:redtickets-ano-nuevo-en-el-mar-2026-12-31@enonda.app
-DTSTAMP:20261211T120000Z
-DTSTART;VALUE=DATE:20261231
-DTEND;VALUE=DATE:20270102
-SUMMARY:Año Nuevo en el Mar
+DTSTAMP:20261223T120000Z
+DTSTART:20261231T190000Z
+DTEND:20261231T230000Z
+SUMMARY:Año Nuevo en el Mar · salida del 31
 LOCATION:Puerto de Punta del Este\, Punta del Este\, Maldonado\, Uruguay
-DESCRIPTION:Fiesta en barco: el Oceanía sale del puerto de Punta del Este\
- , con Pam Mac Allister. Dos salidas\, 31/12 y 1/1\, de 16:00 a 20:00. Mayo
- res de 18.\nHorario: 16:00 a 20:00 h\nPrecio: Desde USD 80 (primer lote)\n
- Ficha en ONDA: https://enonda.app/e/redtickets-ano-nuevo-en-el-mar-2026-12
- -31/\nConfirmá horario y entradas con el organizador antes de salir.
+DESCRIPTION:Fiesta en barco: el Oceanía sale del puerto de Punta del Este 
+ el 31 de diciembre\, con Pam Mac Allister. Abre a las 16:00\, zarpa 16:30\
+ , atardecer en la isla y vuelta a las 20:00. Hay otra salida el 1 de enero
+ \, con entrada aparte. Mayores de 18.\nPrecio: Desde USD 80 (primer lote)\
+ nFicha en ONDA: https://enonda.app/e/redtickets-ano-nuevo-en-el-mar-2026-1
+ 2-31/\nConfirmá horario y entradas con el organizador antes de salir.
 URL:https://enonda.app/e/redtickets-ano-nuevo-en-el-mar-2026-12-31/
 STATUS:CONFIRMED
 END:VEVENT

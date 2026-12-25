@@ -1,0 +1,22 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//ONDA//Agenda del Este//ES
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:portal-jam-2027-01-13@enonda.app
+DTSTAMP:20261224T120000Z
+DTSTART:20270114T000000Z
+DTEND:20270114T020000Z
+SUMMARY:Portal Jam
+LOCATION:Portal Bosque · El Pez\, Portal Bosque\, afueras de La Barra\, Ma
+ ldonado\, Uruguay
+DESCRIPTION:La Portal Jam del verano: más de 30 músicos en vivo\, invitad
+ os sorpresa\, gastronomía\, arte e instalaciones en Portal Bosque. Abiert
+ a a visitantes y miembros.\nPrecio: Preventa UYU 1.000 · después sube po
+ r lotes\nFicha en ONDA: https://enonda.app/e/portal-jam-2027-01-13/\nConfi
+ rmá horario y entradas con el organizador antes de salir.
+URL:https://enonda.app/e/portal-jam-2027-01-13/
+STATUS:CONFIRMED
+END:VEVENT
+END:VCALENDAR

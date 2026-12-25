@@ -1,0 +1,22 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//ONDA//Agenda del Este//ES
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:redtickets-alta-cata-big-bang-2027-01-13@enonda.app
+DTSTAMP:20261224T120000Z
+DTSTART:20270113T230000Z
+DTEND:20270114T010000Z
+SUMMARY:Alta Cata · vinos de Altos de la Ballena
+LOCATION:Calle de los Eucaliptus\, Big Bang Nature Stays\, Sauce de Portezu
+ elo\, Maldonado\, Uruguay
+DESCRIPTION:Cata de cuatro vinos de la bodega Altos de la Ballena\, cada un
+ o con un bocado\, contada por la gente de la bodega.\nPrecio: Precio a con
+ firmar\nFicha en ONDA: https://enonda.app/e/redtickets-alta-cata-big-bang-
+ 2027-01-13/\nConfirmá horario y entradas con el organizador antes de sali
+ r.
+URL:https://enonda.app/e/redtickets-alta-cata-big-bang-2027-01-13/
+STATUS:CONFIRMED
+END:VEVENT
+END:VCALENDAR

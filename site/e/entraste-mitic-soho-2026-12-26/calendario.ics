@@ -1,0 +1,20 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//ONDA//Agenda del Este//ES
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:entraste-mitic-soho-2026-12-26@enonda.app
+DTSTAMP:20261224T120000Z
+DTSTART:20261227T025900Z
+DTEND:20261227T045900Z
+SUMMARY:Mític en la terraza de Soho
+LOCATION:Terraza de Soho\, Soho\, Punta del Este\, Maldonado\, Uruguay
+DESCRIPTION:Mític en la terraza de Soho\, con Enzo y Z@p.\nPrecio: Desde U
+ YU 500 (primera tanda)\nFicha en ONDA: https://enonda.app/e/entraste-mitic
+ -soho-2026-12-26/\nConfirmá horario y entradas con el organizador antes d
+ e salir.
+URL:https://enonda.app/e/entraste-mitic-soho-2026-12-26/
+STATUS:CONFIRMED
+END:VEVENT
+END:VCALENDAR

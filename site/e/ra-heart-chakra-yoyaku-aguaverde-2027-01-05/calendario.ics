@@ -1,0 +1,22 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//ONDA//Agenda del Este//ES
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:ra-heart-chakra-yoyaku-aguaverde-2027-01-05@enonda.app
+DTSTAMP:20261224T120000Z
+DTSTART:20270105T220000Z
+DTEND:20270106T090000Z
+SUMMARY:Heart Chakra by Yoyaku en Aguaverde
+LOCATION:Aguaverde Wine Lodge\, Camino del Cerro Eguzquiza km 7\, La Barra\
+ , Maldonado\, Uruguay
+DESCRIPTION:House de 19:00 a 06:00 con Satoshi Tomiie\, Nicola Cruz\, Sonja
+  Moonear y Tomas Station b2b Gulp\, más una segunda pista con Vinocio y o
+ tros. Mayores de 18.\nPrecio: Precio a confirmar\nFicha en ONDA: https://e
+ nonda.app/e/ra-heart-chakra-yoyaku-aguaverde-2027-01-05/\nConfirmá horari
+ o y entradas con el organizador antes de salir.
+URL:https://enonda.app/e/ra-heart-chakra-yoyaku-aguaverde-2027-01-05/
+STATUS:CONFIRMED
+END:VEVENT
+END:VCALENDAR

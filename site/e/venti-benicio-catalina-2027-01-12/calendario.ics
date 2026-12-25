@@ -1,0 +1,20 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//ONDA//Agenda del Este//ES
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:venti-benicio-catalina-2027-01-12@enonda.app
+DTSTAMP:20261224T120000Z
+DTSTART:20270113T000000Z
+DTEND:20270113T020000Z
+SUMMARY:Benicio & Catalina en Ferona
+LOCATION:Ferona\, Albatros\, La Juanita\, José Ignacio\, Maldonado\, Urugu
+ ay
+DESCRIPTION:Benicio & Catalina en vivo en Ferona.\nPrecio: Precio a confirm
+ ar\nFicha en ONDA: https://enonda.app/e/venti-benicio-catalina-2027-01-12/
+ \nConfirmá horario y entradas con el organizador antes de salir.
+URL:https://enonda.app/e/venti-benicio-catalina-2027-01-12/
+STATUS:CONFIRMED
+END:VEVENT
+END:VCALENDAR

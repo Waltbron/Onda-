@@ -1,0 +1,22 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//ONDA//Agenda del Este//ES
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:ondapass-whomadewho-casablanca-cipriani-2027-01-04@enonda.app
+DTSTAMP:20261224T120000Z
+DTSTART:20270104T170000Z
+DTEND:20270105T050000Z
+SUMMARY:WhoMadeWho en Casablanca by Cipriani
+LOCATION:Casablanca by Cipriani\, Casablanca Beach Club\, Ruta 10 parada 48
+ \, La Barra\, Maldonado\, Uruguay
+DESCRIPTION:WhoMadeWho en formato DJ set híbrido\, de 14:00 a 02:00. Mayor
+ es de 18 con documento.\nPrecio: USD 150\nFicha en ONDA: https://enonda.ap
+ p/e/ondapass-whomadewho-casablanca-cipriani-2027-01-04/\nConfirmá horario
+  y entradas con el organizador antes de salir.
+URL:https://enonda.app/e/ondapass-whomadewho-casablanca-cipriani-2027-01-04
+ /
+STATUS:CONFIRMED
+END:VEVENT
+END:VCALENDAR

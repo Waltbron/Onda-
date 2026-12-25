@@ -1,0 +1,21 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//ONDA//Agenda del Este//ES
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:prensa-bob-moses-huma-2027-01-06@enonda.app
+DTSTAMP:20261224T120000Z
+DTSTART;VALUE=DATE:20270106
+DTEND;VALUE=DATE:20270107
+SUMMARY:Bob Moses (club set) en HUMA Rooftop
+LOCATION:HUMA Rooftop · The Grand Hotel\, The Grand Hotel\, piso 9\, Playa
+  Brava\, Punta del Este\, Maldonado\, Uruguay
+DESCRIPTION:Bob Moses en club set\, electrónica e indie dance con open bar
+  en el rooftop. Mayores de 21.\nHorario a confirmar\nPrecio: Precio a conf
+ irmar\nFicha en ONDA: https://enonda.app/e/prensa-bob-moses-huma-2027-01-0
+ 6/\nConfirmá horario y entradas con el organizador antes de salir.
+URL:https://enonda.app/e/prensa-bob-moses-huma-2027-01-06/
+STATUS:CONFIRMED
+END:VEVENT
+END:VCALENDAR

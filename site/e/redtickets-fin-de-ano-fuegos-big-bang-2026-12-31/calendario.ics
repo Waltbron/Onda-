@@ -1,0 +1,22 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//ONDA//Agenda del Este//ES
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:redtickets-fin-de-ano-fuegos-big-bang-2026-12-31@enonda.app
+DTSTAMP:20261224T120000Z
+DTSTART:20270101T003000Z
+DTEND:20270101T023000Z
+SUMMARY:Fin de año de fuegos en Big Bang
+LOCATION:Calle de los Eucaliptus\, Big Bang Nature Stays\, Sauce de Portezu
+ elo\, Maldonado\, Uruguay
+DESCRIPTION:Cena de fin de año cerca de la playa\, con fuegos artificiales
+ \, brindis y DJ en vivo. Apto para todo público.\nPrecio: Precio a confir
+ mar\nFicha en ONDA: https://enonda.app/e/redtickets-fin-de-ano-fuegos-big-
+ bang-2026-12-31/\nConfirmá horario y entradas con el organizador antes de
+  salir.
+URL:https://enonda.app/e/redtickets-fin-de-ano-fuegos-big-bang-2026-12-31/
+STATUS:CONFIRMED
+END:VEVENT
+END:VCALENDAR

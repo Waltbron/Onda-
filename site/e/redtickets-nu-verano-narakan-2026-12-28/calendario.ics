@@ -1,0 +1,22 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//ONDA//Agenda del Este//ES
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:redtickets-nu-verano-narakan-2026-12-28@enonda.app
+DTSTAMP:20261224T120000Z
+DTSTART:20261229T000000Z
+DTEND:20261229T020000Z
+SUMMARY:Ñu · verano en Narakan
+LOCATION:Juan Díaz de Solís 678\, Pueblo Narakan\, Punta del Este\, Maldo
+ nado\, Uruguay
+DESCRIPTION:Ñu\, banda bailable de música improvisada y compuesta dirigid
+ a con señas\, con instrumentos acústicos. Abre a las 20:30.\nPrecio: Pre
+ cio a confirmar\nFicha en ONDA: https://enonda.app/e/redtickets-nu-verano-
+ narakan-2026-12-28/\nConfirmá horario y entradas con el organizador antes
+  de salir.
+URL:https://enonda.app/e/redtickets-nu-verano-narakan-2026-12-28/
+STATUS:CONFIRMED
+END:VEVENT
+END:VCALENDAR

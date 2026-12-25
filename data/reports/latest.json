@@ -1,12 +1,12 @@
 {
   "version": "3.0",
-  "at": "2026-12-24T17:52:32.429Z",
+  "at": "2026-12-25T03:17:19.311Z",
   "mode": "live",
   "status": "ok",
   "activeConnectors": 2,
   "automaticUpdatesEnabled": true,
   "publishedChanges": 0,
-  "publicItems": 290,
+  "publicItems": 349,
   "sources": [
     {
       "sourceId": "idm-actividades",

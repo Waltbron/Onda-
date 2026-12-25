@@ -1,0 +1,21 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//ONDA//Agenda del Este//ES
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:prensa-apache-awen-huma-2026-12-26@enonda.app
+DTSTAMP:20261224T120000Z
+DTSTART:20261226T223000Z
+DTEND:20261227T003000Z
+SUMMARY:Apache & Awen en HUMA Rooftop
+LOCATION:HUMA Rooftop · The Grand Hotel\, The Grand Hotel\, piso 9\, Playa
+  Brava\, Punta del Este\, Maldonado\, Uruguay
+DESCRIPTION:Apache & Awen por primera vez en Uruguay\, con música y open b
+ ar en el rooftop de The Grand Hotel. Mayores de 21.\nPrecio: Precio a conf
+ irmar\nFicha en ONDA: https://enonda.app/e/prensa-apache-awen-huma-2026-12
+ -26/\nConfirmá horario y entradas con el organizador antes de salir.
+URL:https://enonda.app/e/prensa-apache-awen-huma-2026-12-26/
+STATUS:CONFIRMED
+END:VEVENT
+END:VCALENDAR

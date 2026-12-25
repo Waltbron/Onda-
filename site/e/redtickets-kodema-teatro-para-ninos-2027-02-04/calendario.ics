@@ -1,0 +1,22 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//ONDA//Agenda del Este//ES
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:redtickets-kodema-teatro-para-ninos-2027-02-04@enonda.app
+DTSTAMP:20261224T120000Z
+DTSTART:20270204T233000Z
+DTEND:20270205T013000Z
+SUMMARY:Kodema · teatro para niños
+LOCATION:Calle de los Eucaliptus\, Big Bang Nature Stays\, Sauce de Portezu
+ elo\, Maldonado\, Uruguay
+DESCRIPTION:Teatro negro al aire libre: un paseo por un jardín con faroles
+  y espíritus de los árboles hechos con títeres gigantes\, luz y música
+ .\nPrecio: Precio a confirmar\nFicha en ONDA: https://enonda.app/e/redtick
+ ets-kodema-teatro-para-ninos-2027-02-04/\nConfirmá horario y entradas con
+  el organizador antes de salir.
+URL:https://enonda.app/e/redtickets-kodema-teatro-para-ninos-2027-02-04/
+STATUS:CONFIRMED
+END:VEVENT
+END:VCALENDAR

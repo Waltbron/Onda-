@@ -1,0 +1,20 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//ONDA//Agenda del Este//ES
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:entraste-key-mood-massano-open-park-2027-01-30@enonda.app
+DTSTAMP:20261224T120000Z
+DTSTART:20270131T020000Z
+DTEND:20270131T090000Z
+SUMMARY:Key Mood con Massano en Open Park
+LOCATION:Open Park\, El Placer\, La Barra\, Maldonado\, Uruguay
+DESCRIPTION:Key Mood con Massano y más artistas en Open Park\, hasta las 6
+ .\nPrecio: Desde USD 30 (lote 2)\nFicha en ONDA: https://enonda.app/e/entr
+ aste-key-mood-massano-open-park-2027-01-30/\nConfirmá horario y entradas 
+ con el organizador antes de salir.
+URL:https://enonda.app/e/entraste-key-mood-massano-open-park-2027-01-30/
+STATUS:CONFIRMED
+END:VEVENT
+END:VCALENDAR

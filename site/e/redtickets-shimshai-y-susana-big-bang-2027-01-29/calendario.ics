@@ -1,0 +1,22 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//ONDA//Agenda del Este//ES
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:redtickets-shimshai-y-susana-big-bang-2027-01-29@enonda.app
+DTSTAMP:20261224T120000Z
+DTSTART:20270129T230000Z
+DTEND:20270130T010000Z
+SUMMARY:Shimshai y Susana Hernández
+LOCATION:Calle de los Eucaliptus\, Big Bang Nature Stays\, Sauce de Portezu
+ elo\, Maldonado\, Uruguay
+DESCRIPTION:Concierto de canción y guitarra de Shimshai y Susana Hernánde
+ z\, su primera vez en Uruguay. Para todo público.\nPrecio: Precio a confi
+ rmar\nFicha en ONDA: https://enonda.app/e/redtickets-shimshai-y-susana-big
+ -bang-2027-01-29/\nConfirmá horario y entradas con el organizador antes d
+ e salir.
+URL:https://enonda.app/e/redtickets-shimshai-y-susana-big-bang-2027-01-29/
+STATUS:CONFIRMED
+END:VEVENT
+END:VCALENDAR

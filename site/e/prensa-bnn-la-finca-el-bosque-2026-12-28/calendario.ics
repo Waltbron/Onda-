@@ -1,0 +1,19 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//ONDA//Agenda del Este//ES
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:prensa-bnn-la-finca-el-bosque-2026-12-28@enonda.app
+DTSTAMP:20261224T120000Z
+DTSTART:20261229T025900Z
+DTEND:20261229T045900Z
+SUMMARY:BNN + La Finca en El Bosque
+LOCATION:El Bosque\, Ruta 10 km 169\, La Barra\, Maldonado\, Uruguay
+DESCRIPTION:Noche de BNN con La Finca en El Bosque.\nPrecio: Desde USD 80\n
+ Ficha en ONDA: https://enonda.app/e/prensa-bnn-la-finca-el-bosque-2026-12-
+ 28/\nConfirmá horario y entradas con el organizador antes de salir.
+URL:https://enonda.app/e/prensa-bnn-la-finca-el-bosque-2026-12-28/
+STATUS:CONFIRMED
+END:VEVENT
+END:VCALENDAR

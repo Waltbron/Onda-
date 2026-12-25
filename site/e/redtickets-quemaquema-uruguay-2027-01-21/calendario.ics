@@ -1,0 +1,22 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//ONDA//Agenda del Este//ES
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:redtickets-quemaquema-uruguay-2027-01-21@enonda.app
+DTSTAMP:20261224T120000Z
+DTSTART:20270121T141100Z
+DTEND:20270122T041100Z
+SUMMARY:QuemaQuema Uruguay
+LOCATION:Calle de los Eucaliptus\, Big Bang Nature Stays\, Sauce de Portezu
+ elo\, Maldonado\, Uruguay
+DESCRIPTION:Festival de música\, movimiento y transformación en Big Bang 
+ Nature Stays\, de las 11:11 del jueves hasta la 01:11 del viernes. Para to
+ do público.\nPrecio: Precio a confirmar\nFicha en ONDA: https://enonda.ap
+ p/e/redtickets-quemaquema-uruguay-2027-01-21/\nConfirmá horario y entrada
+ s con el organizador antes de salir.
+URL:https://enonda.app/e/redtickets-quemaquema-uruguay-2027-01-21/
+STATUS:CONFIRMED
+END:VEVENT
+END:VCALENDAR
