@@ -20,7 +20,7 @@ t:{
 "Gratis / con reserva si corresponde":"Free / booking may be required","Precio a consultar":"Price on request",
 "Sin revisión fechada · confirmar en fuente":"No dated check · confirm at the source",
 "Revisión anterior a 7 días · confirmar en fuente":"Checked over 7 days ago · confirm at the source",
-"Confirmá en la fuente":"Confirm at the source","Fuente: {s} · Entradas: {t}. Confirmá en la fuente.":"Source: {s} · Tickets: {t}. Confirm at the source.","Fuente: {s}. Confirmá en la fuente.":"Source: {s}. Confirm at the source.","del {a} al {b}":"from {a} to {b}","1 función":"1 show","{n} funciones":"{n} shows","desde UYU {p}":"from UYU {p}","Revisado {d}":"Checked {d}","Fuente original":"Original source",
+"Confirmá en la fuente":"Confirm at the source","Fuente: {s} · Entradas: {t}. Confirmá en la fuente.":"Source: {s} · Tickets: {t}. Confirm at the source.","Fuente: {s}. Confirmá en la fuente.":"Source: {s}. Confirm at the source.","del {a} al {b}":"from {a} to {b}","1 show":"1 show","{n} shows":"{n} shows","1 función":"1 show","{n} funciones":"{n} shows","desde UYU {p}":"from UYU {p}","Revisado {d}":"Checked {d}","Fuente original":"Original source",
 "Afiche completo del organizador":"Organizer's full poster","Imagen de referencia":"Reference image","Imagen del evento":"Event image",
 "Portada ONDA · no es el afiche oficial":"ONDA cover · not the official poster",
 "Imagen ilustrativa · no es fotografía del evento":"Illustration · not a photo of the event",
