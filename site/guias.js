@@ -218,7 +218,7 @@ function show(e){
  const gcal=safe(()=>S.calendarGoogle(e,ORIGIN)),wa=safe(()=>S.whatsapp(e,ORIGIN));
  const x=esc(head),hour=/^([01]\d|2[0-3]):[0-5]\d$/.test(e.time||'')?fill(TX.hour,{t:e.time}):'';
  const btn=(href,cls,label,aria,ext)=>`<a class="${cls}" href="${esc(href)}" aria-label="${esc(fill(aria,{x:head}))}"${ext?' rel="noopener" target="_blank"':''}>${esc(label)}</a>`;
- return `<li class="show"><p class="show-fecha"><span class="show-dia">${d.getUTCDate()}</span><span class="show-mes">${esc(DAYS[d.getUTCDay()].slice(0,3))} · ${esc(MONTHS[d.getUTCMonth()].slice(0,3))}</span></p>
+ return `<li class="show" data-hasta="${end(e)}"><p class="show-fecha"><span class="show-dia">${d.getUTCDate()}</span><span class="show-mes">${esc(DAYS[d.getUTCDay()].slice(0,3))} · ${esc(MONTHS[d.getUTCMonth()].slice(0,3))}</span></p>
 <div class="show-info"><a class="show-titulo" href="${ficha}">${x}</a>
 ${opener?`<p class="show-abre">${esc(fill(TX.opens,{x:opener}))}</p>`:''}<p class="show-meta"><span class="show-hora">${esc(hour)}</span><span>${esc(price(e))}</span></p>
 <p class="show-acciones">${ticket?btn(ticket,'b-entradas',TX.tickets,TX.ticketsLabel,true):''}${btn(ficha+'calendario.ics','b-cal',TX.addCal,TX.addCalLabel)}${gcal?btn(gcal,'b-cal',TX.gcal,TX.gcalLabel,true):''}${wa?btn(wa,'b-wa',TX.whatsapp,TX.whatsappLabel,true):''}</p></div></li>`;
@@ -260,7 +260,7 @@ function party(e){
  const x=esc(e.title);
  const btn=(href,cls,label,aria,ext)=>`<a class="${cls}" href="${esc(href)}" aria-label="${esc(fill(aria,{x:e.title}))}"${ext?' rel="noopener" target="_blank"':''}>${esc(label)}</a>`;
  const source=e.sourceName?(src?`<a href="${esc(src)}" rel="nofollow noopener">${esc(e.sourceName)}</a>`:esc(e.sourceName)):'';
- return `<li class="plan-card" data-zona="${areaOf(e.city)}"><p class="card-hora">${esc(hour)}</p>
+ return `<li class="plan-card" data-zona="${areaOf(e.city)}" data-hasta="${end(e)}"><p class="card-hora">${esc(hour)}</p>
 <a class="card-titulo" href="${ficha}">${x}</a>
 <p class="card-lugar">${esc(place(e))}</p>
 ${desc?`<p class="card-desc">${esc(desc)}</p>\n`:''}<p class="card-datos"><span class="dato-precio${known?'':' sin-precio'}">${esc(cost)}</span>${age?`<span>${age}</span>`:''}${bar?'<span>Barra libre</span>':''}</p>
@@ -353,7 +353,7 @@ function beachCard(e){
  const src=srcOf(e);
  const source=e.sourceName?(src?`<a href="${esc(src)}" rel="nofollow noopener">${esc(e.sourceName)}</a>`:esc(e.sourceName)):'';
  const credito=v&&v.src?(v.foto?(v.url?`<a href="${esc(v.url)}" rel="nofollow noopener">${esc(fill(TX.photoBy||'Foto: {c}',{c:v.credit}))}</a>`:esc(fill(TX.photoBy||'Foto: {c}',{c:v.credit}))):esc(TX.illustration||'Ilustración ONDA')):'';
- return `<li class="pv-card" data-zona="${z}"><a class="pv-link" href="/e/${encodeURIComponent(e.id)}/">
+ return `<li class="pv-card" data-zona="${z}" data-hasta="${end(e)}"><a class="pv-link" href="/e/${encodeURIComponent(e.id)}/">
 <span class="pv-img">${img}<span class="pv-fecha">${fecha}</span>${hm?`<span class="pv-hora">${esc(hm)}</span>`:''}</span>
 <span class="pv-cuerpo"><span class="pv-zona">${esc(ZONA_CORTA[z]||e.city||'')}</span><span class="pv-titulo">${esc(e.title)}</span><span class="pv-lugar">${esc(place(e))}</span>
 <span class="pv-datos"><span class="pv-precio ${cls}">${esc(cost)}</span><span class="pv-cat">${esc(TX.categories[e.category]||e.category||'')}</span></span></span></a>
@@ -474,6 +474,11 @@ if(typeof document!=='undefined'){
  // En el teléfono el menú de guías es una fila que se desliza: arranca mostrando la guía en la que estás.
  const here=document.querySelector('.g-header nav a[aria-current]');
  if(here&&here.parentElement&&here.parentElement.scrollWidth>here.parentElement.clientWidth)here.parentElement.scrollLeft=here.offsetLeft-16;
+ // Páginas sin lista que se rehace sola (Fin de Año, Medio y Medio): los planes cuya última fecha ya pasó
+ // se sacan al abrir, sin esperar la publicación diaria. Por día, así nunca se oculta algo en curso.
+ {const hoy=today();for(const c of document.querySelectorAll('[data-hasta]'))if(c.dataset.hasta<hoy)c.remove();
+  for(const g of document.querySelectorAll('.tramo,.pv-mes'))if(!g.querySelector('li'))g.remove();
+  for(const u of document.querySelectorAll('ul.shows'))if(!u.querySelector('li')){const h=u.previousElementSibling;if(h&&h.matches('h2.mes'))h.remove();u.remove()}}
  // Fin de Año: elegir la zona deja a la vista solo los planes de ahí.
  let area='todas';
  const chips=document.getElementById('zonas');

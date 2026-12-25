@@ -244,3 +244,11 @@ test('Candlelight: solo los títulos que empiezan con Candlelight, por mes, con 
     'Candlelight tiene 2 conciertos a la luz de las velas en Punta del Este del sábado 9 de enero al sábado 6 de febrero.');
   assert.match(G0.summary('candlelight', [], '2026-12-21'), /^Por ahora no hay funciones de Candlelight/);
 });
+
+test('las tarjetas de Fin de Año y Medio y Medio llevan su última fecha, para sacarlas en el teléfono cuando pasan', () => {
+  const show = ev('fattoruso', '2026-12-27', {place: 'Medio y Medio', city: 'Punta Ballena', time: '21:30'});
+  assert.match(G.render('medio-y-medio', [show], '2026-12-13'), /<li class="show" data-hasta="2026-12-27">/);
+  const muestra = ev('muestra-larga', '2026-12-20', {endDate: '2027-01-05'});
+  const html = G0.render('agenda', [muestra], '2026-12-21') + G0.render('fin-de-ano', [ev('fiesta', '2026-12-31', {category: 'Fiestas', time: '23:30'})], '2026-12-21');
+  assert.ok(!/data-hasta="2026-12-20"/.test(html), 'un plan de varios días usa su fecha de fin');
+});
