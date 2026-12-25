@@ -403,8 +403,8 @@
 /* Destacado Candlelight con foto (pedido de Javier, 25/12/2026): ancho completo, foto de uso libre con crédito chico. */
 .especiales-grid:has(.especial-candle:not([hidden])){grid-template-columns:repeat(3,minmax(0,1fr))}
 .especial.especial-candle{grid-column:1/-1;order:-1;min-height:300px;justify-content:flex-end;overflow:hidden;isolation:isolate;background:#0E0F1A;color:#FAF7EF;padding:30px 30px 36px}
-.especial-candle .especial-foto{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 38%;z-index:-2;transition:transform .5s}
-.especial-candle::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,rgba(12,9,16,.9) 0%,rgba(12,9,16,.62) 42%,rgba(12,9,16,.08) 100%)}
+.especial-candle .especial-foto{position:absolute;top:0;right:0;bottom:0;left:auto;width:58%;height:100%;object-fit:cover;object-position:center 30%;z-index:-2;transition:transform .5s}
+.especial-candle::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,#0E0F1A 0%,#0E0F1A 40%,rgba(14,15,26,.55) 56%,rgba(14,15,26,0) 78%)}
 .especial-candle:hover .especial-foto{transform:scale(1.03)}
 .especial-candle strong{font-size:clamp(34px,4.2vw,56px);max-width:560px;color:#fff}
 .especial-candle .especial-texto{font-size:14px;max-width:440px}
@@ -413,4 +413,4 @@
 .especial-cta{margin-top:12px;align-self:flex-start;display:inline-flex;align-items:center;gap:8px;background:#FFC46B;color:#1C1626;font-weight:800;font-size:13px;padding:11px 18px;border-radius:99px}
 .especial-cta::after{content:"→";font-size:17px;line-height:1}
 .especial-credito{position:absolute;right:10px;bottom:8px;font-size:9px;font-weight:600;opacity:.8;text-shadow:0 1px 3px #000}
-@media(max-width:720px){.especiales-grid:has(.especial-candle:not([hidden])){grid-template-columns:1fr}.especial.especial-candle{min-height:360px;padding:22px 18px 30px}.especial-candle::before{background:linear-gradient(0deg,rgba(12,9,16,.94) 0%,rgba(12,9,16,.7) 48%,rgba(12,9,16,.12) 100%)}.especial-candle .especial-foto{object-position:center 40%}.especial-candle strong{font-size:34px}}
+@media(max-width:720px){.especiales-grid:has(.especial-candle:not([hidden])){grid-template-columns:1fr}.especial.especial-candle{min-height:360px;padding:22px 18px 30px}.especial-candle::before{background:linear-gradient(0deg,rgba(12,9,16,.94) 0%,rgba(12,9,16,.7) 48%,rgba(12,9,16,.12) 100%)}.especial-candle .especial-foto{left:0;width:100%;object-position:center 40%}.especial-candle strong{font-size:34px}}
