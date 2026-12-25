@@ -1,7 +1,7 @@
 {
   "schemaVersion": "1.0",
   "project": "ONDA",
-  "generatedAt": "2026-12-24T17:11:36.849Z",
+  "generatedAt": "2026-12-25T02:25:32.315Z",
   "generatedFrom": "recolectores-onda",
   "ingestionStatus": "review-only",
   "published": false,
@@ -17,6 +17,66 @@
       "verificationStatus": "descubierto",
       "publicationAllowed": false,
       "notes": "23:59; recolector entraste; consulta 2026-12-24 14:11 UYT"
+    },
+    {
+      "key": "entraste-miss-monique-pde-2027-2027-01-04",
+      "title": "Miss Monique PDE 2027",
+      "date": "2027-01-04",
+      "venue": "Open Park",
+      "city": "Punta del Este",
+      "category": "Cultura",
+      "sourceUrl": "https://app.entraste.com/events/miss-monique-pde-2027",
+      "verificationStatus": "descubierto",
+      "publicationAllowed": false,
+      "notes": "23:00; hasta 2027-01-05; recolector entraste; consulta 2026-12-24 23:25 UYT"
+    },
+    {
+      "key": "entraste-blavicio-at-open-park-05-01-2027-01-05",
+      "title": "BLAVICIO AT OPEN PARK 05.01",
+      "date": "2027-01-05",
+      "venue": "",
+      "city": "Punta del Este",
+      "category": "Cultura",
+      "sourceUrl": "https://app.entraste.com/events/blavicio-5-de-enero",
+      "verificationStatus": "descubierto",
+      "publicationAllowed": false,
+      "notes": "23:59; hasta 2027-01-06; recolector entraste; consulta 2026-12-24 23:25 UYT"
+    },
+    {
+      "key": "entraste-bresh-open-park-6-de-enero-2027-01-06",
+      "title": "BRESH OPEN PARK - 6 DE ENERO",
+      "date": "2027-01-06",
+      "venue": "OPEN PARK",
+      "city": "Punta del Este",
+      "category": "Cultura",
+      "sourceUrl": "https://app.entraste.com/events/bresh-pde",
+      "verificationStatus": "descubierto",
+      "publicationAllowed": false,
+      "notes": "23:59; recolector entraste; consulta 2026-12-24 23:25 UYT"
+    },
+    {
+      "key": "entraste-key-presenta-chris-stassy-2027-01-09",
+      "title": "Key Presenta CHRIS STASSY",
+      "date": "2027-01-09",
+      "venue": "Open Park",
+      "city": "Punta del Este",
+      "category": "Cultura",
+      "sourceUrl": "https://app.entraste.com/events/key-presenta-chris-stassy",
+      "verificationStatus": "descubierto",
+      "publicationAllowed": false,
+      "notes": "23:00; hasta 2027-01-10; recolector entraste; consulta 2026-12-24 23:25 UYT"
+    },
+    {
+      "key": "entraste-key-presenta-argy-2027-01-15",
+      "title": "Key Presenta Argy",
+      "date": "2027-01-15",
+      "venue": "Open Park",
+      "city": "Punta del Este",
+      "category": "Cultura",
+      "sourceUrl": "https://app.entraste.com/events/key-presenta-argy",
+      "verificationStatus": "descubierto",
+      "publicationAllowed": false,
+      "notes": "23:00; hasta 2027-01-16; recolector entraste; consulta 2026-12-24 23:25 UYT"
     }
   ]
 }

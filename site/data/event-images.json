@@ -1041,5 +1041,12 @@
     "imageAlt": "Imagen publicada para Key Mood con Massano en Open Park",
     "imageCredit": "Entraste",
     "imageSourceUrl": "https://app.entraste.com/events/key-mood-wmassano-more"
+  },
+  "maca-acabar-2027-01-17": {
+    "imageUrl": "https://entradas.macamuseo.org/evento/acabar/og?v=5d7b15d5e9",
+    "imageType": "poster",
+    "imageAlt": "Afiche de «ACABAR»",
+    "imageCredit": "MACA · agenda oficial",
+    "imageSourceUrl": "https://entradas.macamuseo.org/evento/acabar"
   }
 }

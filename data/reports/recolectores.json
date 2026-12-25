@@ -1,20 +1,27 @@
 {
-  "generadoEn": "2026-12-24T17:11:36.849Z",
+  "generadoEn": "2026-12-25T02:25:32.315Z",
   "hoy": "2026-12-24",
   "modo": "recoleccion",
-  "nuevas": 1,
-  "publicadas": [],
+  "nuevas": 5,
+  "publicadas": [
+    {
+      "id": "maca-acabar-2027-01-17",
+      "title": "ACABAR",
+      "date": "2027-01-17",
+      "time": "20:00"
+    }
+  ],
   "conDudas": [],
   "recolectores": [
     {
       "id": "entraste",
       "nombre": "Entraste",
       "robots": "allow: /",
-      "encontradas": 16,
-      "fueraDeZona": 10,
+      "encontradas": 30,
+      "fueraDeZona": 19,
       "rechazadas": 0,
       "errores": [],
-      "paginas": 31
+      "paginas": 54
     },
     {
       "id": "mientrada",
@@ -40,11 +47,11 @@
       "id": "maca-entradas",
       "nombre": "MACA · entradas",
       "robots": "allow: /",
-      "encontradas": 2,
+      "encontradas": 3,
       "fueraDeZona": 0,
-      "rechazadas": 0,
+      "rechazadas": 2,
       "errores": [],
-      "paginas": 3
+      "paginas": 6
     },
     {
       "id": "agenda-del-este",
@@ -60,11 +67,11 @@
       "id": "portal-bosque",
       "nombre": "Portal Bosque",
       "robots": "allow: /",
-      "encontradas": 0,
+      "encontradas": 4,
       "fueraDeZona": 0,
       "rechazadas": 2,
       "errores": [],
-      "paginas": 3
+      "paginas": 7
     }
   ]
 }
