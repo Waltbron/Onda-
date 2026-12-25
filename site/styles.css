@@ -400,3 +400,20 @@
 @media(max-width:720px){.agenda-toolbar{gap:8px}.agenda-free,.agenda-saved,.agenda-map{flex:1 1 auto;justify-content:center;padding:9px 10px;font-size:13px}.modal-main>*{flex:1 1 auto;justify-content:center}.map-canvas{height:42vh}}
 @media(prefers-reduced-motion:reduce){.soon-badge::before{animation:none!important}}
 .seguir{margin:-6px 0 18px;border:1px solid var(--cobalt);border-radius:12px;background:#f2f5fd}.seguir summary{cursor:pointer;font-size:13px;font-weight:800;padding:12px 14px}.seguir p{margin:0;padding:0 14px 10px;font-size:12px}.seguir-acciones{display:flex;gap:8px;flex-wrap:wrap}.seguir-acciones a{font-size:12px;font-weight:800;text-decoration:none;padding:10px 12px;border:1px solid var(--cobalt);border-radius:30px;background:#fff;color:var(--cobalt)}
+
+/* Especiales con foto (Candlelight y Medio y Medio, pedido de Javier 25/12/2026): primeros, foto de fondo y crédito chico. */
+.especial.especial-foto-card{order:-1;min-height:330px;justify-content:flex-end;overflow:hidden;isolation:isolate;color:#FAF7EF;padding:26px 26px 34px;background:#0E0F1A}
+.especial-foto-card .especial-foto{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 40%;z-index:-2;transition:transform .5s}
+.especial-foto-card::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(0deg,rgba(12,9,16,.95) 0%,rgba(12,9,16,.72) 45%,rgba(12,9,16,.1) 100%)}
+.especial-foto-card:hover .especial-foto{transform:scale(1.03)}
+.especial-foto-card strong{font-size:clamp(32px,3.4vw,46px);color:#fff}
+.especial-foto-card .especial-texto{font-size:14px;max-width:440px}
+.especial-datos{font-size:12px;font-weight:800;letter-spacing:.3px}
+.especial-datos:empty{display:none}
+.especial-cta{margin-top:12px;align-self:flex-start;display:inline-flex;align-items:center;gap:8px;color:#1C1626;font-weight:800;font-size:13px;padding:11px 18px;border-radius:99px}
+.especial-cta::after{content:"→";font-size:17px;line-height:1}
+.especial-credito{position:absolute;right:10px;bottom:8px;font-size:9px;font-weight:600;opacity:.8;text-shadow:0 1px 3px #000}
+.especial-candle .especial-fecha,.especial-candle .especial-datos{color:#FFC46B}.especial-candle .especial-cta{background:#FFC46B}
+.especial-medio{background:#1A0F0B}.especial-medio .especial-fecha,.especial-medio .especial-datos{color:#FF9B73}.especial-medio .especial-cta{background:#FF8A5C}
+.especial-medio .especial-foto{object-position:center 45%}
+@media(max-width:720px){.especial.especial-foto-card{min-height:340px;padding:22px 18px 30px}.especial-foto-card strong{font-size:32px}}

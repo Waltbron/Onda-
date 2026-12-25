@@ -20,7 +20,7 @@ t:{
 "Gratis / con reserva si corresponde":"Grátis / pode pedir reserva","Precio a consultar":"Preço sob consulta",
 "Sin revisión fechada · confirmar en fuente":"Sem revisão datada · confirme na fonte",
 "Revisión anterior a 7 días · confirmar en fuente":"Revisado há mais de 7 dias · confirme na fonte",
-"Confirmá en la fuente":"Confirme na fonte","Fuente: {s} · Entradas: {t}. Confirmá en la fuente.":"Fonte: {s} · Ingressos: {t}. Confirme na fonte.","Fuente: {s}. Confirmá en la fuente.":"Fonte: {s}. Confirme na fonte.","del {a} al {b}":"de {a} a {b}","Revisado {d}":"Revisado em {d}","Fuente original":"Fonte original",
+"Confirmá en la fuente":"Confirme na fonte","Fuente: {s} · Entradas: {t}. Confirmá en la fuente.":"Fonte: {s} · Ingressos: {t}. Confirme na fonte.","Fuente: {s}. Confirmá en la fuente.":"Fonte: {s}. Confirme na fonte.","del {a} al {b}":"de {a} a {b}","1 show":"1 show","{n} shows":"{n} shows","1 función":"1 sessão","{n} funciones":"{n} sessões","desde UYU {p}":"a partir de UYU {p}","Revisado {d}":"Revisado em {d}","Fuente original":"Fonte original",
 "Afiche completo del organizador":"Cartaz completo do organizador","Imagen de referencia":"Imagem de referência","Imagen del evento":"Imagem do evento",
 "Portada ONDA · no es el afiche oficial":"Capa ONDA · não é o cartaz oficial",
 "Imagen ilustrativa · no es fotografía del evento":"Ilustração · não é foto do evento",
