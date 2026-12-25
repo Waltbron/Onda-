@@ -1,34 +1,27 @@
 {
-  "generadoEn": "2026-12-25T02:25:32.315Z",
-  "hoy": "2026-12-24",
+  "generadoEn": "2026-12-25T17:11:53.321Z",
+  "hoy": "2026-12-25",
   "modo": "recoleccion",
-  "nuevas": 5,
-  "publicadas": [
-    {
-      "id": "maca-acabar-2027-01-17",
-      "title": "ACABAR",
-      "date": "2027-01-17",
-      "time": "20:00"
-    }
-  ],
+  "nuevas": 4,
+  "publicadas": [],
   "conDudas": [],
   "recolectores": [
     {
       "id": "entraste",
       "nombre": "Entraste",
       "robots": "allow: /",
-      "encontradas": 30,
-      "fueraDeZona": 19,
+      "encontradas": 27,
+      "fueraDeZona": 15,
       "rechazadas": 0,
       "errores": [],
-      "paginas": 54
+      "paginas": 45
     },
     {
       "id": "mientrada",
       "nombre": "MiEntrada",
       "robots": "no blocking rule",
-      "encontradas": 0,
-      "fueraDeZona": 10,
+      "encontradas": 3,
+      "fueraDeZona": 7,
       "rechazadas": 0,
       "errores": [],
       "paginas": 11

@@ -1,0 +1,58 @@
+{
+  "schemaVersion": "1.0",
+  "project": "ONDA",
+  "generatedAt": "2026-12-25T17:11:53.321Z",
+  "generatedFrom": "recolectores-onda",
+  "ingestionStatus": "review-only",
+  "published": false,
+  "candidates": [
+    {
+      "key": "mientrada-music-on-board-vol-03-punta-del-este-2026-12-27",
+      "title": "MUSIC ON BOARD VOL.03 - PUNTA DEL ESTE",
+      "date": "2026-12-27",
+      "venue": "Puerto Punta del Este",
+      "city": "Punta del Este",
+      "category": "Cultura",
+      "sourceUrl": "https://www.mientrada.com.uy/evento/music-on-board-vol03-punta-del-este-30981",
+      "verificationStatus": "descubierto",
+      "publicationAllowed": false,
+      "notes": "16:00; hasta 2027-01-03; recolector mientrada; consulta 2026-12-25 14:11 UYT"
+    },
+    {
+      "key": "mientrada-punta-verano-2027-hedkandi-amp-albarino-y-mar-2026-12-30",
+      "title": "PUNTA VERANO 2027 | HEDKANDI &amp; ALBARIÑO Y MAR",
+      "date": "2026-12-30",
+      "venue": "Narbona",
+      "city": "Punta del Este",
+      "category": "Cultura",
+      "sourceUrl": "https://www.mientrada.com.uy/evento/punta-verano-2027-hedkandi-ampamp-albarino-y-mar-30350",
+      "verificationStatus": "descubierto",
+      "publicationAllowed": false,
+      "notes": "16:00; hasta 2027-01-06; recolector mientrada; consulta 2026-12-25 14:11 UYT"
+    },
+    {
+      "key": "mientrada-punta-verano-2027-reveillon-unique-2026-12-31",
+      "title": "PUNTA VERANO 2027 | REVEILLON UNIQUE",
+      "date": "2026-12-31",
+      "venue": "Serena Hotel, Mansa Beach",
+      "city": "Punta del Este",
+      "category": "Cultura",
+      "sourceUrl": "https://www.mientrada.com.uy/evento/punta-verano-2027-reveillon-unique-30351",
+      "verificationStatus": "descubierto",
+      "publicationAllowed": false,
+      "notes": "23:00; hasta 2027-01-07; recolector mientrada; consulta 2026-12-25 14:11 UYT"
+    },
+    {
+      "key": "agenda-del-este-roda-de-samba-en-el-mar-2027-01-02",
+      "title": "Roda de samba en el mar",
+      "date": "2027-01-02",
+      "venue": "Puerto de Punta del Este",
+      "city": "Punta del Este",
+      "category": "Cultura",
+      "sourceUrl": "https://agendadeleste.com/evento/roda-de-samba-en-el-mar-20270102-1600",
+      "verificationStatus": "descubierto",
+      "publicationAllowed": false,
+      "notes": "16:00; recolector agenda-del-este; consulta 2026-12-25 14:11 UYT"
+    }
+  ]
+}
