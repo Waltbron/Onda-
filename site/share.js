@@ -202,7 +202,13 @@
     ['cipriani','Cipriani',/^cipriani\b/i],
     ['vik','VIK',/\bvik\b/i],
     ['lotus-club','Lotus Club',/^lotus\b/i],
-    ['amici','Amici Punta Ballena',/^amici\b/i]
+    ['amici','Amici Punta Ballena',/^amici\b/i],
+    ['big-bang','Big Bang Nature Stays',/big bang nature/i],
+    ['ferona','Ferona',/^ferona\b/i],
+    ['huma-rooftop','HUMA Rooftop',/^huma rooftop\b/i],
+    ['aguaverde','Aguaverde Wine Lodge',/aguaverde/i],
+    ['soho','Soho',/^soho\b/i],
+    ['104','104',/^104\b/i]
   ];
   function venueOf(e){
     const place=String(e&&e.place||'');
