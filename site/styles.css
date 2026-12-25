@@ -412,5 +412,5 @@
 .especial-datos:empty{display:none}
 .especial-cta{margin-top:12px;align-self:flex-start;display:inline-flex;align-items:center;gap:8px;background:#FFC46B;color:#1C1626;font-weight:800;font-size:13px;padding:11px 18px;border-radius:99px}
 .especial-cta::after{content:"→";font-size:17px;line-height:1}
-.especial-credito{position:absolute;right:10px;bottom:8px;font-size:9px;font-weight:600;opacity:.72}
+.especial-credito{position:absolute;right:10px;bottom:8px;font-size:9px;font-weight:600;opacity:.8;text-shadow:0 1px 3px #000}
 @media(max-width:720px){.especiales-grid:has(.especial-candle:not([hidden])){grid-template-columns:1fr}.especial.especial-candle{min-height:360px;padding:22px 18px 30px}.especial-candle::before{background:linear-gradient(0deg,rgba(12,9,16,.94) 0%,rgba(12,9,16,.7) 48%,rgba(12,9,16,.12) 100%)}.especial-candle .especial-foto{object-position:center 58%}.especial-candle strong{font-size:34px}}
