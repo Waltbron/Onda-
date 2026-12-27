@@ -1,8 +1,8 @@
 {
-  "generadoEn": "2026-12-27T01:22:59.791Z",
-  "hoy": "2026-12-26",
+  "generadoEn": "2026-12-27T16:54:37.111Z",
+  "hoy": "2026-12-27",
   "modo": "recoleccion",
-  "nuevas": 1,
+  "nuevas": 0,
   "publicadas": [],
   "conDudas": [],
   "recolectores": [
@@ -10,11 +10,11 @@
       "id": "entraste",
       "nombre": "Entraste",
       "robots": "allow: /",
-      "encontradas": 28,
-      "fueraDeZona": 16,
+      "encontradas": 27,
+      "fueraDeZona": 14,
       "rechazadas": 0,
       "errores": [],
-      "paginas": 47
+      "paginas": 44
     },
     {
       "id": "mientrada",
