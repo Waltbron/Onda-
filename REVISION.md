@@ -1,6 +1,6 @@
 # ONDA · Tablero de revisión
 
-Actualizado: 26/12/2026, 13:18 (hora de Uruguay). Se rehace solo cada vez que corren los buscadores (07:10 y 19:10).
+Actualizado: 26/12/2026, 22:26 (hora de Uruguay). Se rehace solo cada vez que corren los buscadores (07:10 y 19:10).
 
 Nada de esta lista está publicado en enonda.app. Para cargar algo, decile a Claude cuál (por ejemplo: «cargá del tablero el 27/12 de Colyn»).
 
@@ -10,10 +10,11 @@ Son del MACA, que se carga solo, pero algo no cerró (fecha rara, posible duplic
 
 Nada con dudas por ahora.
 
-## Para revisar (60)
+## Para revisar (61)
 
 Planes que encontraron los buscadores y el radar en otras fuentes. Esperan tu visto bueno.
 
+- **26/12 · Reggaeton & Hits - Noviembre** · Soho Punta del Este · [ver fuente](https://app.entraste.com/events/soho-pde)
 - **27/12 · Colyn en Punta del Este · Flama x Boomer** · Roll and Rock Beach House · [ver fuente](https://agendadeleste.com/evento/colyn-flama-x-boomer-20261227-2300)
 - **27/12 · Francisco Da Rosa / Magdalena Píriz / Beto Gorozurreta** · Parque Temático Pueblo Gaucho · [ver fuente](https://maldonado.gub.uy/sites/default/files/2026-12/Programa%20Pueblo%20Gaucho.pdf)
 - **27/12 · MUSIC ON BOARD VOL.03 - PUNTA DEL ESTE** · Puerto Punta del Este · [ver fuente](https://www.mientrada.com.uy/evento/music-on-board-vol03-punta-del-este-30981)

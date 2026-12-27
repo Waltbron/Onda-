@@ -1,0 +1,22 @@
+{
+  "schemaVersion": "1.0",
+  "project": "ONDA",
+  "generatedAt": "2026-12-27T01:22:59.791Z",
+  "generatedFrom": "recolectores-onda",
+  "ingestionStatus": "review-only",
+  "published": false,
+  "candidates": [
+    {
+      "key": "entraste-reggaeton-hits-noviembre-2026-12-26",
+      "title": "Reggaeton & Hits - Noviembre",
+      "date": "2026-12-26",
+      "venue": "Soho Punta del Este",
+      "city": "Punta del Este",
+      "category": "Cultura",
+      "sourceUrl": "https://app.entraste.com/events/soho-pde",
+      "verificationStatus": "descubierto",
+      "publicationAllowed": false,
+      "notes": "23:59; recolector entraste; consulta 2026-12-26 22:22 UYT"
+    }
+  ]
+}
