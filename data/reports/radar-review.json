@@ -1,13 +1,13 @@
 {
   "schemaVersion": "1.0",
-  "at": "2026-12-28T02:05:08.866Z",
+  "at": "2026-12-28T20:47:59.355Z",
   "mode": "review-only",
   "published": false,
-  "sourceFiles": 36,
-  "total": 252,
-  "pending": 95,
-  "expired": 126,
-  "possibleDuplicates": 31,
+  "sourceFiles": 37,
+  "total": 255,
+  "pending": 90,
+  "expired": 135,
+  "possibleDuplicates": 30,
   "invalid": 0,
   "leads": [
     {
@@ -32,7 +32,7 @@
       "venue": "Roll and Rock Beach House",
       "category": "Fiestas",
       "sourceUrl": "https://venti.live/evento/colyn-27-de-diciembre-en-pde",
-      "status": "pendiente-de-verificar",
+      "status": "vencido",
       "sourceFile": "inbox-2026-11-08.json",
       "tags": [
         "electronica"
@@ -1273,7 +1273,7 @@
       "venue": "Narbona PDE",
       "category": "Fiestas y electrónica",
       "sourceUrl": "https://www.passline.com/eventos/2712-my-tribe-opening-you-are-my-tribe",
-      "status": "pendiente-de-verificar",
+      "status": "vencido",
       "sourceFile": "inbox-2026-11-23.json",
       "tags": [
         "electronica"
@@ -1742,7 +1742,7 @@
       "venue": "Medio y Medio",
       "category": "Música en vivo",
       "sourceUrl": "https://www.medioymedio.com/",
-      "status": "pendiente-de-verificar",
+      "status": "vencido",
       "sourceFile": "inbox-2026-11-28.json",
       "tags": [
         "musica-en-vivo"
@@ -1940,7 +1940,7 @@
       "venue": "Punta del Este",
       "category": "Cultura",
       "sourceUrl": "https://app.entraste.com/events/roots",
-      "status": "pendiente-de-verificar",
+      "status": "vencido",
       "sourceFile": "inbox-2026-12-12-recolectores.json",
       "tags": [],
       "sourceType": "otra-fuente",
@@ -2234,7 +2234,7 @@
       "venue": "Narbona PDE",
       "category": "Cultura",
       "sourceUrl": "https://agendadeleste.com/evento/my-tribe-opening-20261227-1900",
-      "status": "posible-duplicado",
+      "status": "vencido",
       "sourceFile": "inbox-2026-12-12-recolectores.json",
       "tags": [],
       "sourceType": "otra-fuente",
@@ -2248,7 +2248,7 @@
       "venue": "Roll and Rock Beach House",
       "category": "Cultura",
       "sourceUrl": "https://agendadeleste.com/evento/colyn-flama-x-boomer-20261227-2300",
-      "status": "pendiente-de-verificar",
+      "status": "vencido",
       "sourceFile": "inbox-2026-12-12-recolectores.json",
       "tags": [
         "electronica"
@@ -2787,7 +2787,7 @@
       "venue": "Parque Temático Pueblo Gaucho",
       "category": "Cultura",
       "sourceUrl": "https://maldonado.gub.uy/sites/default/files/2026-12/Programa%20Pueblo%20Gaucho.pdf",
-      "status": "pendiente-de-verificar",
+      "status": "vencido",
       "sourceFile": "inbox-2026-12-12.json",
       "tags": [
         "aire-libre"
@@ -3502,7 +3502,7 @@
       "venue": "OAK Punta del Este",
       "category": "Fiestas",
       "sourceUrl": "https://venti.live/evento/under-rail-punta-del-este-27-12",
-      "status": "pendiente-de-verificar",
+      "status": "vencido",
       "sourceFile": "inbox-2026-12-16-recolectores.json",
       "tags": [],
       "sourceType": "otra-fuente",
@@ -3778,7 +3778,7 @@
       "venue": "Puerto Punta del Este",
       "category": "Cultura",
       "sourceUrl": "https://www.mientrada.com.uy/evento/music-on-board-vol03-punta-del-este-30981",
-      "status": "pendiente-de-verificar",
+      "status": "vencido",
       "sourceFile": "inbox-2026-12-25-recolectores.json",
       "tags": [],
       "sourceType": "otra-fuente",
@@ -3867,6 +3867,48 @@
       "tags": [
         "electronica"
       ],
+      "sourceType": "otra-fuente",
+      "ticketera": null
+    },
+    {
+      "key": "entraste-farrazo-punta-del-este-2027-01-22",
+      "title": "FARRAZO PUNTA DEL ESTE",
+      "date": "2027-01-22",
+      "city": "Punta del Este",
+      "venue": "",
+      "category": "Cultura",
+      "sourceUrl": "https://app.entraste.com/events/farrazo-punta-del-este",
+      "status": "pendiente-de-verificar",
+      "sourceFile": "inbox-2026-12-28-recolectores.json",
+      "tags": [],
+      "sourceType": "otra-fuente",
+      "ticketera": null
+    },
+    {
+      "key": "agenda-del-este-michael-bibi-en-narbona-punta-del-este-2027-01-02",
+      "title": "Michael Bibi en Narbona Punta del Este",
+      "date": "2027-01-02",
+      "city": "Manantiales",
+      "venue": "Narbona PDE",
+      "category": "Cultura",
+      "sourceUrl": "https://agendadeleste.com/evento/michael-bibi-narbona-20270102-1800",
+      "status": "pendiente-de-verificar",
+      "sourceFile": "inbox-2026-12-28-recolectores.json",
+      "tags": [],
+      "sourceType": "otra-fuente",
+      "ticketera": null
+    },
+    {
+      "key": "agenda-del-este-music-on-punta-del-este-2027-marco-carola-2027-01-02",
+      "title": "Music On Punta del Este 2027 — Marco Carola",
+      "date": "2027-01-02",
+      "city": "Punta del Este",
+      "venue": "Open Park",
+      "category": "Cultura",
+      "sourceUrl": "https://agendadeleste.com/evento/music-on-punta-del-este-2027-marco-carola-20270102-0000",
+      "status": "pendiente-de-verificar",
+      "sourceFile": "inbox-2026-12-28-recolectores.json",
+      "tags": [],
       "sourceType": "otra-fuente",
       "ticketera": null
     }

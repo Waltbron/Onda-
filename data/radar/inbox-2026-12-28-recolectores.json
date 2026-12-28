@@ -1,0 +1,46 @@
+{
+  "schemaVersion": "1.0",
+  "project": "ONDA",
+  "generatedAt": "2026-12-28T20:44:41.175Z",
+  "generatedFrom": "recolectores-onda",
+  "ingestionStatus": "review-only",
+  "published": false,
+  "candidates": [
+    {
+      "key": "entraste-farrazo-punta-del-este-2027-01-22",
+      "title": "FARRAZO PUNTA DEL ESTE",
+      "date": "2027-01-22",
+      "venue": "",
+      "city": "Punta del Este",
+      "category": "Cultura",
+      "sourceUrl": "https://app.entraste.com/events/farrazo-punta-del-este",
+      "verificationStatus": "descubierto",
+      "publicationAllowed": false,
+      "notes": "23:59; hasta 2027-01-23; recolector entraste; consulta 2026-12-28 17:44 UYT"
+    },
+    {
+      "key": "agenda-del-este-michael-bibi-en-narbona-punta-del-este-2027-01-02",
+      "title": "Michael Bibi en Narbona Punta del Este",
+      "date": "2027-01-02",
+      "venue": "Narbona PDE",
+      "city": "Manantiales",
+      "category": "Cultura",
+      "sourceUrl": "https://agendadeleste.com/evento/michael-bibi-narbona-20270102-1800",
+      "verificationStatus": "descubierto",
+      "publicationAllowed": false,
+      "notes": "18:00; recolector agenda-del-este; consulta 2026-12-28 17:44 UYT"
+    },
+    {
+      "key": "agenda-del-este-music-on-punta-del-este-2027-marco-carola-2027-01-02",
+      "title": "Music On Punta del Este 2027 — Marco Carola",
+      "date": "2027-01-02",
+      "venue": "Open Park",
+      "city": "Punta del Este",
+      "category": "Cultura",
+      "sourceUrl": "https://agendadeleste.com/evento/music-on-punta-del-este-2027-marco-carola-20270102-0000",
+      "verificationStatus": "descubierto",
+      "publicationAllowed": false,
+      "notes": "23:00; recolector agenda-del-este; consulta 2026-12-28 17:44 UYT"
+    }
+  ]
+}

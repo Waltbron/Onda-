@@ -1,6 +1,6 @@
 # ONDA · Tablero de revisión
 
-Actualizado: 27/12/2026, 23:05 (hora de Uruguay). Se rehace solo cada vez que corren los buscadores (07:10 y 19:10).
+Actualizado: 28/12/2026, 17:47 (hora de Uruguay). Se rehace solo cada vez que corren los buscadores (07:10 y 19:10).
 
 Nada de esta lista está publicado en enonda.app. Para cargar algo, decile a Claude cuál (por ejemplo: «cargá del tablero el 27/12 de Colyn»).
 
@@ -10,16 +10,10 @@ Son del MACA, que se carga solo, pero algo no cerró (fecha rara, posible duplic
 
 Nada con dudas por ahora.
 
-## Para revisar (62)
+## Para revisar (56)
 
 Planes que encontraron los buscadores y el radar en otras fuentes. Esperan tu visto bueno.
 
-- **27/12 · Colyn en Punta del Este · Flama x Boomer** · Roll and Rock Beach House · [ver fuente](https://agendadeleste.com/evento/colyn-flama-x-boomer-20261227-2300)
-- **27/12 · Francisco Da Rosa / Magdalena Píriz / Beto Gorozurreta** · Parque Temático Pueblo Gaucho · [ver fuente](https://maldonado.gub.uy/sites/default/files/2026-12/Programa%20Pueblo%20Gaucho.pdf)
-- **27/12 · MUSIC ON BOARD VOL.03 - PUNTA DEL ESTE** · Puerto Punta del Este · [ver fuente](https://www.mientrada.com.uy/evento/music-on-board-vol03-punta-del-este-30981)
-- **27/12 · MY TRIBE Opening - You Are My Tribe** · Narbona PDE · [ver fuente](https://www.passline.com/eventos/2712-my-tribe-opening-you-are-my-tribe)
-- **27/12 · ROOTS** · Punta del Este · [ver fuente](https://app.entraste.com/events/roots)
-- **27/12 · UNDER RAIL • PUNTA DEL ESTE • 27.12** · OAK Punta del Este · [ver fuente](https://venti.live/evento/under-rail-punta-del-este-27-12)
 - **28/12 · LA JUANITA PUNTA DEL ESTE** · Medellin Polo Club & Cabalgatas · [ver fuente](https://venti.live/evento/LajuanitaPuntadelEste)
 - **28/12 · WELCOME PUNTA VERANO · PAQUETE DE EVENTOS** · Punta del Este · [ver fuente](https://agendadeleste.com/evento/welcome-punta-verano-package-20261228-0000)
 - **29/12 · Solomun PDE 2026** · Open Park · [ver fuente](https://app.entraste.com/events/solomun-pde-2026)

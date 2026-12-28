@@ -1,28 +1,9 @@
 {
-  "generadoEn": "2026-12-28T02:02:01.170Z",
-  "hoy": "2026-12-27",
+  "generadoEn": "2026-12-28T20:44:41.175Z",
+  "hoy": "2026-12-28",
   "modo": "recoleccion",
-  "nuevas": 2,
-  "publicadas": [
-    {
-      "id": "maca-clase-de-ballet-abierta-al-publico-y-masterclasses-2027-01-23",
-      "title": "Clase de Ballet abierta al publico y Masterclasses",
-      "date": "2027-01-23",
-      "time": "12:00"
-    },
-    {
-      "id": "maca-body-cosmos-clase-de-danza-contemporanea-por-anna-2027-01-23",
-      "title": "Body Cosmos - Clase de danza contemporánea por Anna Solomkina",
-      "date": "2027-01-23",
-      "time": "17:30"
-    },
-    {
-      "id": "maca-cinco-temperamentos-taller-de-danza-y-movimiento-2027-01-24",
-      "title": "Cinco Temperamentos - Taller de danza y movimiento",
-      "date": "2027-01-24",
-      "time": "12:00"
-    }
-  ],
+  "nuevas": 3,
+  "publicadas": [],
   "conDudas": [],
   "recolectores": [
     {
@@ -39,8 +20,8 @@
       "id": "mientrada",
       "nombre": "MiEntrada",
       "robots": "no blocking rule",
-      "encontradas": 3,
-      "fueraDeZona": 7,
+      "encontradas": 2,
+      "fueraDeZona": 8,
       "rechazadas": 0,
       "errores": [],
       "paginas": 11
