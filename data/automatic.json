@@ -298,7 +298,7 @@
     "confidence": "B",
     "status": "verificado",
     "checkedAt": "2026-12-28",
-    "lastSeenAt": "2026-12-28T03:05:06.424Z",
+    "lastSeenAt": "2026-12-28T21:38:35.752Z",
     "evidence": [
       {
         "field": "date",
@@ -355,7 +355,7 @@
     "confidence": "B",
     "status": "verificado",
     "checkedAt": "2026-12-28",
-    "lastSeenAt": "2026-12-28T03:05:06.424Z",
+    "lastSeenAt": "2026-12-28T21:38:35.752Z",
     "evidence": [
       {
         "field": "date",
@@ -408,7 +408,7 @@
     "confidence": "B",
     "status": "verificado",
     "checkedAt": "2026-12-28",
-    "lastSeenAt": "2026-12-28T03:05:06.424Z",
+    "lastSeenAt": "2026-12-28T21:38:35.752Z",
     "evidence": [
       {
         "field": "date",
@@ -465,7 +465,7 @@
     "confidence": "B",
     "status": "verificado",
     "checkedAt": "2026-12-28",
-    "lastSeenAt": "2026-12-28T03:05:06.424Z",
+    "lastSeenAt": "2026-12-28T21:38:35.752Z",
     "evidence": [
       {
         "field": "date",
@@ -518,7 +518,7 @@
     "confidence": "B",
     "status": "verificado",
     "checkedAt": "2026-12-28",
-    "lastSeenAt": "2026-12-28T03:05:06.424Z",
+    "lastSeenAt": "2026-12-28T21:38:35.752Z",
     "evidence": [
       {
         "field": "date",
@@ -571,7 +571,7 @@
     "confidence": "B",
     "status": "verificado",
     "checkedAt": "2026-12-28",
-    "lastSeenAt": "2026-12-28T03:05:06.424Z",
+    "lastSeenAt": "2026-12-28T21:38:35.752Z",
     "evidence": [
       {
         "field": "date",
@@ -624,7 +624,7 @@
     "confidence": "B",
     "status": "verificado",
     "checkedAt": "2026-12-28",
-    "lastSeenAt": "2026-12-28T03:05:06.424Z",
+    "lastSeenAt": "2026-12-28T21:38:35.752Z",
     "evidence": [
       {
         "field": "date",
@@ -677,7 +677,7 @@
     "confidence": "B",
     "status": "verificado",
     "checkedAt": "2026-12-28",
-    "lastSeenAt": "2026-12-28T03:05:06.424Z",
+    "lastSeenAt": "2026-12-28T21:38:35.752Z",
     "evidence": [
       {
         "field": "date",
@@ -724,13 +724,13 @@
       "running"
     ],
     "ticketUrl": null,
-    "organizerUrl": "https://www.rseventosdeportivos.com/mediamarat%C3%B3n",
+    "organizerUrl": "https://www.instagram.com/rseventosdeportivos/",
     "imageUrl": null,
     "timezone": "America/Montevideo",
     "confidence": "B",
     "status": "verificado",
     "checkedAt": "2026-12-28",
-    "lastSeenAt": "2026-12-28T03:05:06.424Z",
+    "lastSeenAt": "2026-12-28T21:38:35.752Z",
     "evidence": [
       {
         "field": "date",
@@ -744,12 +744,16 @@
       },
       {
         "field": "organizer",
-        "text": "https://www.rseventosdeportivos.com/mediamarat%C3%B3n",
+        "text": "https://www.instagram.com/rseventosdeportivos/",
         "origin": "enlace declarado por la fuente"
       }
     ],
     "externalStatus": "",
-    "sourceVerification": "upstream-reviewed-cc-by-4.0"
+    "sourceVerification": "upstream-reviewed-cc-by-4.0",
+    "priceAmount": null,
+    "priceCurrency": null,
+    "priceCheckedAt": null,
+    "ticketera": null
   },
   {
     "id": "brevets-200-300-400-y-600-km-punta-del-este-2027-05-01",
@@ -783,7 +787,7 @@
     "confidence": "B",
     "status": "verificado",
     "checkedAt": "2026-12-28",
-    "lastSeenAt": "2026-12-28T03:05:06.424Z",
+    "lastSeenAt": "2026-12-28T21:38:35.752Z",
     "evidence": [
       {
         "field": "date",
@@ -954,7 +958,7 @@
     "confidence": "B",
     "status": "verificado",
     "checkedAt": "2026-12-28",
-    "lastSeenAt": "2026-12-28T03:05:06.424Z",
+    "lastSeenAt": "2026-12-28T21:38:35.752Z",
     "evidence": [
       {
         "field": "date",
@@ -1011,7 +1015,7 @@
     "confidence": "B",
     "status": "verificado",
     "checkedAt": "2026-12-28",
-    "lastSeenAt": "2026-12-28T03:05:06.424Z",
+    "lastSeenAt": "2026-12-28T21:38:35.752Z",
     "evidence": [
       {
         "field": "date",
@@ -1068,7 +1072,7 @@
     "confidence": "B",
     "status": "verificado",
     "checkedAt": "2026-12-28",
-    "lastSeenAt": "2026-12-28T03:05:06.424Z",
+    "lastSeenAt": "2026-12-28T21:38:35.752Z",
     "evidence": [
       {
         "field": "date",
@@ -1240,7 +1244,7 @@
     "confidence": "B",
     "status": "verificado",
     "checkedAt": "2026-12-28",
-    "lastSeenAt": "2026-12-28T03:05:06.424Z",
+    "lastSeenAt": "2026-12-28T21:38:35.752Z",
     "evidence": [
       {
         "field": "date",
@@ -1297,7 +1301,7 @@
     "confidence": "B",
     "status": "verificado",
     "checkedAt": "2026-12-28",
-    "lastSeenAt": "2026-12-28T03:05:06.424Z",
+    "lastSeenAt": "2026-12-28T21:38:35.752Z",
     "evidence": [
       {
         "field": "date",

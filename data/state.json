@@ -2,32 +2,32 @@
   "schema": 1,
   "sources": {
     "events-uy-deportes": {
-      "successes": 60,
+      "successes": 61,
       "failures": 0,
-      "lastAttemptAt": "2026-12-28T03:05:06.424Z",
-      "lastSuccessAt": "2026-12-28T03:05:06.424Z",
+      "lastAttemptAt": "2026-12-28T21:38:35.752Z",
+      "lastSuccessAt": "2026-12-28T21:38:35.752Z",
       "status": "ok",
       "lastError": null,
       "lastFound": 15
     },
     "idm-actividades": {
-      "successes": 50,
+      "successes": 51,
       "failures": 0,
-      "lastAttemptAt": "2026-12-28T03:05:06.424Z",
-      "lastSuccessAt": "2026-12-28T03:05:06.424Z",
+      "lastAttemptAt": "2026-12-28T21:38:35.752Z",
+      "lastSuccessAt": "2026-12-28T21:38:35.752Z",
       "status": "revisión",
       "lastError": null,
       "lastFound": 10
     },
     "tickantel-maldonado": {
-      "successes": 29,
+      "successes": 30,
       "failures": 0,
-      "lastAttemptAt": "2026-12-28T03:05:06.424Z",
-      "lastSuccessAt": "2026-12-28T03:05:06.424Z",
+      "lastAttemptAt": "2026-12-28T21:38:35.752Z",
+      "lastSuccessAt": "2026-12-28T21:38:35.752Z",
       "status": "ok",
       "lastError": null,
       "lastFound": 0
     }
   },
-  "lastSuccessfulRunAt": "2026-12-28T03:05:06.424Z"
+  "lastSuccessfulRunAt": "2026-12-28T21:38:35.752Z"
 }
