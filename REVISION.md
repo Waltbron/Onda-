@@ -1,6 +1,6 @@
 # ONDA · Tablero de revisión
 
-Actualizado: 27/12/2026, 13:57 (hora de Uruguay). Se rehace solo cada vez que corren los buscadores (07:10 y 19:10).
+Actualizado: 27/12/2026, 23:05 (hora de Uruguay). Se rehace solo cada vez que corren los buscadores (07:10 y 19:10).
 
 Nada de esta lista está publicado en enonda.app. Para cargar algo, decile a Claude cuál (por ejemplo: «cargá del tablero el 27/12 de Colyn»).
 
@@ -10,7 +10,7 @@ Son del MACA, que se carga solo, pero algo no cerró (fecha rara, posible duplic
 
 Nada con dudas por ahora.
 
-## Para revisar (60)
+## Para revisar (62)
 
 Planes que encontraron los buscadores y el radar en otras fuentes. Esperan tu visto bueno.
 
@@ -33,6 +33,7 @@ Planes que encontraron los buscadores y el radar en otras fuentes. Esperan tu vi
 - **31/12 · Sensation New Years Eve · #GetTheKey** · 104 · [ver fuente](https://agendadeleste.com/evento/sensation-new-years-eve-20261231-2359)
 - **31/12 · Torneos semanales de poker** · Poker Room · [ver fuente](https://agendadeleste.com/evento/torneos-semanales-de-poker-20261231-2000)
 - **01/01 · Año Nuevo en el Mar · Punta del Este** · Puerto de Punta del Este · [ver fuente](https://agendadeleste.com/evento/ano-nuevo-en-el-mar-punta-del-este-20261231-1600)
+- **01/01 · Polonia** · Punta del Este · [ver fuente](https://app.entraste.com/events/polonia)
 - **02/01 · Ensamble OI** · Arboretum Lussich · [ver fuente](https://maldonado.gub.uy/sites/default/files/2026-12/Programa%20Arboretum%20Verano%202027.pdf)
 - **02/01 · Music On PDE 2027** · Open Park · [ver fuente](https://app.entraste.com/events/music-on-pde-2027)
 - **02/01 · Roda de samba en el mar** · Puerto de Punta del Este · [ver fuente](https://agendadeleste.com/evento/roda-de-samba-en-el-mar-20270102-1600)
@@ -41,6 +42,7 @@ Planes que encontraron los buscadores y el radar en otras fuentes. Esperan tu vi
 - **03/01 · Raúl Cejas / Agustín Cima / Trovadores Esteños** · Parque Temático Pueblo Gaucho · [ver fuente](https://maldonado.gub.uy/sites/default/files/2026-12/Programa%20Pueblo%20Gaucho.pdf)
 - **03/01 · WELCOME PUNTA VERANO · PAQUETE DE EVENTOS** · Punta del Este · [ver fuente](https://agendadeleste.com/evento/welcome-punta-verano-package-20261228-0000)
 - **04/01 · Tennis Camp de la Academia de Rafael Nadal** · Cantegril Country Club · [ver fuente](https://maldonado.gub.uy/turismo-deportivo)
+- **05/01 · Beat House Session 5** · Punta del Este · [ver fuente](https://app.entraste.com/events/beat-house-session-5)
 - **06/01 · ESTE ARTE 2027** · Pavilion VIK · [ver fuente](https://es.estearte.com/info)
 - **09/01 · Key Presenta CHRIS STASSY** · Open Park · [ver fuente](https://app.entraste.com/events/key-presenta-chris-stassy)
 - **09/01 · OPEN DEL VERANO** · Bajada de Solanas · [ver fuente](https://maldonado.gub.uy/turismo-deportivo)

@@ -1,0 +1,34 @@
+{
+  "schemaVersion": "1.0",
+  "project": "ONDA",
+  "generatedAt": "2026-12-28T02:02:01.170Z",
+  "generatedFrom": "recolectores-onda",
+  "ingestionStatus": "review-only",
+  "published": false,
+  "candidates": [
+    {
+      "key": "entraste-polonia-2027-01-01",
+      "title": "Polonia",
+      "date": "2027-01-01",
+      "venue": "",
+      "city": "Punta del Este",
+      "category": "Cultura",
+      "sourceUrl": "https://app.entraste.com/events/polonia",
+      "verificationStatus": "descubierto",
+      "publicationAllowed": false,
+      "notes": "23:59; recolector entraste; consulta 2026-12-27 23:02 UYT"
+    },
+    {
+      "key": "entraste-beat-house-session-5-2027-01-05",
+      "title": "Beat House Session 5",
+      "date": "2027-01-05",
+      "venue": "",
+      "city": "Punta del Este",
+      "category": "Cultura",
+      "sourceUrl": "https://app.entraste.com/events/beat-house-session-5",
+      "verificationStatus": "descubierto",
+      "publicationAllowed": false,
+      "notes": "23:59; recolector entraste; consulta 2026-12-27 23:02 UYT"
+    }
+  ]
+}

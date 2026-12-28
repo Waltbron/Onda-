@@ -1,11 +1,11 @@
 {
   "schemaVersion": "1.0",
-  "at": "2026-12-27T16:57:46.998Z",
+  "at": "2026-12-28T02:05:08.866Z",
   "mode": "review-only",
   "published": false,
-  "sourceFiles": 35,
-  "total": 250,
-  "pending": 93,
+  "sourceFiles": 36,
+  "total": 252,
+  "pending": 95,
   "expired": 126,
   "possibleDuplicates": 31,
   "invalid": 0,
@@ -3837,6 +3837,36 @@
       "status": "vencido",
       "sourceFile": "inbox-2026-12-26-recolectores.json",
       "tags": [],
+      "sourceType": "otra-fuente",
+      "ticketera": null
+    },
+    {
+      "key": "entraste-polonia-2027-01-01",
+      "title": "Polonia",
+      "date": "2027-01-01",
+      "city": "Punta del Este",
+      "venue": "",
+      "category": "Cultura",
+      "sourceUrl": "https://app.entraste.com/events/polonia",
+      "status": "pendiente-de-verificar",
+      "sourceFile": "inbox-2026-12-27-recolectores.json",
+      "tags": [],
+      "sourceType": "otra-fuente",
+      "ticketera": null
+    },
+    {
+      "key": "entraste-beat-house-session-5-2027-01-05",
+      "title": "Beat House Session 5",
+      "date": "2027-01-05",
+      "city": "Punta del Este",
+      "venue": "",
+      "category": "Cultura",
+      "sourceUrl": "https://app.entraste.com/events/beat-house-session-5",
+      "status": "pendiente-de-verificar",
+      "sourceFile": "inbox-2026-12-27-recolectores.json",
+      "tags": [
+        "electronica"
+      ],
       "sourceType": "otra-fuente",
       "ticketera": null
     }

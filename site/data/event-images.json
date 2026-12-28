@@ -1048,5 +1048,26 @@
     "imageAlt": "Afiche de «ACABAR»",
     "imageCredit": "MACA · agenda oficial",
     "imageSourceUrl": "https://entradas.macamuseo.org/evento/acabar"
+  },
+  "maca-clase-de-ballet-abierta-al-publico-y-masterclasses-2027-01-23": {
+    "imageUrl": "https://entradas.macamuseo.org/evento/clase-de-ballet-abierta-al-publico-y-masterclasses/og?v=91b3a35f30",
+    "imageType": "poster",
+    "imageAlt": "Afiche de «Clase de Ballet abierta al publico y Masterclasses»",
+    "imageCredit": "MACA · agenda oficial",
+    "imageSourceUrl": "https://entradas.macamuseo.org/evento/clase-de-ballet-abierta-al-publico-y-masterclasses"
+  },
+  "maca-body-cosmos-clase-de-danza-contemporanea-por-anna-2027-01-23": {
+    "imageUrl": "https://entradas.macamuseo.org/evento/body-cosmos-clase-de-danza-contemporanea-por-anna-solomkina/og?v=fc93c505ff",
+    "imageType": "poster",
+    "imageAlt": "Afiche de «Body Cosmos - Clase de danza contemporánea por Anna Solomkina»",
+    "imageCredit": "MACA · agenda oficial",
+    "imageSourceUrl": "https://entradas.macamuseo.org/evento/body-cosmos-clase-de-danza-contemporanea-por-anna-solomkina"
+  },
+  "maca-cinco-temperamentos-taller-de-danza-y-movimiento-2027-01-24": {
+    "imageUrl": "https://entradas.macamuseo.org/evento/cinco-temperamentos/og?v=c6b0aed1a8",
+    "imageType": "poster",
+    "imageAlt": "Afiche de «Cinco Temperamentos - Taller de danza y movimiento»",
+    "imageCredit": "MACA · agenda oficial",
+    "imageSourceUrl": "https://entradas.macamuseo.org/evento/cinco-temperamentos"
   }
 }
