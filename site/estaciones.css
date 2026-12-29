@@ -131,3 +131,4 @@ html[data-radio="noche"] .estacion .pv-zona{color:var(--estacion)}
 .estacion .pl-hero-cta a{padding:8px 18px;font-size:14.5px;line-height:1.25}
 html[data-radio="noche"] .estacion .modo .luna{display:none}
 html[data-radio="noche"] .estacion .modo .sol{display:block}
+.estacion .g-main .pf figcaption a{color:rgba(255,255,255,.92)}
