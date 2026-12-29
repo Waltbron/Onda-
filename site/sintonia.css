@@ -45,7 +45,6 @@
 .sp-day.is-quiet{cursor:default;opacity:.45}
 .sp-day.on i{background:var(--cobalt);opacity:1;width:9px}
 .sp-day.on b{background:var(--cobalt);color:#fff}
-.sp-day.on{box-shadow:inset 0 3px 0 var(--accent)}
 .sp-wave{position:absolute;left:0;top:0;pointer-events:none;overflow:visible}
 .sp-wave path{fill:none;stroke:var(--accent);stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 .sp-month,.sp-gap{flex:none;align-self:stretch;display:flex;align-items:flex-end;padding:0 4px 20px;font:800 10px var(--sans);letter-spacing:1.4px;text-transform:uppercase;color:var(--cobalt)}
