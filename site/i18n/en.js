@@ -3,6 +3,7 @@
 // Los datos de cada plan (título, descripción, lugar, precio) quedan en español, como vienen de la fuente.
 globalThis.ONDA_I18N={lang:"en",locale:"en-US",
 t:{
+"Modo día":"Day mode","Modo noche":"Night mode",
 "Gratis":"Free","Precio a confirmar":"Price TBC","Guardados":"Saved","a conf.":"TBC","Siguen estos días ({n})":"Still on these days ({n})","Ver {n}":"Show {n}","Ver detalle":"See details","Desde {p}":"From {p}","Sin planes":"No plans","con estos filtros":"with these filters",
 "Mañana":"Tomorrow","Varios días":"Several days","En curso":"On now","Empieza en {n} min":"Starts in {n} min","Empieza en {n} h":"Starts in {n} h","Hoy":"Today","Sacar {t} de guardados":"Remove {t} from saved","Guardar {t}":"Save {t}","Guardado":"Saved","Guardar":"Save","Todavía no guardaste planes. Tocá el ♡ de un plan para tenerlo acá.":"You haven't saved any plans yet. Tap a plan's ♡ to keep it here.","{n} plan":"{n} plan","{n} planes":"{n} plans","Cargando el mapa…":"Loading the map…","No pudimos cargar el mapa. Revisá la conexión y probá de nuevo.":"We couldn't load the map. Check your connection and try again.","Planes en {z}":"Plans in {z}","Quitar la zona {z}":"Remove the {z} area","Ver todas las zonas":"See all areas",
 "Cultura":"Culture","Música":"Music","Fiestas":"Parties","Deporte":"Sports","Encuentros":"Meetups","Gastronomía":"Food & drink","Bienestar":"Wellness","Aire libre":"Outdoors",

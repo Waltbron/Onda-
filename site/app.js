@@ -506,6 +506,12 @@ document.addEventListener('click',ev=>{
 });
 // En la vista previa (githack) las guías y especiales no existen: esos accesos abren las páginas publicadas.
 if(/(^|\.)githack\.com$/.test(location.hostname))document.querySelectorAll('a[href^="/"]').forEach(a=>{a.href='https://enonda.app'+a.getAttribute('href')});
+// Día o noche: sigue la hora de Uruguay; el botón permite cambiarlo a mano y se recuerda en el teléfono.
+(()=>{const b=document.getElementById('modoBtn'),root=document.documentElement;if(!b||!window.ondaModoHora)return;
+ const pintar=()=>{const noche=root.dataset.radio==='noche',label=T(noche?'Modo día':'Modo noche');b.setAttribute('aria-label',label);b.title=label;document.querySelector('meta[name="theme-color"]')?.setAttribute('content',noche?'#0d1220':'#FAF7EF')};
+ b.addEventListener('click',()=>{const nuevo=root.dataset.radio==='noche'?'dia':'noche';root.dataset.radio=nuevo;try{nuevo===ondaModoHora()?localStorage.removeItem('onda-modo'):localStorage.setItem('onda-modo',nuevo)}catch(e){}pintar()});
+ document.addEventListener('visibilitychange',()=>{if(document.hidden)return;let m;try{m=localStorage.getItem('onda-modo')}catch(e){}root.dataset.radio=m==='dia'||m==='noche'?m:ondaModoHora();pintar()});
+ pintar()})();
 // Las teclas se hunden como las de una radio y recién ahí abren su página (menos de dos décimas).
 (()=>{const teclas=document.querySelector('.teclas');if(!teclas)return;
  teclas.addEventListener('click',ev=>{const a=ev.target.closest('a');if(!a||ev.defaultPrevented||ev.button||ev.metaKey||ev.ctrlKey||ev.shiftKey||ev.altKey||matchMedia('(prefers-reduced-motion: reduce)').matches)return;ev.preventDefault();a.classList.add('hundida');setTimeout(()=>location.assign(a.href),140)});
