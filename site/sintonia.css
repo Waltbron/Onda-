@@ -52,7 +52,7 @@
 
 /* Agenda compacta */
 .plan-list{display:block}
-.plan-list .day-head{display:flex;align-items:baseline;justify-content:space-between;gap:10px;margin:0;padding:28px 0 9px;border-bottom:1.5px solid var(--ink);font:400 27px/1.1 var(--serif);letter-spacing:-.4px;text-transform:none}
+.plan-list .day-head{display:flex;align-items:baseline;justify-content:space-between;gap:10px;margin:0;padding:28px 0 9px;border-bottom:1.5px solid var(--ink);font:400 clamp(22px,6vw,27px)/1.1 var(--serif);letter-spacing:-.4px;text-transform:none}
 .plan-list .day-head small{flex:none;font:700 12px var(--sans);color:var(--quiet)}
 .plan-row{position:relative;display:grid;grid-template-columns:52px minmax(0,1fr);gap:0 12px;padding:18px 0;border-bottom:1px solid var(--line)}
 .plan-time{font:800 16px/1.4 var(--sans);font-variant-numeric:tabular-nums}
@@ -71,9 +71,9 @@
 .plan-saved{color:var(--accent);font-size:15px}
 .plan-row .soon-badge{font-size:11px;padding:2px 9px}
 .plan-row .soon-badge.is-today{display:none}
-/* La foto o el afiche, entero: caja de alto fijo para que la lista no salte mientras cargan */
+/* La foto o el afiche, entero y con su propia proporción; 4:3 reserva el lugar mientras carga */
 .plan-thumb{max-width:360px;margin-top:12px}
-.plan-thumb .editorial-art{position:static;display:block;width:100%;height:auto;aspect-ratio:4/3;object-fit:contain;object-position:left center}
+.plan-thumb .editorial-art{position:static;display:block;width:100%;height:auto;max-height:300px;aspect-ratio:auto 4/3;object-fit:contain;object-position:left center}
 .plan-thumb .editorial-cover{display:none}
 .plan-thumb .card-credit{position:static;display:block;margin-top:3px;padding:0;background:none;color:var(--quiet);font:500 9.5px/1.3 var(--sans);text-align:left}
 .running{border-bottom:1px solid var(--line)}
