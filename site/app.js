@@ -506,6 +506,11 @@ document.addEventListener('click',ev=>{
 });
 // En la vista previa (githack) las guías y especiales no existen: esos accesos abren las páginas publicadas.
 if(/(^|\.)githack\.com$/.test(location.hostname))document.querySelectorAll('a[href^="/"]').forEach(a=>{a.href='https://enonda.app'+a.getAttribute('href')});
+// Las teclas se hunden como las de una radio y recién ahí abren su página (menos de dos décimas).
+(()=>{const teclas=document.querySelector('.teclas');if(!teclas)return;
+ teclas.addEventListener('click',ev=>{const a=ev.target.closest('a');if(!a||ev.defaultPrevented||ev.button||ev.metaKey||ev.ctrlKey||ev.shiftKey||ev.altKey||matchMedia('(prefers-reduced-motion: reduce)').matches)return;ev.preventDefault();a.classList.add('hundida');setTimeout(()=>location.assign(a.href),140)});
+ // Al volver atrás la tecla vuelve a su lugar.
+ addEventListener('pageshow',()=>teclas.querySelectorAll('.hundida').forEach(k=>k.classList.remove('hundida')))})();
 // Especiales de temporada en la portada: cada acceso se oculta solo después de su fecha (data-hasta, hora de Uruguay).
 (function(){const hoy=uyToday();let quedan=0;document.querySelectorAll('.especial[data-hasta]').forEach(a=>{if(a.dataset.hasta<hoy)a.hidden=true;else quedan++});document.querySelectorAll('.mobile-menu-especial[data-hasta]').forEach(a=>{if(a.dataset.hasta<hoy)a.hidden=true});const s=$('especiales');if(s&&!quedan)s.hidden=true;
 // Menú del celular: se cierra al elegir una opción o al tocar fuera.

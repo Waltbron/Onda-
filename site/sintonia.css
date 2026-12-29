@@ -10,8 +10,9 @@
 /* Teclas fijas, como las estaciones guardadas de una radio: siempre a un toque (pedido de Javier, 29/12/2026) */
 .teclas{display:flex;gap:4px;padding:1px 0 8px}
 .teclas a{flex:1 1 0;min-width:0;display:grid;place-items:center;min-height:38px;padding:0 4px;border:1.5px solid var(--ink);border-radius:3px 3px 10px 10px;background:#fffefb;box-shadow:0 3px 0 var(--ink);font:800 12.5px/1.1 var(--sans);text-align:center;text-decoration:none}
-.teclas a:active{transform:translateY(3px);box-shadow:none}
+.teclas a:is(:active,.hundida){transform:translateY(3px);box-shadow:none}
 .teclas a[hidden]{display:none}
+@media(prefers-reduced-motion:no-preference){.teclas a{transition:transform .09s ease-in,box-shadow .09s ease-in}}
 
 /* Sintonizador: queda arriba mientras se recorre la agenda */
 .tuner{position:sticky;top:0;z-index:10;background:var(--paper);margin:0 -16px;padding:8px 16px 0;border-bottom:1.5px solid var(--ink)}
