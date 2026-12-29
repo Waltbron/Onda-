@@ -34,8 +34,10 @@
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=DM+Serif+Display&family=Manrope:wght@800&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="./styles.css" />
   <link rel="stylesheet" href="./identidad.css" />
-  <!-- Celulares lentos: la foto de portada y la agenda empiezan a bajar junto con el HTML, sin esperar al CSS ni a los scripts. -->
-  <link rel="preload" href="./assets/editorial/onda-faro-jose-ignacio.webp" as="image" type="image/webp" fetchpriority="high" />
+  <link rel="stylesheet" href="./sintonia.css" />
+  <link rel="stylesheet" href="./radio-temas.css" />
+  <script>window.ondaModoHora=function(){var h=+new Intl.DateTimeFormat('en-US',{timeZone:'America/Montevideo',hour:'2-digit',hourCycle:'h23'}).format(new Date());return h>=7&&h<20?'dia':'noche'};(function(){var m;try{m=localStorage.getItem('onda-modo')}catch(e){}document.documentElement.dataset.radio=m==='dia'||m==='noche'?m:ondaModoHora()})()</script>
+  <!-- Celulares lentos: la agenda empieza a bajar junto con el HTML, sin esperar al CSS ni a los scripts. -->
   <link rel="preload" href="./data/events.json" as="fetch" crossorigin />
   <link rel="preload" href="./data/event-images.json" as="fetch" crossorigin />
   <!-- Google Tag Manager (contenedor GTM-59DDX8RT). La etiqueta de Google Analytics 4 (G-...) se configura dentro de GTM. -->
@@ -50,13 +52,14 @@
 <div class="app-shell">
   <header class="site-header" id="inicio">
     <a href="#inicio" class="wordmark" aria-label="ONDA, inicio"><img src="./favicon.svg" alt="" width="42" height="42" /><span aria-hidden="true">NDA</span></a>
-    <span class="location"><span class="location-pulse"></span> EL ESTE · URUGUAY</span>
+    <span class="location"><span class="location-pulse"></span> <span class="loc-largo">EL ESTE · URUGUAY</span><span class="loc-corto" aria-hidden="true">EL ESTE · UY</span></span>
     <nav aria-label="Navegación principal" class="header-nav">
       <a href="#descubrir" class="nav-link">Descubrir</a>
       <a href="#agenda" class="nav-link">Agenda</a>
       <a href="#nosotros" class="nav-link">La idea</a>
     </nav>
     <nav class="lang-switch" aria-label="Idioma"><a href="/" hreflang="es" lang="es" aria-current="page">ES</a><a href="/en/" hreflang="en" lang="en">EN</a><a href="/pt/" hreflang="pt" lang="pt-BR">PT</a></nav>
+    <button type="button" class="modo" id="modoBtn"><svg class="luna" viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5Z"/></svg><svg class="sol" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M19.1 4.9l-1.8 1.8M6.7 17.3l-1.8 1.8"/></svg></button>
     <details class="mobile-menu">
       <summary class="mobile-nav" aria-label="Abrir el menú"><svg viewBox="0 0 24 24" width="25" height="25" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg></summary>
       <nav class="mobile-menu-list" aria-label="Menú"><a href="#descubrir">Dame una idea</a><a href="#agenda">La agenda</a><a href="/ano-nuevo-punta-del-este/" class="mobile-menu-especial" data-hasta="2027-01-02">Año Nuevo en Punta del Este</a><a href="/festival-medio-y-medio-punta-ballena/" class="mobile-menu-especial" data-hasta="2027-02-27">Festival Medio y Medio</a><a href="/playas-punta-del-este/" class="mobile-menu-especial" data-hasta="2027-03-31">La playa hoy</a><a href="/candlelight-punta-del-este/" class="mobile-menu-especial" data-hasta="2027-03-06">Candlelight a la luz de las velas</a><a href="#nosotros">La idea</a></nav>
@@ -64,18 +67,44 @@
   </header>
 
   <main>
-    <section class="hero" aria-labelledby="hero-title">
-      <div class="hero-copy">
-        <h1 id="hero-title">Qué hacer<br/>en el Este</h1>
-        <svg class="hero-accent" viewBox="0 0 160 14" aria-hidden="true"><path d="M4 10Q78 0 155 8" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round"/></svg>
-        <p class="hero-lead">Eventos, experiencias, gastronomía y planes en Punta del Este, Maldonado y alrededores.</p>
-        <div class="hero-actions">
-          <a class="button-primary" href="#descubrir">Dame una idea <span aria-hidden="true">↗</span></a>
-          <a class="button-secondary" href="#agenda">Explorar la agenda <span aria-hidden="true">→</span></a>
-        </div>
+    <section class="agenda sintonia" id="agenda" aria-labelledby="agenda-title">
+      <div class="sintonia-intro">
+        <h1>Agenda de eventos del Este</h1>
+        <h2 id="agenda-title">Sintonizá <em>tu onda.</em></h2>
       </div>
-      <div class="hero-visual" aria-hidden="true"></div>
-      <svg class="hero-tide" viewBox="0 0 1440 106" preserveAspectRatio="none" aria-hidden="true"><path fill="var(--cobalt)" d="M0 4C165 -3 206 80 465 75C671 71 742 65 909 88C1098 115 1255 94 1312 49C1365 9 1405 5 1440 8V106H0Z"/><path fill="var(--paper)" d="M0 55C263 121 407 92 677 98C915 103 1078 107 1196 79C1307 52 1345 18 1440 39V106H0Z"/></svg>
+      <div class="tuner-mark" id="tunerMark" aria-hidden="true"></div>
+      <div class="tuner" id="tuner">
+        <div class="gabinete">
+        <div class="tuner-head">
+          <div class="dial" id="dial" role="slider" tabindex="0" aria-label="Perilla de fecha">
+            <svg viewBox="0 0 80 80" aria-hidden="true">
+              <defs><clipPath id="dial-face"><circle cx="40" cy="40" r="19"/></clipPath></defs>
+              <g id="dialRing" class="dial-ring"><circle class="dial-ticks" cx="40" cy="40" r="37"/><circle class="dial-o" cx="40" cy="40" r="29"/></g>
+              <circle class="dial-face" cx="40" cy="40" r="19"/>
+              <g clip-path="url(#dial-face)"><g id="dialWave" class="dial-wave"><path transform="translate(0 -4)" d="M-9 41c10-10 18-9 29-2 7 5 14 5 19-2 10-10 18-9 29-2 7 5 14 5 19-2v9c-6 6-14 7-24 1-8-5-15-7-24 1-6 6-14 7-24 1-8-5-15-7-24 1z"/></g></g>
+              <rect class="dial-needle" x="39" y="-1" width="2.4" height="8" rx="1.2"/>
+            </svg>
+          </div>
+          <div class="tuner-date" aria-live="polite"><b id="tunerNum"></b><div><strong id="tunerDay">ONDA</strong><span id="tunerMeta">Cargando propuestas…</span></div></div>
+          <button type="button" class="tuner-today" id="todayBtn" aria-label="Volver a hoy" hidden>Hoy</button>
+          <button type="button" class="tuner-filter" id="filterBtn" aria-haspopup="dialog" aria-label="Filtrar y buscar"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 21 21"/></svg><span class="filter-count" id="filterCount"></span></button>
+        </div>
+        <div class="spectrum" id="spectrum" role="group" aria-label="Planes por día"></div>
+        </div>
+        <nav class="teclas" aria-label="Accesos"><a href="/festival-medio-y-medio-punta-ballena/" class="mobile-menu-especial" data-hasta="2027-02-27">Medio y Medio</a><a href="/candlelight-punta-del-este/" class="mobile-menu-especial" data-hasta="2027-03-06">Candlelight</a><a href="/playas-punta-del-este/" class="mobile-menu-especial" data-hasta="2027-03-31">La playa hoy</a></nav>
+      </div>
+      <dialog class="filter-sheet" id="filterSheet" aria-label="Filtrar y buscar">
+        <div class="filter-sheet-body" tabindex="-1" autofocus>
+          <div class="agenda-toolbar"><label class="agenda-search"><span aria-hidden="true">⌕</span><input id="searchInput" type="search" placeholder="Evento, lugar, etiqueta o ticketera…" aria-label="Buscar eventos" /></label><div class="agenda-types" id="categoryChoices" role="group" aria-label="Tipo de plan"><button type="button" class="type-chip active" data-cat="todos" aria-pressed="true">Todos los planes</button></div><label class="agenda-free"><input type="checkbox" id="freeOnly"/> Gratis</label><button type="button" class="agenda-saved" id="savedOnly" aria-pressed="false"><span aria-hidden="true">♥</span> Guardados <span class="saved-count" id="savedCount"></span></button><button type="button" class="agenda-map" id="mapToggle" aria-expanded="false" aria-controls="mapPanel"><span aria-hidden="true">⌖</span> Mapa</button></div>
+          <div class="map-panel" id="mapPanel" hidden><div class="map-canvas" id="mapCanvas" role="region" aria-label="Mapa de planes por zona"></div><p class="map-note" id="mapNote" hidden></p><p class="map-hint">Tocá una zona para ver sus planes.</p><div class="map-zones" id="mapZones"></div></div>
+          <button type="button" class="filter-done" id="filterDone">Listo</button>
+        </div>
+      </dialog>
+      <div class="zone-active" id="zoneActive" hidden></div>
+      <div class="filter-line"><p id="resultCount" role="status"></p><button type="button" id="filterClear" hidden>Quitar filtros ✕</button></div>
+      <div id="eventGrid" class="plan-list"></div>
+      <div class="empty hidden" id="empty"><h3>Por acá, nada que coincida.</h3><p>Probá ampliando la búsqueda o cambiando los filtros.</p><button type="button" id="resetFilters" class="button-secondary">Ver todos los próximos →</button></div>
+      <button class="load-more hidden" id="loadMore" type="button">Ver más actividades ↓</button>
     </section>
 
     <section class="especiales" id="especiales" aria-labelledby="especiales-title">
@@ -121,17 +150,6 @@
     </section>
 
 
-    <section class="agenda" id="agenda" aria-labelledby="agenda-title">
-      <div class="section-intro"><div><div class="overline">PLANES REALES, FUENTES REALES</div><h2 id="agenda-title">La agenda, <em>sin vueltas.</em></h2></div><p>Para cuando preferís elegir por tu cuenta.</p></div>
-      <div class="agenda-toolbar"><label class="agenda-search"><span aria-hidden="true">⌕</span><input id="searchInput" type="search" placeholder="Evento, lugar, etiqueta o ticketera…" aria-label="Buscar eventos" /></label><div class="agenda-types" id="categoryChoices" role="group" aria-label="Tipo de plan"><button type="button" class="type-chip active" data-cat="todos" aria-pressed="true">Todos los planes</button></div><label class="agenda-free"><input type="checkbox" id="freeOnly"/> Gratis</label><button type="button" class="agenda-saved" id="savedOnly" aria-pressed="false"><span aria-hidden="true">♥</span> Guardados <span class="saved-count" id="savedCount"></span></button><button type="button" class="agenda-map" id="mapToggle" aria-expanded="false" aria-controls="mapPanel"><span aria-hidden="true">⌖</span> Mapa</button></div>
-      <div class="map-panel" id="mapPanel" hidden><div class="map-canvas" id="mapCanvas" role="region" aria-label="Mapa de planes por zona"></div><p class="map-note" id="mapNote" hidden></p><p class="map-hint">Tocá una zona para ver sus planes.</p><div class="map-zones" id="mapZones"></div></div>
-      <div class="zone-active" id="zoneActive" hidden></div>
-      <div class="agenda-results"><p id="resultCount" role="status">Cargando propuestas…</p><span class="source-label"><span class="source-dot"></span> Fichas con fuente</span></div>
-      <div id="eventGrid" class="event-grid" aria-live="polite"></div>
-      <div class="empty hidden" id="empty"><h3>Por acá, nada que coincida.</h3><p>Probá ampliando la búsqueda o cambiando los filtros.</p><button type="button" id="resetFilters" class="button-secondary">Ver todos los próximos →</button></div>
-      <button class="load-more hidden" id="loadMore" type="button">Ver más actividades ↓</button>
-    </section>
-
     <section class="manifesto" id="nosotros" aria-labelledby="nosotros-title">
       <div>
         <div class="overline">UNA IDEA DE HORMIGA</div>
@@ -168,6 +186,7 @@
 <script src="./visual-selector.js" defer></script>
 <script src="./visuals.js" defer></script>
 <script src="./image-layout.js" defer></script>
+<script src="./tuner.js" defer></script>
 <script src="./app.js" defer></script>
 <script src="./sw-register.js" defer></script>
 </body>

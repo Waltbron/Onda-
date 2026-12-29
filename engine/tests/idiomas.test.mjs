@@ -22,7 +22,7 @@ test('inglés y portugués traducen los mismos textos', () => {
 
 test('cada texto fijo T("...") del sitio tiene traducción', () => {
   const en = pack('en');
-  const files = ['site/app.js', 'site/share.js', 'site/ticket-actions.js'];
+  const files = ['site/app.js', 'site/share.js', 'site/ticket-actions.js', 'site/tuner.js'];
   const missing = [];
   for (const f of files) {
     for (const m of read(f).matchAll(/\bT\('((?:[^'\\]|\\.)+)'/g)) {

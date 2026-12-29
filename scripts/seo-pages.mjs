@@ -9,6 +9,7 @@ import {INDEXAR_EN_GOOGLE} from './indexacion.mjs';
 import {LANGS} from './idiomas-textos.mjs';
 import {CLEACH, CLEACH_LOGO, ETIQUETAS, FUENTES, PLAYAS, PLANES, CUIDADO, GUARDAVIDAS, HISTORIAS, FOTOS, FOTO_ZONA, FOTO_PLAYA, FOTO_PLAN} from './playas.mjs';
 import {PLAYAS_TX} from './playas-textos.mjs';
+import {estacionDe, estacionHead, estacionHeader} from './estaciones.mjs';
 
 const ROOT = path.resolve(path.dirname(new URL(import.meta.url).pathname), '..');
 const SITE = path.join(ROOT, 'site');
@@ -278,6 +279,8 @@ export const guidesFor = lang => lang === 'es' ? GUIDES : GUIDES.filter(g => LAN
   const t = LANGS[lang].guides[g.kind];
   return {kind: g.kind, ...t, ...(g.intro ? {intro: g.intro} : {}), ...(g.hero ? {hero: {...g.hero, ...t.hero}} : {})};
 });
+// Dirección de cada estación en el idioma de la página; la que no tiene ese idioma abre en español.
+const estacionHref = lang => x => `/${(guidesFor(lang).find(g => g.kind === x.kind) || {slug: x.slug}).slug}/`;
 const PAGE_ES = {navLabel: 'Guías', homeLabel: 'ONDA, inicio', switchLabel: 'Idioma',
   updated: 'Lista al {date}. Cada plan tiene su ficha y la fuente original; confirmá horario y precio ahí antes de salir.',
   cta: 'Ver toda la agenda de ONDA', more: 'Más guías:', onlyEs: 'Esta guía está solo en español', faq: 'Antes de salir',
@@ -431,18 +434,18 @@ ${g.kind === 'playa' ? '<link rel="preload" as="image" href="/assets/playa/puert
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&display=swap">
 <link rel="stylesheet" href="/guias.css?v=pl4c">
-<script type="application/ld+json">${JSON.stringify(ld).replace(/</g, '\\u003c')}</script>
+${estacionDe(g.kind) ? estacionHead() : ''}<script type="application/ld+json">${JSON.stringify(ld).replace(/</g, '\\u003c')}</script>
 ${faqLd ? `<script type="application/ld+json">${JSON.stringify(faqLd).replace(/</g, '\\u003c')}</script>\n` : ''}
 ${pack ? `<script>${pack}</script>\n` : ''}${g.hero ? '<script src="/share.js" defer></script>\n' : ''}<script src="/guias.js" defer></script>
 <script src="/sw-register.js" defer></script>
 </head>
-<body${g.hero ? ` class="${g.hero.theme === 'ny' ? 'g-ny' : 'g-fest'}"` : g.kind === 'agenda' ? ' class="g-agenda"' : g.kind === 'playa' ? ' class="g-playa"' : g.kind === 'candlelight' ? ' class="g-candle"' : ''}>
-<header class="g-header">
+<body${g.hero ? ` class="${g.hero.theme === 'ny' ? 'g-ny' : 'g-fest estacion'}"` : g.kind === 'agenda' ? ' class="g-agenda"' : g.kind === 'playa' ? ' class="g-playa estacion"' : g.kind === 'candlelight' ? ' class="g-candle estacion"' : ''}>
+${estacionDe(g.kind) ? estacionHeader({lang, L, homeLabel: esc(P.homeLabel), langNav, switchLabel: esc(P.switchLabel), actual: g.kind, hrefDe: estacionHref(lang)}) : `<header class="g-header">
 <a class="wordmark" href="${L.home}" aria-label="${esc(P.homeLabel)}"><img src="/favicon.svg" alt="" width="34" height="34"><span aria-hidden="true">NDA</span></a>
 <nav aria-label="${esc(P.navLabel)}">${nav}</nav>
 <nav class="lang-switch" aria-label="${esc(P.switchLabel)}">${langNav}</nav>
 </header>
-${g.hero ? g.hero.theme === 'ny' ? newYearHero(g, items, guiasFor(lang).AREAS) : hero(g, months(items)) : g.kind === 'playa' ? beachHero(g, lang) : g.kind === 'candlelight' ? candleHero(g, items) : ''}<main class="g-main">
+`}${g.hero ? g.hero.theme === 'ny' ? newYearHero(g, items, guiasFor(lang).AREAS) : hero(g, months(items)) : g.kind === 'playa' ? beachHero(g, lang) : g.kind === 'candlelight' ? candleHero(g, items) : ''}<main class="g-main">
 <p class="crumbs"><a href="${L.home}">ONDA</a> › ${esc(g.h1)}</p>
 ${g.hero || g.kind === 'playa' || g.kind === 'candlelight' ? '' : `<h1>${esc(g.h1)}</h1>\n`}<p class="lead">${esc(g.lead)}</p>
 ${resumen ? `<p class="resumen" id="guia-resumen">${esc(resumen)}</p>\n` : ''}${g.links ? `<p class="g-links">${g.links.map(([t, u]) => `<a href="${esc(u)}" rel="noopener">${esc(t)}</a>`).join(' · ')}</p>\n` : ''}
@@ -516,16 +519,11 @@ ${alts.map(a => `<link rel="alternate" hreflang="${a.hreflang}" href="${a.url}">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&display=swap">
 <link rel="stylesheet" href="/guias.css?v=pl4c">
-<script type="application/ld+json">${JSON.stringify(ld).replace(/</g, '\\u003c')}</script>
+${estacionHead()}<script type="application/ld+json">${JSON.stringify(ld).replace(/</g, '\\u003c')}</script>
 <script src="/sw-register.js" defer></script>
 </head>
-<body class="g-playa">
-<header class="g-header">
-<a class="wordmark" href="${L.home}" aria-label="ONDA"><img src="/favicon.svg" alt="" width="34" height="34"><span aria-hidden="true">NDA</span></a>
-<nav aria-label="${esc(P.volver)}"><a href="/${guiaPlaya(lang)}/">${esc(P.volver)}</a></nav>
-<nav class="lang-switch" aria-label="${esc(L.switchLabel || 'Idioma')}">${alts.map(a => `<a href="${a.url.slice(ORIGIN.length)}" hreflang="${a.hreflang}" lang="${a.htmlLang}"${a.hreflang === L.hreflang ? ' aria-current="page"' : ''}>${a.label}</a>`).join('')}</nav>
-</header>
-<main class="g-main playa-pagina">
+<body class="g-playa estacion">
+${estacionHeader({lang, L, homeLabel: 'ONDA', langNav: alts.map(a => `<a href="${a.url.slice(ORIGIN.length)}" hreflang="${a.hreflang}" lang="${a.htmlLang}"${a.hreflang === L.hreflang ? ' aria-current="page"' : ''}>${a.label}</a>`).join(''), switchLabel: esc(L.switchLabel || 'Idioma'), actual: 'playa', hrefDe: estacionHref(lang), esPagina: false})}<main class="g-main playa-pagina">
 <p class="crumbs"><a href="${L.home}">ONDA</a> › <a href="/${guiaPlaya(lang)}/">${esc(X ? X.guia.h1 : 'La playa en Punta del Este')}</a> › ${esc(name)}</p>
 <section class="pp-hero">${foto(FOTO_PLAYA[nombre] || FOTO_ZONA[zona], lang, 'pp-foto', {eager: true})}<div class="pp-hero-copy"><p class="pp-zona">${esc(tx('zonas', zona))}</p>
 <h1>${esc(name)}</h1></div></section>
