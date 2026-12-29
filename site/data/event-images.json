@@ -1118,5 +1118,12 @@
     "imageAlt": "Imagen publicada para Narakan Jam Session · 3 de enero",
     "imageCredit": "RedTickets",
     "imageSourceUrl": "https://redtickets.uy/evento/NARAKAN-JAM-SESSION-I-Punta-del-Este/35873/"
+  },
+  "maca-perla-2027-01-22": {
+    "imageUrl": "https://entradas.macamuseo.org/evento/perla/og?v=e93529b50b",
+    "imageType": "poster",
+    "imageAlt": "Afiche de «Perla»",
+    "imageCredit": "MACA · agenda oficial",
+    "imageSourceUrl": "https://entradas.macamuseo.org/evento/perla"
   }
 }

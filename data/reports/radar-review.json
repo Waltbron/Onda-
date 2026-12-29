@@ -1,13 +1,13 @@
 {
   "schemaVersion": "1.0",
-  "at": "2026-12-29T04:14:20.474Z",
+  "at": "2026-12-29T17:56:20.920Z",
   "mode": "review-only",
   "published": false,
   "sourceFiles": 38,
-  "total": 258,
-  "pending": 87,
+  "total": 260,
+  "pending": 75,
   "expired": 142,
-  "possibleDuplicates": 29,
+  "possibleDuplicates": 43,
   "invalid": 0,
   "leads": [
     {
@@ -1996,7 +1996,7 @@
       "venue": "104",
       "category": "Cultura",
       "sourceUrl": "https://app.entraste.com/events/corona-sunset",
-      "status": "pendiente-de-verificar",
+      "status": "posible-duplicado",
       "sourceFile": "inbox-2026-12-12-recolectores.json",
       "tags": [
         "electronica"
@@ -2584,7 +2584,7 @@
       "venue": "Arboretum Lussich",
       "category": "Música",
       "sourceUrl": "https://maldonado.gub.uy/sites/default/files/2026-12/Programa%20Arboretum%20Verano%202027.pdf",
-      "status": "pendiente-de-verificar",
+      "status": "posible-duplicado",
       "sourceFile": "inbox-2026-12-12.json",
       "tags": [],
       "sourceType": "institucional",
@@ -2598,7 +2598,7 @@
       "venue": "Arboretum Lussich",
       "category": "Música",
       "sourceUrl": "https://maldonado.gub.uy/sites/default/files/2026-12/Programa%20Arboretum%20Verano%202027.pdf",
-      "status": "pendiente-de-verificar",
+      "status": "posible-duplicado",
       "sourceFile": "inbox-2026-12-12.json",
       "tags": [],
       "sourceType": "institucional",
@@ -2803,7 +2803,7 @@
       "venue": "Parque Temático Pueblo Gaucho",
       "category": "Cultura",
       "sourceUrl": "https://maldonado.gub.uy/sites/default/files/2026-12/Programa%20Pueblo%20Gaucho.pdf",
-      "status": "pendiente-de-verificar",
+      "status": "posible-duplicado",
       "sourceFile": "inbox-2026-12-12.json",
       "tags": [
         "aire-libre"
@@ -2819,7 +2819,7 @@
       "venue": "Parque Temático Pueblo Gaucho",
       "category": "Cultura",
       "sourceUrl": "https://maldonado.gub.uy/sites/default/files/2026-12/Programa%20Pueblo%20Gaucho.pdf",
-      "status": "pendiente-de-verificar",
+      "status": "posible-duplicado",
       "sourceFile": "inbox-2026-12-12.json",
       "tags": [
         "aire-libre"
@@ -3012,7 +3012,7 @@
       "venue": "Isla Gorriti",
       "category": "Deporte",
       "sourceUrl": "https://maldonado.gub.uy/noticias/idm-anuncia-calendario-travesias-nado-kayak-temporada-2027",
-      "status": "pendiente-de-verificar",
+      "status": "posible-duplicado",
       "sourceFile": "inbox-2026-12-12.json",
       "tags": [
         "deporte"
@@ -3028,7 +3028,7 @@
       "venue": "Isla Gorriti",
       "category": "Deporte",
       "sourceUrl": "https://maldonado.gub.uy/noticias/idm-anuncia-calendario-travesias-nado-kayak-temporada-2027",
-      "status": "pendiente-de-verificar",
+      "status": "posible-duplicado",
       "sourceFile": "inbox-2026-12-12.json",
       "tags": [
         "deporte"
@@ -3092,7 +3092,7 @@
       "venue": "Cantegril Country Club",
       "category": "Deporte",
       "sourceUrl": "https://maldonado.gub.uy/turismo-deportivo",
-      "status": "pendiente-de-verificar",
+      "status": "posible-duplicado",
       "sourceFile": "inbox-2026-12-12.json",
       "tags": [
         "deporte"
@@ -3108,7 +3108,7 @@
       "venue": "Bajada de Solanas",
       "category": "Deporte",
       "sourceUrl": "https://maldonado.gub.uy/turismo-deportivo",
-      "status": "pendiente-de-verificar",
+      "status": "posible-duplicado",
       "sourceFile": "inbox-2026-12-12.json",
       "tags": [
         "deporte"
@@ -3750,7 +3750,7 @@
       "venue": "Open Park",
       "category": "Cultura",
       "sourceUrl": "https://app.entraste.com/events/key-presenta-chris-stassy",
-      "status": "pendiente-de-verificar",
+      "status": "posible-duplicado",
       "sourceFile": "inbox-2026-12-24-recolectores.json",
       "tags": [],
       "sourceType": "otra-fuente",
@@ -3820,7 +3820,7 @@
       "venue": "Puerto de Punta del Este",
       "category": "Cultura",
       "sourceUrl": "https://agendadeleste.com/evento/roda-de-samba-en-el-mar-20270102-1600",
-      "status": "pendiente-de-verificar",
+      "status": "posible-duplicado",
       "sourceFile": "inbox-2026-12-25-recolectores.json",
       "tags": [],
       "sourceType": "otra-fuente",
@@ -3848,7 +3848,7 @@
       "venue": "",
       "category": "Cultura",
       "sourceUrl": "https://app.entraste.com/events/polonia",
-      "status": "pendiente-de-verificar",
+      "status": "posible-duplicado",
       "sourceFile": "inbox-2026-12-27-recolectores.json",
       "tags": [],
       "sourceType": "otra-fuente",
@@ -3862,7 +3862,7 @@
       "venue": "",
       "category": "Cultura",
       "sourceUrl": "https://app.entraste.com/events/beat-house-session-5",
-      "status": "pendiente-de-verificar",
+      "status": "posible-duplicado",
       "sourceFile": "inbox-2026-12-27-recolectores.json",
       "tags": [
         "electronica"
@@ -3955,6 +3955,36 @@
       "tags": [
         "aire-libre"
       ],
+      "sourceType": "otra-fuente",
+      "ticketera": null
+    },
+    {
+      "key": "entraste-corona-sunset-04-01-2027-01-04",
+      "title": "Corona Sunset 04/01",
+      "date": "2027-01-04",
+      "city": "Punta del Este",
+      "venue": "104",
+      "category": "Cultura",
+      "sourceUrl": "https://app.entraste.com/events/corona-sunset",
+      "status": "pendiente-de-verificar",
+      "sourceFile": "inbox-2026-12-29-recolectores.json",
+      "tags": [
+        "electronica"
+      ],
+      "sourceType": "otra-fuente",
+      "ticketera": null
+    },
+    {
+      "key": "agenda-del-este-lovers-2027-01-02",
+      "title": "Lovers",
+      "date": "2027-01-02",
+      "city": "Punta del Este",
+      "venue": "104",
+      "category": "Cultura",
+      "sourceUrl": "https://agendadeleste.com/evento/lovers-20270102-2359",
+      "status": "posible-duplicado",
+      "sourceFile": "inbox-2026-12-29-recolectores.json",
+      "tags": [],
       "sourceType": "otra-fuente",
       "ticketera": null
     }

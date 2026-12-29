@@ -1,20 +1,27 @@
 {
-  "generadoEn": "2026-12-29T04:11:18.340Z",
+  "generadoEn": "2026-12-29T17:53:09.689Z",
   "hoy": "2026-12-29",
   "modo": "recoleccion",
-  "nuevas": 3,
-  "publicadas": [],
+  "nuevas": 2,
+  "publicadas": [
+    {
+      "id": "maca-perla-2027-01-22",
+      "title": "Perla",
+      "date": "2027-01-22",
+      "time": "20:00"
+    }
+  ],
   "conDudas": [],
   "recolectores": [
     {
       "id": "entraste",
       "nombre": "Entraste",
       "robots": "allow: /",
-      "encontradas": 29,
+      "encontradas": 27,
       "fueraDeZona": 15,
       "rechazadas": 0,
       "errores": [],
-      "paginas": 47
+      "paginas": 45
     },
     {
       "id": "mientrada",
@@ -40,11 +47,11 @@
       "id": "maca-entradas",
       "nombre": "MACA · entradas",
       "robots": "allow: /",
-      "encontradas": 5,
+      "encontradas": 6,
       "fueraDeZona": 0,
       "rechazadas": 2,
       "errores": [],
-      "paginas": 8
+      "paginas": 9
     },
     {
       "id": "agenda-del-este",

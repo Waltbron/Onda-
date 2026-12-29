@@ -1,7 +1,7 @@
 {
   "schemaVersion": "1.0",
   "project": "ONDA",
-  "generatedAt": "2026-12-29T04:11:18.340Z",
+  "generatedAt": "2026-12-29T17:53:09.689Z",
   "generatedFrom": "recolectores-onda",
   "ingestionStatus": "review-only",
   "published": false,
@@ -41,6 +41,30 @@
       "verificationStatus": "descubierto",
       "publicationAllowed": false,
       "notes": "23:59; recolector agenda-del-este; consulta 2026-12-29 01:11 UYT"
+    },
+    {
+      "key": "entraste-corona-sunset-04-01-2027-01-04",
+      "title": "Corona Sunset 04/01",
+      "date": "2027-01-04",
+      "venue": "104",
+      "city": "Punta del Este",
+      "category": "Cultura",
+      "sourceUrl": "https://app.entraste.com/events/corona-sunset",
+      "verificationStatus": "descubierto",
+      "publicationAllowed": false,
+      "notes": "18:00; recolector entraste; consulta 2026-12-29 14:53 UYT"
+    },
+    {
+      "key": "agenda-del-este-lovers-2027-01-02",
+      "title": "Lovers",
+      "date": "2027-01-02",
+      "venue": "104",
+      "city": "Punta del Este",
+      "category": "Cultura",
+      "sourceUrl": "https://agendadeleste.com/evento/lovers-20270102-2359",
+      "verificationStatus": "descubierto",
+      "publicationAllowed": false,
+      "notes": "23:59; recolector agenda-del-este; consulta 2026-12-29 14:53 UYT"
     }
   ]
 }
