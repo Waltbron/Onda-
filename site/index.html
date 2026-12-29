@@ -52,7 +52,7 @@
 <div class="app-shell">
   <header class="site-header" id="inicio">
     <a href="#inicio" class="wordmark" aria-label="ONDA, inicio"><img src="./favicon.svg" alt="" width="42" height="42" /><span aria-hidden="true">NDA</span></a>
-    <span class="location"><span class="location-pulse"></span> EL ESTE · URUGUAY</span>
+    <span class="location"><span class="location-pulse"></span> <span class="loc-largo">EL ESTE · URUGUAY</span><span class="loc-corto" aria-hidden="true">EL ESTE · UY</span></span>
     <nav aria-label="Navegación principal" class="header-nav">
       <a href="#descubrir" class="nav-link">Descubrir</a>
       <a href="#agenda" class="nav-link">Agenda</a>
@@ -69,19 +69,20 @@
   <main>
     <section class="agenda sintonia" id="agenda" aria-labelledby="agenda-title">
       <div class="sintonia-intro">
-        <div class="sintonia-kicker"><h1>Qué hacer en el Este</h1><span class="sintonia-rapidos"><a href="/ano-nuevo-punta-del-este/" class="mobile-menu-especial" data-hasta="2027-01-02">Año Nuevo</a><a href="#descubrir">Dame una idea <span aria-hidden="true">→</span></a></span></div>
-        <h2 id="agenda-title">Sintonizá <em>la fecha.</em></h2>
-        
+        <h1>Agenda de eventos del Este</h1>
+        <h2 id="agenda-title">Sintonizá <em>tu onda.</em></h2>
       </div>
+      <div class="tuner-mark" id="tunerMark" aria-hidden="true"></div>
       <div class="tuner" id="tuner">
+        <div class="gabinete">
         <div class="tuner-head">
           <div class="dial" id="dial" role="slider" tabindex="0" aria-label="Perilla de fecha">
             <svg viewBox="0 0 80 80" aria-hidden="true">
-              <defs><clipPath id="dial-face"><circle cx="40" cy="40" r="21"/></clipPath></defs>
-              <g id="dialRing" class="dial-ring"><circle class="dial-ticks" cx="40" cy="40" r="35.5"/><circle class="dial-o" cx="40" cy="40" r="26"/><circle class="dial-grip" cx="40" cy="17" r="2.2"/></g>
-              <circle class="dial-face" cx="40" cy="40" r="21"/>
-              <g clip-path="url(#dial-face)"><g id="dialWave" class="dial-wave"><path d="M-9 41c10-10 18-9 29-2 7 5 14 5 19-2 10-10 18-9 29-2 7 5 14 5 19-2v9c-6 6-14 7-24 1-8-5-15-7-24 1-6 6-14 7-24 1-8-5-15-7-24 1z"/></g></g>
-              <path class="dial-needle" d="M35.5 0h9L40 8z"/>
+              <defs><clipPath id="dial-face"><circle cx="40" cy="40" r="19"/></clipPath></defs>
+              <g id="dialRing" class="dial-ring"><circle class="dial-ticks" cx="40" cy="40" r="37"/><circle class="dial-o" cx="40" cy="40" r="29"/></g>
+              <circle class="dial-face" cx="40" cy="40" r="19"/>
+              <g clip-path="url(#dial-face)"><g id="dialWave" class="dial-wave"><path transform="translate(0 -4)" d="M-9 41c10-10 18-9 29-2 7 5 14 5 19-2 10-10 18-9 29-2 7 5 14 5 19-2v9c-6 6-14 7-24 1-8-5-15-7-24 1-6 6-14 7-24 1-8-5-15-7-24 1z"/></g></g>
+              <rect class="dial-needle" x="39" y="-1" width="2.4" height="8" rx="1.2"/>
             </svg>
           </div>
           <div class="tuner-date" aria-live="polite"><b id="tunerNum"></b><div><strong id="tunerDay">ONDA</strong><span id="tunerMeta">Cargando propuestas…</span></div></div>
@@ -89,6 +90,7 @@
           <button type="button" class="tuner-filter" id="filterBtn" aria-haspopup="dialog" aria-label="Filtrar y buscar"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 21 21"/></svg><span class="filter-count" id="filterCount"></span></button>
         </div>
         <div class="spectrum" id="spectrum" role="group" aria-label="Planes por día"></div>
+        </div>
         <nav class="teclas" aria-label="Accesos"><a href="/festival-medio-y-medio-punta-ballena/" class="mobile-menu-especial" data-hasta="2027-02-27">Medio y Medio</a><a href="/candlelight-punta-del-este/" class="mobile-menu-especial" data-hasta="2027-03-06">Candlelight</a><a href="/playas-punta-del-este/" class="mobile-menu-especial" data-hasta="2027-03-31">La playa hoy</a></nav>
       </div>
       <dialog class="filter-sheet" id="filterSheet" aria-label="Filtrar y buscar">

@@ -8,7 +8,7 @@
   root.ONDATuner = function ({T, locale, today, addDays, reveal}) {
     const $ = id => document.getElementById(id);
     const tuner = $('tuner'), dial = $('dial'), ring = $('dialRing'), wave = $('dialWave'),
-      spectrum = $('spectrum'), title = $('tunerDay'), num = $('tunerNum'), meta = $('tunerMeta'), back = $('todayBtn'),
+      spectrum = $('spectrum'), mark = $('tunerMark'), title = $('tunerDay'), num = $('tunerNum'), meta = $('tunerMeta'), back = $('todayBtn'),
       grid = $('eventGrid');
     let days = [], counts = new Map(), selected = '', turn = 0, pinned = false, frame = 0;
     const fmt = (day, options) => new Intl.DateTimeFormat(locale, {...options, timeZone: 'UTC'})
@@ -18,25 +18,26 @@
     const nameOf = day => day === today() ? T('Hoy') : day === addDays(today(), 1) ? T('Mañana') : cap(fmt(day, {weekday: 'long'}));
     const bar = day => spectrum.querySelector('[data-day="' + day + '"]');
 
+    // Miércoles con X, como en el calendario: así no se confunde con martes.
+    const initial = day => locale.startsWith('es') && new Date(day + 'T12:00:00Z').getUTCDay() === 3 ? 'X' : fmt(day, {weekday: 'narrow'});
     function drawSpectrum() {
       const first = today(), near = addDays(first, NEAR_DAYS), last = days[days.length - 1] || first;
       const list = [];
       for (let d = first; d <= (last < near ? last : near); d = addDays(d, 1)) list.push(d);
       days.filter(d => d > near).forEach(d => list.push(d));
       const max = Math.max(1, ...counts.values());
-      let month = '', previous = '';
-      spectrum.innerHTML = list.map(d => {
+      spectrum.innerHTML = list.map((d, i) => {
         const n = counts.get(d) || 0, m = d.slice(0, 7), weekday = new Date(d + 'T12:00:00Z').getUTCDay();
-        const label = m !== month ? '<span class="sp-month" aria-hidden="true">' + fmt(d, {month: 'short'}) + '</span>' : '';
-        const gap = previous && d !== addDays(previous, 1) && !label ? '<span class="sp-gap" aria-hidden="true">···</span>' : '';
-        month = m; previous = d;
+        const starts = !i || list[i - 1].slice(0, 7) !== m, ends = i < list.length - 1 && list[i + 1].slice(0, 7) !== m;
+        const gap = i && d !== addDays(list[i - 1], 1) && !starts ? '<span class="sp-gap" aria-hidden="true">···</span>' : '';
         // Raíz cuadrada: una noche enorme (31/12) no deja planos a los demás días.
-        const h = n ? Math.round(5 + 28 * Math.sqrt(n / max)) : 2;
-        return gap + label + '<button type="button" class="sp-day' + (n ? '' : ' is-quiet') + (weekday === 0 || weekday === 6 ? ' is-weekend' : '') +
+        const h = n ? Math.round(8 + 30 * Math.sqrt(n / max)) : 3;
+        return gap + '<button type="button" class="sp-day' + (n ? '' : ' is-quiet') + (weekday === 0 || weekday === 6 ? ' is-weekend' : '') + (ends ? ' fin' : '') +
           '" data-day="' + d + '" tabindex="-1"' + (n ? '' : ' aria-disabled="true"') +
           ' aria-label="' + cap(fmt(d, {weekday: 'long', day: 'numeric', month: 'long'})) + ': ' + plans(n) + '">' +
-          '<i style="height:' + h + 'px"></i><b>' + Number(d.slice(8)) + '</b><small>' + fmt(d, {weekday: 'narrow'}) + '</small></button>';
-      }).join('') + '<span class="sp-needle" aria-hidden="true"></span><svg class="sp-wave" aria-hidden="true"><path/></svg>';
+          '<i style="--h:' + h + 'px"></i><b>' + Number(d.slice(8)) + '</b><small>' + initial(d) + '</small>' +
+          '<em class="sp-mes" aria-hidden="true">' + (starts ? fmt(d, {month: 'short'}) : '') + '</em></button>';
+      }).join('') + '<svg class="sp-wave" aria-hidden="true"><path/><circle r="4.5"/></svg>';
       measure();
     }
 
@@ -46,30 +47,32 @@
     function measure() {
       const svg = spectrum.querySelector('.sp-wave');
       if (!svg) return;
-      points = [...spectrum.querySelectorAll('.sp-day')].map(b => ({x: b.offsetLeft + b.offsetWidth / 2, y: b.firstElementChild.offsetTop - 3}));
+      points = [...spectrum.querySelectorAll('.sp-day')].map(b => ({day: b.dataset.day, x: b.offsetLeft + b.offsetWidth / 2, y: b.firstElementChild.offsetTop - 2}));
       svg.setAttribute('width', points.length ? points[points.length - 1].x + 16 : 0);
       svg.setAttribute('height', spectrum.clientHeight);
       trace();
       place();
     }
-    // La aguja del dial se corre hasta el día en sintonía.
+    const yAt = (p, i) => p.y + Math.sin(phase + i * 1.3) * 4 * energy;
+    // El punto coral marca sobre la onda el día en sintonía.
     function place() {
-      const needle = spectrum.querySelector('.sp-needle'), on = spectrum.querySelector('.sp-day.on');
-      if (!needle) return;
-      needle.hidden = !on;
-      if (on) needle.style.transform = 'translateX(' + (on.offsetLeft + on.offsetWidth / 2 - 1) + 'px)';
+      const dot = spectrum.querySelector('.sp-wave circle');
+      if (!dot) return;
+      const i = points.findIndex(p => p.day === selected);
+      dot.style.display = i < 0 ? 'none' : '';
+      if (i >= 0) { dot.setAttribute('cx', points[i].x); dot.setAttribute('cy', yAt(points[i], i).toFixed(1)); }
     }
     function trace() {
       const path = spectrum.querySelector('.sp-wave path');
       if (!path || !points.length) return;
-      const yAt = (p, i) => (p.y + Math.sin(phase + i * 1.3) * 4 * energy).toFixed(1);
-      let d = 'M' + points[0].x + ' ' + yAt(points[0], 0);
+      let d = 'M' + points[0].x + ' ' + yAt(points[0], 0).toFixed(1);
       for (let i = 1; i < points.length; i++) {
         const a = points[i - 1], b = points[i], half = (b.x - a.x) / 2;
         const swing = Math.sin(phase * 1.4 + i * 2.1) * 9 * energy;
-        d += 'C' + (a.x + half) + ' ' + (Number(yAt(a, i - 1)) + swing).toFixed(1) + ' ' + (b.x - half) + ' ' + (Number(yAt(b, i)) - swing).toFixed(1) + ' ' + b.x + ' ' + yAt(b, i);
+        d += 'C' + (a.x + half) + ' ' + (yAt(a, i - 1) + swing).toFixed(1) + ' ' + (b.x - half) + ' ' + (yAt(b, i) - swing).toFixed(1) + ' ' + b.x + ' ' + yAt(b, i).toFixed(1);
       }
       path.setAttribute('d', d);
+      place();
     }
     function ride() {
       phase += .28;
@@ -83,20 +86,49 @@
       energy = Math.min(1, energy + force);
       if (!ripple) ripple = requestAnimationFrame(ride);
     }
-    addEventListener('resize', measure);
-    document.fonts?.ready.then(measure);
+    // Al bajar por la agenda el sintonizador se achica. El margen guarda el lugar que libera, así la página no salta.
+    let tall = 0, spare = 0;
+    function compact(on) {
+      tuner.classList.toggle('compacto', on);
+      tuner.style.marginBottom = on ? spare + 'px' : '';
+    }
+    function sizes() {
+      const was = tuner.classList.contains('compacto');
+      compact(false);
+      tall = tuner.offsetHeight;
+      compact(true);
+      spare = 0;
+      spare = Math.max(0, tall - tuner.offsetHeight);
+      compact(was);
+      measure();
+    }
+    function resizeOnScroll() {
+      const passed = -mark.getBoundingClientRect().top, on = tuner.classList.contains('compacto');
+      if (on ? passed >= spare - 4 : passed <= spare + 4) return;
+      compact(!on);
+      measure();
+      spectrum.scrollLeft = Math.max(0, (bar(selected)?.offsetLeft || 0) - spectrum.clientWidth * .32);
+    }
+    // Cuánto tapa el sintonizador cuando se salta a un día que empieza en esa altura.
+    function heightFor(top) {
+      const start = mark.getBoundingClientRect().top + scrollY;
+      return top - start < tall + 60 ? tall : tall - spare;
+    }
+    addEventListener('resize', sizes);
+    document.fonts?.ready.then(sizes);
     // Si una tipografía llega tarde, las posiciones cambian: se vuelve a medir.
-    document.fonts?.addEventListener?.('loadingdone', measure);
-    const settle = () => { clearTimeout(settling); settling = setTimeout(measure, 700); };
+    document.fonts?.addEventListener?.('loadingdone', sizes);
+    const settle = () => { clearTimeout(settling); settling = setTimeout(sizes, 700); };
     let settling = 0;
 
     function show() {
       const n = counts.get(selected) || 0;
       // El número es la portada del día; el nombre va al lado, sin cortarse en pantallas angostas.
       num.textContent = selected ? Number(selected.slice(8)) : '';
-      title.textContent = selected ? nameOf(selected) : T('Sin planes');
+      const close = selected && (selected === today() || selected === addDays(today(), 1));
+      title.textContent = selected ? nameOf(selected) + (close ? ' · ' + fmt(selected, {weekday: 'long'}) : '') : T('Sin planes');
       const far = selected && selected > addDays(today(), 300);
-      meta.textContent = selected ? fmt(selected, far ? {month: 'long', year: 'numeric'} : {month: 'long'}) + ' · ' + plans(n) : T('con estos filtros');
+      meta.textContent = selected ? fmt(selected, far ? {month: 'short', year: 'numeric'} : {month: 'short'}).toLocaleUpperCase(locale) + ' · ' + plans(n) : T('con estos filtros');
       back.hidden = !selected || selected === days[0];
       const index = Math.max(0, days.indexOf(selected));
       dial.setAttribute('aria-valuemin', '1');
@@ -150,7 +182,7 @@
       }
       set(current);
     }
-    addEventListener('scroll', () => { kick(Math.min(.35, Math.abs(scrollY - lastY) / 160)); lastY = scrollY; if (!frame) frame = requestAnimationFrame(follow); }, {passive: true});
+    addEventListener('scroll', () => { resizeOnScroll(); kick(Math.min(.35, Math.abs(scrollY - lastY) / 160)); lastY = scrollY; if (!frame) frame = requestAnimationFrame(follow); }, {passive: true});
     const release = () => { pinned = false; };
     ['wheel', 'touchstart', 'mousedown'].forEach(type => addEventListener(type, release, {passive: true}));
     addEventListener('keydown', ev => { if (!tuner.contains(ev.target) || /^(Page|End| )/.test(ev.key)) release(); });
@@ -203,12 +235,14 @@
         if (signature === this.signature) return;
         this.signature = signature;
         const keep = counts.has(selected) ? selected : days.find(d => d > selected) || days[days.length - 1] || '';
-        drawSpectrum();
         selected = keep;
+        drawSpectrum();
         show();
+        sizes();
         settle();
       },
       tune,
+      heightFor,
       // Ese día o, si con los filtros quedó vacío, el siguiente que tenga algo.
       tuneNear(day) { tune(counts.has(day) ? day : days.find(d => d > day) || days[days.length - 1]); }
     };

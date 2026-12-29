@@ -81,7 +81,7 @@ function cardTime(e){return ET.validTime(e.time)&&e.time!=='23:59'&&e.kind!=='ex
 // Grupo del día en la agenda: los que ya empezaron y siguen después de hoy van aparte; el resto, en su día (lo de anoche que sigue, en hoy).
 function dayKey(e){const t=uyToday();return e.date>=t?e.date:e.endDate&&e.endDate>t?'':t}
 function dayCounts(list){const counts=new Map();for(const e of list){const k=dayKey(e);if(k)counts.set(k,(counts.get(k)||0)+1)}return counts}
-function dayTitle(key){const t=uyToday(),d=new Intl.DateTimeFormat(LOCALE,{weekday:'long',day:'numeric',month:'long',timeZone:'UTC'}).format(new Date(key+'T12:00:00Z')).replace(',','');const text=d.charAt(0).toLocaleUpperCase(LOCALE)+d.slice(1);return key===t?T('Hoy')+' · '+text:key===plusDays(t,1)?T('Mañana')+' · '+text:text}
+function dayTitle(key){const d=new Intl.DateTimeFormat(LOCALE,{weekday:'long',day:'numeric',month:'long',timeZone:'UTC'}).format(new Date(key+'T12:00:00Z')).replace(',','');return d.charAt(0).toLocaleUpperCase(LOCALE)+d.slice(1)}
 function dayHead(key,n){return '<h3 class="day-head" data-day="'+key+'"><span>'+escapeHtml(dayTitle(key))+'</span><small>'+escapeHtml(plansLabel(n))+'</small></h3>'}
 function whereLabel(e){return `${e.place} · ${e.city}`}
 function priceLabel(e){return e.priceTier==='gratis'?T('Gratis / con reserva si corresponde'):e.cost||T('Precio a consultar')}
@@ -269,7 +269,7 @@ function revealDay(day){const all=agendaItems(),index=all.findIndex(e=>dayKey(e)
  const head=$('eventGrid').querySelector('.day-head[data-day="'+day+'"]');if(!head)return;
  // Mientras cargan las fotos de arriba, el navegador sujeta el encabezado del día y no una tarjeta anterior.
  $('eventGrid').classList.add('jumping');clearTimeout(revealDay.timer);revealDay.timer=setTimeout(()=>$('eventGrid').classList.remove('jumping'),2500);
- window.scrollTo({top:head.getBoundingClientRect().top+window.scrollY-$('tuner').offsetHeight-2,behavior:'instant'})}
+ const headTop=head.getBoundingClientRect().top+window.scrollY;window.scrollTo({top:headTop-tuner.heightFor(headTop)-2,behavior:'instant'})}
 function findEvent(id){return state.events.find(e=>e.id===id)}
 let focusBefore=null;
 // Agenda continua: al acercarse al final se suman tarjetas sin rehacer las que ya están. Después de varias tandas
@@ -508,7 +508,7 @@ document.addEventListener('click',ev=>{
 if(/(^|\.)githack\.com$/.test(location.hostname))document.querySelectorAll('a[href^="/"]').forEach(a=>{a.href='https://enonda.app'+a.getAttribute('href')});
 // Día o noche: sigue la hora de Uruguay; el botón permite cambiarlo a mano y se recuerda en el teléfono.
 (()=>{const b=document.getElementById('modoBtn'),root=document.documentElement;if(!b||!window.ondaModoHora)return;
- const pintar=()=>{const noche=root.dataset.radio==='noche',label=T(noche?'Modo día':'Modo noche');b.setAttribute('aria-label',label);b.title=label;document.querySelector('meta[name="theme-color"]')?.setAttribute('content',noche?'#0d1220':'#FAF7EF')};
+ const pintar=()=>{const noche=root.dataset.radio==='noche',label=T(noche?'Modo día':'Modo noche');b.setAttribute('aria-label',label);b.title=label;document.querySelector('meta[name="theme-color"]')?.setAttribute('content',noche?'#101a2d':'#FAF7EF')};
  b.addEventListener('click',()=>{const nuevo=root.dataset.radio==='noche'?'dia':'noche';root.dataset.radio=nuevo;try{nuevo===ondaModoHora()?localStorage.removeItem('onda-modo'):localStorage.setItem('onda-modo',nuevo)}catch(e){}pintar()});
  document.addEventListener('visibilitychange',()=>{if(document.hidden)return;let m;try{m=localStorage.getItem('onda-modo')}catch(e){}root.dataset.radio=m==='dia'||m==='noche'?m:ondaModoHora();pintar()});
  pintar()})();

@@ -1,65 +1,18 @@
-/* ONDA · «La radio del Este»: una sola identidad con los colores de la marca, en modo día y modo noche.
-   Solo actúa con data-radio="dia" | "noche" en <html> (lo pone un script chico en el <head> según la hora de Uruguay). */
-
-/* Colores */
-html[data-radio="dia"]{--paper:#fbfaf6;--paper2:#f2f0ea;--ink:#131b2c;--quiet:#526070;--accent:#f76457;--cobalt:#2559d9;--line:#e2dfd6;--mueble:#2559d9;--mueble-texto:#fff;--mueble-suave:#d5e0ff;--vidrio:#fff;--marca:rgba(19,27,44,.4);--barra:#131b2c;--onda:#f76457;--ranura:#131b2c;--tecla:#fff;--tecla-texto:#131b2c;--tecla-base:#a9b8e8}
-html[data-radio="noche"]{--paper:#0d1220;--paper2:#151c2f;--ink:#eceef4;--quiet:#939db3;--accent:#ff6f61;--cobalt:#8fb0ff;--line:#252e46;--mueble:#18265a;--mueble-texto:#fff;--mueble-suave:#a9bbee;--vidrio:#0f1730;--marca:rgba(143,176,255,.4);--barra:#8fb0ff;--onda:#ff6f61;--ranura:#080c18;--tecla:#24356f;--tecla-texto:#fff;--tecla-base:#111b40;color-scheme:dark}
-
-/* Cabecera y titular */
-html[data-radio] .modo{flex:none;width:34px;height:34px;display:grid;place-items:center;padding:0;border:1px solid var(--line);border-radius:50%;background:transparent;color:var(--ink)}
-html[data-radio="dia"] .modo .sol,html[data-radio="noche"] .modo .luna{display:none}
-html[data-radio] .sintonia-intro h2 em{font-style:italic;color:var(--accent)}
-
-/* El mueble de la radio */
-html[data-radio] .tuner{background:var(--mueble);color:var(--mueble-texto);border-bottom:0;border-radius:18px 18px 0 0;margin:6px -10px 0;padding:11px 10px 0}
-html[data-radio] .tuner-date span{color:var(--mueble-suave)}
-html[data-radio] .tuner-today{color:var(--mueble-texto)}
-html[data-radio] .tuner-filter{border-color:rgba(255,255,255,.55);color:var(--mueble-texto)}
-html[data-radio] .dial{background:#fff;box-shadow:0 3px 8px rgba(0,0,0,.3)}
-html[data-radio] .dial svg{transform:scale(.9)}
-html[data-radio] .dial-o{fill:#131b2c}
-html[data-radio] .dial-face,html[data-radio] .dial-grip{fill:#fff}
-html[data-radio] .dial-ticks{stroke:#131b2c}
-html[data-radio] .dial-wave{fill:#2559d9}
-html[data-radio="noche"] .dial{background:#eceef4;box-shadow:0 0 16px rgba(143,176,255,.45)}
-html[data-radio="noche"] .dial-face,html[data-radio="noche"] .dial-grip{fill:#eceef4}
-
-/* Dial de fechas: vidrio, escala y aguja */
-html[data-radio] .spectrum{margin:10px 0 0;border:2px solid #fff;border-radius:10px;color:var(--ink);background:repeating-linear-gradient(90deg,var(--marca) 0 1px,transparent 1px 6.6px) 0 100%/100% 5px repeat-x local,var(--vidrio)}
-html[data-radio="noche"] .spectrum{border-color:#3c52a0;box-shadow:inset 0 0 18px rgba(143,176,255,.16)}
-html[data-radio] .sp-day i{background:var(--barra);opacity:.28}
-html[data-radio] .sp-day.on i{background:var(--cobalt);opacity:1}
-html[data-radio] .sp-day.on b{background:var(--cobalt);color:var(--paper)}
-html[data-radio] .sp-wave path{stroke:var(--onda);stroke-width:2.2}
-html[data-radio] .sp-needle{background:var(--accent)}
-html[data-radio="noche"] .sp-needle{box-shadow:0 0 9px 1px var(--accent)}
-
-/* Teclas de radio: se hunden al tocarlas */
-html[data-radio] .teclas{gap:3px;margin:10px -10px 0;padding:6px 10px 12px;background:var(--ranura);border-radius:0 0 8px 8px}
-html[data-radio] .teclas a{position:relative;min-height:44px;padding:5px 4px 0;border:0;border-radius:2px 2px 8px 8px;background:var(--tecla);color:var(--tecla-texto);box-shadow:0 5px 0 var(--tecla-base);font:800 12.5px/1.1 var(--sans)}
-html[data-radio] .teclas a::before{content:'';position:absolute;top:6px;left:calc(50% - 9px);width:18px;height:3px;border-radius:2px;background:var(--accent)}
-html[data-radio="noche"] .teclas a::before{box-shadow:0 0 7px var(--accent)}
-html[data-radio] .teclas a:is(:active,.hundida){transform:translateY(5px);box-shadow:none}
-
-/* Agenda limpia y compacta */
-html[data-radio] .plan-list .day-head{border-bottom:2px solid var(--cobalt);font-size:22px}
-html[data-radio] .plan-row{grid-template-columns:60px minmax(0,1fr);border-bottom:1px solid var(--line)}
-html[data-radio] .plan-time{font:500 18px/1.3 var(--sans);color:var(--cobalt);letter-spacing:-.4px}
-html[data-radio] .plan-time .plan-until{font:700 11px/1.3 var(--sans);color:var(--quiet);letter-spacing:.3px}
-html[data-radio] .plan-main h4{font:700 20px/1.22 var(--sans);letter-spacing:-.4px}
-html[data-radio] .plan-thumb .editorial-art{border-radius:12px}
+/* ONDA · «Sintonía editorial»: una sola identidad en modo día y modo noche. Solo cambia la iluminación.
+   data-radio="dia" | "noche" en <html> lo pone un script chico en el <head> según la hora de Uruguay. */
+html[data-radio="dia"]{--paper:#faf7ef;--paper2:#f3efe4;--gabinete:#f3efe4;--ink:#131b2c;--quiet:#526070;--accent:#f76457;--cobalt:#2559d9;--line:#dfdbd1;--gab-borde:#dfdbd1;--boton:#fffdf8;--barra:#9aa6b6;--tecla:#fffdf8;--tecla-borde:#dfdbd1;--tecla-base:#d2cec2}
+html[data-radio="noche"]{--paper:#101a2d;--paper2:#17253f;--gabinete:#17253f;--ink:#faf7ef;--quiet:#b3bdd1;--accent:#ff7869;--cobalt:#92b4ff;--line:#2c3a57;--gab-borde:#33436a;--boton:#1c2b47;--barra:#5a6f95;--tecla:#1c2b47;--tecla-borde:#33436a;--tecla-base:#0a1121;color-scheme:dark}
+html[data-radio="noche"] .modo .luna{display:none}
+html[data-radio="noche"] .modo .sol{display:block}
 
 /* Resto de la portada en modo noche */
 html[data-radio="noche"] .site-header .wordmark img{filter:invert(1) hue-rotate(180deg)}
-html[data-radio="noche"] .lang-switch a[aria-current]{background:var(--line);color:#fff}
 html[data-radio="noche"] .decision-panel,html[data-radio="noche"] .rec-card,html[data-radio="noche"] .agenda-search,html[data-radio="noche"] .agenda-free,html[data-radio="noche"] .type-chip,html[data-radio="noche"] .agenda-saved,html[data-radio="noche"] .agenda-map,html[data-radio="noche"] .map-zone,html[data-radio="noche"] .zone-active button,html[data-radio="noche"] .modal-grid>div,html[data-radio="noche"] .modal-note,html[data-radio="noche"] .seguir,html[data-radio="noche"] .save-btn.on{background:var(--paper2);color:var(--ink)}
 html[data-radio="noche"] .decision-panel{box-shadow:none;border-color:var(--line)}
-html[data-radio="noche"] .choice.active,html[data-radio="noche"] .filter-done{color:#0d1220}
+html[data-radio="noche"] .choice.active,html[data-radio="noche"] .filter-done{color:#101a2d}
 html[data-radio="noche"] .editor-note{color:var(--quiet)}
 html[data-radio="noche"] .manifesto{background:var(--paper2)}
 html[data-radio="noche"] .especial+.especial{background:#1f3f8f}
 html[data-radio="noche"] .especial.especial-playa{background:#0c5b54}
 html[data-radio="noche"] .especial.especial-candle{background:radial-gradient(120% 140% at 85% 110%,#5A3220 0%,#1C1626 55%,#0E0F1A 100%)}
 html[data-radio="noche"] .especial:first-child{color:#131b2c}
-html[data-radio="noche"] .soon-badge.is-live{background:var(--paper2);border:1px solid var(--line);color:var(--ink)}
-html[data-radio="noche"] .soon-badge.is-soon,html[data-radio="noche"] .plan-price.is-free{color:#10162a}
