@@ -5,7 +5,7 @@
 
 /* Cabecera */
 .site-header{gap:10px}
-.site-header .location{font-size:11px;letter-spacing:.2px;gap:0}
+.site-header .location{font-size:11px;letter-spacing:.2px;gap:0;white-space:nowrap}
 .site-header .location-pulse,.site-header .loc-corto{display:none}
 .site-header .lang-switch{margin-left:auto;font-size:12px;gap:0}
 .site-header .lang-switch a{padding:9px 6px}
