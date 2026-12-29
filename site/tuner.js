@@ -98,7 +98,7 @@
     addEventListener('scroll', () => { if (!frame) frame = requestAnimationFrame(follow); }, {passive: true});
     const release = () => { pinned = false; };
     ['wheel', 'touchstart', 'mousedown'].forEach(type => addEventListener(type, release, {passive: true}));
-    addEventListener('keydown', ev => { if (!tuner.contains(ev.target)) release(); });
+    addEventListener('keydown', ev => { if (!tuner.contains(ev.target) || /^(Page|End| )/.test(ev.key)) release(); });
 
     spectrum.addEventListener('click', ev => { const b = ev.target.closest('.sp-day'); if (b) tune(b.dataset.day); });
     back.addEventListener('click', () => tune(days[0]));
