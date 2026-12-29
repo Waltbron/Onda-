@@ -417,3 +417,7 @@
 .especial-medio .especial-foto{object-position:center 45%}
 @media(max-width:720px){.especial.especial-foto-card{min-height:340px;padding:22px 18px 30px}.especial-foto-card strong{font-size:32px}}
 .seguir{margin:-6px 0 18px;border:1px solid var(--cobalt);border-radius:12px;background:#f2f5fd}.seguir summary{cursor:pointer;font-size:13px;font-weight:800;padding:12px 14px}.seguir p{margin:0;padding:0 14px 10px;font-size:12px}.seguir-acciones{display:flex;gap:8px;flex-wrap:wrap}.seguir-acciones a{font-size:12px;font-weight:800;text-decoration:none;padding:10px 12px;border:1px solid var(--cobalt);border-radius:30px;background:#fff;color:var(--cobalt)}
+
+/* Agenda separada por día */
+.day-head{grid-column:1/-1;margin:16px 0 1px;padding-bottom:7px;border-bottom:1.5px solid var(--ink);font:800 12px var(--sans);letter-spacing:1.4px;text-transform:uppercase;color:var(--ink)}
+.day-head:first-child{margin-top:0}
