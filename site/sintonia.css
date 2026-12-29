@@ -67,7 +67,7 @@
 .plan-row .soon-badge{font-size:10px;padding:1px 8px}
 .plan-row .soon-badge.is-today{display:none}
 .plan-thumb{width:68px}
-.plan-thumb .editorial-art{display:block;width:68px;height:68px;object-fit:cover;border-radius:8px;background:var(--paper2)}
+.plan-thumb .editorial-art{position:static;display:block;width:68px;height:68px;object-fit:cover;border-radius:8px;background:var(--paper2)}
 .plan-thumb .editorial-cover{display:none}
 .plan-thumb .card-credit{position:static;display:block;max-width:68px;margin-top:2px;padding:0;background:none;color:var(--quiet);font:500 7.5px/1.2 var(--sans);text-align:right}
 .running{border-bottom:1px solid var(--line)}
