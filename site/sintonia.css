@@ -59,6 +59,7 @@
 
 /* Agenda compacta */
 .plan-list{display:block}
+.plan-list.jumping .plan-row,.plan-list.jumping .running{overflow-anchor:none}
 .plan-list .day-head{display:flex;align-items:baseline;justify-content:space-between;gap:10px;margin:0;padding:28px 0 9px;border-bottom:1.5px solid var(--ink);font:400 clamp(22px,6vw,27px)/1.1 var(--serif);letter-spacing:-.4px;text-transform:none}
 .plan-list .day-head small{flex:none;font:700 12px var(--sans);color:var(--quiet)}
 .plan-row{position:relative;display:grid;grid-template-columns:52px minmax(0,1fr);gap:0 12px;padding:18px 0;border-bottom:1px solid var(--line)}

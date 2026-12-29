@@ -267,6 +267,8 @@ function revealDay(day){const all=agendaItems(),index=all.findIndex(e=>dayKey(e)
  if(state.shown<index+PAGE){state.shown=index+PAGE;renderAgenda()}
  autoPauseUntil=Date.now()+600;
  const head=$('eventGrid').querySelector('.day-head[data-day="'+day+'"]');if(!head)return;
+ // Mientras cargan las fotos de arriba, el navegador sujeta el encabezado del día y no una tarjeta anterior.
+ $('eventGrid').classList.add('jumping');clearTimeout(revealDay.timer);revealDay.timer=setTimeout(()=>$('eventGrid').classList.remove('jumping'),2500);
  window.scrollTo({top:head.getBoundingClientRect().top+window.scrollY-$('tuner').offsetHeight-2,behavior:'instant'})}
 function findEvent(id){return state.events.find(e=>e.id===id)}
 let focusBefore=null;
