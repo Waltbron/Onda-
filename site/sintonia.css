@@ -102,3 +102,5 @@
 }
 @media(max-width:370px){.tuner-head{gap:8px}.dial{width:58px;height:58px}.tuner-date{gap:7px}.tuner-date b{font-size:44px}.tuner-date strong{font-size:17px}.tuner-date span{font-size:10.5px}.plan-row{grid-template-columns:46px minmax(0,1fr);gap:0 10px}}
 @media(prefers-reduced-motion:reduce){.dial-ring,.dial-wave,.sp-day i{transition:none}.dial.held svg{transform:none}.spectrum{scroll-behavior:auto}}
+/* En el celular la cantidad ya está arriba, junto al número del día */
+@media(max-width:720px){.plan-list .day-head small{display:none}}
