@@ -154,6 +154,7 @@
       slide = null;
       if (!slid) return;
       spectrum.classList.remove('dragging');
+      if (spectrum.contains(document.activeElement)) document.activeElement.blur();
       pinned = true;
       center(true);
       reveal(selected);
