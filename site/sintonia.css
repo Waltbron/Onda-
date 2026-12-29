@@ -96,3 +96,11 @@
 }
 @media(max-width:370px){.tuner-head{gap:8px}.dial{width:62px;height:62px}.tuner-date strong{font-size:28px}.plan-row{grid-template-columns:44px minmax(0,1fr) auto;gap:0 9px}.plan-thumb,.plan-thumb .editorial-art{width:56px}.plan-thumb .editorial-art{height:56px}}
 @media(prefers-reduced-motion:reduce){.dial-ring,.dial-wave,.sp-day i{transition:none}.dial.held svg{transform:none}.spectrum{scroll-behavior:auto}}
+
+/* Prueba temporal: sintonizador nocturno */
+.tuner{background:var(--ink);color:var(--paper);--quiet:#aeb8c8;border-bottom-color:var(--ink)}
+.tuner .dial-ticks{stroke:var(--paper)}.tuner .dial-o{fill:var(--paper)}.tuner .dial-grip{fill:var(--ink)}
+.tuner .dial-face{fill:var(--ink)}.tuner .dial-wave{fill:#6f97ff}
+.tuner .sp-day{color:var(--paper)}.tuner .sp-day i{background:var(--paper)}.tuner .sp-day.on i{background:var(--accent)}
+.tuner .sp-day.on b{background:var(--accent);color:var(--ink)}.tuner .sp-month{color:#9db8ff}
+.tuner .tuner-today{color:#9db8ff}.tuner .tuner-filter{border-color:var(--paper);color:var(--paper)}
