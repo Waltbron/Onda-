@@ -1,6 +1,6 @@
 # ONDA · Tablero de revisión
 
-Actualizado: 28/12/2026, 17:47 (hora de Uruguay). Se rehace solo cada vez que corren los buscadores (07:10 y 19:10).
+Actualizado: 29/12/2026, 01:14 (hora de Uruguay). Se rehace solo cada vez que corren los buscadores (07:10 y 19:10).
 
 Nada de esta lista está publicado en enonda.app. Para cargar algo, decile a Claude cuál (por ejemplo: «cargá del tablero el 27/12 de Colyn»).
 
@@ -10,12 +10,10 @@ Son del MACA, que se carga solo, pero algo no cerró (fecha rara, posible duplic
 
 Nada con dudas por ahora.
 
-## Para revisar (56)
+## Para revisar (55)
 
 Planes que encontraron los buscadores y el radar en otras fuentes. Esperan tu visto bueno.
 
-- **28/12 · LA JUANITA PUNTA DEL ESTE** · Medellin Polo Club & Cabalgatas · [ver fuente](https://venti.live/evento/LajuanitaPuntadelEste)
-- **28/12 · WELCOME PUNTA VERANO · PAQUETE DE EVENTOS** · Punta del Este · [ver fuente](https://agendadeleste.com/evento/welcome-punta-verano-package-20261228-0000)
 - **29/12 · Solomun PDE 2026** · Open Park · [ver fuente](https://app.entraste.com/events/solomun-pde-2026)
 - **29/12 · Torneos semanales de poker** · Poker Room · [ver fuente](https://agendadeleste.com/evento/torneos-semanales-de-poker-20261229-2000)
 - **30/12 · Corona Sunset** · 104 · [ver fuente](https://app.entraste.com/events/corona-sunset)
@@ -30,6 +28,7 @@ Planes que encontraron los buscadores y el radar en otras fuentes. Esperan tu vi
 - **01/01 · Polonia** · Punta del Este · [ver fuente](https://app.entraste.com/events/polonia)
 - **02/01 · Ensamble OI** · Arboretum Lussich · [ver fuente](https://maldonado.gub.uy/sites/default/files/2026-12/Programa%20Arboretum%20Verano%202027.pdf)
 - **02/01 · Music On PDE 2027** · Open Park · [ver fuente](https://app.entraste.com/events/music-on-pde-2027)
+- **02/01 · Reggaeton & Hits** · Soho Punta del Este · [ver fuente](https://app.entraste.com/events/soho-pde)
 - **02/01 · Roda de samba en el mar** · Puerto de Punta del Este · [ver fuente](https://agendadeleste.com/evento/roda-de-samba-en-el-mar-20270102-1600)
 - **03/01 · GFNY José Ignacio – Uruguay** · Pueblo Garzón (salida y llegada) · [ver fuente](https://salinas.gfny.com/gfny-announces-jose-ignacio-race-on-uruguays-atlantic-coast/)
 - **03/01 · PUNTA VERANO 2027 HUGEL CLOSING SEASON** · Manantiales Beach · [ver fuente](https://puntaverano.uy/)

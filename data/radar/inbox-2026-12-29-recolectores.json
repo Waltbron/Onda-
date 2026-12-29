@@ -1,0 +1,46 @@
+{
+  "schemaVersion": "1.0",
+  "project": "ONDA",
+  "generatedAt": "2026-12-29T04:11:18.340Z",
+  "generatedFrom": "recolectores-onda",
+  "ingestionStatus": "review-only",
+  "published": false,
+  "candidates": [
+    {
+      "key": "entraste-corona-sunset-04-01-2026-12-30",
+      "title": "Corona Sunset 04/01",
+      "date": "2026-12-30",
+      "venue": "104",
+      "city": "Punta del Este",
+      "category": "Cultura",
+      "sourceUrl": "https://app.entraste.com/events/corona-sunset",
+      "verificationStatus": "descubierto",
+      "publicationAllowed": false,
+      "notes": "18:00; recolector entraste; consulta 2026-12-29 01:11 UYT"
+    },
+    {
+      "key": "entraste-reggaeton-hits-2027-01-02",
+      "title": "Reggaeton & Hits",
+      "date": "2027-01-02",
+      "venue": "Soho Punta del Este",
+      "city": "Punta del Este",
+      "category": "Cultura",
+      "sourceUrl": "https://app.entraste.com/events/soho-pde",
+      "verificationStatus": "descubierto",
+      "publicationAllowed": false,
+      "notes": "23:59; recolector entraste; consulta 2026-12-29 01:11 UYT"
+    },
+    {
+      "key": "agenda-del-este-volve-mi-negra-pde-02-01-2027-01-02",
+      "title": "Volve mi Negra PDE 02.01",
+      "date": "2027-01-02",
+      "venue": "El Bosque",
+      "city": "Punta del Este",
+      "category": "Cultura",
+      "sourceUrl": "https://agendadeleste.com/evento/volve-mi-negra-pde-02-01-20270102-2359",
+      "verificationStatus": "descubierto",
+      "publicationAllowed": false,
+      "notes": "23:59; recolector agenda-del-este; consulta 2026-12-29 01:11 UYT"
+    }
+  ]
+}
