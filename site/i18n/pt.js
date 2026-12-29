@@ -3,7 +3,7 @@
 // Los datos de cada plan (título, descripción, lugar, precio) quedan en español, como vienen de la fuente.
 globalThis.ONDA_I18N={lang:"pt",locale:"pt-BR",
 t:{
-"Gratis":"Grátis","Precio a confirmar":"Preço a confirmar","Guardados":"Salvos","a conf.":"a conf.","Siguen estos días ({n})":"Continuam nestes dias ({n})","Ver {n}":"Ver {n}","Sin planes":"Sem programas","con estos filtros":"com esses filtros",
+"Gratis":"Grátis","Precio a confirmar":"Preço a confirmar","Guardados":"Salvos","a conf.":"a conf.","Siguen estos días ({n})":"Continuam nestes dias ({n})","Ver {n}":"Ver {n}","Ver detalle":"Ver detalhes","Desde {p}":"A partir de {p}","Sin planes":"Sem programas","con estos filtros":"com esses filtros",
 "Mañana":"Amanhã","Varios días":"Vários dias","En curso":"Acontecendo agora","Empieza en {n} min":"Começa em {n} min","Empieza en {n} h":"Começa em {n} h","Hoy":"Hoje","Sacar {t} de guardados":"Tirar {t} dos salvos","Guardar {t}":"Salvar {t}","Guardado":"Salvo","Guardar":"Salvar","Todavía no guardaste planes. Tocá el ♡ de un plan para tenerlo acá.":"Você ainda não salvou programas. Toque no ♡ de um programa para guardá-lo aqui.","{n} plan":"{n} programa","{n} planes":"{n} programas","Cargando el mapa…":"Carregando o mapa…","No pudimos cargar el mapa. Revisá la conexión y probá de nuevo.":"Não conseguimos carregar o mapa. Verifique a conexão e tente de novo.","Planes en {z}":"Programas em {z}","Quitar la zona {z}":"Tirar a região {z}","Ver todas las zonas":"Ver todas as regiões",
 "Cultura":"Cultura","Música":"Música","Fiestas":"Festas","Deporte":"Esportes","Encuentros":"Encontros","Gastronomía":"Gastronomia","Bienestar":"Bem-estar","Aire libre":"Ao ar livre",
 "verificado":"verificado","a confirmar":"a confirmar","no informada":"não informada",
