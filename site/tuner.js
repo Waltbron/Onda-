@@ -85,6 +85,10 @@
     }
     addEventListener('resize', measure);
     document.fonts?.ready.then(measure);
+    // Si una tipografía llega tarde, las posiciones cambian: se vuelve a medir.
+    document.fonts?.addEventListener?.('loadingdone', measure);
+    const settle = () => { clearTimeout(settling); settling = setTimeout(measure, 700); };
+    let settling = 0;
 
     function show() {
       const n = counts.get(selected) || 0;
@@ -202,6 +206,7 @@
         drawSpectrum();
         selected = keep;
         show();
+        settle();
       },
       tune,
       // Ese día o, si con los filtros quedó vacío, el siguiente que tenga algo.
