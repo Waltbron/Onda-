@@ -281,7 +281,7 @@ export const guidesFor = lang => lang === 'es' ? GUIDES : GUIDES.filter(g => LAN
 const PAGE_ES = {navLabel: 'Guías', homeLabel: 'ONDA, inicio', switchLabel: 'Idioma',
   updated: 'Lista al {date}. Cada plan tiene su ficha y la fuente original; confirmá horario y precio ahí antes de salir.',
   cta: 'Ver toda la agenda de ONDA', more: 'Más guías:', onlyEs: 'Esta guía está solo en español', faq: 'Antes de salir',
-  footer: '<a href="/">ONDA</a>, la agenda de Punta del Este, Maldonado y alrededores. Una idea de Hormiga.'};
+  footer: '<a href="/">ONDA</a>, la agenda de Punta del Este, Maldonado y alrededores. Una idea de <a href="https://hormiga.fyi">Hormiga</a>.'};
 // Las tres versiones de una guía (mismo tipo), para hreflang, el sitemap y el selector de idioma.
 export const guideAlternates = kind => Object.keys(LANGS).filter(lang => guidesFor(lang).some(g => g.kind === kind)).map(lang => ({lang, hreflang: LANGS[lang].hreflang, label: LANGS[lang].label,
   htmlLang: LANGS[lang].htmlLang, url: `${ORIGIN}/${guidesFor(lang).find(g => g.kind === kind).slug}/`}));
