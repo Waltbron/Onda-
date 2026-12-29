@@ -1069,5 +1069,54 @@
     "imageAlt": "Afiche de «Cinco Temperamentos - Taller de danza y movimiento»",
     "imageCredit": "MACA · agenda oficial",
     "imageSourceUrl": "https://entradas.macamuseo.org/evento/cinco-temperamentos"
+  },
+  "entraste-corona-sunset-104-2026-12-30": {
+    "imageUrl": "https://app.entraste.com/events/corona-sunset/opengraph-image?f30f232fc873918e",
+    "imageType": "photo",
+    "imageAlt": "Imagen publicada para Corona Sunset en 104",
+    "imageCredit": "Entraste",
+    "imageSourceUrl": "https://app.entraste.com/events/corona-sunset"
+  },
+  "entraste-beat-house-session-5-soho-2027-01-05": {
+    "imageUrl": "https://app.entraste.com/events/beat-house-session-5/opengraph-image?f30f232fc873918e",
+    "imageType": "photo",
+    "imageAlt": "Imagen publicada para Beat House Session 5 en la terraza de Soho",
+    "imageCredit": "Entraste",
+    "imageSourceUrl": "https://app.entraste.com/events/beat-house-session-5"
+  },
+  "entraste-key-chris-stussy-open-park-2027-01-09": {
+    "imageUrl": "https://app.entraste.com/events/key-presenta-chris-stassy/opengraph-image?f30f232fc873918e",
+    "imageType": "photo",
+    "imageAlt": "Imagen publicada para Key presenta Chris Stussy en Open Park",
+    "imageCredit": "Entraste",
+    "imageSourceUrl": "https://app.entraste.com/events/key-presenta-chris-stassy"
+  },
+  "maca-qepd-2027-01-10": {
+    "imageUrl": "https://entradas.macamuseo.org/evento/qepd-2/og?v=71a0bf511e",
+    "imageType": "poster",
+    "imageAlt": "Imagen publicada para QEPD",
+    "imageCredit": "MACA · reservas oficiales",
+    "imageSourceUrl": "https://entradas.macamuseo.org/evento/qepd-2"
+  },
+  "redtickets-placido-domingo-maca-2027-02-06": {
+    "imageUrl": "https://files.redtickets.uy/imagenes/22500b3d-780e-49cb-a55e-85b78e7cdcd8_Event_35644.jpg",
+    "imageType": "photo",
+    "imageAlt": "Imagen publicada para Plácido Domingo en el MACA",
+    "imageCredit": "RedTickets",
+    "imageSourceUrl": "https://redtickets.uy/evento/Placido-Domingo-en-el-MACA/35644/"
+  },
+  "redtickets-la-triple-nelson-narakan-2027-01-09": {
+    "imageUrl": "https://files.redtickets.uy/imagenes/0ee0a698-2a2f-4c6a-961d-28044de20f0e_Event_35318.jpg",
+    "imageType": "photo",
+    "imageAlt": "Imagen publicada para La Triple Nelson en Narakan",
+    "imageCredit": "RedTickets",
+    "imageSourceUrl": "https://redtickets.uy/evento/La-Triple-Nelson-l-Punta-del-Este-l-9-de-Enero/35318/"
+  },
+  "redtickets-narakan-jam-session-2027-01-03": {
+    "imageUrl": "https://files.redtickets.uy/imagenes/1f142bc0-5bf4-498a-bc06-3393677a871d_Event_0.jpg",
+    "imageType": "photo",
+    "imageAlt": "Imagen publicada para Narakan Jam Session · 3 de enero",
+    "imageCredit": "RedTickets",
+    "imageSourceUrl": "https://redtickets.uy/evento/NARAKAN-JAM-SESSION-I-Punta-del-Este/35873/"
   }
 }
