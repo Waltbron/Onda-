@@ -36,7 +36,7 @@
           '" data-day="' + d + '" tabindex="-1"' + (n ? '' : ' aria-disabled="true"') +
           ' aria-label="' + cap(fmt(d, {weekday: 'long', day: 'numeric', month: 'long'})) + ': ' + plans(n) + '">' +
           '<i style="height:' + h + 'px"></i><b>' + Number(d.slice(8)) + '</b><small>' + fmt(d, {weekday: 'narrow'}) + '</small></button>';
-      }).join('') + '<svg class="sp-wave" aria-hidden="true"><path/></svg>';
+      }).join('') + '<span class="sp-needle" aria-hidden="true"></span><svg class="sp-wave" aria-hidden="true"><path/></svg>';
       measure();
     }
 
@@ -50,6 +50,14 @@
       svg.setAttribute('width', points.length ? points[points.length - 1].x + 16 : 0);
       svg.setAttribute('height', spectrum.clientHeight);
       trace();
+      place();
+    }
+    // La aguja del dial se corre hasta el día en sintonía.
+    function place() {
+      const needle = spectrum.querySelector('.sp-needle'), on = spectrum.querySelector('.sp-day.on');
+      if (!needle) return;
+      needle.hidden = !on;
+      if (on) needle.style.transform = 'translateX(' + (on.offsetLeft + on.offsetWidth / 2 - 1) + 'px)';
     }
     function trace() {
       const path = spectrum.querySelector('.sp-wave path');
@@ -93,8 +101,9 @@
       dial.setAttribute('aria-valuetext', title.textContent + ' ' + num.textContent + ', ' + meta.textContent);
       spectrum.querySelectorAll('.sp-day.on').forEach(b => { b.classList.remove('on'); b.removeAttribute('aria-current'); b.tabIndex = -1; });
       const on = bar(selected);
-      if (!on) return;
+      if (!on) { place(); return; }
       on.classList.add('on'); on.setAttribute('aria-current', 'date'); on.tabIndex = 0;
+      place();
       // Solo se mueve la banda, nunca la página.
       spectrum.scrollTo({left: on.offsetLeft - spectrum.clientWidth * .32, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth'});
     }

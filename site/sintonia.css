@@ -8,9 +8,9 @@
 .sintonia-kicker a{font:800 12px var(--sans);color:var(--cobalt);text-decoration:none;padding:6px 0;white-space:nowrap}
 .sintonia-rapidos{display:flex;gap:14px;align-items:center}
 /* Teclas fijas, como las estaciones guardadas de una radio: siempre a un toque (pedido de Javier, 29/12/2026) */
-.teclas{display:flex;gap:6px;padding:4px 0 8px}
-.teclas a{flex:1 1 0;min-width:0;display:grid;place-items:center;min-height:38px;padding:0 4px;border:1.5px solid var(--ink);border-radius:8px;background:#fffefb;box-shadow:0 2px 0 var(--ink);font:800 12.5px/1.1 var(--sans);text-align:center;text-decoration:none}
-.teclas a:active{transform:translateY(2px);box-shadow:none}
+.teclas{display:flex;gap:4px;padding:1px 0 8px}
+.teclas a{flex:1 1 0;min-width:0;display:grid;place-items:center;min-height:38px;padding:0 4px;border:1.5px solid var(--ink);border-radius:3px 3px 10px 10px;background:#fffefb;box-shadow:0 3px 0 var(--ink);font:800 12.5px/1.1 var(--sans);text-align:center;text-decoration:none}
+.teclas a:active{transform:translateY(3px);box-shadow:none}
 .teclas a[hidden]{display:none}
 
 /* Sintonizador: queda arriba mientras se recorre la agenda */
@@ -41,7 +41,11 @@
 .filter-count:empty{display:none}
 
 /* Espectro: una barra por día; más alta, más planes */
-.spectrum{position:relative;display:flex;align-items:flex-end;gap:2px;overflow-x:auto;scrollbar-width:none;overscroll-behavior-x:contain;padding:5px 0 3px;min-height:72px}
+/* La banda de fechas como el dial de una radio antigua: vidrio, escala y aguja. */
+.spectrum{position:relative;isolation:isolate;display:flex;align-items:flex-end;gap:2px;overflow-x:auto;scrollbar-width:none;overscroll-behavior-x:contain;margin:6px 0 5px;padding:5px 6px 8px;min-height:80px;border:1.5px solid var(--ink);border-radius:10px;background:repeating-linear-gradient(90deg,rgba(19,27,44,.38) 0 1px,transparent 1px 6.6px) 0 100%/100% 5px repeat-x local,#fffefb}
+.sp-needle{position:absolute;z-index:-1;left:0;top:0;bottom:0;width:2px;background:var(--accent);transition:transform .25s ease-out}
+.sp-needle[hidden]{display:none}
+.sp-needle::before{content:'';position:absolute;left:-4px;top:0;border:5px solid transparent;border-top:7px solid var(--accent);border-bottom:0}
 .spectrum::-webkit-scrollbar{display:none}
 .sp-day{flex:none;width:31px;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:2px;border:0;background:none;padding:0;color:var(--ink)}
 .sp-day i{display:block;width:5px;border-radius:3px;background:var(--ink);opacity:.32;transition:opacity .2s}
@@ -108,7 +112,7 @@
  .tuner{margin:0;padding-inline:0}
 }
 @media(max-width:370px){.tuner-head{gap:8px}.dial{width:58px;height:58px}.tuner-date{gap:7px}.tuner-date b{font-size:44px}.tuner-date strong{font-size:17px}.tuner-date span{font-size:10.5px}.plan-row{grid-template-columns:46px minmax(0,1fr);gap:0 10px}}
-@media(prefers-reduced-motion:reduce){.dial-ring,.dial-wave,.sp-day i{transition:none}.dial.held svg{transform:none}.spectrum{scroll-behavior:auto}}
+@media(prefers-reduced-motion:reduce){.dial-ring,.dial-wave,.sp-day i,.sp-needle{transition:none}.dial.held svg{transform:none}.spectrum{scroll-behavior:auto}}
 /* En el celular la cantidad ya está arriba, junto al número del día */
 @media(max-width:720px){.plan-list .day-head small{display:none}}
 .sintonia-kicker h1{letter-spacing:1px;font-size:10.5px;white-space:nowrap}
