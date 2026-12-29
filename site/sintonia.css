@@ -1,7 +1,5 @@
 /* ONDA · «Sintonizá la fecha». Pensado primero para el celular: intro de tres líneas, sintonizador fijo y agenda compacta. */
-.sintonia{padding-top:0}
-.site-header.is-utility{height:42px;border-bottom:0}
-.sintonia-intro{padding-top:20px}
+.sintonia{padding-top:18px}
 .sintonia-intro h1{margin:0;font:800 11px/1.4 var(--sans);letter-spacing:2.3px;text-transform:uppercase;color:var(--cobalt)}
 .sintonia-intro h2{margin:4px 0 8px;font:400 clamp(38px,11vw,66px)/1.02 var(--serif);letter-spacing:-1.6px}
 .sintonia-intro h2 em{font-style:italic;color:var(--ink)}
@@ -11,8 +9,8 @@
 
 /* Sintonizador: queda arriba mientras se recorre la agenda */
 .tuner{position:sticky;top:0;z-index:10;background:var(--paper);margin:0 -16px;padding:8px 16px 0;border-bottom:1.5px solid var(--ink)}
-.tuner-head{display:flex;align-items:center;gap:8px}
-.dial{flex:none;width:62px;height:62px;border-radius:50%;cursor:grab;touch-action:none;-webkit-user-select:none;user-select:none}
+.tuner-head{display:flex;align-items:center;gap:10px}
+.dial{flex:none;width:68px;height:68px;border-radius:50%;cursor:grab;touch-action:none;-webkit-user-select:none;user-select:none}
 .dial.held{cursor:grabbing}
 .dial:focus-visible{outline:3px solid var(--cobalt);outline-offset:2px}
 .dial svg{display:block;width:100%;height:100%;overflow:visible}
@@ -22,40 +20,35 @@
 .dial-grip{fill:var(--paper)}
 .dial-face{fill:var(--paper)}
 .dial-wave{fill:var(--cobalt);transition:transform .42s ease}
+.dial-needle{fill:var(--accent)}
 .dial.held svg{transform:scale(1.06)}
-.brand{flex:none;margin-left:-13px;font:400 40px/.9 var(--serif);letter-spacing:-.075em;text-decoration:none;color:var(--ink)}
-.tuner-date{flex:1;min-width:0;text-align:right;line-height:1.1}
-.tuner-date strong{display:block;font:400 19px/1.15 var(--serif);letter-spacing:-.3px;white-space:nowrap}
-.tuner-date span{display:block;margin-top:2px;font:700 11px/1.3 var(--sans);color:var(--quiet)}
+.tuner-date{flex:1;min-width:0;display:flex;align-items:center;gap:9px;line-height:1}
+.tuner-date b{flex:none;font:400 56px/.9 var(--serif);letter-spacing:-2px;font-variant-numeric:tabular-nums}
+.tuner-date b:empty{display:none}
+.tuner-date>div{min-width:0}
+.tuner-date strong{display:block;font:400 20px/1.1 var(--serif);letter-spacing:-.3px;white-space:nowrap}
+.tuner-date span{display:block;margin-top:3px;font:700 11.5px/1.3 var(--sans);color:var(--quiet)}
+.tuner-today{flex:none;border:0;background:none;padding:12px 2px;font:800 12px var(--sans);color:var(--cobalt)}
+.tuner-today[hidden]{display:none}
 .tuner-filter{position:relative;flex:none;width:44px;height:44px;display:grid;place-items:center;border:1.5px solid var(--ink);border-radius:50%;background:transparent;color:var(--ink);padding:0}
 .filter-count{position:absolute;top:-4px;right:-4px;min-width:17px;height:17px;border-radius:9px;background:var(--accent);font:800 10px/17px var(--sans);text-align:center}
 .filter-count:empty{display:none}
 
-/* La banda: aguja fija al centro; las fechas se deslizan debajo, sobre la onda (más alta, más planes) */
-.dial-strip{position:relative;margin:0 -16px}
-.dial-strip::before{content:'';position:absolute;z-index:2;left:50%;top:0;height:58px;width:2px;margin-left:-1px;background:var(--ink);pointer-events:none}
-.dial-strip::after{content:'';position:absolute;z-index:2;left:50%;top:0;margin-left:-5px;border:5px solid transparent;border-top:7px solid var(--ink);pointer-events:none}
-.spectrum{position:relative;display:flex;align-items:flex-end;height:118px;padding-bottom:5px;overflow-x:auto;overflow-y:hidden;scrollbar-width:none;overscroll-behavior-x:contain;scroll-snap-type:x mandatory;-webkit-mask-image:linear-gradient(90deg,transparent,#000 9%,#000 91%,transparent);mask-image:linear-gradient(90deg,transparent,#000 9%,#000 91%,transparent)}
+/* Espectro: una barra por día; más alta, más planes */
+.spectrum{position:relative;display:flex;align-items:flex-end;gap:2px;overflow-x:auto;scrollbar-width:none;overscroll-behavior-x:contain;padding:6px 0 5px;min-height:76px}
 .spectrum::-webkit-scrollbar{display:none}
-.spectrum{cursor:grab}
-.spectrum.dragging{cursor:grabbing;scroll-snap-type:none}
-.spectrum::before,.spectrum::after{content:'';flex:0 0 calc(50% - 22px)}
-.sp-day{flex:none;width:44px;display:flex;flex-direction:column;align-items:center;gap:1px;border:0;background:none;padding:0;color:var(--ink);scroll-snap-align:center}
-.sp-day b{display:block;height:40px;font:800 15px/40px var(--sans);transition:font-size .18s}
-.sp-day small{font:700 9.5px/1.2 var(--sans);letter-spacing:.4px;text-transform:uppercase;color:var(--quiet)}
-.sp-day.is-weekend b{color:var(--cobalt)}
-.sp-day.is-quiet{cursor:default;opacity:.35;scroll-snap-align:none}
-.sp-day.on b{font:400 42px/40px var(--serif);letter-spacing:-1.5px;color:var(--ink)}
-.sp-day.on small{color:var(--ink);font-weight:800}
-.sp-wave{position:absolute;left:0;top:4px;pointer-events:none;overflow:visible}
-.sp-scale{fill:none;stroke:var(--ink);stroke-width:1.2;opacity:.25}
-.sp-area{fill:var(--accent);opacity:.13;stroke:none}
-.sp-line{fill:none;stroke:var(--accent);stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
-.sp-dot{fill:var(--accent);stroke:var(--paper);stroke-width:2}
-.sp-month,.sp-gap{flex:none;width:30px;align-self:flex-end;padding-bottom:14px;text-align:center;font:800 10px var(--sans);letter-spacing:1.2px;text-transform:uppercase;color:var(--cobalt)}
+.sp-day{flex:none;width:31px;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:2px;border:0;background:none;padding:0;color:var(--ink)}
+.sp-day i{display:block;width:5px;border-radius:3px;background:var(--ink);opacity:.32;transition:opacity .2s}
+.sp-day b{font:800 12px/20px var(--sans);width:22px;height:20px;border-radius:10px}
+.sp-day small{font:700 9px/1 var(--sans);text-transform:uppercase;color:var(--quiet)}
+.sp-day.is-weekend i{opacity:.55}
+.sp-day.is-quiet{cursor:default;opacity:.45}
+.sp-day.on i{background:var(--cobalt);opacity:1;width:9px}
+.sp-day.on b{background:var(--cobalt);color:#fff}
+.sp-wave{position:absolute;left:0;top:0;pointer-events:none;overflow:visible}
+.sp-wave path{fill:none;stroke:var(--accent);stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.sp-month,.sp-gap{flex:none;align-self:stretch;display:flex;align-items:flex-end;padding:0 4px 20px;font:800 10px var(--sans);letter-spacing:1.4px;text-transform:uppercase;color:var(--cobalt)}
 .sp-gap{color:var(--quiet)}
-.tuner-today{position:absolute;z-index:3;left:0;bottom:6px;height:46px;border:0;padding:0 16px 0 16px;background:linear-gradient(90deg,var(--paper) 68%,transparent);font:800 12px var(--sans);color:var(--cobalt)}
-.tuner-today[hidden]{display:none}
 
 /* Agenda compacta */
 .plan-list{display:block}
@@ -107,9 +100,8 @@
 @media(min-width:721px){
  .sintonia{max-width:860px;margin-inline:auto}
  .tuner{margin:0;padding-inline:0}
- .dial-strip{margin:0}
 }
-@media(max-width:370px){.tuner-head{gap:6px}.dial{width:54px;height:54px}.brand{margin-left:-10px;font-size:34px}.tuner-date strong{font-size:17px}.tuner-date span{font-size:10px}.tuner-filter{width:40px;height:40px}.plan-row{grid-template-columns:46px minmax(0,1fr);gap:0 10px}}
-@media(prefers-reduced-motion:reduce){.dial-ring,.dial-wave,.sp-day b{transition:none}.dial.held svg{transform:none}}
+@media(max-width:370px){.tuner-head{gap:8px}.dial{width:58px;height:58px}.tuner-date{gap:7px}.tuner-date b{font-size:44px}.tuner-date strong{font-size:17px}.tuner-date span{font-size:10.5px}.plan-row{grid-template-columns:46px minmax(0,1fr);gap:0 10px}}
+@media(prefers-reduced-motion:reduce){.dial-ring,.dial-wave,.sp-day i{transition:none}.dial.held svg{transform:none}.spectrum{scroll-behavior:auto}}
 /* En el celular la cantidad ya está arriba, junto al número del día */
 @media(max-width:720px){.plan-list .day-head small{display:none}}

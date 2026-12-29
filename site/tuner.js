@@ -8,7 +8,7 @@
   root.ONDATuner = function ({T, locale, today, addDays, reveal}) {
     const $ = id => document.getElementById(id);
     const tuner = $('tuner'), dial = $('dial'), ring = $('dialRing'), wave = $('dialWave'),
-      spectrum = $('spectrum'), title = $('tunerDay'), meta = $('tunerMeta'), back = $('todayBtn'),
+      spectrum = $('spectrum'), title = $('tunerDay'), num = $('tunerNum'), meta = $('tunerMeta'), back = $('todayBtn'),
       grid = $('eventGrid');
     let days = [], counts = new Map(), selected = '', turn = 0, pinned = false, frame = 0;
     const fmt = (day, options) => new Intl.DateTimeFormat(locale, {...options, timeZone: 'UTC'})
@@ -23,55 +23,45 @@
       const list = [];
       for (let d = first; d <= (last < near ? last : near); d = addDays(d, 1)) list.push(d);
       days.filter(d => d > near).forEach(d => list.push(d));
-      let month = first.slice(0, 7), previous = '';
+      const max = Math.max(1, ...counts.values());
+      let month = '', previous = '';
       spectrum.innerHTML = list.map(d => {
         const n = counts.get(d) || 0, m = d.slice(0, 7), weekday = new Date(d + 'T12:00:00Z').getUTCDay();
         const label = m !== month ? '<span class="sp-month" aria-hidden="true">' + fmt(d, {month: 'short'}) + '</span>' : '';
         const gap = previous && d !== addDays(previous, 1) && !label ? '<span class="sp-gap" aria-hidden="true">···</span>' : '';
         month = m; previous = d;
+        // Raíz cuadrada: una noche enorme (31/12) no deja planos a los demás días.
+        const h = n ? Math.round(5 + 28 * Math.sqrt(n / max)) : 2;
         return gap + label + '<button type="button" class="sp-day' + (n ? '' : ' is-quiet') + (weekday === 0 || weekday === 6 ? ' is-weekend' : '') +
           '" data-day="' + d + '" tabindex="-1"' + (n ? '' : ' aria-disabled="true"') +
           ' aria-label="' + cap(fmt(d, {weekday: 'long', day: 'numeric', month: 'long'})) + ': ' + plans(n) + '">' +
-          '<b>' + Number(d.slice(8)) + '</b><small>' + fmt(d, {weekday: 'short'}) + '</small></button>';
-      }).join('') + '<svg class="sp-wave" aria-hidden="true"><path class="sp-scale"/><path class="sp-area"/><path class="sp-line"/><circle class="sp-dot" r="4.5"/></svg>';
+          '<i style="height:' + h + 'px"></i><b>' + Number(d.slice(8)) + '</b><small>' + fmt(d, {weekday: 'narrow'}) + '</small></button>';
+      }).join('') + '<svg class="sp-wave" aria-hidden="true"><path/></svg>';
       measure();
     }
 
-    // La onda es el gráfico: cuanto más alta, más planes ese día. Quieta muestra los datos; al moverse ondula y se calma sola.
+    // La onda: una línea sobre las barras, como un gráfico de actividad. Quieta muestra los datos; al moverse ondula y se calma sola.
     const still = matchMedia('(prefers-reduced-motion: reduce)');
-    const BASE = 50, RISE = 42; // alto de la franja de la onda (ver .spectrum en sintonia.css)
     let points = [], energy = 0, phase = 0, ripple = 0, lastY = scrollY;
     function measure() {
       const svg = spectrum.querySelector('.sp-wave');
       if (!svg) return;
-      const max = Math.max(1, ...counts.values());
-      // Raíz cuadrada: una noche enorme (31/12) no deja planos a los demás días.
-      points = [...spectrum.querySelectorAll('.sp-day')].map(b => {
-        const n = counts.get(b.dataset.day) || 0;
-        return {day: b.dataset.day, x: b.offsetLeft + b.offsetWidth / 2, y: BASE - (n ? 6 + (RISE - 6) * Math.sqrt(n / max) : 0)};
-      });
-      const width = points.length ? points[points.length - 1].x + spectrum.clientWidth / 2 : spectrum.clientWidth;
-      svg.setAttribute('width', width);
-      svg.setAttribute('height', BASE + 8);
-      let scale = '';
-      for (let x = 4; x < width; x += 11) scale += 'M' + x + ' ' + (BASE + 3) + 'v4';
-      svg.querySelector('.sp-scale').setAttribute('d', scale);
+      points = [...spectrum.querySelectorAll('.sp-day')].map(b => ({x: b.offsetLeft + b.offsetWidth / 2, y: b.firstElementChild.offsetTop - 3}));
+      svg.setAttribute('width', points.length ? points[points.length - 1].x + 16 : 0);
+      svg.setAttribute('height', spectrum.clientHeight);
       trace();
     }
     function trace() {
-      const line = spectrum.querySelector('.sp-line');
-      if (!line || !points.length) return;
-      const yAt = (p, i) => (p.y + Math.sin(phase + i * 1.3) * 3 * energy);
-      let d = 'M' + points[0].x + ' ' + yAt(points[0], 0).toFixed(1);
+      const path = spectrum.querySelector('.sp-wave path');
+      if (!path || !points.length) return;
+      const yAt = (p, i) => (p.y + Math.sin(phase + i * 1.3) * 4 * energy).toFixed(1);
+      let d = 'M' + points[0].x + ' ' + yAt(points[0], 0);
       for (let i = 1; i < points.length; i++) {
         const a = points[i - 1], b = points[i], half = (b.x - a.x) / 2;
-        const swing = Math.sin(phase * 1.4 + i * 2.1) * 8 * energy;
-        d += 'C' + (a.x + half) + ' ' + (yAt(a, i - 1) + swing).toFixed(1) + ' ' + (b.x - half) + ' ' + (yAt(b, i) - swing).toFixed(1) + ' ' + b.x + ' ' + yAt(b, i).toFixed(1);
+        const swing = Math.sin(phase * 1.4 + i * 2.1) * 9 * energy;
+        d += 'C' + (a.x + half) + ' ' + (Number(yAt(a, i - 1)) + swing).toFixed(1) + ' ' + (b.x - half) + ' ' + (Number(yAt(b, i)) - swing).toFixed(1) + ' ' + b.x + ' ' + yAt(b, i);
       }
-      line.setAttribute('d', d);
-      spectrum.querySelector('.sp-area').setAttribute('d', d + 'L' + points[points.length - 1].x + ' ' + BASE + 'L' + points[0].x + ' ' + BASE + 'Z');
-      const i = points.findIndex(p => p.day === selected), dot = spectrum.querySelector('.sp-dot');
-      if (i >= 0) { dot.setAttribute('cx', points[i].x); dot.setAttribute('cy', yAt(points[i], i).toFixed(1)); }
+      path.setAttribute('d', d);
     }
     function ride() {
       phase += .28;
@@ -85,19 +75,13 @@
       energy = Math.min(1, energy + force);
       if (!ripple) ripple = requestAnimationFrame(ride);
     }
-
-    // Poner un día bajo la aguja. Solo se mueve la banda, nunca la página.
-    let hand = false, settle = 0; // hand: la persona está corriendo la banda con el dedo
-    function center(smooth) {
-      const on = bar(selected);
-      if (!on) return;
-      hand = false;
-      clearTimeout(settle);
-      spectrum.scrollTo({left: on.offsetLeft + on.offsetWidth / 2 - spectrum.clientWidth / 2, behavior: smooth && !still.matches ? 'smooth' : 'auto'});
-    }
+    addEventListener('resize', measure);
+    document.fonts?.ready.then(measure);
 
     function show() {
       const n = counts.get(selected) || 0;
+      // El número es la portada del día; el nombre va al lado, sin cortarse en pantallas angostas.
+      num.textContent = selected ? Number(selected.slice(8)) : '';
       title.textContent = selected ? nameOf(selected) : T('Sin planes');
       const far = selected && selected > addDays(today(), 300);
       meta.textContent = selected ? fmt(selected, far ? {month: 'long', year: 'numeric'} : {month: 'long'}) + ' · ' + plans(n) : T('con estos filtros');
@@ -106,14 +90,16 @@
       dial.setAttribute('aria-valuemin', '1');
       dial.setAttribute('aria-valuemax', String(Math.max(1, days.length)));
       dial.setAttribute('aria-valuenow', String(index + 1));
-      dial.setAttribute('aria-valuetext', title.textContent + ' ' + Number(selected.slice(8)) + ', ' + meta.textContent);
+      dial.setAttribute('aria-valuetext', title.textContent + ' ' + num.textContent + ', ' + meta.textContent);
       spectrum.querySelectorAll('.sp-day.on').forEach(b => { b.classList.remove('on'); b.removeAttribute('aria-current'); b.tabIndex = -1; });
       const on = bar(selected);
-      if (on) { on.classList.add('on'); on.setAttribute('aria-current', 'date'); on.tabIndex = 0; }
-      trace();
+      if (!on) return;
+      on.classList.add('on'); on.setAttribute('aria-current', 'date'); on.tabIndex = 0;
+      // Solo se mueve la banda, nunca la página.
+      spectrum.scrollTo({left: on.offsetLeft - spectrum.clientWidth * .32, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth'});
     }
 
-    function set(day, byHand) {
+    function set(day) {
       if (day === selected) return;
       const a = days.indexOf(selected), b = days.indexOf(day);
       selected = day;
@@ -124,44 +110,7 @@
         wave.style.transform = 'translateX(' + (-(turn / STEP) * 7 % 26) + 'px)';
       }
       show();
-      if (!byHand) center(true);
     }
-
-    // Correr la banda con el dedo: el día que pasa bajo la aguja queda en sintonía; al soltar, la agenda va a ese día.
-    ['pointerdown', 'touchstart', 'wheel'].forEach(type => spectrum.addEventListener(type, () => { hand = true; }, {passive: true}));
-    spectrum.addEventListener('scroll', () => {
-      if (!hand || !points.length) return;
-      const needle = spectrum.scrollLeft + spectrum.clientWidth / 2;
-      let best = null;
-      for (const p of points) if (counts.get(p.day) && (!best || Math.abs(p.x - needle) < Math.abs(best.x - needle))) best = p;
-      if (!best) return;
-      pinned = true;
-      set(best.day, true);
-      clearTimeout(settle);
-      settle = setTimeout(() => { pinned = true; reveal(selected); }, 180);
-    }, {passive: true});
-    // Con mouse también se arrastra (con el dedo ya lo hace el navegador).
-    let slide = null, slid = false;
-    spectrum.addEventListener('pointerdown', ev => { slid = false; if (ev.pointerType === 'mouse' && !ev.button) slide = {x: ev.clientX, left: spectrum.scrollLeft}; });
-    addEventListener('pointermove', ev => {
-      if (!slide || (!slid && Math.abs(ev.clientX - slide.x) < 5)) return;
-      slid = true;
-      spectrum.classList.add('dragging');
-      spectrum.scrollLeft = slide.left - (ev.clientX - slide.x);
-    });
-    addEventListener('pointerup', () => {
-      if (!slide) return;
-      slide = null;
-      if (!slid) return;
-      spectrum.classList.remove('dragging');
-      if (spectrum.contains(document.activeElement)) document.activeElement.blur();
-      pinned = true;
-      center(true);
-      reveal(selected);
-    });
-    spectrum.addEventListener('click', ev => { if (slid) { slid = false; ev.stopImmediatePropagation(); } }, true);
-    addEventListener('resize', () => { measure(); center(false); });
-    document.fonts?.ready.then(() => { measure(); center(false); });
 
     // Saltar a un día: lo muestra y queda fijo hasta que la persona vuelve a desplazarse.
     function tune(day) {
@@ -241,10 +190,9 @@
         if (signature === this.signature) return;
         this.signature = signature;
         const keep = counts.has(selected) ? selected : days.find(d => d > selected) || days[days.length - 1] || '';
-        selected = keep;
         drawSpectrum();
+        selected = keep;
         show();
-        center(false);
       },
       tune,
       // Ese día o, si con los filtros quedó vacío, el siguiente que tenga algo.

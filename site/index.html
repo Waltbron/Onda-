@@ -48,7 +48,8 @@
   <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-59DDX8RT" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
   <!-- End Google Tag Manager (noscript) -->
 <div class="app-shell">
-  <header class="site-header is-utility" id="inicio">
+  <header class="site-header" id="inicio">
+    <a href="#inicio" class="wordmark" aria-label="ONDA, inicio"><img src="./favicon.svg" alt="" width="42" height="42" /><span aria-hidden="true">NDA</span></a>
     <span class="location"><span class="location-pulse"></span> EL ESTE · URUGUAY</span>
     <nav aria-label="Navegación principal" class="header-nav">
       <a href="#descubrir" class="nav-link">Descubrir</a>
@@ -64,30 +65,27 @@
 
   <main>
     <section class="agenda sintonia" id="agenda" aria-labelledby="agenda-title">
+      <div class="sintonia-intro">
+        <h1>Qué hacer en el Este</h1>
+        <h2 id="agenda-title">Sintonizá <em>la fecha.</em></h2>
+        <nav class="sintonia-atajos" aria-label="Accesos"><a href="#descubrir">Dame una idea</a><a href="/ano-nuevo-punta-del-este/" class="mobile-menu-especial" data-hasta="2027-01-02">Año Nuevo</a><a href="/festival-medio-y-medio-punta-ballena/" class="mobile-menu-especial" data-hasta="2027-02-27">Medio y Medio</a><a href="/playas-punta-del-este/" class="mobile-menu-especial" data-hasta="2027-03-31">La playa</a></nav>
+      </div>
       <div class="tuner" id="tuner">
         <div class="tuner-head">
-          <!-- La O del logo es la perilla: no hay otro dial. -->
           <div class="dial" id="dial" role="slider" tabindex="0" aria-label="Perilla de fecha">
             <svg viewBox="0 0 80 80" aria-hidden="true">
               <defs><clipPath id="dial-face"><circle cx="40" cy="40" r="21"/></clipPath></defs>
               <g id="dialRing" class="dial-ring"><circle class="dial-ticks" cx="40" cy="40" r="35.5"/><circle class="dial-o" cx="40" cy="40" r="26"/><circle class="dial-grip" cx="40" cy="17" r="2.2"/></g>
               <circle class="dial-face" cx="40" cy="40" r="21"/>
               <g clip-path="url(#dial-face)"><g id="dialWave" class="dial-wave"><path d="M-9 41c10-10 18-9 29-2 7 5 14 5 19-2 10-10 18-9 29-2 7 5 14 5 19-2v9c-6 6-14 7-24 1-8-5-15-7-24 1-6 6-14 7-24 1-8-5-15-7-24 1z"/></g></g>
-                          </svg>
+              <path class="dial-needle" d="M35.5 0h9L40 8z"/>
+            </svg>
           </div>
-          <a href="#inicio" class="brand" aria-label="ONDA, inicio"><span aria-hidden="true">NDA</span></a>
-          <div class="tuner-date" aria-live="polite"><strong id="tunerDay"></strong><span id="tunerMeta">Cargando propuestas…</span></div>
+          <div class="tuner-date" aria-live="polite"><b id="tunerNum"></b><div><strong id="tunerDay">ONDA</strong><span id="tunerMeta">Cargando propuestas…</span></div></div>
+          <button type="button" class="tuner-today" id="todayBtn" aria-label="Volver a hoy" hidden>Hoy</button>
           <button type="button" class="tuner-filter" id="filterBtn" aria-haspopup="dialog" aria-label="Filtrar y buscar"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 21 21"/></svg><span class="filter-count" id="filterCount"></span></button>
         </div>
-        <div class="dial-strip">
-          <div class="spectrum" id="spectrum" role="group" aria-label="Planes por día"></div>
-          <button type="button" class="tuner-today" id="todayBtn" aria-label="Volver a hoy" hidden>Hoy</button>
-        </div>
-      </div>
-      <div class="sintonia-intro">
-        <h1>Qué hacer en el Este</h1>
-        <h2 id="agenda-title">Sintonizá <em>la fecha.</em></h2>
-        <nav class="sintonia-atajos" aria-label="Accesos"><a href="#descubrir">Dame una idea</a><a href="/ano-nuevo-punta-del-este/" class="mobile-menu-especial" data-hasta="2027-01-02">Año Nuevo</a><a href="/festival-medio-y-medio-punta-ballena/" class="mobile-menu-especial" data-hasta="2027-02-27">Medio y Medio</a><a href="/playas-punta-del-este/" class="mobile-menu-especial" data-hasta="2027-03-31">La playa</a></nav>
+        <div class="spectrum" id="spectrum" role="group" aria-label="Planes por día"></div>
       </div>
       <dialog class="filter-sheet" id="filterSheet" aria-label="Filtrar y buscar">
         <div class="filter-sheet-body" tabindex="-1" autofocus>
