@@ -80,3 +80,7 @@ html[data-radio="noche"] .especial+.especial{background:#1f3f8f}
 html[data-radio="noche"] .especial.especial-playa{background:#0c5b54}
 html[data-radio="noche"] .especial.especial-candle{background:radial-gradient(120% 140% at 85% 110%,#5A3220 0%,#1C1626 55%,#0E0F1A 100%)}
 html[data-radio="noche"] .especial:first-child{color:#131b2c}
+html[data-radio="madera"] .plan-time .plan-until,html[data-radio="madera"] .plan-time.plan-until{color:#f0d9a6}
+html[data-radio="madera"] .plan-time:has(.plan-until),html[data-radio="madera"] .plan-time .plan-until{font:700 11px/1.3 var(--sans);padding-top:0}
+html[data-radio="noche"] .soon-badge.is-live{background:var(--paper2);border:1px solid var(--line);color:var(--ink)}
+html[data-radio="noche"] .soon-badge.is-soon{color:#10162a}
