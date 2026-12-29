@@ -1,0 +1,293 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <base href="../" />
+  <meta name="viewport" content="width=device-width, initial-scale=1,viewport-fit=cover" />
+  <meta name="theme-color" content="#FAF7EF" />
+  <meta name="description" content="ONDA · Things are happening out there. Find what to do in Punta del Este, Maldonado and nearby. Three good ideas, close by and no fuss." />
+  <title>ONDA · Things to do in Punta del Este and Maldonado: events calendar</title>
+  <link rel="canonical" href="https://enonda.app/en/" />
+  <link rel="alternate" hreflang="es" href="https://enonda.app/" />
+  <link rel="alternate" hreflang="en" href="https://enonda.app/en/" />
+  <link rel="alternate" hreflang="pt" href="https://enonda.app/pt/" />
+  <link rel="alternate" hreflang="x-default" href="https://enonda.app/" />
+  <meta name="robots" content="index, follow" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="ONDA" />
+  <meta property="og:locale" content="en_US" />
+  <meta property="og:url" content="https://enonda.app/en/" />
+  <meta property="og:title" content="ONDA · Things are happening out there" />
+  <meta property="og:description" content="Find what to do in Punta del Este, Maldonado and nearby. Real plans, the source one tap away, no sign-up." />
+  <meta property="og:image" content="https://enonda.app/assets/og-onda.jpg" />
+  <meta property="og:image:type" content="image/jpeg" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="ONDA, the events calendar for Uruguay's east coast" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="ONDA · Things are happening out there" />
+  <meta name="twitter:description" content="Find what to do in Punta del Este, Maldonado and nearby." />
+  <meta name="twitter:image" content="https://enonda.app/assets/og-onda.jpg" />
+  <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"ONDA","url":"https://enonda.app/","inLanguage":"en","description":"Plans and events calendar for Punta del Este, Maldonado and nearby."}</script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=DM+Serif+Display&family=Manrope:wght@800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./styles.css" />
+  <link rel="stylesheet" href="./identidad.css" />
+  <link rel="stylesheet" href="./sintonia.css" />
+  <link rel="stylesheet" href="./radio-temas.css" />
+  <script>window.ondaModoHora=function(){var h=+new Intl.DateTimeFormat('en-US',{timeZone:'America/Montevideo',hour:'2-digit',hourCycle:'h23'}).format(new Date());return h>=7&&h<20?'dia':'noche'};(function(){var m;try{m=localStorage.getItem('onda-modo')}catch(e){}document.documentElement.dataset.radio=m==='dia'||m==='noche'?m:ondaModoHora()})()</script>
+  <!-- Celulares lentos: la agenda empieza a bajar junto con el HTML, sin esperar al CSS ni a los scripts. -->
+  <link rel="preload" href="./data/events.json" as="fetch" crossorigin />
+  <link rel="preload" href="./data/event-images.json" as="fetch" crossorigin />
+  <!-- Google Tag Manager (contenedor GTM-59DDX8RT). La etiqueta de Google Analytics 4 (G-...) se configura dentro de GTM. -->
+  <script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src='https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);})(window,document,'script','dataLayer','GTM-59DDX8RT');</script>
+  <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());</script>
+  <!-- End Google Tag Manager -->
+  <script>globalThis.ONDA_I18N={lang:"en",locale:"en-US",
+t:{
+"Modo día":"Day mode","Modo noche":"Night mode",
+"Gratis":"Free","Precio a confirmar":"Price TBC","Guardados":"Saved","a conf.":"TBC","Siguen estos días ({n})":"Still on these days ({n})","Ver {n}":"Show {n}","Ver detalle":"See details","Desde {p}":"From {p}","Sin planes":"No plans","con estos filtros":"with these filters",
+"Mañana":"Tomorrow","Varios días":"Several days","En curso":"On now","Empieza en {n} min":"Starts in {n} min","Empieza en {n} h":"Starts in {n} h","Hoy":"Today","Sacar {t} de guardados":"Remove {t} from saved","Guardar {t}":"Save {t}","Guardado":"Saved","Guardar":"Save","Todavía no guardaste planes. Tocá el ♡ de un plan para tenerlo acá.":"You haven't saved any plans yet. Tap a plan's ♡ to keep it here.","{n} plan":"{n} plan","{n} planes":"{n} plans","Cargando el mapa…":"Loading the map…","No pudimos cargar el mapa. Revisá la conexión y probá de nuevo.":"We couldn't load the map. Check your connection and try again.","Planes en {z}":"Plans in {z}","Quitar la zona {z}":"Remove the {z} area","Ver todas las zonas":"See all areas",
+"Cultura":"Culture","Música":"Music","Fiestas":"Parties","Deporte":"Sports","Encuentros":"Meetups","Gastronomía":"Food & drink","Bienestar":"Wellness","Aire libre":"Outdoors",
+"verificado":"verified","a confirmar":"to be confirmed","no informada":"not listed",
+"Aguas abiertas":"Open water","Beach vóley":"Beach volleyball","Charla":"Talk","Ciclismo":"Cycling","Cine":"Film","Clase de danza":"Dance class","Concierto":"Concert","Electrónica":"Electronic","Exposición":"Exhibition","Feria gastronómica":"Food fair","Feria rural":"Country fair","Guitarra clásica":"Classical guitar","Jam session":"Jam session","Jazz":"Jazz","Literatura":"Literature","Música de cámara":"Chamber music","Presentación de libro":"Book launch","Rock / pop":"Rock / pop","Running":"Running","Surf":"Surfing","Taller artístico":"Art workshop","Teatro":"Theater","Tenis":"Tennis","Trail running":"Trail running","Triatlón":"Triathlon","Yoga":"Yoga",
+"Una pausa cultural para salir de lo de siempre.":"A cultural break from the usual.",
+"Para salir a escuchar algo, en vez de seguir buscando qué hacer.":"Go out and hear some music instead of scrolling for ideas.",
+"Si el plan empieza por algo rico, mirá esta propuesta.":"If the plan starts with something tasty, check this out.",
+"Para cuando te pinta una salida con más movimiento.":"For when you feel like a livelier night out.",
+"Si preferís una actividad para moverte y hacer algo distinto.":"If you'd rather move around and try something different.",
+"Una alternativa para cambiar de ritmo.":"A way to change the pace.",
+"Una buena excusa para encontrarte con algo nuevo.":"A good excuse to discover something new.",
+"Si querés cambiar pantallas por aire libre.":"If you want to swap screens for fresh air.",
+"Una idea distinta para salir.":"A different idea for going out.",
+"Hasta":"Until","Hasta el {d}":"Until {d}","{a} al {b}":"{a} to {b}",
+"Gratis / con reserva si corresponde":"Free / booking may be required","Precio a consultar":"Price on request",
+"Sin revisión fechada · confirmar en fuente":"No dated check · confirm at the source",
+"Revisión anterior a 7 días · confirmar en fuente":"Checked over 7 days ago · confirm at the source",
+"Confirmá en la fuente":"Confirm at the source","Fuente: {s} · Entradas: {t}. Confirmá en la fuente.":"Source: {s} · Tickets: {t}. Confirm at the source.","Fuente: {s}. Confirmá en la fuente.":"Source: {s}. Confirm at the source.","del {a} al {b}":"from {a} to {b}","1 show":"1 show","{n} shows":"{n} shows","1 función":"1 show","{n} funciones":"{n} shows","desde UYU {p}":"from UYU {p}","Revisado {d}":"Checked {d}","Fuente original":"Original source",
+"Afiche completo del organizador":"Organizer's full poster","Imagen de referencia":"Reference image","Imagen del evento":"Event image",
+"Portada ONDA · no es el afiche oficial":"ONDA cover · not the official poster",
+"Imagen ilustrativa · no es fotografía del evento":"Illustration · not a photo of the event",
+"Portada gráfica ONDA; no representa al evento":"ONDA graphic cover; does not show the event",
+"Portada tipográfica editorial del evento: {t}":"Editorial type cover for the event: {t}",
+"Portada editorial · no es el afiche oficial":"Editorial cover · not the official poster",
+"Identidad ONDA; no representa el evento":"ONDA branding; does not show the event",
+"Identidad ONDA; no representa el evento.":"ONDA branding; does not show the event.",
+"Imagen ilustrativa, no fotografía del evento.":"Illustration, not a photo of the event.",
+"SELECCIÓN {n}":"PICK {n}","LA MIRADA DE ONDA":"ONDA'S TAKE","Ver el plan →":"See the plan →","Ver detalles →":"See details →",
+"Compartir {t} por WhatsApp":"Share {t} on WhatsApp","Fuente ↗":"Source ↗",
+"Gratis · confirmá si requiere reserva":"Free · check whether booking is needed",
+"Mandá tres al grupo ↗":"Send three to the group ↗","Mandá al grupo ↗":"Send to the group ↗",
+"Elegí una opción y respondé con su número en el chat.":"Pick one and reply with its number in the chat.",
+"Podés responder en el chat si te prendés.":"Reply in the chat if you're in.",
+"Plan no disponible":"Plan not available","Este plan ya no está disponible en la agenda.":"This plan is no longer on the calendar.",
+"{n} idea real para tu búsqueda. Elegida por fecha, zona y categoría.":"{n} real idea for your search. Picked by date, area and category.",
+"{n} ideas reales para tu búsqueda. Elegidas por fecha, zona y categoría.":"{n} real ideas for your search. Picked by date, area and category.",
+"No encontramos propuestas confirmadas con estos filtros.":"We didn't find confirmed plans with these filters.",
+"No encontramos una opción adecuada ahora.":"We couldn't find a good option right now.",
+"Buscando tu onda…":"Finding your vibe…","Probá «Próximos días» o «Tirame una onda». Nunca inventamos eventos para completar las tres recomendaciones.":"Try “Next few days” or “Show me something”. We never make up events to fill the three picks.",
+"{n} propuesta próxima":"{n} upcoming plan","{n} propuestas próximas":"{n} upcoming plans",
+"Foto: {c}":"Photo: {c}",
+"Foto ilustrativa de uso libre · {c}":"Illustrative free-license photo · {c}",
+"Imagen: {c}":"Image: {c}",
+"FECHA":"DATE","HORA":"TIME","LUGAR":"PLACE","PRECIO":"PRICE","Horario a confirmar":"Time to be confirmed",
+"Horario:":"Time:","Antes de salir:":"Before you go:",
+"Comprobá posibles cambios de horario y disponibilidad en la fuente.":"Check the source for changes to time or availability.",
+" · Si es al aire libre, consultá el pronóstico.":" · If it's outdoors, check the forecast.",
+"Compartir por WhatsApp ↗":"Share on WhatsApp ↗","iPhone, Mac u Outlook":"iPhone, Mac or Outlook","Seguir {x}":"Follow {x}","Sus planes próximos y los nuevos te aparecen solos en el calendario del celular.":"Its upcoming and new events show up in your phone calendar on their own.","En Google los planes nuevos pueden tardar hasta un día en aparecer.":"In Google, new events can take up to a day to show up.","Agregar al calendario":"Add to calendar","Cómo llegar ↗":"Directions ↗","En ómnibus con AhiVoy ↗":"By bus with AhiVoy ↗","Fuente original ↗":"Original source ↗",
+"Fuente: {s} · Ticketera: {t} · {f} · Estado: {e}.":"Source: {s} · Tickets: {t} · {f} · Status: {e}.",
+"La publicación original es la referencia para reprogramaciones, suspensión o cambios de precio. ONDA no vende entradas.":"The original listing is the reference for rescheduling, cancellations or price changes. ONDA doesn't sell tickets. Plan details are shown in Spanish, as published by the source.",
+"No pudimos cargar la agenda. Revisá la conexión e intentá de nuevo.":"We couldn't load the calendar. Check your connection and try again.",
+"Agenda no disponible":"Calendar unavailable",
+"Comenzó a las {t} h. La hora de finalización no está confirmada; consultá la fuente antes de salir.":"Started at {t}. The end time isn't confirmed; check the source before you go.",
+"Inscribirme a la serie":"Sign up for the series","Reservar":"Book","Inscribirme":"Sign up","Ver entradas":"Tickets","Fuente oficial":"Official source","Sitio oficial":"Official site",
+"✨ Mirá este plan en ONDA":"✨ Check out this plan on ONDA","Plan en el Este":"A plan on Uruguay's east coast"," a las {t} h":" at {t}",
+"🗺️ Cómo llegar: ":"🗺️ Directions: ","Confirmá horarios, entradas y cambios con el organizador.":"Confirm times, tickets and changes with the organizer.",
+"Un plan para compartir · ONDA":"A plan to share · ONDA","Ideas para salir · ONDA":"Ideas for going out · ONDA",
+"¿Te prendés?":"Are you in?","Respondan {n} en el grupo.":"Reply {n} in the group."," o ":" or "
+},
+guias:{
+days:["Sunday","Monday","Tuesday","Wednesday","Thursday","Friday","Saturday"],
+months:["January","February","March","April","May","June","July","August","September","October","November","December"],
+longDate:"{day}, {month} {d}",shortDate:"{day} {month} {d}",
+today:"Today, {date}",tomorrow:"Tomorrow, {date}",
+multi:"Exhibitions and multi-day plans",weekend:"This weekend",nextWeekend:"The following weekend",wholeWeekend:"All weekend long",
+range:"{a} to {b}",from:"{a} to {b}",hour:"{t}",
+free:"Free",ticket:"Ticketed",tbc:"Price TBC",
+source:"Source: {s}",checked:" · checked {d}",
+plan:["plan","plans"],freePlan:["free plan","free plans"],currentPlan:["upcoming plan","upcoming plans"],withFree:" ({n} free)",
+zone:"in Maldonado, Punta del Este and nearby",
+hoyYes:"{Date}: {n} today {zone}{free}, and {week} in the next 7 days.",
+hoyNo:"{Date}: no plans listed for today {zone} yet, and {week} in the next 7 days.",
+findeYes:"This weekend, {fri} to {sun}: {n} {zone}{free}.",
+findeNo:"This weekend, {fri} to {sun}: no plans listed {zone} yet.",
+gratisYes:"{n} {zone}, from {date}. Some need booking ahead.",
+lluviaYes:"{Date}: if it rains, there are {n} indoors today {zone}{free}, and {week} over the next two weeks.",
+lluviaNo:"{Date}: no indoor plans listed for today {zone}; {week} over the next two weeks.",
+gratisNo:"No free plans listed {zone} right now.",
+agendaYes:"The calendar has {n} {zone}{free}, from {date} to {last}{year}.",
+agendaNo:"No plans listed {zone} yet.",year:", {y}",
+festYes:"Medio y Medio festival: {n} of shows in Punta Ballena {range}{year}.",
+illustration:"ONDA illustration",photoBy:"Photo: {c}",
+playaYes:"{n} on the beach, at beach bars or at sunset {zone}, from {date}.",
+playaNo:"No beach plans listed yet. The list fills up as they are announced.",
+sunDay:"{day} {d}",
+festNo:"No Medio y Medio shows listed yet. The lineup fills up as dates are announced.",
+night:["night","nights"],on:"on {a}",fromTo:"from {a} to {b}",
+opens:"Opening: {x}",tickets:"Tickets",addCal:"Add to calendar",gcal:"Google Calendar",whatsapp:"Share on WhatsApp",
+addCalLabel:"Add {x} to your calendar (iPhone, Android, Outlook)",gcalLabel:"Add {x} to Google Calendar",
+whatsappLabel:"Send {x} on WhatsApp",ticketsLabel:"Tickets for {x} on RedTickets",
+search:"Search event or venue",all:"All",allAreas:"All areas",onlyFree:"Free only",months_nav:"Jump to",
+area_este:"Punta del Este & Maldonado",area_barra:"La Barra & Manantiales",area_ignacio:"José Ignacio",area_piria:"Piriápolis & nearby",area_otros:"Other areas",
+showing:["plan shown","plans shown"],noMatch:"Nothing matches. Try fewer filters.",filterBy:"Filter by type and area",
+categories:{"Cultura":"Culture","Música":"Music","Fiestas":"Parties","Deporte":"Sports","Encuentros":"Meetups","Gastronomía":"Food & drink","Bienestar":"Wellness","Aire libre":"Outdoors"}
+}};</script>
+</head>
+<body>
+  <!-- Google Tag Manager (noscript) -->
+  <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-59DDX8RT" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+  <!-- End Google Tag Manager (noscript) -->
+<div class="app-shell">
+  <header class="site-header" id="inicio">
+    <a href="/en/#inicio" class="wordmark" aria-label="ONDA, home"><img src="./favicon.svg" alt="" width="42" height="42" /><span aria-hidden="true">NDA</span></a>
+    <span class="location"><span class="location-pulse"></span> <span class="loc-largo">EAST COAST · URUGUAY</span><span class="loc-corto" aria-hidden="true">EAST · UY</span></span>
+    <nav aria-label="Main navigation" class="header-nav">
+      <a href="/en/#descubrir" class="nav-link">Discover</a>
+      <a href="/en/#agenda" class="nav-link">Calendar</a>
+      <a href="/en/#nosotros" class="nav-link">About</a>
+    </nav>
+    <nav class="lang-switch" aria-label="Language"><a href="/" hreflang="es" lang="es">ES</a><a href="/en/" hreflang="en" aria-current="page" lang="en">EN</a><a href="/pt/" hreflang="pt" lang="pt-BR">PT</a></nav>
+    <button type="button" class="modo" id="modoBtn"><svg class="luna" viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5Z"/></svg><svg class="sol" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M19.1 4.9l-1.8 1.8M6.7 17.3l-1.8 1.8"/></svg></button>
+    <details class="mobile-menu">
+      <summary class="mobile-nav" aria-label="Open the menu"><svg viewBox="0 0 24 24" width="25" height="25" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg></summary>
+      <nav class="mobile-menu-list" aria-label="Menu"><a href="/en/#descubrir">Give me an idea</a><a href="/en/#agenda">The calendar</a><a href="/ano-nuevo-punta-del-este/" class="mobile-menu-especial" data-hasta="2027-01-02" hreflang="es">New Year's Eve (in Spanish)</a><a href="/en/medio-y-medio-festival-punta-ballena/" class="mobile-menu-especial" data-hasta="2027-02-27">Medio y Medio festival</a><a href="/en/beaches-punta-del-este/" class="mobile-menu-especial" data-hasta="2027-03-31">The beach today</a><a href="/candlelight-punta-del-este/" class="mobile-menu-especial" data-hasta="2027-03-06" hreflang="es">Candlelight concerts (in Spanish)</a><a href="/en/#nosotros">About</a></nav>
+    </details>
+  </header>
+
+  <main>
+    <section class="agenda sintonia" id="agenda" aria-labelledby="agenda-title">
+      <div class="sintonia-intro">
+        <h1>Events in eastern Uruguay</h1>
+        <h2 id="agenda-title">Find your <em>wavelength.</em></h2>
+      </div>
+      <div class="tuner-mark" id="tunerMark" aria-hidden="true"></div>
+      <div class="tuner" id="tuner">
+        <div class="gabinete">
+        <div class="tuner-head">
+          <div class="dial" id="dial" role="slider" tabindex="0" aria-label="Date dial">
+            <svg viewBox="0 0 80 80" aria-hidden="true">
+              <defs><clipPath id="dial-face"><circle cx="40" cy="40" r="19"/></clipPath></defs>
+              <g id="dialRing" class="dial-ring"><circle class="dial-ticks" cx="40" cy="40" r="37"/><circle class="dial-o" cx="40" cy="40" r="29"/></g>
+              <circle class="dial-face" cx="40" cy="40" r="19"/>
+              <g clip-path="url(#dial-face)"><g id="dialWave" class="dial-wave"><path transform="translate(0 -4)" d="M-9 41c10-10 18-9 29-2 7 5 14 5 19-2 10-10 18-9 29-2 7 5 14 5 19-2v9c-6 6-14 7-24 1-8-5-15-7-24 1-6 6-14 7-24 1-8-5-15-7-24 1z"/></g></g>
+              <rect class="dial-needle" x="39" y="-1" width="2.4" height="8" rx="1.2"/>
+            </svg>
+          </div>
+          <div class="tuner-date" aria-live="polite"><b id="tunerNum"></b><div><strong id="tunerDay">ONDA</strong><span id="tunerMeta">Loading plans…</span></div></div>
+          <button type="button" class="tuner-today" id="todayBtn" aria-label="Back to today" hidden>Today</button>
+          <button type="button" class="tuner-filter" id="filterBtn" aria-haspopup="dialog" aria-label="Filter and search"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 21 21"/></svg><span class="filter-count" id="filterCount"></span></button>
+        </div>
+        <div class="spectrum" id="spectrum" role="group" aria-label="Plans per day"></div>
+        </div>
+        <nav class="teclas" aria-label="Shortcuts"><a href="/en/medio-y-medio-festival-punta-ballena/" class="mobile-menu-especial" data-hasta="2027-02-27">Medio y Medio</a><a href="/candlelight-punta-del-este/" class="mobile-menu-especial" data-hasta="2027-03-06">Candlelight</a><a href="/en/beaches-punta-del-este/" class="mobile-menu-especial" data-hasta="2027-03-31">The beach today</a></nav>
+      </div>
+      <dialog class="filter-sheet" id="filterSheet" aria-label="Filter and search">
+        <div class="filter-sheet-body" tabindex="-1" autofocus>
+          <div class="agenda-toolbar"><label class="agenda-search"><span aria-hidden="true">⌕</span><input id="searchInput" type="search" placeholder="Event, venue, tag or ticket site…" aria-label="Search events" /></label><div class="agenda-types" id="categoryChoices" role="group" aria-label="Type of plan"><button type="button" class="type-chip active" data-cat="todos" aria-pressed="true">All plans</button></div><label class="agenda-free"><input type="checkbox" id="freeOnly"/> Free</label><button type="button" class="agenda-saved" id="savedOnly" aria-pressed="false"><span aria-hidden="true">♥</span> Saved <span class="saved-count" id="savedCount"></span></button><button type="button" class="agenda-map" id="mapToggle" aria-expanded="false" aria-controls="mapPanel"><span aria-hidden="true">⌖</span> Map</button></div>
+          <div class="map-panel" id="mapPanel" hidden><div class="map-canvas" id="mapCanvas" role="region" aria-label="Map of plans by area"></div><p class="map-note" id="mapNote" hidden></p><p class="map-hint">Tap an area to see its plans.</p><div class="map-zones" id="mapZones"></div></div>
+          <button type="button" class="filter-done" id="filterDone">Done</button>
+        </div>
+      </dialog>
+      <div class="zone-active" id="zoneActive" hidden></div>
+      <div class="filter-line"><p id="resultCount" role="status"></p><button type="button" id="filterClear" hidden>Clear filters ✕</button></div>
+      <div id="eventGrid" class="plan-list"></div>
+      <div class="empty hidden" id="empty"><h3>Nothing matches here.</h3><p>Try a broader search or different filters.</p><button type="button" id="resetFilters" class="button-secondary">See all upcoming →</button></div>
+      <button class="load-more hidden" id="loadMore" type="button">See more activities ↓</button>
+    </section>
+
+    <section class="especiales" id="especiales" aria-labelledby="especiales-title">
+      <h2 class="overline" id="especiales-title">SEASON SPECIALS</h2>
+      <div class="especiales-grid">
+        <a class="especial" href="/ano-nuevo-punta-del-este/" data-hasta="2027-01-02"><span class="especial-fecha">Dec 30 to Jan 2</span><strong>New Year's Eve in Punta del Este</strong><span class="especial-texto">Parties, the midnight toast and what to do (in Spanish).</span><span class="especial-ir" aria-hidden="true">→</span></a>
+        <a class="especial especial-foto-card especial-medio" href="/en/medio-y-medio-festival-punta-ballena/" data-hasta="2027-02-27"><img class="especial-foto" src="./assets/festival/medio-y-medio-escenario-720.webp" srcset="./assets/festival/medio-y-medio-escenario-720.webp 720w, ./assets/festival/medio-y-medio-escenario.webp 1296w" sizes="(max-width:720px) 100vw, 620px" width="1296" height="864" alt="A band playing on the Medio y Medio stage, with the crowd in front" loading="lazy" decoding="async"><span class="especial-fecha">Dec 27 to Feb 27</span><strong>Medio y Medio festival</strong><span class="especial-texto">Every night's show in Punta Ballena.</span><span class="especial-datos" data-datos="^Medio y Medio$" data-campo="place" data-unidad="shows"></span><span class="especial-cta">See the lineup</span><span class="especial-credito">Photo: Medio y Medio</span></a>
+        <a class="especial especial-playa" href="/en/beaches-punta-del-este/" data-hasta="2027-03-31"><span class="especial-fecha">All summer</span><strong>The beach today</strong><span class="especial-texto">Sea conditions, sunset time and beach-bar plans.</span><span class="especial-ir" aria-hidden="true">→</span></a>
+        <a class="especial especial-foto-card especial-candle" href="/candlelight-punta-del-este/" data-hasta="2027-03-06"><img class="especial-foto" src="./assets/candlelight/fever-publico-480.webp" srcset="./assets/candlelight/fever-publico-480.webp 480w, ./assets/candlelight/fever-publico.webp 720w" sizes="(max-width:720px) 100vw, 1180px" width="720" height="720" alt="An audience applauding in front of a wall of candles at a Candlelight concert" loading="lazy" decoding="async"><span class="especial-fecha">Jan 9 to Mar 6</span><strong>Candlelight concerts</strong><span class="especial-texto">Vivaldi, Queen, Serrat and more by a string quartet (in Spanish).</span><span class="especial-datos" data-datos="^Candlelight\b" data-unidad="funciones" data-lugar></span><span class="especial-cta">Dates and tickets</span><span class="especial-credito">Photo: Fever</span></a>
+      </div>
+    </section>
+
+    <section class="shared-plans" id="plan-del-grupo" aria-labelledby="shared-plans-title" hidden>
+      <div class="overline">TO DECIDE AS A GROUP</div>
+      <h2 id="shared-plans-title">Which one are we doing?</h2>
+      <p id="shared-plans-hint">Pick one and reply with its number in the chat.</p>
+      <ol id="shared-plan-items" class="shared-plan-items"></ol>
+      <a href="/en/#descubrir" class="card-action">Find other ideas on ONDA →</a>
+    </section>
+    <section class="decision" id="descubrir" aria-labelledby="decision-title">
+      <div class="section-intro"><div><div class="overline">LESS SCROLLING, MORE GOING OUT</div><h2 id="decision-title">What's on <em>today?</em></h2></div><p>Two or three hints. We'll do the rest.</p></div>
+      <div class="decision-panel">
+        <div class="field-head"><span class="field-index">01</span><h3>When?</h3></div>
+        <div id="whenChoices" class="choice-list" role="group" aria-label="Choose when"><button class="choice" type="button" data-time="finde" aria-pressed="false">This weekend</button><button class="choice" type="button" data-time="hoy" aria-pressed="false">Today</button><button class="choice" type="button" data-time="manana" aria-pressed="false">Tomorrow</button><button class="choice active" type="button" data-time="todos" aria-pressed="true">Next few days</button></div>
+        <div class="decision-divider"></div>
+        <div class="field-head"><span class="field-index">02</span><h3>What are you into?</h3></div>
+        <div id="moodChoices" class="choice-list mood-list" role="group" aria-label="Choose an interest"><button class="choice active" type="button" data-mood="todos" aria-pressed="true">Show me something <span class="onda-ico" aria-hidden="true">✳</span></button><button class="choice" type="button" data-mood="cultura" aria-pressed="false">Art & culture</button><button class="choice" type="button" data-mood="musica" aria-pressed="false">Music</button><button class="choice" type="button" data-mood="gastro" aria-pressed="false">Grab a bite</button><button class="choice" type="button" data-mood="aire" aria-pressed="false">Outdoors</button><button class="choice" type="button" data-mood="noche" aria-pressed="false">Night out</button><button class="choice" type="button" data-mood="gratis" aria-pressed="false">Free</button><button class="choice" type="button" data-mood="techo" aria-pressed="false">If it rains ☔</button></div>
+        <div class="decision-bottom"><label class="zone-label" for="zoneSelect"><span>03</span> Where? <select id="zoneSelect"><option value="todos">Whole area</option></select></label><button class="decision-submit" id="recommendBtn" type="button">Find my plan <span>→</span></button></div>
+      </div>
+    </section>
+
+    <section class="recs" id="recomendaciones" aria-labelledby="recs-title">
+      <div class="section-intro recs-head"><div><div class="overline">FIND YOUR NEXT PLAN</div><h2 id="recs-title">Three for <em>you.</em></h2></div><p id="recs-summary" aria-live="polite">Based on when and what you're into. Always with sources.</p></div>
+      <div id="recommendations" class="recs-grid" aria-live="polite"><div class="loading">Looking for good ideas…</div></div>
+      <div class="share-recommendations" id="share-recommendations" hidden>
+        <p>Going out as a group? Share these options to decide.</p>
+        <div class="share-recommendations-actions">
+          <button class="card-action" type="button" id="another-recommendations" hidden>See other ideas ↻</button>
+          <a class="card-action wa-cta" id="share-group-whatsapp" target="_blank" rel="noopener noreferrer">Send three to the group ↗</a>
+        </div>
+      </div>
+      <div class="recs-footer"><span>Check times and tickets at each plan's link.</span><a href="/en/#agenda">I'd rather browse everything <span aria-hidden="true">→</span></a></div>
+    </section>
+
+
+    <section class="manifesto" id="nosotros" aria-labelledby="nosotros-title">
+      <div>
+        <div class="overline">AN IDEA BY HORMIGA</div>
+        <h2 id="nosotros-title">Choose what to do, <em>without overthinking it.</em></h2>
+      </div>
+      <div class="manifesto-copy">
+        <p>Tell us when you want to go out and what you're into. We'll show you options with what you need to decide. Plan details stay in Spanish, as published by each source.</p>
+        <a href="https://www.inumet.gub.uy/" target="_blank" rel="noopener noreferrer">Official INUMET weather forecast ↗</a>
+      </div>
+    </section>
+  </main>
+  <footer class="site-footer">
+    <div class="site-footer-identity">
+      <a href="/en/#inicio" class="wordmark" aria-label="ONDA, home"><img src="./favicon.svg" alt="" width="42" height="42" /><span aria-hidden="true">NDA</span></a>
+      <span>An idea by <a href="https://hormiga.fyi">Hormiga</a>.</span>
+    </div>
+    <nav class="site-footer-guides" aria-label="Guides"><a href="/en/things-to-do-today-punta-del-este/">Things to do today</a> · <a href="/en/things-to-do-this-weekend-punta-del-este/">This weekend</a> · <a href="/en/free-things-to-do-maldonado-punta-del-este/">Free plans</a> · <a href="/en/rainy-day-things-to-do-punta-del-este/">If it rains</a> · <a href="/en/events-punta-del-este-maldonado/">Full calendar</a> · <a href="/ano-nuevo-punta-del-este/" hreflang="es">New Year's Eve (in Spanish)</a> · <a href="/en/medio-y-medio-festival-punta-ballena/">Medio y Medio festival</a> · <a href="/en/beaches-punta-del-este/">The beach</a></nav>
+    <details class="site-footer-notes">
+      <summary>Privacy and credits</summary>
+      <p>We use Google Analytics to measure how the site is used. <a href="https://policies.google.com/technologies/partner-sites?hl=en">How Google uses data from partner sites ↗</a></p>
+      <p>Lighthouse illustration: adapted from <a href="https://commons.wikimedia.org/wiki/File:El_faro_y_la_playa.JPG">El faro y la playa</a>, by FlorenciaGomez (<a href="https://creativecommons.org/licenses/by-sa/3.0/">CC BY-SA 3.0</a>).</p>
+      <p>Candlelight photo: Fever, from the public event page.</p>
+      <p>Medio y Medio photo: <a href="https://www.medioymedio.com/shows">festival website</a>.</p>
+    </details>
+    <a class="site-footer-top" href="/en/#inicio">Back to top ↑</a>
+    <span id="dataStatus" hidden></span>
+  </footer>
+</div>
+<div class="overlay hidden" id="overlay" aria-hidden="true"><div class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle"><button class="close" type="button" id="closeModal" aria-label="Close details">×</button><div id="modalBody"></div></div></div>
+<script src="./event-time.js" defer></script>
+<script src="./share.js" defer></script>
+<script src="./ticket-actions.js" defer></script>
+<script src="./format-registry.js" defer></script>
+<script src="./visual-selector.js" defer></script>
+<script src="./visuals.js" defer></script>
+<script src="./image-layout.js" defer></script>
+<script src="./tuner.js" defer></script>
+<script src="./app.js" defer></script>
+<script src="./sw-register.js" defer></script>
+</body>
+</html>
