@@ -3,9 +3,14 @@
 .sintonia-intro h1{margin:0;font:800 11px/1.4 var(--sans);letter-spacing:2.3px;text-transform:uppercase;color:var(--cobalt)}
 .sintonia-intro h2{margin:4px 0 8px;font:400 clamp(38px,11vw,66px)/1.02 var(--serif);letter-spacing:-1.6px}
 .sintonia-intro h2 em{font-style:italic;color:var(--ink)}
-.sintonia-atajos{display:flex;gap:18px;overflow-x:auto;scrollbar-width:none;padding:2px 0 8px;font:700 13px var(--sans);white-space:nowrap}
-.sintonia-atajos a{text-decoration:underline;text-decoration-color:var(--accent);text-decoration-thickness:2px;text-underline-offset:5px;padding:6px 0}
+.sintonia-kicker{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.sintonia-kicker a{font:800 12.5px var(--sans);color:var(--cobalt);text-decoration:none;padding:6px 0;white-space:nowrap}
+/* Accesos directos: botones grandes, todos a la vista (pedido de Javier, 29/12/2026) */
+.sintonia-atajos{display:flex;flex-wrap:wrap;gap:8px;padding:4px 0 12px}
+.sintonia-atajos a{flex:1 1 calc(50% - 8px);display:flex;align-items:center;justify-content:space-between;gap:8px;min-height:48px;padding:0 14px;border:1.5px solid var(--ink);border-radius:12px;background:#fffefb;box-shadow:3px 3px 0 #efebe2;font:800 14px/1.2 var(--sans);text-decoration:none}
+.sintonia-atajos a::after{content:'→';color:var(--cobalt)}
 .sintonia-atajos a[hidden]{display:none}
+@media(min-width:721px){.sintonia-atajos a{flex-basis:0}}
 
 /* Sintonizador: queda arriba mientras se recorre la agenda */
 .tuner{position:sticky;top:0;z-index:10;background:var(--paper);margin:0 -16px;padding:8px 16px 0;border-bottom:1.5px solid var(--ink)}

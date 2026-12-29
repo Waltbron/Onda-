@@ -504,6 +504,8 @@ document.addEventListener('click',ev=>{
  const wa=t.closest('.wa-cta');if(wa){push({event:'onda_whatsapp_compartir',event_id:idOf(wa)});return}
  const cal=t.closest('.cal-cta');if(cal){push({event:'onda_agregar_calendario',event_id:idOf(cal),destino:cal.dataset.cal||''})}
 });
+// En la vista previa (githack) las guías y especiales no existen: esos accesos abren las páginas publicadas.
+if(/(^|\.)githack\.com$/.test(location.hostname))document.querySelectorAll('a[href^="/"]').forEach(a=>{a.href='https://enonda.app'+a.getAttribute('href')});
 // Especiales de temporada en la portada: cada acceso se oculta solo después de su fecha (data-hasta, hora de Uruguay).
 (function(){const hoy=uyToday();let quedan=0;document.querySelectorAll('.especial[data-hasta]').forEach(a=>{if(a.dataset.hasta<hoy)a.hidden=true;else quedan++});document.querySelectorAll('.mobile-menu-especial[data-hasta]').forEach(a=>{if(a.dataset.hasta<hoy)a.hidden=true});const s=$('especiales');if(s&&!quedan)s.hidden=true;
 // Menú del celular: se cierra al elegir una opción o al tocar fuera.
