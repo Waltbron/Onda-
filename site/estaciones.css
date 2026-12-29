@@ -52,7 +52,8 @@ html[data-radio="noche"] .estacion .wordmark img{filter:invert(1) hue-rotate(180
 .estacion .g-main{max-width:860px;padding:16px 16px 40px}
 .estacion .lead{font-size:16px}
 .estacion .resumen{font-size:15px}
-.estacion .updated{font-size:12.5px;margin-bottom:18px}
+.estacion .updated{font-size:12.5px;margin-bottom:18px;color:var(--quiet)}
+.estacion .crumbs,.estacion .crumbs a{color:var(--quiet)}
 .estacion h2{border-bottom:1.5px solid var(--ink)}
 .estacion .faq h3{color:var(--ink)}
 .estacion .faq h2,.estacion .g-main>h2{font:400 clamp(24px,6.4vw,28px)/1.1 "DM Serif Display",Georgia,serif}
@@ -78,7 +79,10 @@ html[data-radio="noche"] .estacion .wordmark img{filter:invert(1) hue-rotate(180
 .estacion .g-main .show-acciones a,.estacion .g-main .cl-acciones a{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0 14px;border:1px solid var(--gab-borde);border-radius:999px;background:var(--tecla);color:var(--ink);font-size:13px;font-weight:700;line-height:1.15;text-decoration:none}
 .estacion .g-main .show-acciones a.b-entradas,.estacion .g-main .cl-acciones a.cl-entradas{border-color:var(--ink);background:var(--ink);color:var(--paper)}
 
-/* Medio y Medio: conserva la ola de colores del escenario */
+/* Medio y Medio: conserva la ola de colores del escenario y el ámbar en las entradas */
+.estacion .show-acciones{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;max-width:420px}
+.estacion .g-main .show-acciones a.b-entradas{grid-column:auto;border-color:#f5b82e;background:#f5b82e;color:#131b2c;font-size:14px}
+.estacion .g-main .show-acciones a.b-wa{grid-column:auto}
 .estacion .fest-valor{max-width:860px;justify-content:flex-start;gap:4px 14px;margin-top:4px;padding:0 16px}
 .estacion .fest-valor li{padding:0;border:0;font-size:12.5px;font-weight:500;color:var(--quiet)}
 .estacion .fest-valor li::before{color:var(--estacion)}
