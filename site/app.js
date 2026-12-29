@@ -8,7 +8,7 @@ const MEDIA_LAYOUT = globalThis.ONDAImageLayout;
 if (!ET) throw new Error('ONDAEventTime no disponible: cargar event-time.js antes de app.js');
 const ONDAShare = globalThis.ONDAShare;
 if (!ONDAShare) throw new Error('ONDAShare no disponible: cargar share.js antes de app.js');
-const state = {lastDataSync:null,events:[],imageIndex:{},when:'todos',mood:'todos',zone:'todos',category:'todos',free:false,saved:false,mapZone:'',query:'',shown:9,modal:null};
+const state = {lastDataSync:null,events:[],imageIndex:{},when:'todos',mood:'todos',zone:'todos',category:'todos',free:false,saved:false,mapZone:'',query:'',shown:20,modal:null};
 // Idiomas: /en/ y /pt/ traen su paquete de textos (site/i18n/en.js, pt.js) en ONDA_I18N. Sin paquete, todo queda en español.
 const I18N=globalThis.ONDA_I18N||null;
 const LOCALE=I18N?.locale||'es-UY';
@@ -63,7 +63,7 @@ let savedIds=new Set();try{savedIds=new Set(JSON.parse(localStorage.getItem(SAVE
 function saveBtn(e,big){const on=savedIds.has(e.id);return `<button type="button" class="save-btn${big?' save-big':''}${on?' on':''}" data-save="${escapeHtml(e.id)}" aria-pressed="${on}" aria-label="${escapeHtml(T(on?'Sacar {t} de guardados':'Guardar {t}',{t:e.title}))}"><span aria-hidden="true">${on?'♥':'♡'}</span>${big?escapeHtml(T(on?'Guardado':'Guardar')):''}</button>`}
 function updateSavedCount(){const n=state.events.filter(e=>savedIds.has(e.id)&&current(e)).length;const c=$('savedCount');if(c)c.textContent=n?String(n):''}
 function toggleSaved(id){const e=findEvent(id);if(!e)return;savedIds.has(id)?savedIds.delete(id):savedIds.add(id);try{localStorage.setItem(SAVED_KEY,JSON.stringify([...savedIds]))}catch(_){}
- document.querySelectorAll('[data-save]').forEach(b=>{if(b.dataset.save===id)b.outerHTML=saveBtn(e,b.classList.contains('save-big'))});updateSavedCount();if(state.saved)renderAgenda()}
+ document.querySelectorAll('[data-save]').forEach(b=>{if(b.dataset.save===id)b.outerHTML=saveBtn(e,b.classList.contains('save-big'))});updateSavedCount();renderAgenda()}
 // Recursos aprobados en Drive: decorativos, no fotografías del evento.
 // La variante depende de un ID estable, de modo que una actualización no reordena imágenes.
 const VISUALS=globalThis.ONDAVisuals;
@@ -80,8 +80,9 @@ function dateLabel(e){return (e.kind==='exposicion'||runningMultiDay(e))&&e.endD
 function cardTime(e){return ET.validTime(e.time)&&e.time!=='23:59'&&e.kind!=='exposicion'&&!runningMultiDay(e)?' · '+e.time:''}
 // Grupo del día en la agenda: los que ya empezaron y siguen después de hoy van aparte; el resto, en su día (lo de anoche que sigue, en hoy).
 function dayKey(e){const t=uyToday();return e.date>=t?e.date:e.endDate&&e.endDate>t?'':t}
-function dayTitle(key){if(!key)return T('Varios días');const t=uyToday(),d=fmtCompact(key);return key===t?T('Hoy')+' · '+d:key===plusDays(t,1)?T('Mañana')+' · '+d:d.charAt(0).toLocaleUpperCase(LOCALE)+d.slice(1)}
-function dayHead(e,previous){const k=dayKey(e);return previous&&dayKey(previous)===k?'':'<h3 class="day-head">'+escapeHtml(dayTitle(k))+'</h3>'}
+function dayCounts(list){const counts=new Map();for(const e of list){const k=dayKey(e);if(k)counts.set(k,(counts.get(k)||0)+1)}return counts}
+function dayTitle(key){const t=uyToday(),d=new Intl.DateTimeFormat(LOCALE,{weekday:'long',day:'numeric',month:'long',timeZone:'UTC'}).format(new Date(key+'T12:00:00Z')).replace(',','');const text=d.charAt(0).toLocaleUpperCase(LOCALE)+d.slice(1);return key===t?T('Hoy')+' · '+text:key===plusDays(t,1)?T('Mañana')+' · '+text:text}
+function dayHead(key,n){return '<h3 class="day-head" data-day="'+key+'"><span>'+escapeHtml(dayTitle(key))+'</span><small>'+escapeHtml(plansLabel(n))+'</small></h3>'}
 function whereLabel(e){return `${e.place} · ${e.city}`}
 function priceLabel(e){return e.priceTier==='gratis'?T('Gratis / con reserva si corresponde'):e.cost||T('Precio a consultar')}
 function ticketLabel(e){return e.ticketera||e.ticketingPlatform||e.sourceName||T('Fuente original')}
@@ -154,7 +155,7 @@ function mediaClasses(visual){
  return {layout,poster,extra:isPhoto?(' has-photo'+(poster?' has-poster':'')+' media-'+layout):''};
 }
 // Ilustraciones propias: miniatura de 480 px en las tarjetas y la de 1000 px en la ficha. Las fotos externas quedan como vienen.
-const CARD_SIZES={rec:'(max-width:720px) 83vw, 31vw',agenda:'(max-width:720px) 28vw, 10vw'};
+const CARD_SIZES={rec:'(max-width:720px) 83vw, 31vw',agenda:'72px'};
 function artSrcset(src){const m=/^\.\/assets\/editorial\/([\w.-]+\.webp)$/.exec(src||'');return m?'./assets/editorial/480/'+m[1]+' 480w, '+src+' 840w':''}
 function artSizesAttr(src,sizes){const set=artSrcset(src);return set&&sizes?' srcset="'+escapeHtml(set)+'" sizes="'+escapeHtml(sizes)+'"':''}
 function creditText(visual){return visual&&visual.credit&&(visual.scope==='foto'||visual.freePhoto)?T(visual.imageType==='poster'?'Imagen: {c}':'Foto: {c}',{c:visual.credit}):''}
@@ -235,20 +236,47 @@ function renderRecs(){const x=selectRecs();const area=$('recommendations');if(!a
  const assigned=activeVisualPlan('recommendations',x);
  area.innerHTML=x.length?x.map((e,i)=>recCard(e,i,assigned.get(e.id))).join(''):`<div class="loading"><strong>${escapeHtml(T('No encontramos una opción adecuada ahora.'))}</strong><p>${escapeHtml(T('Probá «Próximos días» o «Tirame una onda». Nunca inventamos eventos para completar las tres recomendaciones.'))}</p></div>`;
 }
-function eventCard(e,visualOverride){const visual=visualOverride||VISUALS.forEvent(e);const cover=editorialCover(e,visual,CARD_SIZES.agenda);const classes=mediaClasses(visual);const visualClass=visual.src?('event-visual has-art'+(visual.scope==='identidad'?' has-brand':classes.extra)):'event-visual has-editorial';const running=runningMultiDay(e);const day=e.kind==='exposicion'?'↗':new Date((running?e.endDate:e.date)+'T12:00:00Z').getUTCDate();return `<article class="event-card${visual.scope==='foto'?' media-'+classes.layout:''}"><div class="${visualClass}" style="${colors(e)}">${cover}<div class="ev-date">${day}<small>${running?escapeHtml(T('Hasta'))+' ':''}${escapeHtml(month(e.kind==='exposicion'||running?e.endDate:e.date))}</small></div></div><div class="event-content"><div class="card-top"><span class="card-badges">${catTag(e)}${soonBadge(e)}</span>${saveBtn(e)}</div><h3>${escapeHtml(e.title)}</h3><div class="event-meta">⌖ ${escapeHtml(e.city)} · ${escapeHtml(dateLabel(e))}${cardTime(e)} ${formatChip(e)}</div><p>${escapeHtml(e.description)}</p><div class="event-meta">${escapeHtml(priceLabel(e))} · ${escapeHtml(ticketLabel(e))}</div><div class="event-actions">${ticketAction(e)}<button type="button" class="card-action detail-btn" data-id="${escapeHtml(e.id)}">${escapeHtml(T('Ver detalles →'))}</button><a class="card-action wa-cta" target="_blank" rel="noopener noreferrer" href="${safeUrl(ONDAShare.whatsapp(e,window.location.href))}" aria-label="${escapeHtml(T('Compartir {t} por WhatsApp',{t:e.title}))}">${escapeHtml(T('Compartir por WhatsApp ↗'))}</a></div></div></article>`}
+// Agenda compacta: hora, título, lugar, tipo y precio. Todo lo demás (entradas, compartir, guardar, fuente) vive en la ficha.
+function rowPrice(e){const c=String(e.cost||'');if(e.priceTier==='gratis')return T('Gratis');return !c||/consultar|confirmar/i.test(c)?T('Precio a confirmar'):c}
+function rowWhere(e){const place=String(e.place||''),city=String(e.city||'');return place.includes(city)?place:[place,city].filter(Boolean).join(' · ')}
+function rowTime(e){if(runningMultiDay(e))return '<span class="plan-until">'+escapeHtml(T('Hasta'))+'<br>'+escapeHtml(fmtDate(e.endDate).replace(/ de /,' '))+'</span>';const t=cardTime(e).replace(' · ','');return t?escapeHtml(t):'<span class="plan-until" title="'+escapeHtml(T('Horario a confirmar'))+'">'+escapeHtml(T('a conf.'))+'</span>'}
+function planRow(e,visualOverride){const visual=visualOverride||VISUALS.forEvent(e);const photo=visual.scope==='foto'&&visual.src;const id=escapeHtml(e.id);
+ return '<article class="plan-row'+(photo?' has-thumb':'')+'" style="'+catVars(e.category)+'"><div class="plan-time">'+rowTime(e)+'</div><div class="plan-main"><h4><button type="button" class="plan-link detail-btn" data-id="'+id+'">'+escapeHtml(e.title)+'</button></h4><p class="plan-where">'+escapeHtml(rowWhere(e))+'</p><p class="plan-facts"><span class="plan-cat"><span aria-hidden="true">'+escapeHtml(CAT_SYMBOL[e.category]||'✦')+'</span> '+escapeHtml(T(e.category))+'</span><span class="plan-price'+(e.priceTier==='gratis'?' is-free':'')+'">'+escapeHtml(rowPrice(e))+'</span>'+(savedIds.has(e.id)?'<span class="plan-saved" role="img" aria-label="'+escapeHtml(T('Guardado'))+'">♥</span>':'')+soonBadge(e)+'</p></div>'+(photo?'<div class="plan-thumb has-photo">'+editorialCover(e,visual,CARD_SIZES.agenda)+'</div>':'')+'</article>'}
 function agendaItems(anyZone){return state.events.filter(e=>current(e)&&(state.category==='todos'||state.category===e.category)&&(!state.free||e.priceTier==='gratis')&&(!state.saved||savedIds.has(e.id))&&(anyZone||!state.mapZone||e.city===state.mapZone)&&(!state.query||[e.title,e.city,e.place,e.description,e.category,T(e.category),e.sourceName,e.ticketera,e.cost,FMT?.classify(e)?.label||'',...(Array.isArray(e.tags)?e.tags:[])].join(' ').toLocaleLowerCase('es-UY').includes(state.query.toLocaleLowerCase('es-UY')))).sort((a,b)=>dayKey(a).localeCompare(dayKey(b))||a.date.localeCompare(b.date)||String(a.time||'').localeCompare(String(b.time||'')))}
-function renderAgenda(){const all=agendaItems();$('resultCount').textContent=state.saved&&!all.length?T('Todavía no guardaste planes. Tocá el ♡ de un plan para tenerlo acá.'):T(all.length===1?'{n} propuesta próxima':'{n} propuestas próximas',{n:all.length});renderZoneChip();if(state.mapOpen)drawMap(); const assigned=activeVisualPlan('agenda');$('eventGrid').innerHTML=all.slice(0,state.shown).map((e,i)=>dayHead(e,all[i-1])+eventCard(e,assigned.get(e.id))).join('');renderedIds=idsKey(all.slice(0,state.shown));$('empty').classList.toggle('hidden',all.length!==0);$('loadMore').classList.toggle('hidden',all.length<=state.shown)}
+const running=e=>!dayKey(e);
+function rowsHtml(all,from,to,assigned){const counts=dayCounts(all);let html='';
+ for(let i=from;i<Math.min(to,all.length);i++){const e=all[i],k=dayKey(e);if(!k)continue;const previous=all[i-1];if(!previous||dayKey(previous)!==k)html+=dayHead(k,counts.get(k));html+=planRow(e,assigned.get(e.id))}
+ return html}
+// Planes que ya empezaron y siguen: una sola línea plegada, debajo del primer día, para que no tapen lo de hoy.
+function runningHtml(all,assigned){const list=all.filter(running);return list.length?'<details class="running"><summary>'+escapeHtml(T('Siguen estos días ({n})',{n:list.length}))+'</summary>'+list.map(e=>planRow(e,assigned.get(e.id))).join('')+'</details>':''}
+let tuner=null;
+function renderAgenda(){const all=agendaItems(),ongoing=all.filter(running).length;state.shown=Math.max(state.shown,ongoing+PAGE);renderZoneChip();renderFilterState(all.length);if(state.mapOpen)drawMap();
+ const grid=$('eventGrid'),assigned=activeVisualPlan('agenda'),open=grid.querySelector('.running')?.open;grid.innerHTML=rowsHtml(all,0,state.shown,assigned);
+ const extra=runningHtml(all,assigned),second=grid.querySelectorAll('.day-head')[1];
+ if(extra){if(second)second.insertAdjacentHTML('beforebegin',extra);else grid.insertAdjacentHTML('beforeend',extra);if(open)grid.querySelector('.running').open=true}
+ renderedIds=idsKey(all.slice(0,state.shown));$('empty').classList.toggle('hidden',all.length!==0);$('loadMore').classList.toggle('hidden',all.length<=state.shown);tuner?.update(dayCounts(all))}
+// Qué está filtrado, dicho en una línea; el botón de filtrar lleva la cuenta.
+function activeFilters(){return [state.category!=='todos'?T(state.category):'',state.free?T('Gratis'):'',state.saved?T('Guardados'):'',state.mapZone,state.query?'«'+state.query+'»':''].filter(Boolean)}
+function renderFilterState(total){const active=activeFilters(),line=$('resultCount');
+ line.hidden=!active.length;line.textContent=!active.length?'':state.saved&&!total?T('Todavía no guardaste planes. Tocá el ♡ de un plan para tenerlo acá.'):active.join(' · ')+' · '+plansLabel(total);
+ $('filterClear').hidden=!active.length;$('filterCount').textContent=active.length?String(active.length):'';$('filterDone').textContent=T('Ver {n}',{n:plansLabel(total)})}
+// Lleva la agenda a un día: lo dibuja si todavía no estaba y deja su encabezado justo debajo del sintonizador.
+function revealDay(day){const all=agendaItems(),index=all.findIndex(e=>dayKey(e)===day);if(index<0)return;
+ if(state.shown<index+PAGE){state.shown=index+PAGE;renderAgenda()}
+ autoPauseUntil=Date.now()+600;
+ const head=$('eventGrid').querySelector('.day-head[data-day="'+day+'"]');if(!head)return;
+ window.scrollTo({top:head.getBoundingClientRect().top+window.scrollY-$('tuner').offsetHeight-2,behavior:'instant'})}
 function findEvent(id){return state.events.find(e=>e.id===id)}
 let focusBefore=null;
 // Agenda continua: al acercarse al final se suman tarjetas sin rehacer las que ya están. Después de varias tandas
 // queda el botón, para que se pueda llegar al pie de la página; al tocarlo sigue solo.
-const PAGE=12,AUTO_PAGES=5;
+const PAGE=20,AUTO_PAGES=4;
 let autoPages=0,renderedIds='',autoPauseUntil=0;
 const idsKey=list=>list.map(e=>e.id).join('|');
 function moreAgenda(){const all=agendaItems(),from=state.shown;if(from>=all.length)return;
  if(idsKey(all.slice(0,from))!==renderedIds){state.shown=from+PAGE;renderAgenda();return}
  state.shown=from+PAGE;const assigned=activeVisualPlan('agenda');
- $('eventGrid').insertAdjacentHTML('beforeend',all.slice(from,state.shown).map((e,i)=>dayHead(e,all[from+i-1])+eventCard(e,assigned.get(e.id))).join(''));
+ $('eventGrid').insertAdjacentHTML('beforeend',rowsHtml(all,from,state.shown,assigned));
  renderedIds=idsKey(all.slice(0,state.shown));$('loadMore').classList.toggle('hidden',all.length<=state.shown)}
 function watchAgendaEnd(){const end=$('loadMore');if(!end||!('IntersectionObserver' in window))return;
  const io=new IntersectionObserver(([x])=>{if(!x.isIntersecting||x.boundingClientRect.bottom<0||autoPages>=AUTO_PAGES||Date.now()<autoPauseUntil||end.classList.contains('hidden'))return;
@@ -301,16 +329,27 @@ function loadScript(src){return new Promise((ok,bad)=>{const s=document.createEl
 function loadMap(){if(globalThis.ONDAMapa)return Promise.resolve();if(!mapLoading){const css=document.createElement('link');css.rel='stylesheet';css.href='./vendor/leaflet/leaflet.css';document.head.append(css);mapLoading=loadScript('./vendor/leaflet/leaflet.js').then(()=>loadScript('./mapa.js'));mapLoading.catch(()=>{mapLoading=null})}return mapLoading}
 function zoneCounts(){const c=new Map();for(const e of agendaItems(true))if(e.city)c.set(e.city,(c.get(e.city)||0)+1);return [...c].sort((a,b)=>b[1]-a[1])}
 const plansLabel=n=>T(n===1?'{n} plan':'{n} planes',{n});
-function drawMap(){if(!globalThis.ONDAMapa)return;$('mapNote').hidden=true;ONDAMapa.show($('mapCanvas'),$('mapZones'),zoneCounts(),{label:(z,n)=>z+' · '+plansLabel(n),onPick:zone=>{state.mapZone=zone;state.shown=9,autoPages=0;renderAgenda();$('zoneActive').scrollIntoView({behavior:'smooth',block:'start'})}})}
+function drawMap(){if(!globalThis.ONDAMapa)return;$('mapNote').hidden=true;ONDAMapa.show($('mapCanvas'),$('mapZones'),zoneCounts(),{label:(z,n)=>z+' · '+plansLabel(n),onPick:zone=>{state.mapZone=zone;state.shown=PAGE,autoPages=0;renderAgenda();$('filterSheet').close()}})}
 function toggleMap(){const panel=$('mapPanel'),btn=$('mapToggle');state.mapOpen=panel.hidden;panel.hidden=!state.mapOpen;btn.setAttribute('aria-expanded',String(state.mapOpen));btn.classList.toggle('active',state.mapOpen);
  if(!state.mapOpen)return;$('mapNote').hidden=false;$('mapNote').textContent=T('Cargando el mapa…');
  loadMap().then(drawMap).catch(()=>{$('mapNote').textContent=T('No pudimos cargar el mapa. Revisá la conexión y probá de nuevo.')})}
 function renderZoneChip(){const box=$('zoneActive');if(!box)return;box.hidden=!state.mapZone;box.innerHTML=state.mapZone?`<span>${escapeHtml(T('Planes en {z}',{z:state.mapZone}))}</span><button type="button" data-zone-clear aria-label="${escapeHtml(T('Quitar la zona {z}',{z:state.mapZone}))}">${escapeHtml(T('Ver todas las zonas'))} ✕</button>`:''}
 function initChoices(wrapper,attr,key,callback){$(wrapper).addEventListener('click',ev=>{const b=ev.target.closest(`[${attr}]`);if(!b)return;state[key]=b.dataset[attr==='data-time'?'time':'mood'];$(wrapper).querySelectorAll(`[${attr}]`).forEach(el=>{const a=el===b;el.classList.toggle('active',a);el.setAttribute('aria-pressed',String(a))});callback()})}
+function initTuner(){
+ tuner=ONDATuner({T,locale:LOCALE,today:uyToday,addDays:plusDays,reveal:revealDay});
+ const sheet=$('filterSheet');let before='';
+ $('filterBtn').addEventListener('click',()=>{before=activeFilters().join('|');sheet.showModal();if(state.mapOpen)drawMap()});
+ $('filterDone').addEventListener('click',()=>sheet.close());
+ sheet.addEventListener('click',ev=>{if(ev.target===sheet)sheet.close()});
+ // Al cerrar con filtros nuevos, la agenda vuelve al día que estaba en sintonía.
+ sheet.addEventListener('close',()=>{if(activeFilters().join('|')!==before&&tuner.day)tuner.tune(tuner.day)});
+ $('filterClear').addEventListener('click',()=>{$('resetFilters').click();if(tuner.day)tuner.tune(tuner.day)});
+}
 function init(){
+ initTuner();
  $('another-recommendations')?.addEventListener('click',anotherGroup);
  initChoices('whenChoices','data-time','when',renderRecs);initChoices('moodChoices','data-mood','mood',()=>state.mood==='todos'?pensarOnda(renderRecs):renderRecs());
- $('zoneSelect').addEventListener('change',ev=>{state.zone=ev.target.value;renderRecs()});$('categoryChoices').addEventListener('click',ev=>{const b=ev.target.closest('[data-cat]');if(!b)return;setCategory(b.dataset.cat);state.shown=9,autoPages=0;renderAgenda()});$('savedOnly').addEventListener('click',()=>{state.saved=!state.saved;$('savedOnly').setAttribute('aria-pressed',String(state.saved));state.shown=9,autoPages=0;renderAgenda()});$('mapToggle').addEventListener('click',toggleMap);$('zoneActive').addEventListener('click',ev=>{if(ev.target.closest('[data-zone-clear]')){state.mapZone='';globalThis.ONDAMapa?.clear();state.shown=9,autoPages=0;renderAgenda()}});$('freeOnly').addEventListener('change',ev=>{state.free=ev.target.checked;state.shown=9,autoPages=0;renderAgenda()});$('searchInput').addEventListener('input',ev=>{state.query=ev.target.value.trim();state.shown=9,autoPages=0;renderAgenda()});$('loadMore').addEventListener('click',()=>{autoPages=0;moreAgenda()});watchAgendaEnd();$('recommendBtn').addEventListener('click',()=>{$('recomendaciones').scrollIntoView({behavior:'smooth',block:'start'});state.mood==='todos'?pensarOnda(renderRecs):renderRecs()});$('resetFilters').addEventListener('click',()=>{setCategory('todos');state.free=false;state.saved=false;state.mapZone='';globalThis.ONDAMapa?.clear();state.query='';state.shown=9,autoPages=0;$('savedOnly').setAttribute('aria-pressed','false');$('freeOnly').checked=false;$('searchInput').value='';renderAgenda()});
+ $('zoneSelect').addEventListener('change',ev=>{state.zone=ev.target.value;renderRecs()});$('categoryChoices').addEventListener('click',ev=>{const b=ev.target.closest('[data-cat]');if(!b)return;setCategory(b.dataset.cat);state.shown=PAGE,autoPages=0;renderAgenda()});$('savedOnly').addEventListener('click',()=>{state.saved=!state.saved;$('savedOnly').setAttribute('aria-pressed',String(state.saved));state.shown=PAGE,autoPages=0;renderAgenda()});$('mapToggle').addEventListener('click',toggleMap);$('zoneActive').addEventListener('click',ev=>{if(ev.target.closest('[data-zone-clear]')){state.mapZone='';globalThis.ONDAMapa?.clear();state.shown=PAGE,autoPages=0;renderAgenda()}});$('freeOnly').addEventListener('change',ev=>{state.free=ev.target.checked;state.shown=PAGE,autoPages=0;renderAgenda()});$('searchInput').addEventListener('input',ev=>{state.query=ev.target.value.trim();state.shown=PAGE,autoPages=0;renderAgenda()});$('loadMore').addEventListener('click',()=>{autoPages=0;moreAgenda()});watchAgendaEnd();$('recommendBtn').addEventListener('click',()=>{$('recomendaciones').scrollIntoView({behavior:'smooth',block:'start'});state.mood==='todos'?pensarOnda(renderRecs):renderRecs()});$('resetFilters').addEventListener('click',()=>{setCategory('todos');state.free=false;state.saved=false;state.mapZone='';globalThis.ONDAMapa?.clear();state.query='';state.shown=PAGE,autoPages=0;$('savedOnly').setAttribute('aria-pressed','false');$('freeOnly').checked=false;$('searchInput').value='';renderAgenda()});
  document.addEventListener('click',ev=>{const sv=ev.target.closest('[data-save]');if(sv){toggleSaved(sv.dataset.save);return}const btn=ev.target.closest('.detail-btn');if(btn)openDetail(btn.dataset.id)});setInterval(updateSoon,60000);document.addEventListener('visibilitychange',()=>{if(!document.hidden)updateSoon()});$('closeModal').addEventListener('click',closeDetail);$('overlay').addEventListener('click',e=>{if(e.target===$('overlay'))closeDetail()});document.addEventListener('keydown',e=>{if(e.key==='Escape')closeDetail()});lastLayout=layoutKey();window.addEventListener('resize',refreshLayout)}
 let lastLayout='';
 function layoutKey(){return window.innerWidth<=720?'movil':window.innerWidth<=1050?'tablet':'escritorio'}
