@@ -114,5 +114,20 @@ html[data-radio="noche"] .estacion .pl-tags span,html[data-radio="noche"] .estac
  .est-teclas{padding-inline:12px}
  .est-teclas a{font-size:12.5px}
 }
+.estacion .g-main>section>.pl-filtro,.estacion .playas>.pl-filtro,.estacion .pv-zonas{margin-inline:-16px;padding-inline:16px}
+.estacion .elegir .pl-filtro{margin-inline:-18px;padding-inline:18px}
+.estacion .pv-zonas button{border:1px solid var(--tecla-borde);border-radius:10px;background:var(--tecla);color:var(--ink);box-shadow:0 3px 0 var(--tecla-base);margin-bottom:3px;font-family:inherit}
+.estacion .pv-zonas button[aria-pressed=true]{transform:translateY(3px);box-shadow:none;border-color:var(--estacion);background:var(--ink);color:var(--paper)}
+.estacion .pv-card{background:var(--tecla);border:1px solid var(--line);box-shadow:none;border-radius:15px}
+.estacion .g-main a.pv-link{color:var(--ink)}
+.estacion .pv-fecha{color:#131b2c}
+html[data-radio="noche"] .estacion .pv-zona{color:var(--estacion)}
+@media(max-width:620px){.estacion .pv-cards{margin-inline:-16px;padding-inline:16px}}
+/* El crédito de la foto queda por encima del degradado, legible */
+.estacion .pl-hero .pl-hero-foto{z-index:auto}
+.estacion .pl-hero::after{z-index:0}
+.estacion .pl-hero .pf figcaption{z-index:2}
+.estacion .pl-hero-copy{position:relative;z-index:1}
+.estacion .pl-hero-cta a{padding:8px 18px;font-size:14.5px;line-height:1.25}
 html[data-radio="noche"] .estacion .modo .luna{display:none}
 html[data-radio="noche"] .estacion .modo .sol{display:block}
