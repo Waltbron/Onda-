@@ -48,6 +48,9 @@ html[data-radio="noche"] .estacion .wordmark img{filter:invert(1) hue-rotate(180
 .estacion .cl-go,.estacion .b-amber,.estacion .pl-hero-cta a{min-height:44px;border-radius:999px}
 @media(min-width:861px){.estacion .fest-hero,.estacion .cl-hero,.estacion .pl-hero{margin-inline:auto}}
 
+/* Candlelight: un velo para que las llamas no se mezclen con el texto */
+.estacion .cl-hero::after{background:linear-gradient(180deg,rgba(20,12,24,.2) 0%,rgba(30,16,28,.68) 38%,rgba(42,22,32,.9) 100%)}
+
 /* Lectura */
 .estacion .g-main{max-width:860px;padding:16px 16px 40px}
 .estacion .lead{font-size:16px}
