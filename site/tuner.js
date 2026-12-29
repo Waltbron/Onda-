@@ -86,7 +86,7 @@
     // El día en sintonía es el del último encabezado que pasó por debajo del sintonizador.
     function follow() {
       frame = 0;
-      if (pinned) return;
+      if (pinned || document.querySelector('dialog[open]')) return;
       const line = Math.max(tuner.getBoundingClientRect().bottom, 0) + 48;
       let current = days[0] || '';
       for (const head of grid.querySelectorAll('.day-head[data-day]')) {
@@ -152,7 +152,9 @@
         selected = keep;
         show();
       },
-      tune
+      tune,
+      // Ese día o, si con los filtros quedó vacío, el siguiente que tenga algo.
+      tuneNear(day) { tune(counts.has(day) ? day : days.find(d => d > day) || days[days.length - 1]); }
     };
   };
 })(globalThis);

@@ -83,7 +83,7 @@
 /* Hoja de filtros: todo lo que antes estaba a la vista, junto y a un toque */
 .filter-sheet{width:min(100%,620px);max-width:100%;max-height:86vh;margin:auto auto 0;padding:0;border:0;border-top:1.5px solid var(--ink);border-radius:18px 18px 0 0;background:var(--paper);color:var(--ink);overflow-y:auto}
 .filter-sheet::backdrop{background:#111827a6}
-.filter-sheet-body{padding:20px 16px calc(16px + env(safe-area-inset-bottom))}
+.filter-sheet-body{padding:20px 16px calc(16px + env(safe-area-inset-bottom));outline:none}
 .filter-sheet .agenda-toolbar{border:0;padding:0}
 .filter-sheet .map-panel{margin-top:14px}
 .filter-done{position:sticky;bottom:10px;display:block;width:100%;margin-top:18px;min-height:50px;border:0;border-radius:50px;background:var(--ink);color:#fff;font:800 14px var(--sans)}

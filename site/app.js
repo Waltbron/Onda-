@@ -337,13 +337,13 @@ function renderZoneChip(){const box=$('zoneActive');if(!box)return;box.hidden=!s
 function initChoices(wrapper,attr,key,callback){$(wrapper).addEventListener('click',ev=>{const b=ev.target.closest(`[${attr}]`);if(!b)return;state[key]=b.dataset[attr==='data-time'?'time':'mood'];$(wrapper).querySelectorAll(`[${attr}]`).forEach(el=>{const a=el===b;el.classList.toggle('active',a);el.setAttribute('aria-pressed',String(a))});callback()})}
 function initTuner(){
  tuner=ONDATuner({T,locale:LOCALE,today:uyToday,addDays:plusDays,reveal:revealDay});
- const sheet=$('filterSheet');let before='';
- $('filterBtn').addEventListener('click',()=>{before=activeFilters().join('|');sheet.showModal();if(state.mapOpen)drawMap()});
+ const sheet=$('filterSheet');let before='',beforeDay='';
+ $('filterBtn').addEventListener('click',()=>{before=activeFilters().join('|');beforeDay=tuner.day;sheet.showModal();if(state.mapOpen)drawMap()});
  $('filterDone').addEventListener('click',()=>sheet.close());
  sheet.addEventListener('click',ev=>{if(ev.target===sheet)sheet.close()});
  // Al cerrar con filtros nuevos, la agenda vuelve al día que estaba en sintonía.
- sheet.addEventListener('close',()=>{if(activeFilters().join('|')!==before&&tuner.day)tuner.tune(tuner.day)});
- $('filterClear').addEventListener('click',()=>{$('resetFilters').click();if(tuner.day)tuner.tune(tuner.day)});
+ sheet.addEventListener('close',()=>{if(activeFilters().join('|')!==before&&beforeDay)requestAnimationFrame(()=>tuner.tuneNear(beforeDay))});
+ $('filterClear').addEventListener('click',()=>{const day=tuner.day;$('resetFilters').click();if(day)tuner.tuneNear(day)});
 }
 function init(){
  initTuner();
