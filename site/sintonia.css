@@ -111,3 +111,5 @@
 @media(prefers-reduced-motion:reduce){.dial-ring,.dial-wave,.sp-day i{transition:none}.dial.held svg{transform:none}.spectrum{scroll-behavior:auto}}
 /* En el celular la cantidad ya está arriba, junto al número del día */
 @media(max-width:720px){.plan-list .day-head small{display:none}}
+.sintonia-kicker h1{letter-spacing:1px;font-size:10.5px;white-space:nowrap}
+.sintonia-kicker .sintonia-rapidos{gap:11px}
