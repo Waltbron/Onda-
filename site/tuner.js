@@ -140,6 +140,25 @@
       clearTimeout(settle);
       settle = setTimeout(() => { pinned = true; reveal(selected); }, 180);
     }, {passive: true});
+    // Con mouse también se arrastra (con el dedo ya lo hace el navegador).
+    let slide = null, slid = false;
+    spectrum.addEventListener('pointerdown', ev => { slid = false; if (ev.pointerType === 'mouse' && !ev.button) slide = {x: ev.clientX, left: spectrum.scrollLeft}; });
+    addEventListener('pointermove', ev => {
+      if (!slide || (!slid && Math.abs(ev.clientX - slide.x) < 5)) return;
+      slid = true;
+      spectrum.classList.add('dragging');
+      spectrum.scrollLeft = slide.left - (ev.clientX - slide.x);
+    });
+    addEventListener('pointerup', () => {
+      if (!slide) return;
+      slide = null;
+      if (!slid) return;
+      spectrum.classList.remove('dragging');
+      pinned = true;
+      center(true);
+      reveal(selected);
+    });
+    spectrum.addEventListener('click', ev => { if (slid) { slid = false; ev.stopImmediatePropagation(); } }, true);
     addEventListener('resize', () => { measure(); center(false); });
     document.fonts?.ready.then(() => { measure(); center(false); });
 
