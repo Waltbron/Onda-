@@ -1,0 +1,22 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//ONDA//Agenda del Este//ES
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:gfny-jose-ignacio-2027-01-03@enonda.app
+DTSTAMP:20261228T120000Z
+DTSTART;VALUE=DATE:20270103
+DTEND;VALUE=DATE:20270104
+SUMMARY:GFNY José Ignacio
+LOCATION:Pueblo Garzón (salida y llegada)\, Pueblo Garzón\, Maldonado\, U
+ ruguay
+DESCRIPTION:Gran fondo de ciclismo con largada y llegada en Pueblo Garzón:
+  recorrido largo de 129\,6 km y medio de 77\,1 km.\nHorario a confirmar\nP
+ recio: Precio a confirmar\nFicha en ONDA: https://enonda.app/e/gfny-jose-i
+ gnacio-2027-01-03/\nConfirmá horario y entradas con el organizador antes 
+ de salir.
+URL:https://enonda.app/e/gfny-jose-ignacio-2027-01-03/
+STATUS:CONFIRMED
+END:VEVENT
+END:VCALENDAR

@@ -1,0 +1,20 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//ONDA//Agenda del Este//ES
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:entraste-key-chris-stussy-open-park-2027-01-09@enonda.app
+DTSTAMP:20261228T120000Z
+DTSTART:20270110T020000Z
+DTEND:20270110T090000Z
+SUMMARY:Key presenta Chris Stussy en Open Park
+LOCATION:Open Park\, El Placer\, La Barra\, Maldonado\, Uruguay
+DESCRIPTION:Key presenta a Chris Stussy en Open Park\, hasta las 6.\nPrecio
+ : Desde USD 38 (lote 3\, acceso hasta las 00:00)\nFicha en ONDA: https://e
+ nonda.app/e/entraste-key-chris-stussy-open-park-2027-01-09/\nConfirmá hor
+ ario y entradas con el organizador antes de salir.
+URL:https://enonda.app/e/entraste-key-chris-stussy-open-park-2027-01-09/
+STATUS:CONFIRMED
+END:VEVENT
+END:VCALENDAR

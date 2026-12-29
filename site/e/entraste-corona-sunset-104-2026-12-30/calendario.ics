@@ -1,0 +1,20 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//ONDA//Agenda del Este//ES
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:entraste-corona-sunset-104-2026-12-30@enonda.app
+DTSTAMP:20261228T120000Z
+DTSTART:20261230T210000Z
+DTEND:20261230T230000Z
+SUMMARY:Corona Sunset en 104
+LOCATION:Ruta 104 km 3\,5\, Manantiales\, Maldonado\, Uruguay
+DESCRIPTION:Corona Sunset en el predio 104 de Manantiales.\nPrecio: Desde U
+ SD 60 (preventa 3) · hay canje Itaú\nFicha en ONDA: https://enonda.app/e
+ /entraste-corona-sunset-104-2026-12-30/\nConfirmá horario y entradas con 
+ el organizador antes de salir.
+URL:https://enonda.app/e/entraste-corona-sunset-104-2026-12-30/
+STATUS:CONFIRMED
+END:VEVENT
+END:VCALENDAR

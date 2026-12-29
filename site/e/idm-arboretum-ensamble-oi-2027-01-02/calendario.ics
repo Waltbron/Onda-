@@ -1,0 +1,20 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//ONDA//Agenda del Este//ES
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:idm-arboretum-ensamble-oi-2027-01-02@enonda.app
+DTSTAMP:20261228T120000Z
+DTSTART:20270102T213000Z
+DTEND:20270102T233000Z
+SUMMARY:Ensamble OI en el Arboretum Lussich
+LOCATION:Arboretum Lussich\, Punta Ballena\, Maldonado\, Uruguay
+DESCRIPTION:Artistas de Maldonado que mezclan música de meditación con ja
+ zz\, rock\, soul\, blues y reggae.\nPrecio: Precio a confirmar\nFicha en O
+ NDA: https://enonda.app/e/idm-arboretum-ensamble-oi-2027-01-02/\nConfirmá
+  horario y entradas con el organizador antes de salir.
+URL:https://enonda.app/e/idm-arboretum-ensamble-oi-2027-01-02/
+STATUS:CONFIRMED
+END:VEVENT
+END:VCALENDAR

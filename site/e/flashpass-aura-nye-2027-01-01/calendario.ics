@@ -5,7 +5,7 @@ CALSCALE:GREGORIAN
 METHOD:PUBLISH
 BEGIN:VEVENT
 UID:flashpass-aura-nye-2027-01-01@enonda.app
-DTSTAMP:20261212T120000Z
+DTSTAMP:20261228T120000Z
 DTSTART:20270101T033000Z
 DTEND:20270101T110000Z
 SUMMARY:Aura NYE
@@ -13,9 +13,9 @@ LOCATION:Roll and Rock Beach House\, parada 8 de Playa Brava\, Roll and Roc
  k Beach House\, Parada 8\, Playa Brava\, Punta del Este\, Maldonado\, Urug
  uay
 DESCRIPTION:Fiesta de Año Nuevo frente a Playa Brava\, de 00:30 a 08:00. G
- eneral desde 19 años; VIP desde 21 y 23.\nPrecio: Desde USD 135\nFicha en
-  ONDA: https://enonda.app/e/flashpass-aura-nye-2027-01-01/\nConfirmá hora
- rio y entradas con el organizador antes de salir.
+ eneral desde 19 años; VIP desde 21 y 23.\nPrecio: Desde USD 160 (general\
+ , +19)\nFicha en ONDA: https://enonda.app/e/flashpass-aura-nye-2027-01-01/
+ \nConfirmá horario y entradas con el organizador antes de salir.
 URL:https://enonda.app/e/flashpass-aura-nye-2027-01-01/
 STATUS:CONFIRMED
 END:VEVENT

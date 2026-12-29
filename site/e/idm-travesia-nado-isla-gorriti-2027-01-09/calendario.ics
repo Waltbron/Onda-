@@ -1,0 +1,21 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//ONDA//Agenda del Este//ES
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:idm-travesia-nado-isla-gorriti-2027-01-09@enonda.app
+DTSTAMP:20261228T120000Z
+DTSTART;VALUE=DATE:20270109
+DTEND;VALUE=DATE:20270110
+SUMMARY:Travesía a nado a la Isla Gorriti
+LOCATION:Isla Gorriti\, Punta del Este\, Maldonado\, Uruguay
+DESCRIPTION:Travesía de aguas abiertas a la Isla Gorriti organizada por la
+  Intendencia. Inscripción por Acceso Fácil.\nHorario a confirmar\nPrecio
+ : Precio a confirmar\nFicha en ONDA: https://enonda.app/e/idm-travesia-nad
+ o-isla-gorriti-2027-01-09/\nConfirmá horario y entradas con el organizado
+ r antes de salir.
+URL:https://enonda.app/e/idm-travesia-nado-isla-gorriti-2027-01-09/
+STATUS:CONFIRMED
+END:VEVENT
+END:VCALENDAR
