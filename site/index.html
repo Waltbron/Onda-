@@ -35,6 +35,7 @@
   <link rel="stylesheet" href="./styles.css" />
   <link rel="stylesheet" href="./identidad.css" />
   <link rel="stylesheet" href="./sintonia.css" />
+  <link rel="stylesheet" href="./radios.css">
   <link rel="stylesheet" href="./radio-temas.css" />
   <script>window.ondaModoHora=function(){var h=+new Intl.DateTimeFormat('en-US',{timeZone:'America/Montevideo',hour:'2-digit',hourCycle:'h23'}).format(new Date());return h>=7&&h<20?'dia':'noche'};(function(){var m;try{m=localStorage.getItem('onda-modo')}catch(e){}document.documentElement.dataset.radio=m==='dia'||m==='noche'?m:ondaModoHora()})()</script>
   <!-- Celulares lentos: la agenda empieza a bajar junto con el HTML, sin esperar al CSS ni a los scripts. -->
@@ -91,7 +92,7 @@
         </div>
         <div class="spectrum" id="spectrum" role="group" aria-label="Planes por día"></div>
         </div>
-        <nav class="teclas" aria-label="Accesos"><a href="/festival-medio-y-medio-punta-ballena/" class="mobile-menu-especial" data-hasta="2027-02-27">Medio y Medio</a><a href="/candlelight-punta-del-este/" class="mobile-menu-especial" data-hasta="2027-03-06">Candlelight</a><a href="/playas-punta-del-este/" class="mobile-menu-especial" data-hasta="2027-03-31">La playa hoy</a></nav>
+        <nav class="teclas" aria-label="Accesos"><a href="/festival-medio-y-medio-punta-ballena/" class="mobile-menu-especial" data-hasta="2027-02-27">Medio y Medio</a><a href="/candlelight-punta-del-este/" class="mobile-menu-especial" data-hasta="2027-03-06">Candlelight</a><a href="/playas-punta-del-este/" class="mobile-menu-especial" data-hasta="2027-03-31">La playa hoy</a><a href="#radios" id="radioAbrir" class="tecla-radio" aria-haspopup="dialog" hidden>Radios</a></nav>
       </div>
       <dialog class="filter-sheet" id="filterSheet" aria-label="Filtrar y buscar">
         <div class="filter-sheet-body" tabindex="-1" autofocus>
@@ -187,6 +188,7 @@
 <script src="./visuals.js" defer></script>
 <script src="./image-layout.js" defer></script>
 <script src="./tuner.js" defer></script>
+<script src="./radios.js" defer></script>
 <script src="./app.js" defer></script>
 <script src="./sw-register.js" defer></script>
 </body>
