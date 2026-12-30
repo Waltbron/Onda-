@@ -1,12 +1,15 @@
 // Radios del Este: el receptor se arma recién al tocarlo y el audio va directo de la radio al teléfono.
 // Sigue sonando mientras se recorre la agenda (misma página); no hay servidor ni copia del audio.
+// Si la señal se corta o no arranca, reintenta dos veces antes de avisar. Recuerda la última emisora en el teléfono.
 // Lista revisada a mano el 30/12/2026: «s» (suena acá) solo si el reproductor es de la radio y sus condiciones no lo
 // prohíben; las demás se abren en su web.
 (function () {
   var R = [
+    {id: 'sol', f: 91.7, n: 'Cadena del Sol', l: 'Rocha', w: 'https://cadenadelsolfm.com/'}, // su señal no arrancó en la prueba del 30/12
     {id: 'concierto', f: 95.1, n: 'Concierto Punta', l: 'Punta del Este', w: 'https://conciertofm.com/'},
     {id: 'bohemia', f: 98.9, n: 'Bohemia', l: 'Punta del Este', w: 'https://bohemiafm.com/'},
     {id: 'cero', f: 101.5, n: 'Radiocero', l: 'Punta del Este', w: 'https://www.radiocero.uy/'},
+    {id: 'estena', f: 103.1, n: 'Esteña', l: 'Castillos', w: 'https://estena.uy/en-vivo/', s: 'https://stream.radiopro.uy/listen/estena/estena'},
     {id: 'aspen', f: 103.5, n: 'Aspen Punta', l: 'Punta del Este', w: 'https://www.aspenpunta.com/'},
     {id: 'mar', f: 106.5, n: 'Cadena del Mar', l: 'Maldonado', w: 'https://cadenadelmar.uy/', s: 'https://radios.solumedia.com/6454/stream'},
     {id: 'gente', f: 107.1, n: 'FM Gente', l: 'Maldonado', w: 'https://www.fmgente.com.uy/online'}
@@ -16,11 +19,12 @@
     var d = window.ONDA_I18N && window.ONDA_I18N.t, r = d && d[s] != null ? d[s] : s;
     return v ? String(r).replace(/\{(\w+)\}/g, function (m, k) { return k in v ? v[k] : m; }) : r;
   };
-  var AIRE = T('en el aire'), SINTONIZANDO = T('sintonizando…');
+  var AIRE = T('en el aire'), SINTONIZANDO = T('sintonizando…'), RECONECTANDO = T('reconectando…');
   var entrada = document.getElementById('radioAbrir');
   if (!entrada || !window.HTMLDialogElement) return;
-  var actual = porId('mar'), audio = null, estado = '', caida = false, hoja = null, barra = null, visto = actual.f, giro = 0;
+  var actual = porId(guardada()) || porId('mar'), intentos = 0, espera = 0, reconecta = false, audio = null, estado = '', caida = false, hoja = null, barra = null, visto = actual.f, giro = 0;
   var quieto = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function guardada() { try { return localStorage.getItem('onda-radio'); } catch (e) { return null; } }
   function porId(id) { return R.filter(function (r) { return r.id === id; })[0]; }
   function cercana(f) { return R.reduce(function (a, r) { return Math.abs(r.f - f) < Math.abs(a.f - f) ? r : a; }); }
   function vibrar() { if (navigator.vibrate) navigator.vibrate(8); } // toque leve al pasar por una emisora, sin sonido
@@ -76,6 +80,7 @@
     if (id === actual.id) { pintar(); return; }
     var seguia = !!audio;
     parar(); caida = false; actual = porId(id); vibrar();
+    try { localStorage.setItem('onda-radio', id); } catch (e) {}
     if (seguia && actual.s) escuchar(); else pintar();
   }
 
@@ -107,24 +112,40 @@
   }
 
   function parar() {
-    var a = audio; audio = null; estado = '';
+    var a = audio; audio = null; estado = ''; reconecta = false; clearTimeout(espera);
     if (a) { a.pause(); a.removeAttribute('src'); a.load(); } // corta la descarga, no solo el sonido
   }
 
   function escuchar() {
     parar();
     var a = audio = new Audio();
-    var falla = function () { if (a !== audio) return; parar(); caida = true; estado = T('no responde, probá en su web'); pintar(); };
+    intentos = 0;
+    function rendirse() { parar(); caida = true; estado = T('no responde, probá en su web'); pintar(); }
+    // Sin señal: hasta dos reintentos sobre el mismo reproductor (así el teléfono no pide otro toque).
+    function falla() {
+      if (a !== audio || reconecta) return;
+      clearTimeout(espera);
+      if (intentos >= 2) { rendirse(); return; }
+      intentos++; reconecta = true; estado = RECONECTANDO; pintar();
+      espera = setTimeout(function () { if (a === audio) { reconecta = false; conectar(); } }, 1500 * intentos);
+    }
+    function vigilar() { clearTimeout(espera); espera = setTimeout(falla, 12000); }
+    function conectar() {
+      a.src = actual.s;
+      a.load();
+      vigilar();
+      var p = a.play();
+      if (p) p.catch(function (e) { if (e && e.name === 'AbortError') return; if (e && e.name === 'NotAllowedError') intentos = 2; falla(); });
+    }
     a.preload = 'none';
-    a.addEventListener('playing', function () { if (a === audio) { estado = AIRE; pintar(); } });
-    a.addEventListener('waiting', function () { if (a === audio) { estado = SINTONIZANDO; pintar(); } });
-    a.addEventListener('pause', function () { if (a === audio) { parar(); pintar(); } });
+    a.addEventListener('playing', function () { if (a === audio) { clearTimeout(espera); intentos = 0; estado = AIRE; pintar(); } });
+    a.addEventListener('waiting', function () { if (a === audio && !reconecta) { estado = SINTONIZANDO; vigilar(); pintar(); } });
+    a.addEventListener('pause', function () { if (a === audio && !reconecta && !a.ended && !a.error) { parar(); pintar(); } });
     a.addEventListener('error', falla);
     a.addEventListener('ended', falla);
-    a.src = actual.s;
     estado = SINTONIZANDO;
+    conectar();
     pintar();
-    a.play().catch(falla);
     if ('mediaSession' in navigator) {
       try {
         navigator.mediaSession.metadata = new MediaMetadata({title: actual.n + ' ' + actual.f.toFixed(1), artist: T('ONDA · Radios del Este')});

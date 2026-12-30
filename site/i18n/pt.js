@@ -3,6 +3,7 @@
 // Los datos de cada plan (título, descripción, lugar, precio) quedan en español, como vienen de la fuente.
 globalThis.ONDA_I18N={lang:"pt",locale:"pt-BR",
 t:{
+"reconectando…":"reconectando…",
 "en el aire":"no ar","sintonizando…":"sintonizando…","tocá para escuchar":"toque para ouvir","se escucha en su web":"toca no site da rádio","no responde, probá en su web":"sem resposta, tente no site","Parar {n}":"Parar {n}","Escuchar {n}":"Ouvir {n}","Abrir la web de {n}":"Abrir o site da {n}","ONDA · Radios del Este":"ONDA · Rádios do Leste","Agenda":"Agenda","Radios del Este, en vivo":"Rádios do Leste, ao vivo","Sintonizá":"Sintonize","el Este.":"o Leste.","Receptor":"Receptor","Emisoras":"Emissoras","Suena acá":"Toca aqui","Se abre en su web":"Abre no site","El audio sale directo de cada radio a tu teléfono y usa tus datos. ONDA no lo guarda ni lo retransmite. Las marcas y la programación son de cada emisora:":"O áudio vai direto de cada rádio para o seu celular e usa os seus dados. A ONDA não grava nem retransmite. As marcas e a programação são de cada emissora:","Parar la radio":"Parar a rádio",
 "Modo día":"Modo dia","Modo noche":"Modo noite",
 "Gratis":"Grátis","Precio a confirmar":"Preço a confirmar","Guardados":"Salvos","Ayer":"Ontem","a conf.":"a conf.","Siguen estos días ({n})":"Continuam nestes dias ({n})","Ver {n}":"Ver {n}","Ver detalle":"Ver detalhes","Desde {p}":"A partir de {p}","Sin planes":"Sem programas","con estos filtros":"com esses filtros",
