@@ -5,6 +5,7 @@
 .teclas:has(.tecla-radio:not([hidden])) a{min-height:48px;padding:13px 3px 4px;font-size:12px}
 .teclas:has(.tecla-radio:not([hidden])) a:not(.tecla-radio){flex:1 1 auto}
 .teclas a.tecla-radio{padding-left:10px;padding-right:10px}
+@media(min-width:721px){.teclas:has(.tecla-radio:not([hidden])) a,.teclas:has(.tecla-radio:not([hidden])) a:not(.tecla-radio),.teclas a.tecla-radio{flex:1 1 0}}
 .teclas a.tecla-radio.sonando{border-color:var(--accent)}
 .teclas a.tecla-radio.sonando::before{animation:rd-late 1.4s ease-in-out infinite}
 @keyframes rd-late{50%{opacity:.25}}
