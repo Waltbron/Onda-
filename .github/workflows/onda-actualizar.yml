@@ -78,7 +78,7 @@ jobs:
           git config user.email 'github-actions[bot]@users.noreply.github.com'
           git add data/automatic.json data/state.json data/reports/latest.json site/data/events.json site/data/meta.json
           if ! git diff --cached --quiet; then
-            git commit -m 'ONDA: actualizar eventos verificados y estado del motor'
+            git commit -m 'ONDA: actualizar eventos verificados y estado del motor [skip netlify]'
             git push
           else
             echo 'Sin cambios de archivos para publicar'

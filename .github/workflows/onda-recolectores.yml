@@ -69,7 +69,7 @@ jobs:
             git commit -m "radar: pistas de los recolectores $(TZ=America/Montevideo date +%F) [skip netlify]"
           else
             npm test && npm run check
-            git commit -m "ONDA: MACA cargado solo desde su agenda oficial $(TZ=America/Montevideo date +%F)"
+            git commit -m "ONDA: MACA cargado solo desde su agenda oficial $(TZ=America/Montevideo date +%F) [skip netlify]"
           fi
           for i in 1 2 3; do git pull --rebase origin chore/instalar-motor-v3-1 && git push origin HEAD:chore/instalar-motor-v3-1 && exit 0; sleep 10; done
           exit 1

@@ -70,7 +70,7 @@ jobs:
             if [ "$VISIBLE" = "0" ]; then
               git commit -m 'ONDA Lab: estado interno del motor (sin cambios visibles) [skip netlify]'
             else
-              git commit -m 'ONDA Lab: actualizar catálogo e imágenes verificados para Netlify'
+              git commit -m 'ONDA Lab: actualizar catálogo e imágenes verificados (sale con la publicación diaria) [skip netlify]'
             fi
             git push origin HEAD:chore/instalar-motor-v3-1
           else
