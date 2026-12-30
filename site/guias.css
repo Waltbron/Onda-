@@ -149,6 +149,7 @@ h2{font-size:20px;margin:28px 0 10px;padding-bottom:6px;border-bottom:2px solid 
 .ny-tips li:nth-child(2){background:#FFE1DC}.ny-tips li:nth-child(3){background:#E3ECFF}
 .ny-tips b{display:block;font:400 20px/1.2 "ONDA Flechas","DM Serif Display",Georgia,serif}
 .ny-tips span{font-size:14px;line-height:1.45}
+.ny-tips a{display:block;margin-top:4px;padding:6px 0;font-size:14px;font-weight:700;color:inherit;text-decoration:underline}
 .ny-zonas{display:flex;flex-wrap:wrap;gap:8px;margin:0}
 .ny-zonas button{min-height:42px;padding:0 16px;border:1.5px solid var(--tinta);border-radius:999px;background:transparent;color:var(--tinta);font:700 14px/1 "ONDA Flechas",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;cursor:pointer}
 .ny-zonas button[aria-pressed="true"]{background:var(--tinta);color:var(--marfil)}

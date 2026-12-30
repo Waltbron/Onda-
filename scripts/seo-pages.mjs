@@ -255,7 +255,8 @@ function newYearGuide(y) {
     // Portada dibujada (sin fotos de terceros): noche sobre el mar con fuegos artificiales.
     hero: {theme: 'ny', kicker: 'Guía ONDA · Del 30 de diciembre al 2 de enero', h1: `Fin de Año ${y} en el Este`,
       sub: 'Fiestas, sunsets y el primer finde del año, con lo que hay que saber antes de comprar.', go: 'Ver los planes',
-      tips: [['Reservá el traslado', 'El 31 los ómnibus cortan temprano y el 1 normalmente no hay. Después de las 12 cuesta conseguir taxi.'],
+      tips: [['Reservá el traslado', 'El 31 los ómnibus cortan temprano y el 1 normalmente no hay. Después de las 12 cuesta conseguir taxi.',
+          ['https://garita.uy/felices-fiestas', 'Ómnibus del 31 y el 1, en Garita ↗']],
         ['Comprá con tiempo', 'Muchas fiestas venden por lotes y suben de precio a medida que se agotan.'],
         ['Mirá la edad', 'Varias piden 19, 21, 24 o 30 años. Está marcado en cada plan cuando se sabe.']]},
     faq: items => {
@@ -319,7 +320,7 @@ ${SKY}
 </div>
 </section>
 <ul class="ny-stats">${stats.map(([n, t]) => `<li><b>${esc(n)}</b> <span>${esc(t)}</span></li>`).join('')}</ul>
-<ul class="ny-tips">${H.tips.map(([t, d]) => `<li><b>${esc(t)}</b> <span>${esc(d)}</span></li>`).join('')}</ul>
+<ul class="ny-tips">${H.tips.map(([t, d, link]) => `<li><b>${esc(t)}</b> <span>${esc(d)}</span>${link ? ` <a href="${esc(link[0])}" target="_blank" rel="noopener">${esc(link[1])}</a>` : ''}</li>`).join('')}</ul>
 `;
 }
 // Botones de zona: van justo arriba de la lista. Sin JavaScript quedan ocultos.
