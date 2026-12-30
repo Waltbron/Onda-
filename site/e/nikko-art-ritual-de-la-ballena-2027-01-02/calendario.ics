@@ -1,0 +1,22 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//ONDA//Agenda del Este//ES
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:nikko-art-ritual-de-la-ballena-2027-01-02@enonda.app
+DTSTAMP:20261230T120000Z
+DTSTART:20270102T233000Z
+DTEND:20270103T013000Z
+SUMMARY:Ritual de la Ballena
+LOCATION:Piedras del Chileno\, parada 42\, Playa Mansa\, Punta del Este\, M
+ aldonado\, Uruguay
+DESCRIPTION:Encuentro al atardecer en Piedras del Chileno con música en vi
+ vo\, presentado por Nikko Art Music. Entrada libre y gratuita.\nPrecio: Gr
+ atis\nFicha en ONDA: https://enonda.app/e/nikko-art-ritual-de-la-ballena-2
+ 027-01-02/\nConfirmá horario y entradas con el organizador antes de salir
+ .
+URL:https://enonda.app/e/nikko-art-ritual-de-la-ballena-2027-01-02/
+STATUS:CONFIRMED
+END:VEVENT
+END:VCALENDAR

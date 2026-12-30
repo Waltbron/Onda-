@@ -11605,6 +11605,42 @@
     "ageRestriction": null
   },
   {
+    "id": "nikko-art-ritual-de-la-ballena-2027-01-02",
+    "title": "Ritual de la Ballena",
+    "kind": "evento",
+    "category": "Música",
+    "emoji": null,
+    "date": "2027-01-02",
+    "endDate": "2027-01-02",
+    "time": "20:30",
+    "endTime": null,
+    "city": "Punta del Este",
+    "place": "Piedras del Chileno",
+    "address": "Piedras del Chileno, parada 42, Playa Mansa, Punta del Este, Maldonado, Uruguay",
+    "cost": "Gratis",
+    "priceTier": "gratis",
+    "description": "Encuentro al atardecer en Piedras del Chileno con música en vivo, presentado por Nikko Art Music. Entrada libre y gratuita.",
+    "note": "Fecha, hora y lugar según el afiche de Nikko Art Music en Instagram (@nikkoartmusic), que nos pasaron el 30/12/2026; Instagram no se pudo abrir sin iniciar sesión. Portada Punta anunció que el Ritual de la Ballena vuelve esta temporada.",
+    "weatherSensitive": true,
+    "rainNote": "Es al aire libre, en la playa: si llueve, mirá la cuenta del organizador.",
+    "tags": [
+      "música",
+      "gratis",
+      "sunset",
+      "aire libre"
+    ],
+    "sourceName": "Nikko Art Music (Instagram)",
+    "sourceUrl": "https://www.instagram.com/nikkoartmusic/",
+    "checkedAt": "2026-12-30",
+    "ticketUrl": null,
+    "ticketera": null,
+    "confidence": "B",
+    "status": "verificado",
+    "imageUrl": null,
+    "timezone": "America/Montevideo",
+    "ageRestriction": null
+  },
+  {
     "id": "inju5k-piriapolis-2026-11-21",
     "sourceId": "events-uy-deportes",
     "sourceItemId": "events/2026/inju5k-piriapolis.yaml",
@@ -11903,7 +11939,7 @@
     "confidence": "B",
     "status": "verificado",
     "checkedAt": "2026-12-30",
-    "lastSeenAt": "2026-12-30T03:38:07.569Z",
+    "lastSeenAt": "2026-12-30T21:36:22.010Z",
     "evidence": [
       {
         "field": "date",
@@ -11960,7 +11996,7 @@
     "confidence": "B",
     "status": "verificado",
     "checkedAt": "2026-12-30",
-    "lastSeenAt": "2026-12-30T03:38:07.569Z",
+    "lastSeenAt": "2026-12-30T21:36:22.010Z",
     "evidence": [
       {
         "field": "date",
@@ -12013,7 +12049,7 @@
     "confidence": "B",
     "status": "verificado",
     "checkedAt": "2026-12-30",
-    "lastSeenAt": "2026-12-30T03:38:07.569Z",
+    "lastSeenAt": "2026-12-30T21:36:22.010Z",
     "evidence": [
       {
         "field": "date",
@@ -12070,7 +12106,7 @@
     "confidence": "B",
     "status": "verificado",
     "checkedAt": "2026-12-30",
-    "lastSeenAt": "2026-12-30T03:38:07.569Z",
+    "lastSeenAt": "2026-12-30T21:36:22.010Z",
     "evidence": [
       {
         "field": "date",
@@ -12123,7 +12159,7 @@
     "confidence": "B",
     "status": "verificado",
     "checkedAt": "2026-12-30",
-    "lastSeenAt": "2026-12-30T03:38:07.569Z",
+    "lastSeenAt": "2026-12-30T21:36:22.010Z",
     "evidence": [
       {
         "field": "date",
@@ -12176,7 +12212,7 @@
     "confidence": "B",
     "status": "verificado",
     "checkedAt": "2026-12-30",
-    "lastSeenAt": "2026-12-30T03:38:07.569Z",
+    "lastSeenAt": "2026-12-30T21:36:22.010Z",
     "evidence": [
       {
         "field": "date",
@@ -12229,7 +12265,7 @@
     "confidence": "B",
     "status": "verificado",
     "checkedAt": "2026-12-30",
-    "lastSeenAt": "2026-12-30T03:38:07.569Z",
+    "lastSeenAt": "2026-12-30T21:36:22.010Z",
     "evidence": [
       {
         "field": "date",
@@ -12282,7 +12318,7 @@
     "confidence": "B",
     "status": "verificado",
     "checkedAt": "2026-12-30",
-    "lastSeenAt": "2026-12-30T03:38:07.569Z",
+    "lastSeenAt": "2026-12-30T21:36:22.010Z",
     "evidence": [
       {
         "field": "date",
@@ -12335,7 +12371,7 @@
     "confidence": "B",
     "status": "verificado",
     "checkedAt": "2026-12-30",
-    "lastSeenAt": "2026-12-30T03:38:07.569Z",
+    "lastSeenAt": "2026-12-30T21:36:22.010Z",
     "evidence": [
       {
         "field": "date",
@@ -12392,7 +12428,7 @@
     "confidence": "B",
     "status": "verificado",
     "checkedAt": "2026-12-30",
-    "lastSeenAt": "2026-12-30T03:38:07.569Z",
+    "lastSeenAt": "2026-12-30T21:36:22.010Z",
     "evidence": [
       {
         "field": "date",
@@ -12563,7 +12599,7 @@
     "confidence": "B",
     "status": "verificado",
     "checkedAt": "2026-12-30",
-    "lastSeenAt": "2026-12-30T03:38:07.569Z",
+    "lastSeenAt": "2026-12-30T21:36:22.010Z",
     "evidence": [
       {
         "field": "date",
@@ -12620,7 +12656,7 @@
     "confidence": "B",
     "status": "verificado",
     "checkedAt": "2026-12-30",
-    "lastSeenAt": "2026-12-30T03:38:07.569Z",
+    "lastSeenAt": "2026-12-30T21:36:22.010Z",
     "evidence": [
       {
         "field": "date",
@@ -12792,7 +12828,7 @@
     "confidence": "B",
     "status": "verificado",
     "checkedAt": "2026-12-30",
-    "lastSeenAt": "2026-12-30T03:38:07.569Z",
+    "lastSeenAt": "2026-12-30T21:36:22.010Z",
     "evidence": [
       {
         "field": "date",
@@ -12849,7 +12885,7 @@
     "confidence": "B",
     "status": "verificado",
     "checkedAt": "2026-12-30",
-    "lastSeenAt": "2026-12-30T03:38:07.569Z",
+    "lastSeenAt": "2026-12-30T21:36:22.010Z",
     "evidence": [
       {
         "field": "date",

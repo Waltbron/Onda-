@@ -1,12 +1,12 @@
 {
   "version": "3.0",
-  "at": "2026-12-30T03:38:07.569Z",
+  "at": "2026-12-30T21:36:22.010Z",
   "mode": "live",
-  "status": "atención",
+  "status": "ok",
   "activeConnectors": 2,
   "automaticUpdatesEnabled": true,
   "publishedChanges": 0,
-  "publicItems": 375,
+  "publicItems": 376,
   "sources": [
     {
       "sourceId": "idm-actividades",
@@ -33,13 +33,13 @@
     {
       "sourceId": "tickantel-maldonado",
       "name": "Tickantel · espectáculos en Maldonado",
-      "status": "degradada",
+      "status": "ok",
       "found": 0,
       "new": 0,
       "modified": 0,
       "duplicates": 0,
       "held": 0,
-      "error": "fetch failed"
+      "error": null
     }
   ],
   "issues": [

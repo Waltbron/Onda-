@@ -1,6 +1,6 @@
 # ONDA · Tablero de revisión
 
-Actualizado: 29/12/2026, 23:40 (hora de Uruguay). Se rehace solo cada vez que corren los buscadores (07:10 y 19:10).
+Actualizado: 30/12/2026, 18:39 (hora de Uruguay). Se rehace solo cada vez que corren los buscadores (07:10 y 19:10).
 
 Nada de esta lista está publicado en enonda.app. Para cargar algo, decile a Claude cuál (por ejemplo: «cargá del tablero el 27/12 de Colyn»).
 
@@ -10,12 +10,10 @@ Son del MACA, que se carga solo, pero algo no cerró (fecha rara, posible duplic
 
 Nada con dudas por ahora.
 
-## Para revisar (43)
+## Para revisar (42)
 
 Planes que encontraron los buscadores y el radar en otras fuentes. Esperan tu visto bueno.
 
-- **29/12 · Solomun PDE 2026** · Open Park · [ver fuente](https://app.entraste.com/events/solomun-pde-2026)
-- **29/12 · Torneos semanales de poker** · Poker Room · [ver fuente](https://agendadeleste.com/evento/torneos-semanales-de-poker-20261229-2000)
 - **30/12 · Corona Sunset** · 104 · [ver fuente](https://app.entraste.com/events/corona-sunset)
 - **31/12 · 2 Fiestas En Una Sola Noche** · Punta del Este · [ver fuente](https://app.entraste.com/events/2-fiestas-en-una-sola-noche)
 - **31/12 · Año Nuevo en el Mar · Punta del Este** · Puerto de Punta del Este · [ver fuente](https://agendadeleste.com/evento/ano-nuevo-en-el-mar-punta-del-este-20261231-1600)
@@ -28,6 +26,7 @@ Planes que encontraron los buscadores y el radar en otras fuentes. Esperan tu vi
 - **02/01 · Music On PDE 2027** · Open Park · [ver fuente](https://app.entraste.com/events/music-on-pde-2027)
 - **02/01 · Reggaeton & Hits** · Soho Punta del Este · [ver fuente](https://app.entraste.com/events/soho-pde)
 - **03/01 · PUNTA VERANO 2027 HUGEL CLOSING SEASON** · Manantiales Beach · [ver fuente](https://puntaverano.uy/)
+- **03/01 · PUNTA VERANO 2027 HUGEL CLOSING SEASON** · Narbona · [ver fuente](https://agendadeleste.com/evento/punta-verano-2027-hugel-closing-season-20270103-1900)
 - **03/01 · WELCOME PUNTA VERANO · PAQUETE DE EVENTOS** · Punta del Este · [ver fuente](https://agendadeleste.com/evento/welcome-punta-verano-package-20261228-0000)
 - **06/01 · ESTE ARTE 2027** · Pavilion VIK · [ver fuente](https://es.estearte.com/info)
 - **15/01 · Key Presenta Argy** · Open Park · [ver fuente](https://app.entraste.com/events/key-presenta-argy)
