@@ -26,7 +26,7 @@
       pie: (n, s, d) => `${n} fiestas cargadas, tomadas del ${s} el ${d}. Fechas y precios según cada fuente: confirmá antes de comprar.`,
       quienToca: 'Quién toca', escuchar: 'Escuchar', cerrarTema: 'Cerrar', abrirSpotify: 'Abrir en Spotify', buscarSpotify: 'Buscar en Spotify', precio: 'Precio', ojo: 'Ojo', verFuente: 'Ver en la fuente',
       comprarEn: n => `Comprar en ${n}`, dondeEntradas: 'Ver dónde hay entradas',
-      wa: 'Mandar por WhatsApp', agendar: 'Agendar', verOnda: 'Ver en ONDA', fuente: 'Fuente', sinDato: 'sin dato', revisado: f => `, revisado el ${f}`,
+      wa: 'Mandar por WhatsApp', agendar: 'Agendar', fuente: 'Fuente', sinDato: 'sin dato', revisado: f => `, revisado el ${f}`,
       waToca: 'Toca', waInfo: 'Entradas e info', waVamos: '¿Vamos?', masInfo: 'Más info',
       arrancaEn: t => `Arranca en ${t}`, yaArranco: 'Ya arrancó',
       zona: 'Cambiar zona', cuando: 'Cuándo', mom: 'Momento', cerrar: 'Cerrar', volver: 'Volver', detalle: 'Detalle de la fiesta', idioma: 'Idioma'
@@ -52,7 +52,7 @@
       pie: (n, s, d) => `${n} parties listed, taken from the ONDA catalogue on ${d}. Dates and prices as each source has them: check before you buy.`,
       quienToca: 'Who’s playing', escuchar: 'Listen', cerrarTema: 'Close', abrirSpotify: 'Open in Spotify', buscarSpotify: 'Search on Spotify', precio: 'Price', ojo: 'Heads up', verFuente: 'See the source',
       comprarEn: n => `Buy on ${n}`, dondeEntradas: 'Where to get tickets',
-      wa: 'Send on WhatsApp', agendar: 'Add to calendar', verOnda: 'See it on ONDA', fuente: 'Source', sinDato: 'unknown', revisado: f => `, checked on ${f}`,
+      wa: 'Send on WhatsApp', agendar: 'Add to calendar', fuente: 'Source', sinDato: 'unknown', revisado: f => `, checked on ${f}`,
       waToca: 'Playing', waInfo: 'Tickets and info', waVamos: 'Shall we go?', masInfo: 'More info',
       arrancaEn: t => `Starts in ${t}`, yaArranco: 'On now',
       zona: 'Change area', cuando: 'When', mom: 'Time of day', cerrar: 'Close', volver: 'Back', detalle: 'Party details', idioma: 'Language'
@@ -78,7 +78,7 @@
       pie: (n, s, d) => `${n} festas programadas, tiradas do catálogo da ONDA em ${d}. Datas e preços segundo cada fonte: confira antes de comprar.`,
       quienToca: 'Quem toca', escuchar: 'Ouvir', cerrarTema: 'Fechar', abrirSpotify: 'Abrir no Spotify', buscarSpotify: 'Buscar no Spotify', precio: 'Preço', ojo: 'Atenção', verFuente: 'Ver na fonte',
       comprarEn: n => `Comprar na ${n}`, dondeEntradas: 'Onde comprar ingressos',
-      wa: 'Mandar no WhatsApp', agendar: 'Agendar', verOnda: 'Ver na ONDA', fuente: 'Fonte', sinDato: 'sem dado', revisado: f => `, conferido em ${f}`,
+      wa: 'Mandar no WhatsApp', agendar: 'Agendar', fuente: 'Fonte', sinDato: 'sem dado', revisado: f => `, conferido em ${f}`,
       waToca: 'Toca', waInfo: 'Ingressos e info', waVamos: 'Bora?', masInfo: 'Mais info',
       arrancaEn: t => `Começa em ${t}`, yaArranco: 'Já começou',
       zona: 'Mudar região', cuando: 'Quando', mom: 'Momento', cerrar: 'Fechar', volver: 'Voltar', detalle: 'Detalhes da festa', idioma: 'Idioma'
@@ -415,7 +415,6 @@
       <div class="secundarias">
         <a class="boton wa" href="${esc(enlaceWhatsapp(f))}" target="_blank" rel="noopener">${t.wa}</a>
         <a class="boton" href="${esc(enlaceCalendario(f))}" target="_blank" rel="noopener">${t.agendar}</a>
-        ${f.ondaUrl ? `<a class="boton" href="${esc(f.ondaUrl)}" target="_blank" rel="noopener">${t.verOnda}</a>` : ''}
       </div>
       <p class="fuente">${t.fuente}: ${esc(f.sourceName || t.sinDato)}${verif}.</p>
     </div>`;
