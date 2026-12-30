@@ -2,32 +2,32 @@
   "schema": 1,
   "sources": {
     "events-uy-deportes": {
-      "successes": 63,
+      "successes": 64,
       "failures": 0,
-      "lastAttemptAt": "2026-12-29T18:59:51.090Z",
-      "lastSuccessAt": "2026-12-29T18:59:51.090Z",
+      "lastAttemptAt": "2026-12-30T03:38:07.569Z",
+      "lastSuccessAt": "2026-12-30T03:38:07.569Z",
       "status": "ok",
       "lastError": null,
       "lastFound": 15
     },
     "idm-actividades": {
-      "successes": 53,
+      "successes": 54,
       "failures": 0,
-      "lastAttemptAt": "2026-12-29T18:59:51.090Z",
-      "lastSuccessAt": "2026-12-29T18:59:51.090Z",
+      "lastAttemptAt": "2026-12-30T03:38:07.569Z",
+      "lastSuccessAt": "2026-12-30T03:38:07.569Z",
       "status": "revisión",
       "lastError": null,
       "lastFound": 10
     },
     "tickantel-maldonado": {
       "successes": 32,
-      "failures": 0,
-      "lastAttemptAt": "2026-12-29T18:59:51.090Z",
+      "failures": 1,
+      "lastAttemptAt": "2026-12-30T03:38:07.569Z",
       "lastSuccessAt": "2026-12-29T18:59:51.090Z",
-      "status": "ok",
-      "lastError": null,
+      "status": "degradada",
+      "lastError": "fetch failed",
       "lastFound": 0
     }
   },
-  "lastSuccessfulRunAt": "2026-12-29T18:59:51.090Z"
+  "lastSuccessfulRunAt": "2026-12-30T03:38:07.569Z"
 }

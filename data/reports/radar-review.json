@@ -1,11 +1,11 @@
 {
   "schemaVersion": "1.0",
-  "at": "2026-12-29T17:56:20.920Z",
+  "at": "2026-12-30T02:40:19.811Z",
   "mode": "review-only",
   "published": false,
   "sourceFiles": 38,
-  "total": 260,
-  "pending": 75,
+  "total": 261,
+  "pending": 76,
   "expired": 142,
   "possibleDuplicates": 43,
   "invalid": 0,
@@ -1996,7 +1996,7 @@
       "venue": "104",
       "category": "Cultura",
       "sourceUrl": "https://app.entraste.com/events/corona-sunset",
-      "status": "posible-duplicado",
+      "status": "pendiente-de-verificar",
       "sourceFile": "inbox-2026-12-12-recolectores.json",
       "tags": [
         "electronica"
@@ -3966,7 +3966,7 @@
       "venue": "104",
       "category": "Cultura",
       "sourceUrl": "https://app.entraste.com/events/corona-sunset",
-      "status": "pendiente-de-verificar",
+      "status": "posible-duplicado",
       "sourceFile": "inbox-2026-12-29-recolectores.json",
       "tags": [
         "electronica"
@@ -3983,6 +3983,20 @@
       "category": "Cultura",
       "sourceUrl": "https://agendadeleste.com/evento/lovers-20270102-2359",
       "status": "posible-duplicado",
+      "sourceFile": "inbox-2026-12-29-recolectores.json",
+      "tags": [],
+      "sourceType": "otra-fuente",
+      "ticketera": null
+    },
+    {
+      "key": "agenda-del-este-pimienta-punta-del-este-2-de-enero-2027-01-02",
+      "title": "Pimienta · Punta del Este, 2 de enero",
+      "date": "2027-01-02",
+      "city": "Punta del Este",
+      "venue": "Punta del Este",
+      "category": "Cultura",
+      "sourceUrl": "https://agendadeleste.com/evento/pimienta-punta-del-este-2-de-enero-2027-01-02-23-59",
+      "status": "pendiente-de-verificar",
       "sourceFile": "inbox-2026-12-29-recolectores.json",
       "tags": [],
       "sourceType": "otra-fuente",

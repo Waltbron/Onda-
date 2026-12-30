@@ -1,16 +1,9 @@
 {
-  "generadoEn": "2026-12-29T17:53:09.689Z",
+  "generadoEn": "2026-12-30T02:37:03.473Z",
   "hoy": "2026-12-29",
   "modo": "recoleccion",
-  "nuevas": 2,
-  "publicadas": [
-    {
-      "id": "maca-perla-2027-01-22",
-      "title": "Perla",
-      "date": "2027-01-22",
-      "time": "20:00"
-    }
-  ],
+  "nuevas": 1,
+  "publicadas": [],
   "conDudas": [],
   "recolectores": [
     {
@@ -27,8 +20,8 @@
       "id": "mientrada",
       "nombre": "MiEntrada",
       "robots": "no blocking rule",
-      "encontradas": 2,
-      "fueraDeZona": 8,
+      "encontradas": 3,
+      "fueraDeZona": 7,
       "rechazadas": 0,
       "errores": [],
       "paginas": 11
