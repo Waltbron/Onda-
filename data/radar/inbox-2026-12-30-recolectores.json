@@ -1,0 +1,58 @@
+{
+  "schemaVersion": "1.0",
+  "project": "ONDA",
+  "generatedAt": "2026-12-30T21:36:11.958Z",
+  "generatedFrom": "recolectores-onda",
+  "ingestionStatus": "review-only",
+  "published": false,
+  "candidates": [
+    {
+      "key": "agenda-del-este-arcana-experience-punta-del-este-2027-01-03",
+      "title": "Arcana Experience · Punta del Este",
+      "date": "2027-01-03",
+      "venue": "Fundación Pablo Atchugarry — MACA",
+      "city": "Manantiales",
+      "category": "Cultura",
+      "sourceUrl": "https://agendadeleste.com/evento/arcana-experience-punta-del-este-20270103-1600",
+      "verificationStatus": "descubierto",
+      "publicationAllowed": false,
+      "notes": "16:00; recolector agenda-del-este; consulta 2026-12-30 18:36 UYT"
+    },
+    {
+      "key": "agenda-del-este-artbat-mind-against-y-mariano-mellino-endless-sound-2027-01-03",
+      "title": "ARTBAT, Mind Against y Mariano Mellino · Endless Sound",
+      "date": "2027-01-03",
+      "venue": "Narbona",
+      "city": "Punta del Este",
+      "category": "Cultura",
+      "sourceUrl": "https://agendadeleste.com/evento/artbat-mind-against-y-mariano-mellino-endless-sound-20270103-1700",
+      "verificationStatus": "descubierto",
+      "publicationAllowed": false,
+      "notes": "17:00; recolector agenda-del-este; consulta 2026-12-30 18:36 UYT"
+    },
+    {
+      "key": "agenda-del-este-punta-verano-2027-hugel-closing-season-2027-01-03",
+      "title": "PUNTA VERANO 2027 | HUGEL | CLOSING SEASON",
+      "date": "2027-01-03",
+      "venue": "Narbona",
+      "city": "Punta del Este",
+      "category": "Cultura",
+      "sourceUrl": "https://agendadeleste.com/evento/punta-verano-2027-hugel-closing-season-20270103-1900",
+      "verificationStatus": "descubierto",
+      "publicationAllowed": false,
+      "notes": "19:00; recolector agenda-del-este; consulta 2026-12-30 18:36 UYT"
+    },
+    {
+      "key": "agenda-del-este-franky-rizardo-listen-to-flow-2027-01-03",
+      "title": "Franky Rizardo · Listen to Flow",
+      "date": "2027-01-03",
+      "venue": "Medellín Polo Club & Cabalgatas",
+      "city": "Punta del Este",
+      "category": "Cultura",
+      "sourceUrl": "https://agendadeleste.com/evento/franky-rizardo-listen-to-flow-20270103-2200",
+      "verificationStatus": "descubierto",
+      "publicationAllowed": false,
+      "notes": "22:00; recolector agenda-del-este; consulta 2026-12-30 18:36 UYT"
+    }
+  ]
+}
