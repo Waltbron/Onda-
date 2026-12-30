@@ -6007,8 +6007,8 @@
     "address": "Medio y Medio, Punta Ballena, Maldonado, Uruguay",
     "cost": "General $ 1.520",
     "priceTier": "pago",
-    "description": "Show del Festival Medio y Medio 2027 (31 años) en Punta Ballena. Entradas en RedTickets.",
-    "note": "Fecha y lugar según RedTickets (consultado el 11/12/2026). Precio según Búsqueda (12/12/2026).",
+    "description": "Show del Festival Medio y Medio 2027 (31 años) en Punta Ballena. Entradas en RedTickets. Solo mayores de 18.",
+    "note": "Fecha y lugar según RedTickets (consultado el 11/12/2026). Precio según Búsqueda (12/12/2026). Solo mayores de 18 según RedTickets (30/12/2026).",
     "weatherSensitive": false,
     "rainNote": null,
     "tags": [
@@ -6017,13 +6017,14 @@
     ],
     "sourceName": "RedTickets",
     "sourceUrl": "https://redtickets.uy/evento/FIESTA-POLENTA/35216/",
-    "checkedAt": "2026-12-12",
+    "checkedAt": "2026-12-30",
     "ticketUrl": "https://redtickets.uy/evento/FIESTA-POLENTA/35216/",
     "ticketera": "RedTickets",
     "confidence": "B",
     "status": "verificado",
     "imageUrl": null,
-    "timezone": "America/Montevideo"
+    "timezone": "America/Montevideo",
+    "ageRestriction": "18+"
   },
   {
     "id": "redtickets-medio-y-medio-cruzando-el-charco-2027-01-02",
@@ -7513,10 +7514,10 @@
     "city": "Punta del Este",
     "place": "Open Park",
     "address": "Open Park, Punta del Este, Maldonado, Uruguay",
-    "cost": "Desde USD 120",
+    "cost": "General desde USD 140",
     "priceTier": "pago",
     "description": "Fiesta de Año Nuevo en Open Park con barra libre. Tocan Brothers, Kabul, Be Blackout y About.",
-    "note": "Lugar y artistas según Entraste, consultado el 12/12/2026 (la muestra como 1 de enero, pasada la medianoche). Precio desde según Búsqueda (12/12/2026); los primeros lotes ya figuraban agotados. Datos según Búsqueda (consultado el 13/12/2026).",
+    "note": "Lugar y artistas según Entraste, consultado el 12/12/2026 (la muestra como 1 de enero, pasada la medianoche). Precio desde según Búsqueda (12/12/2026); los primeros lotes ya figuraban agotados. Datos según Búsqueda (consultado el 13/12/2026). General individual USD 140 según Entraste (30/12/2026).",
     "weatherSensitive": false,
     "rainNote": null,
     "tags": [
@@ -7525,7 +7526,7 @@
     ],
     "sourceName": "Entraste",
     "sourceUrl": "https://app.entraste.com/events/fantasy-nye-2027",
-    "checkedAt": "2026-12-12",
+    "checkedAt": "2026-12-30",
     "ticketUrl": "https://app.entraste.com/events/fantasy-nye-2027",
     "ticketera": "Entraste",
     "confidence": "A",
@@ -7578,10 +7579,10 @@
     "city": "Punta del Este",
     "place": "104, Ruta 104 km 3,5",
     "address": "Ruta 104 km 3,5, Punta del Este, Maldonado, Uruguay",
-    "cost": "Desde USD 140",
+    "cost": "General desde USD 150",
     "priceTier": "pago",
     "description": "Fiesta de Año Nuevo sobre la Ruta 104, con dos pistas. Tocan Toman, Agustín Clark, Dellacasa y Sour District. Sector general para mayores de 24.",
-    "note": "Fecha, lugar y edad según Entraste, consultado el 12/12/2026 (la muestra como 1 de enero, pasada la medianoche; las preventas de menor precio ya figuraban agotadas). Precio desde según Búsqueda (12/12/2026). Datos según Búsqueda (consultado el 13/12/2026).",
+    "note": "Fecha, lugar y edad según Entraste, consultado el 12/12/2026 (la muestra como 1 de enero, pasada la medianoche; las preventas de menor precio ya figuraban agotadas). Precio desde según Búsqueda (12/12/2026). Datos según Búsqueda (consultado el 13/12/2026). General USD 150 según Entraste (30/12/2026).",
     "weatherSensitive": false,
     "rainNote": null,
     "tags": [
@@ -7590,7 +7591,7 @@
     ],
     "sourceName": "Entraste",
     "sourceUrl": "https://app.entraste.com/events/sensation-new-years-eve",
-    "checkedAt": "2026-12-12",
+    "checkedAt": "2026-12-30",
     "ticketUrl": "https://app.entraste.com/events/sensation-new-years-eve",
     "ticketera": "Entraste",
     "confidence": "A",
@@ -9298,7 +9299,7 @@
     "category": "Música",
     "emoji": null,
     "date": "2027-01-21",
-    "endDate": "2027-01-21",
+    "endDate": "2027-01-22",
     "time": "11:11",
     "endTime": "01:11",
     "city": "Sauce de Portezuelo",
@@ -9307,7 +9308,7 @@
     "cost": "Precio a confirmar",
     "priceTier": "sin-informar",
     "description": "Festival de música, movimiento y transformación en Big Bang Nature Stays, de las 11:11 del jueves hasta la 01:11 del viernes. Para todo público.",
-    "note": "Fecha, hora y lugar según RedTickets (consultado el 24/12/2026). El precio se ve al comprar.",
+    "note": "Fecha, hora y lugar según RedTickets (consultado el 24/12/2026). El precio se ve al comprar. Termina el 22 a la 01:11 según RedTickets (30/12/2026).",
     "weatherSensitive": true,
     "rainNote": "Es al aire libre: si llueve, confirmá en la fuente.",
     "tags": [
@@ -9316,7 +9317,7 @@
     ],
     "sourceName": "RedTickets",
     "sourceUrl": "https://redtickets.uy/evento/QuemaQuema-Uruguay/35562/",
-    "checkedAt": "2026-12-24",
+    "checkedAt": "2026-12-30",
     "ticketUrl": "https://redtickets.uy/evento/QuemaQuema-Uruguay/35562/",
     "ticketera": "RedTickets",
     "confidence": "A",
@@ -11939,7 +11940,7 @@
     "confidence": "B",
     "status": "verificado",
     "checkedAt": "2026-12-30",
-    "lastSeenAt": "2026-12-30T22:40:50.318Z",
+    "lastSeenAt": "2026-12-30T23:36:23.114Z",
     "evidence": [
       {
         "field": "date",
@@ -11996,7 +11997,7 @@
     "confidence": "B",
     "status": "verificado",
     "checkedAt": "2026-12-30",
-    "lastSeenAt": "2026-12-30T22:40:50.318Z",
+    "lastSeenAt": "2026-12-30T23:36:23.114Z",
     "evidence": [
       {
         "field": "date",
@@ -12049,7 +12050,7 @@
     "confidence": "B",
     "status": "verificado",
     "checkedAt": "2026-12-30",
-    "lastSeenAt": "2026-12-30T22:40:50.318Z",
+    "lastSeenAt": "2026-12-30T23:36:23.114Z",
     "evidence": [
       {
         "field": "date",
@@ -12106,7 +12107,7 @@
     "confidence": "B",
     "status": "verificado",
     "checkedAt": "2026-12-30",
-    "lastSeenAt": "2026-12-30T22:40:50.318Z",
+    "lastSeenAt": "2026-12-30T23:36:23.114Z",
     "evidence": [
       {
         "field": "date",
@@ -12159,7 +12160,7 @@
     "confidence": "B",
     "status": "verificado",
     "checkedAt": "2026-12-30",
-    "lastSeenAt": "2026-12-30T22:40:50.318Z",
+    "lastSeenAt": "2026-12-30T23:36:23.114Z",
     "evidence": [
       {
         "field": "date",
@@ -12212,7 +12213,7 @@
     "confidence": "B",
     "status": "verificado",
     "checkedAt": "2026-12-30",
-    "lastSeenAt": "2026-12-30T22:40:50.318Z",
+    "lastSeenAt": "2026-12-30T23:36:23.114Z",
     "evidence": [
       {
         "field": "date",
@@ -12265,7 +12266,7 @@
     "confidence": "B",
     "status": "verificado",
     "checkedAt": "2026-12-30",
-    "lastSeenAt": "2026-12-30T22:40:50.318Z",
+    "lastSeenAt": "2026-12-30T23:36:23.114Z",
     "evidence": [
       {
         "field": "date",
@@ -12318,7 +12319,7 @@
     "confidence": "B",
     "status": "verificado",
     "checkedAt": "2026-12-30",
-    "lastSeenAt": "2026-12-30T22:40:50.318Z",
+    "lastSeenAt": "2026-12-30T23:36:23.114Z",
     "evidence": [
       {
         "field": "date",
@@ -12371,7 +12372,7 @@
     "confidence": "B",
     "status": "verificado",
     "checkedAt": "2026-12-30",
-    "lastSeenAt": "2026-12-30T22:40:50.318Z",
+    "lastSeenAt": "2026-12-30T23:36:23.114Z",
     "evidence": [
       {
         "field": "date",
@@ -12428,7 +12429,7 @@
     "confidence": "B",
     "status": "verificado",
     "checkedAt": "2026-12-30",
-    "lastSeenAt": "2026-12-30T22:40:50.318Z",
+    "lastSeenAt": "2026-12-30T23:36:23.114Z",
     "evidence": [
       {
         "field": "date",
@@ -12599,7 +12600,7 @@
     "confidence": "B",
     "status": "verificado",
     "checkedAt": "2026-12-30",
-    "lastSeenAt": "2026-12-30T22:40:50.318Z",
+    "lastSeenAt": "2026-12-30T23:36:23.114Z",
     "evidence": [
       {
         "field": "date",
@@ -12656,7 +12657,7 @@
     "confidence": "B",
     "status": "verificado",
     "checkedAt": "2026-12-30",
-    "lastSeenAt": "2026-12-30T22:40:50.318Z",
+    "lastSeenAt": "2026-12-30T23:36:23.114Z",
     "evidence": [
       {
         "field": "date",
@@ -12828,7 +12829,7 @@
     "confidence": "B",
     "status": "verificado",
     "checkedAt": "2026-12-30",
-    "lastSeenAt": "2026-12-30T22:40:50.318Z",
+    "lastSeenAt": "2026-12-30T23:36:23.114Z",
     "evidence": [
       {
         "field": "date",
@@ -12885,7 +12886,7 @@
     "confidence": "B",
     "status": "verificado",
     "checkedAt": "2026-12-30",
-    "lastSeenAt": "2026-12-30T22:40:50.318Z",
+    "lastSeenAt": "2026-12-30T23:36:23.114Z",
     "evidence": [
       {
         "field": "date",
