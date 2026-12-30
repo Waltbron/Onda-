@@ -34,6 +34,7 @@ html[data-radio="noche"] .estacion .wordmark img{filter:invert(1) hue-rotate(180
 /* La estación en la que estás queda hundida y con su color */
 .est-teclas a[aria-current]{transform:translateY(3px);box-shadow:none;background:var(--gabinete);border-color:var(--estacion)}
 .est-teclas a[aria-current]::before{background:var(--estacion);left:calc(50% - 16px);width:32px}
+.est-teclas a[data-est="cl"]::before{background:#eeb02f}.est-teclas a[data-est="pl"]::before{background:#12917f}
 .estacion a:focus-visible,.estacion button:focus-visible{outline:3px solid var(--cobalt);outline-offset:2px}
 
 /* Portada de cada estación: un gabinete con la foto o el dibujo */

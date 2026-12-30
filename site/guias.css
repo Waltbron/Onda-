@@ -129,11 +129,9 @@ h2{font-size:20px;margin:28px 0 10px;padding-bottom:6px;border-bottom:2px solid 
 .g-ny{--oro:#FFD166}
 .g-ny .g-header nav a{white-space:nowrap}
 .ny-hero{position:relative;isolation:isolate;display:flex;align-items:flex-end;min-height:clamp(440px,72vh,620px);overflow:hidden;color:var(--marfil)}
-.ny-cielo{position:absolute;inset:0;width:100%;height:100%;z-index:-2}
-.ny-hero::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,rgba(14,20,48,.62),rgba(14,20,48,0) 75%)}
-.fuego{animation:ny-brillo 3.4s ease-in-out infinite}
-@keyframes ny-brillo{50%{opacity:.4}}
-@media (prefers-reduced-motion:reduce){.fuego{animation:none}}
+.ny-hero .ny-foto{position:absolute;inset:0;z-index:-2;background:#0E1430}
+.ny-hero .ny-foto figcaption{top:8px;bottom:auto;z-index:2}
+.ny-hero::after{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;background:linear-gradient(180deg,rgba(14,20,48,.1) 0%,rgba(14,20,48,.45) 45%,rgba(14,20,48,.94) 100%)}
 .ny-copy{width:100%;max-width:760px;margin:0 auto;padding:110px 20px 72px}
 .ny-kicker{margin:0;font-size:12px;font-weight:800;letter-spacing:.16em;text-transform:uppercase;color:var(--oro)}
 .ny-hero h1{margin:8px 0 10px;font-size:clamp(46px,12vw,86px);line-height:.96;text-wrap:balance;text-shadow:0 3px 24px rgba(14,20,48,.6)}
