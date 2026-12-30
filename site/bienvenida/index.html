@@ -1,0 +1,353 @@
+<!doctype html>
+<html lang="es-UY">
+<head>
+<meta charset="utf-8">
+<title>Bienvenida al alquiler</title>
+<meta name="claude:search" content="Herramienta para que un anfitrión u hotel arme la bienvenida de su huésped: wifi, horarios de entrada y salida, datos útiles y contacto. Se completa un formulario en el celular y sale una tarjeta en español, portugués o inglés.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<meta name="referrer" content="no-referrer">
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=DM+Serif+Display&display=swap" rel="stylesheet">
+<style>
+  :root{--paper:#faf7ef;--ink:#131b2c;--cobalt:#2559d9;--coral:#e8644a;--line:#dfdbd1;--card:#fffdf8;--soft:#5b6272;color-scheme:light}
+  *{box-sizing:border-box}
+  [hidden]{display:none!important}
+  body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.45 'DM Sans',system-ui,sans-serif;-webkit-text-size-adjust:100%}
+  main{max-width:460px;margin:0 auto;padding:20px 16px 32px}
+  h1,h2,.serif{font-family:'DM Serif Display',Georgia,serif;font-weight:400;margin:0}
+  h1{font-size:40px;line-height:1.02;letter-spacing:-.02em}
+  h1 em{color:var(--cobalt)}
+  .bajada{color:var(--soft);margin:8px 0 18px}
+  .bloque{border-top:1px solid var(--line);padding:16px 0 4px}
+  h2{font-size:21px;margin-bottom:10px}
+  label{display:block;font-size:14px;font-weight:700;margin:0 0 12px}
+  label span{font-weight:400;color:var(--soft)}
+  input,textarea,select{display:block;width:100%;margin-top:5px;padding:12px;font:inherit;font-weight:400;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:12px;min-height:48px}
+  textarea{min-height:104px;resize:vertical}
+  input:focus,textarea:focus,select:focus,button:focus-visible,a:focus-visible{outline:2px solid var(--cobalt);outline-offset:2px}
+  .dos{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+  .check{display:flex;gap:10px;align-items:flex-start;font-weight:400}
+  .check input{width:22px;height:22px;min-height:0;margin:0;flex:0 0 auto}
+  button,.btn{display:flex;align-items:center;justify-content:center;width:100%;min-height:50px;padding:10px 16px;margin:0 0 10px;font:700 16px/1.2 'DM Sans',system-ui,sans-serif;border-radius:999px;border:1px solid var(--ink);background:transparent;color:var(--ink);text-decoration:none;cursor:pointer;text-align:center}
+  .primario{background:var(--cobalt);border-color:var(--cobalt);color:#fff}
+  button:disabled{opacity:.45;cursor:default}
+  .texto{border:0;text-decoration:underline;min-height:44px;font-weight:500}
+  .aviso{font-size:13px;color:var(--soft);margin:2px 0 14px}
+  .error{color:#a8321c;font-weight:700;font-size:14px;margin:0 0 10px}
+  .idiomas{display:flex;justify-content:flex-end;gap:4px;margin-bottom:8px}
+  .idiomas button{width:44px;min-height:36px;padding:0;margin:0;font-size:13px;border-color:var(--line)}
+  .idiomas button[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:#fff}
+  .tarjeta{background:var(--card);border:1px solid var(--line);border-radius:22px;overflow:hidden}
+  .tapa{background:var(--cobalt);color:#fff;padding:26px 20px 22px}
+  .tapa p{margin:0 0 4px}
+  .tapa .serif{font-size:36px;line-height:1.04;overflow-wrap:anywhere}
+  .fila{padding:16px 20px;border-top:1px solid var(--line);overflow-wrap:anywhere}
+  .rotulo{font-size:13px;font-weight:700;color:var(--soft);margin:0 0 4px}
+  .hora{font-size:30px;line-height:1.1}
+  .dato{font-size:18px;font-weight:700;margin:0 0 8px;user-select:all}
+  .fila button,.fila .btn{margin:6px 0 0;min-height:44px}
+  .fila .aviso{margin:0}
+  .utiles{white-space:pre-wrap;margin:0}
+  .onda{background:var(--coral);color:var(--ink);padding:18px 20px}
+  .onda .serif{font-size:24px;line-height:1.1;margin-bottom:10px}
+  .onda .btn{background:var(--card);border-color:var(--card);margin:0}
+  .acciones{margin-top:18px}
+  textarea.copia{min-height:180px;font-size:14px}
+  footer{text-align:center;font-size:13px;color:var(--soft);margin-top:22px}
+  footer a{color:inherit;display:inline-block;padding:10px}
+</style>
+</head>
+<body>
+<main>
+  <section id="editor">
+    <h1>Bienvenida <br><em>al alquiler</em></h1>
+    <p class="bajada">Completá los datos una vez y tu huésped recibe todo junto.</p>
+    <button type="button" id="ejemplo">Probar con un ejemplo</button>
+
+    <form id="form" novalidate autocomplete="off">
+      <div class="bloque">
+        <h2>El lugar</h2>
+        <label>Nombre<input id="n" maxlength="60" placeholder="Casa Gaviota"></label>
+        <label>Dirección <span>(opcional)</span><input id="d" maxlength="120" placeholder="Calle y número, La Barra"></label>
+        <div class="dos">
+          <label>Entrada<input id="e" type="time"></label>
+          <label>Salida<input id="s" type="time"></label>
+        </div>
+      </div>
+      <div class="bloque">
+        <h2>Wifi</h2>
+        <label>Nombre de la red<input id="r" maxlength="60" autocapitalize="off" spellcheck="false"></label>
+        <label>Clave<input id="c" name="wifi-password" maxlength="80" autocapitalize="off" autocorrect="off" spellcheck="false"></label>
+      </div>
+      <div class="bloque">
+        <h2>Para tener a mano</h2>
+        <label>Datos útiles <span>(uno por renglón)</span><textarea id="u" maxlength="600" placeholder="La basura va en el contenedor de la esquina&#10;El auto entra en el garaje del fondo"></textarea></label>
+      </div>
+      <div class="bloque">
+        <h2>Contacto</h2>
+        <label>Tu nombre<input id="a" maxlength="40"></label>
+        <label>Tu WhatsApp<input id="t" type="tel" maxlength="24" placeholder="09x xxx xxx"></label>
+      </div>
+      <div class="bloque">
+        <h2>Para quién es</h2>
+        <label>Nombre del huésped <span>(opcional)</span><input id="h" maxlength="40"></label>
+        <label>Idioma<select id="l"><option value="es">Español</option><option value="pt">Português</option><option value="en">English</option></select></label>
+        <p class="aviso">Los títulos se traducen solos. Lo que escribís vos queda como está.</p>
+        <label class="check"><input type="checkbox" id="recordar"><span>Recordar los datos del lugar en este celular, para el próximo huésped</span></label>
+      </div>
+      <p class="error" id="error" role="alert" hidden></p>
+      <button type="submit" class="primario">Ver la bienvenida</button>
+    </form>
+  </section>
+
+  <section id="vista" hidden>
+    <div class="idiomas" id="idiomas">
+      <button type="button" data-l="es">ES</button><button type="button" data-l="pt">PT</button><button type="button" data-l="en">EN</button>
+    </div>
+    <article class="tarjeta" id="tarjeta"></article>
+
+    <div class="acciones" id="acciones">
+      <button type="button" class="primario" id="enviar">Enviar enlace al huésped</button>
+      <p class="aviso" id="avisoEnlace"></p>
+      <button type="button" id="copiarTexto">Copiar como mensaje de texto</button>
+      <p class="aviso" id="estado" role="status"></p>
+      <textarea class="copia" id="manual" readonly hidden aria-label="Mensaje para copiar"></textarea>
+      <button type="button" class="texto" id="editar">Cambiar los datos</button>
+    </div>
+  </section>
+
+  <footer><a href="https://hormiga.fyi" target="_blank" rel="noopener noreferrer">Una herramienta de Hormiga · Todo suma</a></footer>
+</main>
+
+<script>
+(function(){
+  // Los datos viajan en la parte del enlace que va después de #, que el navegador nunca manda al servidor.
+  // Esta página no lleva analítica a propósito: la medición podría registrar el enlace completo.
+  var CAMPOS={n:60,d:120,e:5,s:5,r:60,c:80,u:600,a:40,t:24,h:40,l:2};
+  var DEL_LUGAR=['n','d','e','s','r','c','u','a','t'];
+  var GUARDADO='bienvenida-lugar-v1';
+  // El enlace al huésped solo funciona desde el sitio propio, no desde la vista previa.
+  var PUBLICADA=/(^|\.)(enonda\.app|hormiga\.fyi)$/.test(location.hostname);
+  var TX={
+    es:{hola:'Hola',bienvenida:'Te damos la bienvenida',a:'a',entrada:'Entrada',salida:'Salida',wifi:'Wifi',red:'Red',clave:'Clave',copiar:'Copiar clave',copiada:'Clave copiada',llegar:'Cómo llegar',utiles:'Para tener a mano',contacto:'Cualquier cosa, escribime',wa:'Escribir por WhatsApp',onda:'¿Qué hacer estos días?',agenda:'Ver la agenda del Este en ONDA',url:'https://enonda.app/',mensaje:'Te dejo la bienvenida'},
+    pt:{hola:'Olá',bienvenida:'Boas-vindas',a:'a',entrada:'Check-in',salida:'Check-out',wifi:'Wi-Fi',red:'Rede',clave:'Senha',copiar:'Copiar senha',copiada:'Senha copiada',llegar:'Como chegar',utiles:'Bom saber',contacto:'Qualquer coisa, me escreva',wa:'Escrever no WhatsApp',onda:'O que fazer por estes dias?',agenda:'Ver a agenda do Leste na ONDA',url:'https://enonda.app/pt/',mensaje:'Segue a sua mensagem de boas-vindas'},
+    en:{hola:'Hi',bienvenida:'Welcome',a:'to',entrada:'Check-in',salida:'Check-out',wifi:'Wi-Fi',red:'Network',clave:'Password',copiar:'Copy password',copiada:'Password copied',llegar:'Directions',utiles:'Good to know',contacto:'Need anything? Message me',wa:'Message on WhatsApp',onda:'What to do while you are here?',agenda:'See what’s on in Punta del Este on ONDA',url:'https://enonda.app/en/',mensaje:'Here is your welcome note'}
+  };
+  var $=function(id){return document.getElementById(id)};
+  var datos=null, invitado=false;
+
+  function limpiar(o){
+    var r={};
+    for(var k in CAMPOS){r[k]=(o&&typeof o[k]==='string')?o[k].slice(0,CAMPOS[k]).trim():''}
+    if(!TX.hasOwnProperty(r.l))r.l='es';
+    return r;
+  }
+  function codificar(o){
+    var corto={};
+    for(var k in o){if(o[k])corto[k]=o[k]}
+    var bytes=new TextEncoder().encode(JSON.stringify(corto)),bin='';
+    bytes.forEach(function(b){bin+=String.fromCharCode(b)});
+    return btoa(bin).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'');
+  }
+  function decodificar(t){
+    try{
+      var bin=atob(t.replace(/-/g,'+').replace(/_/g,'/'));
+      var bytes=Uint8Array.from(bin,function(ch){return ch.charCodeAt(0)});
+      return limpiar(JSON.parse(new TextDecoder().decode(bytes)));
+    }catch(x){return null}
+  }
+  function leerForm(){
+    var o={};
+    for(var k in CAMPOS)o[k]=$(k).value;
+    return limpiar(o);
+  }
+  function llenarForm(o){
+    for(var k in CAMPOS){if(o[k]!==undefined&&o[k]!=='')$(k).value=o[k]}
+  }
+  function numeroWa(t){
+    var n=t.replace(/\D/g,'');
+    if(t.trim().charAt(0)==='+')return n;
+    if(n.indexOf('00')===0)return n.slice(2);
+    if(n.charAt(0)==='0')return '598'+n.slice(1);
+    if(/^9\d{7}$/.test(n))return '598'+n;
+    return n;
+  }
+  function mapa(d){return 'https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(d)}
+
+  function el(tag,clase,texto){
+    var x=document.createElement(tag);
+    if(clase)x.className=clase;
+    if(texto)x.textContent=texto;
+    return x;
+  }
+  function enlace(texto,href){
+    var a=el('a','btn',texto);
+    a.href=href;a.target='_blank';a.rel='noopener noreferrer';
+    return a;
+  }
+  function fila(rotulo){
+    var f=el('div','fila');
+    if(rotulo)f.appendChild(el('p','rotulo',rotulo));
+    return f;
+  }
+  function copiar(texto,alCopiar,alFallar){
+    try{navigator.clipboard.writeText(texto).then(alCopiar,alFallar)}catch(x){alFallar()}
+  }
+
+  function pintar(){
+    var o=datos,T=TX[o.l],c=$('tarjeta');
+    c.textContent='';
+    c.lang=o.l;
+    var tapa=el('header','tapa');
+    if(o.h)tapa.appendChild(el('p','',T.hola+', '+o.h+'.'));
+    tapa.appendChild(el('p','',T.bienvenida+(o.n?' '+T.a:'')));
+    tapa.appendChild(el('div','serif',o.n));
+    c.appendChild(tapa);
+
+    if(o.e||o.s){
+      var h=el('div','fila dos');
+      [[T.entrada,o.e],[T.salida,o.s]].forEach(function(p){
+        if(!p[1])return;
+        var x=el('div');x.appendChild(el('p','rotulo',p[0]));x.appendChild(el('div','serif hora',p[1]));h.appendChild(x);
+      });
+      c.appendChild(h);
+    }
+    if(o.r||o.c){
+      var w=fila(T.wifi);
+      if(o.r){w.appendChild(el('div','aviso',T.red));w.appendChild(el('p','dato',o.r))}
+      if(o.c){
+        w.appendChild(el('div','aviso',T.clave));
+        var clave=el('p','dato',o.c);w.appendChild(clave);
+        var b=el('button','',T.copiar);b.type='button';
+        b.onclick=function(){copiar(o.c,function(){b.textContent=T.copiada},function(){
+          var r=document.createRange();r.selectNodeContents(clave);var s=getSelection();s.removeAllRanges();s.addRange(r);
+        })};
+        w.appendChild(b);
+      }
+      c.appendChild(w);
+    }
+    if(o.d){
+      var dir=fila(T.llegar);
+      dir.appendChild(el('div','',o.d));
+      dir.appendChild(enlace('Google Maps',mapa(o.d)));
+      c.appendChild(dir);
+    }
+    if(o.u){
+      var u=fila(T.utiles);u.appendChild(el('p','utiles',o.u));c.appendChild(u);
+    }
+    if(o.a||o.t){
+      var k=fila(T.contacto);
+      if(o.a)k.appendChild(el('div','dato',o.a));
+      var num=numeroWa(o.t);
+      if(num.length>=8)k.appendChild(enlace(T.wa,'https://wa.me/'+num));
+      else if(o.t)k.appendChild(el('div','',o.t));
+      c.appendChild(k);
+    }
+    var onda=el('div','onda');
+    onda.appendChild(el('div','serif',T.onda));
+    onda.appendChild(enlace(T.agenda,T.url));
+    c.appendChild(onda);
+
+    document.querySelectorAll('#idiomas button').forEach(function(b){b.setAttribute('aria-pressed',b.dataset.l===o.l)});
+  }
+
+  function comoTexto(){
+    var o=datos,T=TX[o.l],l=[];
+    l.push((o.h?T.hola+', '+o.h+'. ':'')+T.bienvenida+(o.n?' '+T.a+' '+o.n:'')+'.');
+    if(o.e)l.push(T.entrada+': '+o.e);
+    if(o.s)l.push(T.salida+': '+o.s);
+    if(o.r||o.c)l.push('');
+    if(o.r)l.push(T.wifi+' · '+T.red+': '+o.r);
+    if(o.c)l.push(T.wifi+' · '+T.clave+': '+o.c);
+    if(o.d)l.push('',T.llegar+': '+o.d,mapa(o.d));
+    if(o.u)l.push('',T.utiles+':',o.u);
+    if(o.a||o.t)l.push('',T.contacto+': '+[o.a,o.t].filter(Boolean).join(' · '));
+    l.push('',T.onda+' '+T.url);
+    return l.join('\n');
+  }
+
+  function mostrarVista(){
+    $('editor').hidden=true;$('vista').hidden=false;
+    $('acciones').hidden=invitado;
+    $('manual').hidden=true;$('estado').textContent='';
+    if(!invitado){
+      $('enviar').disabled=!PUBLICADA;
+      $('avisoEnlace').textContent=PUBLICADA
+        ?'El enlace lleva los datos adentro y no se guardan en ningún servidor. Quien tenga el enlace los ve, clave incluida.'
+        :'En esta prueba el enlace todavía no funciona: se activa al publicarla. El mensaje de texto sí lo podés mandar ya.';
+    }
+    pintar();
+    window.scrollTo(0,0);
+  }
+  function mostrarEditor(){
+    $('vista').hidden=true;$('editor').hidden=false;
+    window.scrollTo(0,0);
+  }
+  function guardar(){
+    try{
+      if(!$('recordar').checked){localStorage.removeItem(GUARDADO);return}
+      var o=leerForm(),g={};
+      DEL_LUGAR.forEach(function(k){g[k]=o[k]});
+      localStorage.setItem(GUARDADO,JSON.stringify(g));
+    }catch(x){}
+  }
+  function aMano(texto,aviso){
+    $('estado').textContent=aviso;
+    var m=$('manual');m.value=texto;m.hidden=false;m.focus();m.select();
+  }
+
+  $('form').addEventListener('submit',function(ev){
+    ev.preventDefault();
+    var o=leerForm(),error=$('error');
+    if(!o.n){error.textContent='Poné al menos el nombre del lugar.';error.hidden=false;$('n').focus();return}
+    error.hidden=true;
+    datos=o;guardar();mostrarVista();
+  });
+  $('recordar').addEventListener('change',guardar);
+  $('ejemplo').addEventListener('click',function(){
+    llenarForm({n:'Casa Gaviota',d:'La Barra, Punta del Este',e:'15:00',s:'11:00',r:'CasaGaviota',c:'olas-del-este',u:'La basura va en el contenedor de la esquina.\nEl auto entra en el garaje del fondo.\nHay sombrilla y sillas en el depósito.',a:'Lucía',t:'099 000 000',h:'Ana'});
+    datos=leerForm();mostrarVista();
+  });
+  $('editar').addEventListener('click',mostrarEditor);
+  document.querySelectorAll('#idiomas button').forEach(function(b){
+    b.addEventListener('click',function(){
+      datos.l=b.dataset.l;if(!invitado)$('l').value=datos.l;pintar();
+    });
+  });
+  $('copiarTexto').addEventListener('click',function(){
+    var t=comoTexto();
+    copiar(t,function(){$('manual').hidden=true;$('estado').textContent='Copiado. Pegalo en WhatsApp.'},function(){aMano(t,'Mantené apretado el texto para copiarlo.')});
+  });
+  $('enviar').addEventListener('click',function(){
+    var url=location.origin+location.pathname+'#b='+codificar(datos);
+    var T=TX[datos.l],texto=T.mensaje+(datos.n?' · '+datos.n:'')+': '+url;
+    function alPortapapeles(){copiar(texto,function(){$('estado').textContent='Enlace copiado. Pegalo en WhatsApp.'},function(){aMano(texto,'Copiá este texto y mandalo.')})}
+    // El menú de compartir del teléfono no pasa el enlace por ningún servidor intermedio.
+    if(navigator.share)navigator.share({text:texto}).catch(function(x){if(x&&x.name!=='AbortError')alPortapapeles()});
+    else alPortapapeles();
+  });
+
+  function arrancar(){
+    var m=location.hash.match(/^#b=([A-Za-z0-9_-]+)$/);
+    var o=m&&decodificar(m[1]);
+    if(o){invitado=true;datos=o;mostrarVista();return}
+    invitado=false;
+    try{
+      var g=JSON.parse(localStorage.getItem(GUARDADO)||'null');
+      if(g){llenarForm(limpiar(g));$('l').value='es';$('recordar').checked=true}
+    }catch(x){}
+    mostrarEditor();
+  }
+  window.addEventListener('hashchange',arrancar);
+  arrancar();
+  // En la vista previa: si sale una versión nueva mientras se está escribiendo, no se pierde lo escrito (la clave no se conserva).
+  var hot=window.claude&&window.claude.hot;
+  function reponer(d){if(d&&d.n!==undefined&&!invitado)llenarForm(d)}
+  if(hot){
+    if(hot.snapshot)hot.snapshot(function(){var o=leerForm();o.c='';return o});
+    if(hot.ready)hot.ready(reponer);else reponer(hot.data);
+  }
+})();
+</script>
+</body>
+</html>
