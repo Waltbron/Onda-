@@ -10,63 +10,76 @@
 @keyframes rd-late{50%{opacity:.25}}
 
 .rd-hoja{box-sizing:border-box;width:100%;max-width:100%;height:100%;max-height:100%;margin:0;padding:0;border:0;background:var(--paper);color:var(--ink);overflow:auto}
-.rd-cuerpo{max-width:520px;margin:0 auto;padding:6px 16px calc(18px + env(safe-area-inset-bottom))}
-.rd-volver{display:inline-flex;align-items:center;gap:4px;min-height:44px;margin-bottom:6px;padding:0 4px;border:0;background:none;color:var(--ink);font:700 13px var(--sans);cursor:pointer}
-.rd-cabeza{display:flex;align-items:flex-start;justify-content:space-between;gap:12px}
-.rd-kicker{margin:0;font:800 11.5px/1.4 var(--sans);letter-spacing:.3px;text-transform:uppercase;color:var(--cobalt)}
-.rd-hoja h2{margin:2px 0 12px;font:400 clamp(28px,8.6vw,38px)/1.05 "DM Serif Display",Georgia,serif;letter-spacing:-.4px}
-.rd-gab{margin:0;padding:14px 16px 10px;border:1px solid var(--gab-borde);border-radius:18px;background:var(--gabinete)}
-.rd-visor{display:flex;align-items:center;gap:12px;min-height:88px}
+.rd-cuerpo{max-width:520px;margin:0 auto;padding:8px 16px calc(22px + env(safe-area-inset-bottom))}
+.rd-tope{position:relative;display:flex;align-items:center;justify-content:center;min-height:48px;margin-bottom:10px}
+.rd-volver{position:absolute;left:0;display:inline-flex;align-items:center;gap:5px;min-height:44px;padding:0 4px;border:0;background:none;color:var(--ink);font:700 14px var(--sans);cursor:pointer}
+.rd-logo{display:inline-flex;align-items:center;gap:1px;font:400 34px/.85 var(--serif);letter-spacing:-.085em;padding-right:.085em}
+.rd-logo img{display:block;width:.89em;height:.89em}
+html[data-radio="noche"] .rd-logo img{filter:invert(1) hue-rotate(180deg)}
+.rd-kicker{margin:0;font:800 12px/1.4 var(--sans);letter-spacing:.6px;text-transform:uppercase;color:var(--cobalt)}
+.rd-hoja h2{margin:2px 0 14px;font:400 clamp(34px,11vw,52px)/1.02 var(--serif);letter-spacing:-1px}
+.rd-hoja h2 em{font-style:italic;color:inherit}
+
+/* El gabinete: rejilla de parlante, onda azul, frecuencia grande, botón redondo y dial. */
+.rd-gab{position:relative;margin:0;padding:0 18px 10px;border:1px solid var(--gab-borde);border-radius:24px;background:var(--gabinete);box-shadow:0 10px 26px #0b122214;overflow:hidden}
+.rd-parlante{display:block;width:calc(100% + 36px);height:auto;margin:6px -18px 0;overflow:hidden}
+.rd-puntos{fill:var(--ink)}
+.rd-onda{fill:none;stroke:var(--cobalt);stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+.rd-eco{stroke-width:1.6;opacity:0;transition:opacity .4s}
+.rd-ruido{display:none;stroke-width:1.6}
+.rd-gab.al-aire .rd-limpia{animation:rd-anda 3.2s linear infinite}
+.rd-gab.al-aire .rd-eco{opacity:.45;animation:rd-anda 2s linear infinite}
+.rd-gab.en-estatica .rd-limpia,.rd-gab.buscando .rd-limpia{display:none}
+.rd-gab.en-estatica .rd-ruido,.rd-gab.buscando .rd-ruido{display:block;animation:rd-anda .7s steps(9) infinite}
+@keyframes rd-anda{to{transform:translateX(-400px)}}
+.rd-visor{display:flex;align-items:center;gap:12px;margin-top:6px}
 .rd-datos{flex:1;min-width:0}
-.rd-freq{margin:0;font:400 56px/.95 "DM Serif Display",Georgia,serif;font-variant-numeric:tabular-nums}
-.rd-freq small{margin-left:4px;font:800 12px var(--sans);color:var(--quiet)}
-.rd-nombre{margin:4px 0 0;font-weight:800;font-size:17px}
-.rd-estado{margin:1px 0 0;font-size:13.5px;color:var(--quiet)}
-.rd-perilla{position:relative;flex:none;width:84px;height:84px;display:grid;place-items:center;border:1px solid var(--tecla-borde);border-radius:50%;background:var(--tecla);box-shadow:0 4px 0 var(--tecla-base);color:var(--ink);cursor:pointer;text-decoration:none}
-.rd-perilla:active{transform:translateY(3px);box-shadow:none}
-.rd-perilla svg,.rd-barra-parar svg{width:32px;height:32px;fill:currentColor}
+.rd-freq{margin:0;font:400 clamp(58px,19vw,80px)/.92 var(--serif);letter-spacing:-2px;font-variant-numeric:tabular-nums;white-space:nowrap}
+.rd-freq small{margin-left:6px;font:800 13px var(--sans);letter-spacing:0;color:var(--quiet)}
+.rd-nombre{margin:6px 0 0;font-weight:800;font-size:21px;line-height:1.15}
+.rd-estado{margin:2px 0 0;font-size:14px;color:var(--quiet)}
+.rd-mando{flex:none;display:flex;flex-direction:column;align-items:center;gap:9px;font:700 13.5px var(--sans)}
+.rd-perilla{position:relative;width:92px;height:92px;display:grid;place-items:center;border:1px solid var(--tecla-borde);border-radius:50%;background:var(--tecla);box-shadow:0 5px 0 var(--tecla-base),0 10px 18px #0b12221f;color:var(--ink);cursor:pointer;text-decoration:none}
+.rd-perilla:active{transform:translateY(4px);box-shadow:none}
+.rd-perilla svg,.rd-barra-parar svg{width:36px;height:36px;fill:currentColor}
 .rd-barra-parar svg{width:24px;height:24px}
 .rd-perilla [data-icono],.rd-barra-parar [data-icono]{display:none}
 [data-ve="play"] [data-icono="play"],[data-ve="stop"] [data-icono="stop"],[data-ve="web"] [data-icono="web"]{display:block!important}
-.rd-onda{display:block;width:100%;height:28px;margin:8px 0 2px;overflow:hidden}
-.rd-onda path{fill:none;stroke:var(--accent);stroke-width:2.5;stroke-linecap:round;opacity:.35}
-.rd-gab.al-aire .rd-onda path{opacity:1;animation:rd-anda 1.6s linear infinite}
-@keyframes rd-anda{to{transform:translateX(-80px)}}
-.rd-dial{position:relative;height:40px;margin:0 6px;touch-action:none;cursor:ew-resize;user-select:none;-webkit-user-select:none}
-.rd-dial u{position:absolute;top:0;width:5px;height:5px;margin-left:-2.5px;border-radius:50%;background:var(--cobalt)}
-.rd-dial i{position:absolute;bottom:16px;width:1px;height:7px;background:var(--barra)}
-.rd-dial i.m{height:13px;width:1.5px}
-.rd-dial b{position:absolute;bottom:0;transform:translateX(-50%);font:700 10.5px var(--sans);color:var(--quiet)}
-.rd-aguja{position:absolute;bottom:14px;width:3px;height:26px;margin-left:-1.5px;border-radius:2px;background:var(--accent);transition:left .45s cubic-bezier(.3,1.3,.5,1)}
-.rd-emisoras{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:14px 0 0}
-.rd-emisoras button{display:flex;flex-direction:column;align-items:flex-start;gap:1px;min-height:58px;padding:9px 12px;border:1px solid var(--tecla-borde);border-radius:12px;background:var(--tecla);box-shadow:0 4px 0 var(--tecla-base);color:var(--ink);font:700 14px/1.25 var(--sans);text-align:left;cursor:pointer}
-.rd-emisoras button span{font:400 20px/1 "DM Serif Display",Georgia,serif;color:var(--cobalt)}
-.rd-emisoras button small{font-weight:500;font-size:12px;color:var(--quiet)}
-.rd-emisoras button[aria-pressed="true"]{transform:translateY(3px);box-shadow:none;background:var(--gabinete);border-color:var(--accent)}
-.rd-nota{margin:16px 0 0;font-size:12.5px;line-height:1.5;color:var(--quiet)}
-.rd-nota a{color:var(--cobalt)}
-
-/* La barra que queda abajo mientras suena */
-.rd-barra{position:fixed;z-index:15;left:10px;right:10px;bottom:calc(10px + env(safe-area-inset-bottom));display:flex;align-items:center;max-width:500px;margin:0 auto;border:1px solid var(--gab-borde);border-radius:16px;background:var(--gabinete);box-shadow:0 8px 24px #0b122240;color:var(--ink)}
-.rd-barra[hidden]{display:none}
-.rd-barra-ver{flex:1;min-width:0;display:flex;align-items:center;gap:9px;min-height:54px;padding:0 6px 0 16px;border:0;background:none;color:inherit;font:700 14px var(--sans);text-align:left;cursor:pointer}
-.rd-barra-ver i{flex:none;display:flex;align-items:flex-end;gap:2px;height:14px}
-.rd-barra-ver s{width:3px;height:100%;border-radius:2px;background:var(--accent);transform:scaleY(.3);transform-origin:bottom}
-.rd-barra.al-aire s{animation:rd-nivel .9s ease-in-out infinite alternate}
-.rd-barra.al-aire s:nth-child(2){animation-duration:.6s;animation-delay:-.3s}
-.rd-barra.al-aire s:nth-child(3){animation-duration:.75s;animation-delay:-.5s}
-@keyframes rd-nivel{to{transform:scaleY(1)}}
-/* Al sintonizar: estática en la onda. Al aire: ondas que salen de la perilla. */
-.rd-onda .rd-ruido{display:none}
-.rd-gab.en-estatica .rd-limpia{display:none}
-.rd-gab.en-estatica .rd-ruido{display:block;opacity:.8;stroke-width:1.5;animation:rd-anda .35s steps(5) infinite}
+/* Al aire: el botón late y salen ondas. */
 .rd-perilla::before,.rd-perilla::after{content:'';position:absolute;inset:0;border:2px solid var(--accent);border-radius:50%;opacity:0;pointer-events:none}
+.rd-gab.al-aire .rd-perilla{color:var(--accent);animation:rd-botonlate 1.2s ease-in-out infinite}
 .rd-gab.al-aire .rd-perilla::before,.rd-gab.al-aire .rd-perilla::after{animation:rd-emite 2.2s ease-out infinite}
 .rd-gab.al-aire .rd-perilla::after{animation-delay:1.1s}
-@keyframes rd-emite{from{transform:scale(1);opacity:.7}to{transform:scale(1.38);opacity:0}}
+@keyframes rd-botonlate{50%{transform:scale(1.06)}}
+@keyframes rd-emite{from{transform:scale(1);opacity:.7}to{transform:scale(1.4);opacity:0}}
+.rd-dial{position:relative;height:56px;margin:14px 4px 0;border-top:1px solid var(--gab-borde);touch-action:none;cursor:ew-resize;user-select:none;-webkit-user-select:none}
+.rd-dial u{position:absolute;top:11px;width:7px;height:7px;margin-left:-3.5px;border-radius:50%;background:var(--cobalt)}
+.rd-dial i{position:absolute;bottom:17px;width:1px;height:9px;background:var(--barra)}
+.rd-dial i.m{height:16px;width:1.5px}
+.rd-dial b{position:absolute;bottom:0;transform:translateX(-50%);font:700 11px var(--sans);color:var(--quiet)}
+.rd-aguja{position:absolute;bottom:14px;width:3.5px;height:30px;margin-left:-1.75px;border-radius:2px;background:var(--accent);transition:left .45s cubic-bezier(.3,1.3,.5,1)}
 .rd-gab.al-aire .rd-aguja{box-shadow:0 0 9px 2px var(--accent)}
-.rd-barra-ver b{overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+
+/* Las emisoras: primero las que suenan acá, destacadas. */
+.rd-hoja h3{margin:22px 0 10px;font:400 24px/1.1 var(--serif);letter-spacing:-.3px}
+.rd-emisoras{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.rd-card{display:flex;flex-direction:column;align-items:flex-start;gap:3px;min-height:82px;padding:11px 13px;border:1px solid var(--tecla-borde);border-radius:14px;background:var(--tecla);box-shadow:0 3px 0 var(--tecla-base);color:var(--ink);font:400 14px/1.25 var(--sans);text-align:left;text-decoration:none;cursor:pointer}
+.rd-card b{font-size:15px}
+.rd-num{font:400 25px/1 var(--serif);color:var(--cobalt)}
+.rd-card small{display:flex;align-items:center;gap:6px;margin-top:auto;font-size:12.5px;color:var(--quiet)}
+.rd-card small svg{width:13px;height:13px;fill:currentColor;flex:none}
+.rd-card.elegida{border-color:var(--cobalt)}
+.rd-suenan .rd-card{min-height:104px;border:2px solid var(--accent);background:color-mix(in srgb,var(--accent) 8%,var(--tecla))}
+.rd-suenan .rd-num{font-size:34px}
+.rd-suenan b{font-size:16px}
+.rd-suenan small{font-weight:800;color:var(--accent)}
+.rd-suenan .rd-card.sonando{transform:translateY(3px);box-shadow:none;background:color-mix(in srgb,var(--accent) 16%,var(--tecla))}
+.rd-card i{display:none;align-items:flex-end;gap:2px;height:13px}
+.rd-card i s{width:3px;height:100%;border-radius:2px;background:var(--accent);transform:scaleY(.3);transform-origin:bottom}
+.rd-card.sonando i{display:flex}
+.rd-card.sonando small svg{display:none}
+.rd-card.al-aire i s,.rd-barra-ver b{overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
 .rd-barra-ver span{flex:none;font-weight:500;font-size:12.5px;color:var(--quiet)}
 .rd-barra-parar{flex:none;width:54px;height:54px;display:grid;place-items:center;border:0;background:none;color:var(--cobalt);cursor:pointer}
 body.con-radio{padding-bottom:76px}
-@media(prefers-reduced-motion:reduce){.rd-gab.al-aire .rd-onda path,.rd-barra.al-aire s,.rd-gab.al-aire .rd-perilla::before,.rd-gab.al-aire .rd-perilla::after,.teclas a.tecla-radio.sonando::before{animation:none}}
+@media(prefers-reduced-motion:reduce){.rd-gab.al-aire .rd-onda,.rd-gab.buscando .rd-ruido,.rd-barra.al-aire s,.rd-card.al-aire i s,.rd-gab.al-aire .rd-perilla,.rd-gab.al-aire .rd-perilla::before,.rd-gab.al-aire .rd-perilla::after,.teclas a.tecla-radio.sonando::before{animation:none}}
