@@ -322,19 +322,10 @@ function zoneChips(items, areas) {
   return `<div class="ny-zonas" id="zonas" role="group" aria-label="Filtrar por zona" hidden><button type="button" data-zona="todas" aria-pressed="true">Todas las zonas</button>${present.map(a => `<button type="button" data-zona="${a[0]}" aria-pressed="false">${esc(a[1])}</button>`).join('')}</div>
 `;
 }
-// Velas dibujadas para la portada de Candlelight: llamas que titilan apenas (se quedan quietas si el teléfono pide menos movimiento).
-const vela = (x, h, w, d) => `<g transform="translate(${x} ${300 - h})"><ellipse cx="${w / 2}" cy="-14" rx="${w * 1.6}" ry="${w * 2}" fill="url(#cl-halo)"/><rect width="${w}" height="${h + 120}" rx="3" fill="#F3E6CC"/><rect width="${w * .3}" height="${h + 120}" fill="#fff" opacity=".35"/><path class="llama" style="animation-delay:${d}s" d="M${w / 2} -26 C ${w / 2 + 7} -14, ${w / 2 + 5} -3, ${w / 2} -2 C ${w / 2 - 5} -3, ${w / 2 - 7} -14, ${w / 2} -26 Z" fill="#FFC46B"/></g>`;
-const VELAS = `<svg class="cl-velas" viewBox="0 0 800 420" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false">
-<defs><radialGradient id="cl-fondo" cx=".5" cy=".75" r=".8"><stop offset="0" stop-color="#4A2A1A"/><stop offset=".5" stop-color="#1C1626"/><stop offset="1" stop-color="#0E0F1A"/></radialGradient>
-<radialGradient id="cl-halo"><stop offset="0" stop-color="#FFD58A" stop-opacity=".55"/><stop offset="1" stop-color="#FFD58A" stop-opacity="0"/></radialGradient></defs>
-<rect width="800" height="420" fill="url(#cl-fondo)"/>
-${[[60, 60, 16, 0], [120, 110, 20, .7], [190, 40, 14, 1.4], [250, 150, 22, .3], [330, 80, 18, 1.1], [410, 175, 24, .5], [490, 95, 18, 1.6], [560, 140, 22, .9], [630, 55, 16, .2], [690, 120, 20, 1.3], [750, 70, 15, .6]].map(a => vela(...a)).join('')}
-</svg>`;
-// Portada de Candlelight: velas dibujadas y el texto encima. Propia, no usa nada de la del Medio y Medio.
 function candleHero(g, items) {
   const ms = months(items);
   return `<section class="cl-hero">
-${VELAS}
+<figure class="pf cl-foto"><img src="/assets/candlelight/fever-publico-480.webp" srcset="/assets/candlelight/fever-publico-480.webp 480w, /assets/candlelight/fever-publico.webp 720w" sizes="(max-width:860px) 100vw, 828px" width="720" height="720" alt="Público aplaudiendo frente a una pared de velas en un concierto Candlelight" fetchpriority="high" decoding="async"><figcaption>Foto: Fever</figcaption></figure>
 <div class="cl-copy">
 <p class="cl-kicker">Destacado ONDA · Punta del Este</p>
 <h1>Candlelight a la luz de las velas</h1>

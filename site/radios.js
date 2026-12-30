@@ -195,10 +195,12 @@
       '<path class="rd-onda rd-eco" d="' + trazo(63, 9, 150, 8) + '"/><path class="rd-onda rd-limpia" d="' + trazo(63, 13, 0, 8) + '"/><path class="rd-onda rd-ruido" d="' + trazo(63, 5, 0, 4, true) + '"/></svg>';
   }
 
+  // Las que suenan acá: tarjeta ancha y de color, con su botón de play. Las demás: chicas, abren su web.
   function tarjeta(r) {
-    var cabeza = '<span class="rd-num">' + r.f.toFixed(1) + '</span><b>' + r.n + '</b>';
-    if (!r.s) return '<a class="rd-card" data-id="' + r.id + '" href="' + r.w + '" target="_blank" rel="noopener">' + cabeza + '<small><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 5h12v12h-2.5V9.3L6.8 19 5 17.2l9.7-9.7H7z"/></svg>' + T('Abrir web') + '</small></a>';
-    return '<button type="button" class="rd-card" data-id="' + r.id + '">' + cabeza + '<small><i aria-hidden="true"><s></s><s></s><s></s></i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg><span data-pie>' + T('Suena acá') + '</span></small></button>';
+    var num = '<span class="rd-num">' + r.f.toFixed(1) + '</span>';
+    if (!r.s) return '<a class="rd-card" data-id="' + r.id + '" href="' + r.w + '" target="_blank" rel="noopener" title="' + T('Abrir la web de {n}', {n: r.n}) + '">' + num + '<b>' + r.n + '</b></a>';
+    return '<button type="button" class="rd-card" data-id="' + r.id + '">' + num + '<span class="rd-info"><b>' + r.n + '</b><small><i aria-hidden="true"><s></s><s></s><s></s></i><span data-pie>' + T('Suena acá') + '</span></small></span>' +
+      '<span class="rd-play" aria-hidden="true"><svg class="p" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg><svg class="d" viewBox="0 0 24 24"><rect x="6.5" y="6.5" width="11" height="11" rx="1.5"/></svg></span></button>';
   }
 
   function crear() {
@@ -221,7 +223,7 @@
       '<div class="rd-mando"><a class="rd-perilla" target="_blank" rel="noopener">' + ICONOS + '</a><span data-accion aria-hidden="true"></span></div></div>' +
       '<div class="rd-dial" aria-hidden="true">' + marcas + '<span class="rd-aguja"></span></div></section>' +
       '<h3>' + T('Suenan en ONDA') + '</h3><div class="rd-emisoras rd-suenan">' + suenan.map(tarjeta).join('') + '</div>' +
-      '<h3>' + T('Más emisoras') + '</h3><div class="rd-emisoras">' + otras.map(tarjeta).join('') + '</div>' +
+      '<h3 class="rd-chico">' + T('Más emisoras') + '</h3><div class="rd-emisoras">' + otras.map(tarjeta).join('') + '</div>' +
       '<p class="rd-nota">' + T('Cada emisora transmite desde su servicio oficial y usa tus datos. ONDA no guarda ni retransmite el audio.') + ' ' +
       suenan.map(function (r) { var d = r.w.split('/')[2].replace('www.', ''); return '<a href="' + r.w + '" target="_blank" rel="noopener">' + d + '</a>'; }).join(' · ') + '</p></div>';
     document.body.appendChild(hoja);
@@ -269,7 +271,8 @@
   entrada.addEventListener('click', function (e) {
     e.preventDefault(); // no navegar: la radio tiene que seguir al volver a la agenda
     entrada.classList.add('hundida');
-    setTimeout(function () { entrada.classList.remove('hundida'); abrir(); }, 140);
+    abrir();
+    setTimeout(function () { entrada.classList.remove('hundida'); }, 180);
   });
   addEventListener('popstate', function () {
     if (location.hash === '#radios') abrir(); else if (hoja && hoja.open) hoja.close();
