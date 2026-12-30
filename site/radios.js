@@ -23,7 +23,7 @@
   var AIRE = T('en el aire'), SINTONIZANDO = T('sintonizando…'), RECONECTANDO = T('reconectando…');
   var entrada = document.getElementById('radioAbrir');
   if (!entrada || !window.HTMLDialogElement) return;
-  var actual = porId(guardada()) || porId('mar'), intentos = 0, espera = 0, reconecta = false, audio = null, estado = '', caida = false, hoja = null, barra = null, visto = actual.f, giro = 0;
+  var g = porId(guardada()), actual = g && g.s ? g : porId('mar'), intentos = 0, espera = 0, reconecta = false, audio = null, estado = '', caida = false, hoja = null, barra = null, visto = actual.f, giro = 0, rodando = 0;
   var quieto = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
   function guardada() { try { return localStorage.getItem('onda-radio'); } catch (e) { return null; } }
   function porId(id) { return R.filter(function (r) { return r.id === id; })[0]; }
@@ -73,24 +73,25 @@
 
   // El número gira hasta la emisora nueva y la onda se vuelve estática un instante, como al sintonizar.
   function rodar(meta) {
-    var el = q('[data-freq]'), desde = visto, t0 = null, turno = ++giro;
+    if (rodando === meta) return; // ya está girando hacia esa emisora
+    var el = q('[data-freq]'), gab = q('.rd-gab'), desde = visto, t0 = null, turno = ++giro;
     visto = meta;
-    if (quieto || desde === meta) { el.textContent = meta.toFixed(1); return; }
-    var gab = q('.rd-gab');
+    if (quieto || desde === meta) { rodando = 0; gab.classList.remove('en-estatica'); el.textContent = meta.toFixed(1); return; }
+    rodando = meta;
     gab.classList.add('en-estatica');
     requestAnimationFrame(function paso(t) {
       if (turno !== giro) return;
       t0 = t0 || t;
       var p = Math.min((t - t0) / 450, 1);
       el.textContent = (desde + (meta - desde) * p).toFixed(1);
-      if (p < 1) requestAnimationFrame(paso); else gab.classList.remove('en-estatica');
+      if (p < 1) requestAnimationFrame(paso); else { rodando = 0; gab.classList.remove('en-estatica'); }
     });
-    setTimeout(function () { if (turno === giro) { el.textContent = meta.toFixed(1); gab.classList.remove('en-estatica'); } }, 700);
+    setTimeout(function () { if (turno === giro) { rodando = 0; el.textContent = meta.toFixed(1); gab.classList.remove('en-estatica'); } }, 700);
   }
 
   function elegir(id) {
     parar(); caida = false; actual = porId(id); vibrar();
-    try { localStorage.setItem('onda-radio', id); } catch (e) {}
+    if (actual.s) try { localStorage.setItem('onda-radio', id); } catch (e) {} // al volver, arranca en una que suena acá
   }
   function sintonizar(id) {
     if (id === actual.id) { pintar(); return; }
@@ -113,7 +114,7 @@
     var activo = false, sobre = null;
     function mover(e) {
       var c = dial.getBoundingClientRect(), f = 88 + Math.min(Math.max((e.clientX - c.left) / c.width, 0), 1) * 20, r = cercana(f);
-      giro++; visto = f;
+      giro++; visto = f; rodando = 0;
       q('.rd-aguja').style.left = x(f);
       q('[data-freq]').textContent = f.toFixed(1);
       q('[data-nombre]').textContent = Math.abs(r.f - f) < 0.6 ? r.n : '· · ·';
