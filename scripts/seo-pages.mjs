@@ -89,14 +89,17 @@ const PLAYA_ES = {kicker: 'Guía ONDA · Verano en el Este', fotosTexto: 'Las fo
   planesPlaya: 'Planes de playa y atardecer',
   elegir: '¿Qué playa te queda mejor hoy?', elegirAyuda: 'Elegí qué buscás y te mostramos dónde ir. Antes de salir, mirá cómo está el mar en Cleach.',
   sugeridas: 'Para eso, te sugerimos', verTodas: 'Ver todas las playas con eso', cuidado: 'Cuidemos la playa',
-  cuidadoAyuda: 'La playa es de todos y la vamos a seguir usando. Cinco cosas simples que hacen la diferencia.'};
+  cuidadoAyuda: 'La playa es de todos y la vamos a seguir usando. Cinco cosas simples que hacen la diferencia.',
+  noct: '¿Noctilucas esta noche?', noctTexto: 'Mirá dónde las vio la gente en el mapa colaborativo de NoctilucasUY. Es gratis.', noctBoton: 'Ver el mapa en NoctilucasUY'};
 const PLAYA_EXTRA = {
   en: {kicker: 'ONDA guide · Summer in the East', fotosTexto: 'Photos come from Wikimedia Commons under free licenses; each one shows its author and license. We cropped and resized them so the page loads fast.', elegir: 'Which beach suits you today?', elegirAyuda: 'Pick what you are after and we show you where to go. Before you leave, check the sea on Cleach.',
     sugeridas: 'For that, we suggest', verTodas: 'See every beach with that', cuidado: 'Take care of the beach',
-    cuidadoAyuda: 'The beach belongs to everyone and we will keep using it. Five simple things that make a difference.'},
+    cuidadoAyuda: 'The beach belongs to everyone and we will keep using it. Five simple things that make a difference.',
+    noct: 'Glowing sea tonight?', noctTexto: 'See where people spotted noctiluca bioluminescence on the NoctilucasUY community map. It is free and in Spanish.', noctBoton: 'Open the NoctilucasUY map'},
   pt: {kicker: 'Guia ONDA · Verão no Leste', fotosTexto: 'As fotos são do Wikimedia Commons, com licença livre; cada uma traz o autor e a licença. Recortamos e reduzimos para a página carregar rápido.', elegir: 'Qual praia combina com você hoje?', elegirAyuda: 'Escolha o que você procura e mostramos onde ir. Antes de sair, veja como está o mar no Cleach.',
     sugeridas: 'Para isso, sugerimos', verTodas: 'Ver todas as praias com isso', cuidado: 'Cuidemos da praia',
-    cuidadoAyuda: 'A praia é de todos e vamos continuar usando. Cinco coisas simples que fazem a diferença.'}};
+    cuidadoAyuda: 'A praia é de todos e vamos continuar usando. Cinco coisas simples que fazem a diferença.',
+    noct: 'Mar brilhando esta noite?', noctTexto: 'Veja onde as pessoas viram noctilucas no mapa colaborativo do NoctilucasUY. É grátis e em espanhol.', noctBoton: 'Ver o mapa no NoctilucasUY'}};
 // Lo que se elige arriba: perfiles para decidir, en el orden en que la gente suele pensar el día.
 // Nombre de cada fuente en el idioma de la página (el enlace es el mismo).
 const fl = (k, X) => (X && X.fuentes && X.fuentes[k]) || FUENTES[k][0];
@@ -156,6 +159,7 @@ ${tags(t).length ? `<p class="pl-tags">${tags(t).map(k => `<span class="t-${k}">
 <ol class="ph-dias" id="sol-dias">${sun.html}</ol>
 <p class="ph-nota">${esc(U.nota)}</p></div>
 </section>
+<p class="ph-noct"><span class="ph-noct-ico" aria-hidden="true">✦</span><b>${esc(U.noct)}</b> ${esc(U.noctTexto)} <a href="https://noctilucasuy.com/" target="_blank" rel="noopener">${esc(U.noctBoton)} <span aria-hidden="true">↗</span></a></p>
 <section class="elegir" id="elegir"><h2>${esc(U.elegir)}</h2>
 <p class="elegir-ayuda">${esc(U.elegirAyuda)}</p>
 <div class="pl-filtro" id="pl-filtro" role="group" aria-label="${esc(U.filtro)}" hidden><button type="button" data-t="" aria-pressed="true">${esc(U.todas)}</button>${usadas.map(k => `<button type="button" data-t="${k}" aria-pressed="false">${esc(label[k])}</button>`).join('')}</div>
@@ -434,7 +438,7 @@ ${g.kind === 'playa' ? '<link rel="preload" as="image" href="/assets/playa/puert
 <link rel="icon" type="image/svg+xml" href="/favicon.svg">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&display=swap">
-<link rel="stylesheet" href="/guias.css?v=pl4c">
+<link rel="stylesheet" href="/guias.css?v=pl4d">
 ${estacionDe(g.kind) ? estacionHead() : ''}<script type="application/ld+json">${JSON.stringify(ld).replace(/</g, '\\u003c')}</script>
 ${faqLd ? `<script type="application/ld+json">${JSON.stringify(faqLd).replace(/</g, '\\u003c')}</script>\n` : ''}
 ${pack ? `<script>${pack}</script>\n` : ''}${g.hero ? '<script src="/share.js" defer></script>\n' : ''}<script src="/guias.js" defer></script>
@@ -519,7 +523,7 @@ ${alts.map(a => `<link rel="alternate" hreflang="${a.hreflang}" href="${a.url}">
 <link rel="icon" type="image/svg+xml" href="/favicon.svg">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&display=swap">
-<link rel="stylesheet" href="/guias.css?v=pl4c">
+<link rel="stylesheet" href="/guias.css?v=pl4d">
 ${estacionHead()}<script type="application/ld+json">${JSON.stringify(ld).replace(/</g, '\\u003c')}</script>
 <script src="/sw-register.js" defer></script>
 </head>

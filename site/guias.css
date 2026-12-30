@@ -483,3 +483,10 @@ h2{font-size:20px;margin:28px 0 10px;padding-bottom:6px;border-bottom:2px solid 
 .seguir-acciones{display:grid;gap:6px}
 .seguir-acciones a{display:block;padding:10px;border-radius:999px;background:#fff;border:1px solid #2559D9;color:#2559D9;text-align:center;font-weight:700;text-decoration:none}
 .seguir .seguir-ayuda{font-size:12px;color:#526070}
+
+/* Playa: enlace a NoctilucasUY (mapa colaborativo de noctilucas). Solo un enlace con su nombre, sin copiar datos. */
+.ph-noct{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px;margin:14px 0 22px;padding:12px 16px;border-radius:12px;background:#0d1b2a;color:#e8f4f8;font-size:14px;line-height:1.45}
+.ph-noct b{color:#7ff3f0}
+.ph-noct-ico{color:#7ff3f0}
+.ph-noct a{color:#7ff3f0;font-weight:700;text-decoration:none;white-space:nowrap}
+.ph-noct a:hover{text-decoration:underline}
