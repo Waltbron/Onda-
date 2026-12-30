@@ -2,7 +2,7 @@
 // Sigue sonando mientras se recorre la agenda (misma página); no hay servidor ni copia del audio.
 // Si la señal se corta o no arranca, reintenta dos veces antes de avisar. Recuerda la última emisora en el teléfono.
 // Lista revisada a mano el 30/12/2026: «s» (suena acá) solo si el reproductor es de la radio y sus condiciones no lo
-// prohíben; las demás se abren en su web. Las que suenan acá van primero y destacadas.
+// prohíben; las demás se abren en su web. «o» (En la onda) solo si la radio nos autorizó: va con tecla grande.
 (function () {
   var R = [
     {id: 'sol', f: 91.7, n: 'Cadena del Sol', l: 'Rocha', w: 'https://cadenadelsolfm.com/'}, // su señal no arrancó en la prueba del 30/12
@@ -13,7 +13,7 @@
     {id: 'aspen', f: 103.5, n: 'Aspen Punta', l: 'Punta del Este', w: 'https://www.aspenpunta.com/'},
     {id: 'voces', f: 104.5, n: 'FM Voces', l: 'Maldonado', w: 'https://fmvoces.com/'},
     {id: 'mar', f: 106.5, n: 'Cadena del Mar', l: 'Maldonado', w: 'https://cadenadelmar.uy/', s: 'https://radios.solumedia.com/6454/stream'},
-    {id: 'gente', f: 107.1, n: 'FM Gente', l: 'Maldonado', w: 'https://www.fmgente.com.uy/online', s: 'https://cast1.asurahosting.com/proxy/btsasalv/stream'} // autorizada por la radio por mail el 30/12
+    {id: 'gente', f: 107.1, n: 'FM Gente', l: 'Maldonado', w: 'https://www.fmgente.com.uy/online', s: 'https://cast1.asurahosting.com/proxy/btsasalv/stream', o: true} // autorizada por la radio por mail el 30/12
   ];
   // Idiomas: /en/ y /pt/ traen los textos en ONDA_I18N (site/i18n/); sin paquete queda en español.
   var T = function (s, v) {
@@ -23,7 +23,7 @@
   var AIRE = T('en el aire'), SINTONIZANDO = T('sintonizando…'), RECONECTANDO = T('reconectando…');
   var entrada = document.getElementById('radioAbrir');
   if (!entrada || !window.HTMLDialogElement) return;
-  var g = porId(guardada()), actual = g && g.s ? g : porId('mar'), intentos = 0, espera = 0, reconecta = false, audio = null, estado = '', caida = false, hoja = null, barra = null, visto = actual.f, giro = 0, rodando = 0;
+  var g = porId(guardada()), actual = g && g.s ? g : R.filter(function (r) { return r.o; })[0] || porId('mar'), intentos = 0, espera = 0, reconecta = false, audio = null, estado = '', caida = false, hoja = null, barra = null, visto = actual.f, giro = 0, rodando = 0;
   var quieto = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
   function guardada() { try { return localStorage.getItem('onda-radio'); } catch (e) { return null; } }
   function porId(id) { return R.filter(function (r) { return r.id === id; })[0]; }
@@ -58,7 +58,8 @@
         b.classList.toggle('al-aire', esta && estado === AIRE);
         if (b.tagName !== 'BUTTON') return;
         b.setAttribute('aria-pressed', sonando);
-        b.querySelector('[data-pie]').textContent = sonando ? T('Sonando · tocá para parar') : T('Suena acá');
+        var pie = b.querySelector('[data-pie]');
+        pie.textContent = (pie.dataset.pre || '') + (sonando ? T('Sonando · tocá para parar') : T('Suena acá'));
       });
     }
     if (suena && !barra) crearBarra();
@@ -180,27 +181,31 @@
     }
   }
 
-  // La rejilla del parlante y la onda que la cruza. La onda se mueve cuando hay señal y se vuelve ruido al sintonizar.
+  // La rejilla del parlante y su onda, chicas en la esquina. La onda se mueve con señal y se vuelve ruido al sintonizar.
   function parlante() {
     function trazo(base, alto, fase, paso, ruido) {
       var d = '';
-      for (var k = 0; k <= 800; k += paso) d += (k ? ' L' : 'M') + k + ' ' + (base - alto * Math.sin((k + fase) * Math.PI / 200) + (ruido ? (k * 37) % 19 - 9 : 0)).toFixed(1);
+      for (var k = 0; k <= 600; k += paso) d += (k ? ' L' : 'M') + k + ' ' + (base - alto * Math.sin((k + fase) * Math.PI / 100) + (ruido ? (k * 37) % 11 - 5 : 0)).toFixed(1);
       return d;
     }
     var puntos = '';
-    [[10, 40, 360], [22, 40, 360], [34, 46, 354], [46, 148, 268]].forEach(function (f) {
-      for (var px = f[1]; px <= f[2]; px += 12) puntos += '<circle cx="' + px + '" cy="' + f[0] + '" r="2.2"/>';
-    });
-    return '<svg class="rd-parlante" viewBox="0 0 400 86" aria-hidden="true"><g class="rd-puntos">' + puntos + '</g>' +
-      '<path class="rd-onda rd-eco" d="' + trazo(63, 9, 150, 8) + '"/><path class="rd-onda rd-limpia" d="' + trazo(63, 13, 0, 8) + '"/><path class="rd-onda rd-ruido" d="' + trazo(63, 5, 0, 4, true) + '"/></svg>';
+    for (var y = 6; y <= 16; y += 10) for (var px = 8; px <= 192; px += 12) puntos += '<circle cx="' + px + '" cy="' + y + '" r="2.2"/>';
+    return '<svg class="rd-parlante" viewBox="0 0 200 44" aria-hidden="true"><g class="rd-puntos">' + puntos + '</g>' +
+      '<path class="rd-onda rd-eco" d="' + trazo(32, 5, 70, 5) + '"/><path class="rd-onda rd-limpia" d="' + trazo(32, 7, 0, 5) + '"/><path class="rd-onda rd-ruido" d="' + trazo(32, 3, 0, 4, true) + '"/></svg>';
   }
 
-  // Las que suenan acá: tarjeta ancha y de color, con su botón de play. Las demás: chicas, abren su web.
+  // En la onda: las que nos autorizaron, con tecla grande. Otras: teclas chicas que dicen si suenan acá o abren su web.
+  var PLAY = '<span class="rd-play" aria-hidden="true"><svg class="p" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg><svg class="d" viewBox="0 0 24 24"><rect x="6.5" y="6.5" width="11" height="11" rx="1.5"/></svg></span>';
+  var NIVEL = '<i aria-hidden="true"><s></s><s></s><s></s></i>';
+  function grande(r) {
+    return '<button type="button" class="rd-card" data-id="' + r.id + '"><span class="rd-num">' + r.f.toFixed(1) + '<small>FM</small></span>' +
+      '<span class="rd-info"><b>' + r.n + '</b><small>' + NIVEL + '<span data-pie data-pre="' + r.l + ' · ">' + r.l + ' · ' + T('Suena acá') + '</span></small></span>' + PLAY + '</button>';
+  }
   function tarjeta(r) {
-    var num = '<span class="rd-num">' + r.f.toFixed(1) + '</span>';
-    if (!r.s) return '<a class="rd-card" data-id="' + r.id + '" href="' + r.w + '" target="_blank" rel="noopener" title="' + T('Abrir la web de {n}', {n: r.n}) + '">' + num + '<b>' + r.n + '</b></a>';
-    return '<button type="button" class="rd-card" data-id="' + r.id + '">' + num + '<span class="rd-info"><b>' + r.n + '</b><small><i aria-hidden="true"><s></s><s></s><s></s></i><span data-pie>' + T('Suena acá') + '</span></small></span>' +
-      '<span class="rd-play" aria-hidden="true"><svg class="p" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg><svg class="d" viewBox="0 0 24 24"><rect x="6.5" y="6.5" width="11" height="11" rx="1.5"/></svg></span></button>';
+    var num = '<span class="rd-num">' + r.f.toFixed(1) + '</span><b>' + r.n + '</b>';
+    if (!r.s) return '<a class="rd-card" data-id="' + r.id + '" href="' + r.w + '" target="_blank" rel="noopener" title="' + T('Abrir la web de {n}', {n: r.n}) + '">' + num +
+      '<small><span aria-hidden="true">↗</span> ' + T('Se escucha en su web') + '</small></a>';
+    return '<button type="button" class="rd-card aca" data-id="' + r.id + '">' + num + '<small><span aria-hidden="true">▶</span><span data-pie>' + T('Suena acá') + '</span></small></button>';
   }
 
   function crear() {
@@ -209,7 +214,8 @@
     [88, 92, 96, 100, 104, 108].forEach(function (f) { marcas += '<b style="left:' + x(f) + '">' + f + '</b>'; });
     R.forEach(function (r) { marcas += '<u style="left:' + x(r.f) + '"></u>'; });
     var logo = document.querySelector('.site-header .wordmark img');
-    var suenan = R.filter(function (r) { return r.s; }), otras = R.filter(function (r) { return !r.s; });
+    var suenan = R.filter(function (r) { return r.s; }), enOnda = R.filter(function (r) { return r.o; });
+    var otras = suenan.filter(function (r) { return !r.o; }).concat(R.filter(function (r) { return !r.s; }));
     hoja = document.createElement('dialog');
     hoja.className = 'rd-hoja';
     hoja.setAttribute('aria-labelledby', 'rdTitulo');
@@ -217,13 +223,15 @@
       (logo ? '<span class="rd-logo" aria-hidden="true"><img src="' + logo.src + '" alt="">NDA</span>' : '') + '</div>' +
       '<p class="rd-kicker">' + T('Radios del Este') + '</p>' +
       '<h2 id="rdTitulo">' + T('Sintonizá') + ' <em>' + T('el Este.') + '</em></h2>' +
-      '<section class="rd-gab" aria-label="' + T('Receptor') + '">' + parlante() +
+      '<section class="rd-gab" aria-label="' + T('Receptor') + '"><div class="rd-cabeza"><span>' + T('Sintonizada') + '</span>' + parlante() + '</div>' +
       '<div class="rd-visor"><div class="rd-datos"><p class="rd-freq"><span data-freq></span><small>FM</small></p>' +
       '<p class="rd-nombre" data-nombre></p><p class="rd-estado" data-estado role="status"></p></div>' +
       '<div class="rd-mando"><a class="rd-perilla" target="_blank" rel="noopener">' + ICONOS + '</a><span data-accion aria-hidden="true"></span></div></div>' +
       '<div class="rd-dial" aria-hidden="true">' + marcas + '<span class="rd-aguja"></span></div></section>' +
-      '<h3>' + T('Suenan en ONDA') + '</h3><div class="rd-emisoras rd-suenan">' + suenan.map(tarjeta).join('') + '</div>' +
-      '<h3 class="rd-chico">' + T('Más emisoras') + '</h3><div class="rd-emisoras">' + otras.map(tarjeta).join('') + '</div>' +
+      '<h3 class="rd-titulo">' + T('En la onda.') + '<svg viewBox="0 0 64 20" aria-hidden="true"><path d="M3 13C13 1 22 3 32 10s19 9 29-3"/></svg></h3>' +
+      '<p class="rd-bajada">' + T('Emisoras que acompañan el proyecto y nos autorizan a reproducir su señal en ONDA.') + '</p>' +
+      '<div class="rd-emisoras rd-enonda">' + enOnda.map(grande).join('') + '</div>' +
+      '<h3 class="rd-otras">' + T('Otras emisoras') + '</h3><div class="rd-emisoras">' + otras.map(tarjeta).join('') + '</div>' +
       '<p class="rd-nota">' + T('Cada emisora transmite desde su servicio oficial y usa tus datos. ONDA no guarda ni retransmite el audio.') + ' ' +
       suenan.map(function (r) { var d = r.w.split('/')[2].replace('www.', ''); return '<a href="' + r.w + '" target="_blank" rel="noopener">' + d + '</a>'; }).join(' · ') + '</p></div>';
     document.body.appendChild(hoja);
