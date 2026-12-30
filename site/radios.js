@@ -60,7 +60,7 @@
         if (b.tagName !== 'BUTTON') return;
         b.setAttribute('aria-pressed', sonando);
         var pie = b.querySelector('[data-pie]');
-        pie.textContent = (pie.dataset.pre || '') + (sonando ? T('Sonando · tocá para parar') : T('Suena acá'));
+        pie.textContent = sonando ? T('Sonando · tocá para parar') : (pie.dataset.pre || '') + T('Suena acá');
       });
     }
     if (suena && !barra) crearBarra();
