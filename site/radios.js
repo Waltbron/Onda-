@@ -2,15 +2,16 @@
 // Sigue sonando mientras se recorre la agenda (misma página); no hay servidor ni copia del audio.
 // Si la señal se corta o no arranca, reintenta dos veces antes de avisar. Recuerda la última emisora en el teléfono.
 // Lista revisada a mano el 30/12/2026: «s» (suena acá) solo si el reproductor es de la radio y sus condiciones no lo
-// prohíben; las demás se abren en su web.
+// prohíben; las demás se abren en su web. Las que suenan acá van primero y destacadas.
 (function () {
   var R = [
     {id: 'sol', f: 91.7, n: 'Cadena del Sol', l: 'Rocha', w: 'https://cadenadelsolfm.com/'}, // su señal no arrancó en la prueba del 30/12
     {id: 'concierto', f: 95.1, n: 'Concierto Punta', l: 'Punta del Este', w: 'https://conciertofm.com/'},
     {id: 'bohemia', f: 98.9, n: 'Bohemia', l: 'Punta del Este', w: 'https://bohemiafm.com/'},
     {id: 'cero', f: 101.5, n: 'Radiocero', l: 'Punta del Este', w: 'https://www.radiocero.uy/'},
-    {id: 'estena', f: 103.1, n: 'Esteña', l: 'Castillos', w: 'https://estena.uy/en-vivo/', s: 'https://stream.radiopro.uy/listen/estena/estena'},
+    {id: 'estena', f: 103.1, n: 'Esteña', l: 'Castillos, Rocha', w: 'https://estena.uy/en-vivo/', s: 'https://stream.radiopro.uy/listen/estena/estena'},
     {id: 'aspen', f: 103.5, n: 'Aspen Punta', l: 'Punta del Este', w: 'https://www.aspenpunta.com/'},
+    {id: 'voces', f: 104.5, n: 'FM Voces', l: 'Maldonado', w: 'https://fmvoces.com/'},
     {id: 'mar', f: 106.5, n: 'Cadena del Mar', l: 'Maldonado', w: 'https://cadenadelmar.uy/', s: 'https://radios.solumedia.com/6454/stream'},
     {id: 'gente', f: 107.1, n: 'FM Gente', l: 'Maldonado', w: 'https://www.fmgente.com.uy/online'}
   ];
@@ -34,20 +35,31 @@
 
   function pintar() {
     var suena = !!audio, directo = actual.s && !caida, ve = directo ? (suena ? 'stop' : 'play') : 'web';
-    var texto = estado || (directo ? T('tocá para escuchar') : T('se escucha en su web'));
+    var texto = estado || (directo ? T('Suena acá') : T('se escucha en su web'));
     entrada.classList.toggle('sonando', suena);
     if (hoja) {
       rodar(actual.f);
       q('[data-nombre]').textContent = actual.n;
       q('[data-estado]').textContent = actual.l + ' · ' + texto;
+      q('[data-accion]').textContent = ve === 'stop' ? T('Parar') : ve === 'play' ? T('Escuchar') : T('Abrir web');
       q('.rd-aguja').style.left = x(actual.f);
-      q('.rd-gab').classList.toggle('al-aire', estado === AIRE);
+      var gab = q('.rd-gab');
+      gab.classList.toggle('al-aire', estado === AIRE);
+      gab.classList.toggle('buscando', estado === SINTONIZANDO || estado === RECONECTANDO);
       var p = q('.rd-perilla');
       p.dataset.ve = ve; p.href = actual.w;
       p.setAttribute('role', directo ? 'button' : 'link');
       var v = {n: actual.n};
       p.setAttribute('aria-label', ve === 'stop' ? T('Parar {n}', v) : ve === 'play' ? T('Escuchar {n}', v) : T('Abrir la web de {n}', v));
-      [].forEach.call(hoja.querySelectorAll('[data-id]'), function (b) { b.setAttribute('aria-pressed', b.dataset.id === actual.id); });
+      [].forEach.call(hoja.querySelectorAll('[data-id]'), function (b) {
+        var esta = b.dataset.id === actual.id, sonando = esta && suena;
+        b.classList.toggle('elegida', esta);
+        b.classList.toggle('sonando', sonando);
+        b.classList.toggle('al-aire', esta && estado === AIRE);
+        if (b.tagName !== 'BUTTON') return;
+        b.setAttribute('aria-pressed', sonando);
+        b.querySelector('[data-pie]').textContent = sonando ? T('Sonando · tocá para parar') : T('Suena acá');
+      });
     }
     if (suena && !barra) crearBarra();
     if (barra) {
@@ -76,12 +88,24 @@
     setTimeout(function () { if (turno === giro) { el.textContent = meta.toFixed(1); gab.classList.remove('en-estatica'); } }, 700);
   }
 
+  function elegir(id) {
+    parar(); caida = false; actual = porId(id); vibrar();
+    try { localStorage.setItem('onda-radio', id); } catch (e) {}
+  }
   function sintonizar(id) {
     if (id === actual.id) { pintar(); return; }
     var seguia = !!audio;
-    parar(); caida = false; actual = porId(id); vibrar();
-    try { localStorage.setItem('onda-radio', id); } catch (e) {}
+    elegir(id);
     if (seguia && actual.s) escuchar(); else pintar();
+  }
+  // Tarjeta de una que suena acá: un toque la pone, otro la para. Las demás abren su web (y se para la nuestra).
+  function tocar(id) {
+    var r = porId(id);
+    if (!r.s) { elegir(id); pintar(); return; }
+    if (id === actual.id && audio) { parar(); pintar(); return; }
+    if (id !== actual.id) elegir(id);
+    caida = false;
+    escuchar();
   }
 
   // Se puede arrastrar el dedo por el dial: la aguja sigue y al soltar queda en la emisora más cercana.
@@ -155,30 +179,50 @@
     }
   }
 
+  // La rejilla del parlante y la onda que la cruza. La onda se mueve cuando hay señal y se vuelve ruido al sintonizar.
+  function parlante() {
+    function trazo(base, alto, fase, paso, ruido) {
+      var d = '';
+      for (var k = 0; k <= 800; k += paso) d += (k ? ' L' : 'M') + k + ' ' + (base - alto * Math.sin((k + fase) * Math.PI / 200) + (ruido ? (k * 37) % 19 - 9 : 0)).toFixed(1);
+      return d;
+    }
+    var puntos = '';
+    [[10, 40, 360], [22, 40, 360], [34, 46, 354], [46, 148, 268]].forEach(function (f) {
+      for (var px = f[1]; px <= f[2]; px += 12) puntos += '<circle cx="' + px + '" cy="' + f[0] + '" r="2.2"/>';
+    });
+    return '<svg class="rd-parlante" viewBox="0 0 400 86" aria-hidden="true"><g class="rd-puntos">' + puntos + '</g>' +
+      '<path class="rd-onda rd-eco" d="' + trazo(63, 9, 150, 8) + '"/><path class="rd-onda rd-limpia" d="' + trazo(63, 13, 0, 8) + '"/><path class="rd-onda rd-ruido" d="' + trazo(63, 5, 0, 4, true) + '"/></svg>';
+  }
+
+  function tarjeta(r) {
+    var cabeza = '<span class="rd-num">' + r.f.toFixed(1) + '</span><b>' + r.n + '</b>';
+    if (!r.s) return '<a class="rd-card" data-id="' + r.id + '" href="' + r.w + '" target="_blank" rel="noopener">' + cabeza + '<small><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 5h12v12h-2.5V9.3L6.8 19 5 17.2l9.7-9.7H7z"/></svg>' + T('Abrir web') + '</small></a>';
+    return '<button type="button" class="rd-card" data-id="' + r.id + '">' + cabeza + '<small><i aria-hidden="true"><s></s><s></s><s></s></i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg><span data-pie>' + T('Suena acá') + '</span></small></button>';
+  }
+
   function crear() {
     var marcas = '';
     for (var i = 0; i <= 40; i++) marcas += '<i' + (i % 8 ? '' : ' class="m"') + ' style="left:' + i * 2.5 + '%"></i>';
     [88, 92, 96, 100, 104, 108].forEach(function (f) { marcas += '<b style="left:' + x(f) + '">' + f + '</b>'; });
     R.forEach(function (r) { marcas += '<u style="left:' + x(r.f) + '"></u>'; });
-    var ruido = 'M0 15';
-    for (var k = 4; k <= 400; k += 4) ruido += ' L' + k + ' ' + (15 + ((k * 37) % 19 - 9)).toFixed(0);
-    var onda = 'M0 15';
-    for (var j = 0; j < 6; j++) onda += ' q10 -13 20 0 t20 0 q10 -6 20 0 t20 0';
+    var logo = document.querySelector('.site-header .wordmark img');
+    var suenan = R.filter(function (r) { return r.s; }), otras = R.filter(function (r) { return !r.s; });
     hoja = document.createElement('dialog');
     hoja.className = 'rd-hoja';
     hoja.setAttribute('aria-labelledby', 'rdTitulo');
-    hoja.innerHTML = '<div class="rd-cuerpo"><button type="button" class="rd-volver"><span aria-hidden="true">‹</span> ' + T('Agenda') + '</button><div class="rd-cabeza"><div><p class="rd-kicker">' + T('Radios del Este, en vivo') + '</p>' +
-      '<h2 id="rdTitulo">' + T('Sintonizá') + ' <em>' + T('el Este.') + '</em></h2></div></div>' +
-      '<section class="rd-gab" aria-label="' + T('Receptor') + '"><div class="rd-visor"><div class="rd-datos"><p class="rd-freq"><span data-freq></span><small>FM</small></p>' +
+    hoja.innerHTML = '<div class="rd-cuerpo"><div class="rd-tope"><button type="button" class="rd-volver"><span aria-hidden="true">‹</span> ' + T('Agenda') + '</button>' +
+      (logo ? '<span class="rd-logo" aria-hidden="true"><img src="' + logo.src + '" alt="">NDA</span>' : '') + '</div>' +
+      '<p class="rd-kicker">' + T('Radios del Este') + '</p>' +
+      '<h2 id="rdTitulo">' + T('Sintonizá') + ' <em>' + T('el Este.') + '</em></h2>' +
+      '<section class="rd-gab" aria-label="' + T('Receptor') + '">' + parlante() +
+      '<div class="rd-visor"><div class="rd-datos"><p class="rd-freq"><span data-freq></span><small>FM</small></p>' +
       '<p class="rd-nombre" data-nombre></p><p class="rd-estado" data-estado role="status"></p></div>' +
-      '<a class="rd-perilla" target="_blank" rel="noopener">' + ICONOS + '</a></div>' +
-      '<svg class="rd-onda" viewBox="0 0 400 30" preserveAspectRatio="none" aria-hidden="true"><path class="rd-limpia" d="' + onda + '"/><path class="rd-ruido" d="' + ruido + '"/></svg>' +
+      '<div class="rd-mando"><a class="rd-perilla" target="_blank" rel="noopener">' + ICONOS + '</a><span data-accion aria-hidden="true"></span></div></div>' +
       '<div class="rd-dial" aria-hidden="true">' + marcas + '<span class="rd-aguja"></span></div></section>' +
-      '<div class="rd-emisoras" role="group" aria-label="' + T('Emisoras') + '">' + R.map(function (r) {
-        return '<button type="button" data-id="' + r.id + '"><span>' + r.f.toFixed(1) + '</span>' + r.n + '<small>' + (r.s ? T('Suena acá') : T('Se abre en su web')) + '</small></button>';
-      }).join('') + '</div>' +
-      '<p class="rd-nota">' + T('El audio sale directo de cada radio a tu teléfono y usa tus datos. ONDA no lo guarda ni lo retransmite. Las marcas y la programación son de cada emisora:') + ' ' +
-      R.map(function (r) { var d = r.w.split('/')[2].replace('www.', ''); return '<a href="' + r.w + '" target="_blank" rel="noopener">' + d + '</a>'; }).join(', ') + '.</p></div>';
+      '<h3>' + T('Suenan en ONDA') + '</h3><div class="rd-emisoras rd-suenan">' + suenan.map(tarjeta).join('') + '</div>' +
+      '<h3>' + T('Más emisoras') + '</h3><div class="rd-emisoras">' + otras.map(tarjeta).join('') + '</div>' +
+      '<p class="rd-nota">' + T('Cada emisora transmite desde su servicio oficial y usa tus datos. ONDA no guarda ni retransmite el audio.') + ' ' +
+      suenan.map(function (r) { var d = r.w.split('/')[2].replace('www.', ''); return '<a href="' + r.w + '" target="_blank" rel="noopener">' + d + '</a>'; }).join(' · ') + '</p></div>';
     document.body.appendChild(hoja);
     q('.rd-volver').addEventListener('click', function () { hoja.close(); });
     // Se usa como una página (#radios): al volver atrás se cierra y la radio sigue.
@@ -193,9 +237,11 @@
       if (audio) { parar(); pintar(); } else escuchar();
     });
     perilla.addEventListener('keydown', function (e) { if (e.key === ' ') { e.preventDefault(); perilla.click(); } });
-    q('.rd-emisoras').addEventListener('click', function (e) {
-      var b = e.target.closest('button');
-      if (b) sintonizar(b.dataset.id);
+    [].forEach.call(hoja.querySelectorAll('.rd-emisoras'), function (g) {
+      g.addEventListener('click', function (e) {
+        var b = e.target.closest('[data-id]');
+        if (b) tocar(b.dataset.id);
+      });
     });
     arrastre(q('.rd-dial'));
   }
