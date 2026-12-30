@@ -480,9 +480,25 @@ h2{font-size:20px;margin:28px 0 10px;padding-bottom:6px;border-bottom:2px solid 
 .seguir-acciones a{display:block;padding:10px;border-radius:999px;background:#fff;border:1px solid #2559D9;color:#2559D9;text-align:center;font-weight:700;text-decoration:none}
 .seguir .seguir-ayuda{font-size:12px;color:#526070}
 
-/* Playa: enlace a NoctilucasUY (mapa colaborativo de noctilucas). Solo un enlace con su nombre, sin copiar datos. */
-.ph-noct{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px;margin:14px 0 22px;padding:12px 16px;border-radius:12px;background:#0d1b2a;color:#e8f4f8;font-size:14px;line-height:1.45}
-.ph-noct b{color:#7ff3f0}
-.ph-noct-ico{color:#7ff3f0}
-.ph-noct a{color:#7ff3f0;font-weight:700;text-decoration:none;white-space:nowrap}
-.ph-noct a:hover{text-decoration:underline}
+/* Playa: destaque de NoctilucasUY (mapa colaborativo de noctilucas), con su logo y sus colores (noche y turquesa).
+   Solo enlaces a su sitio: no copiamos sus datos. Estrellas y ola hechas con CSS y SVG, sin imágenes pesadas. */
+.noct{position:relative;overflow:hidden;margin:16px 0 24px;padding:20px 20px 30px;border-radius:18px;color:#E6F7FA;
+ background:radial-gradient(1.5px 1.5px at 12% 22%,#bff 50%,transparent 51%),radial-gradient(1px 1px at 34% 12%,#9ee 50%,transparent 51%),
+ radial-gradient(1.5px 1.5px at 62% 30%,#bff 50%,transparent 51%),radial-gradient(1px 1px at 82% 14%,#9ee 50%,transparent 51%),
+ radial-gradient(1px 1px at 90% 44%,#bff 50%,transparent 51%),linear-gradient(160deg,#03080D 0%,#071A22 55%,#0A2B36 100%);
+ box-shadow:0 0 0 1px rgba(34,227,240,.18) inset}
+.noct-con{display:flex;align-items:center;gap:8px;margin:0 0 10px;font-size:13px;font-weight:700;letter-spacing:.3px;color:#9FE9F0}
+.noct-con img{display:block;width:40px;height:40px;border-radius:50%;box-shadow:0 0 14px rgba(34,227,240,.45)}
+.noct-con b{font-size:15px;color:#fff}
+.g-main .noct h2,.noct h2{margin:0 0 8px;padding:0;border:0;border-bottom:none;font-family:'DM Serif Display',Georgia,serif;font-weight:400;font-size:clamp(24px,6vw,32px);line-height:1.1;color:#fff;text-shadow:0 0 18px rgba(34,227,240,.45)}
+.noct-texto{margin:0 0 8px;font-size:15px;line-height:1.5;color:#CFEFF4}
+.noct-tip{margin:0 0 14px;font-size:13.5px;line-height:1.45;color:#8FD6DE}
+.noct-acciones{display:flex;flex-wrap:wrap;align-items:center;gap:10px 16px;margin:0}
+.g-main .noct .b-noct,.b-noct{display:inline-flex;white-space:nowrap;align-items:center;gap:6px;padding:11px 18px;border-radius:999px;background:linear-gradient(90deg,#22E3F0,#14B8C9);color:#03141A;font-weight:800;font-size:15px;text-decoration:none;box-shadow:0 0 18px rgba(34,227,240,.4)}
+.g-main .noct .b-noct:hover{filter:brightness(1.08)}
+.g-main .noct .noct-guia,.noct-guia{color:#7FF3F0;font-weight:700;font-size:14px;text-decoration:none}
+.g-main .noct .noct-guia:hover{text-decoration:underline}
+.noct-ola{position:absolute;left:0;right:0;bottom:0;width:100%;height:26px}
+.noct-ola path{fill:none;stroke:#22E3F0;stroke-width:2.5;stroke-linecap:round;stroke-dasharray:6 10;opacity:.75;filter:drop-shadow(0 0 4px #22E3F0);animation:noct-brillo 3.5s linear infinite}
+@keyframes noct-brillo{to{stroke-dashoffset:-64}}
+@media(prefers-reduced-motion:reduce){.noct-ola path{animation:none}}
