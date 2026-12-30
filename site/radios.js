@@ -1,17 +1,23 @@
 // Radios del Este: el receptor se arma recién al tocarlo y el audio va directo de la radio al teléfono.
 // Sigue sonando mientras se recorre la agenda (misma página); no hay servidor ni copia del audio.
-// Lista verificada a mano el 30/12/2026: «s» solo si el reproductor es de la radio y sus condiciones no lo
+// Lista revisada a mano el 30/12/2026: «s» (suena acá) solo si el reproductor es de la radio y sus condiciones no lo
 // prohíben; las demás se abren en su web.
 (function () {
   var R = [
     {id: 'concierto', f: 95.1, n: 'Concierto Punta', l: 'Punta del Este', w: 'https://conciertofm.com/'},
+    {id: 'bohemia', f: 98.9, n: 'Bohemia', l: 'Punta del Este', w: 'https://bohemiafm.com/'},
     {id: 'cero', f: 101.5, n: 'Radiocero', l: 'Punta del Este', w: 'https://www.radiocero.uy/'},
+    {id: 'aspen', f: 103.5, n: 'Aspen Punta', l: 'Punta del Este', w: 'https://www.aspenpunta.com/'},
     {id: 'mar', f: 106.5, n: 'Cadena del Mar', l: 'Maldonado', w: 'https://cadenadelmar.uy/', s: 'https://radios.solumedia.com/6454/stream'},
     {id: 'gente', f: 107.1, n: 'FM Gente', l: 'Maldonado', w: 'https://www.fmgente.com.uy/online'}
   ];
   var entrada = document.getElementById('radioAbrir');
   if (!entrada || !window.HTMLDialogElement) return;
-  var actual = R[2], audio = null, estado = '', caida = false, hoja = null, barra = null;
+  var actual = porId('mar'), audio = null, estado = '', caida = false, hoja = null, barra = null, visto = actual.f, giro = 0;
+  var quieto = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function porId(id) { return R.filter(function (r) { return r.id === id; })[0]; }
+  function cercana(f) { return R.reduce(function (a, r) { return Math.abs(r.f - f) < Math.abs(a.f - f) ? r : a; }); }
+  function vibrar() { if (navigator.vibrate) navigator.vibrate(8); } // toque leve al pasar por una emisora, sin sonido
   var ICONOS = '<svg data-icono="play" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg><svg data-icono="stop" viewBox="0 0 24 24" aria-hidden="true"><rect x="6.5" y="6.5" width="11" height="11" rx="1.5"/></svg><svg data-icono="web" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 5h12v12h-2.5V9.3L6.8 19 5 17.2l9.7-9.7H7z"/></svg>';
   function x(f) { return ((f - 88) / 20 * 100).toFixed(2) + '%'; }
   function q(s) { return hoja.querySelector(s); }
@@ -21,7 +27,7 @@
     var texto = estado || (directo ? 'tocá para escuchar' : 'se escucha en su web');
     entrada.classList.toggle('sonando', suena);
     if (hoja) {
-      q('[data-freq]').textContent = actual.f.toFixed(1);
+      rodar(actual.f);
       q('[data-nombre]').textContent = actual.n;
       q('[data-estado]').textContent = actual.l + ' · ' + texto;
       q('.rd-aguja').style.left = x(actual.f);
@@ -40,6 +46,57 @@
       barra.querySelector('[data-como]').textContent = estado;
     }
     document.body.classList.toggle('con-radio', suena);
+  }
+
+  // El número gira hasta la emisora nueva y la onda se vuelve estática un instante, como al sintonizar.
+  function rodar(meta) {
+    var el = q('[data-freq]'), desde = visto, t0 = null, turno = ++giro;
+    visto = meta;
+    if (quieto || desde === meta) { el.textContent = meta.toFixed(1); return; }
+    var gab = q('.rd-gab');
+    gab.classList.add('en-estatica');
+    requestAnimationFrame(function paso(t) {
+      if (turno !== giro) return;
+      t0 = t0 || t;
+      var p = Math.min((t - t0) / 450, 1);
+      el.textContent = (desde + (meta - desde) * p).toFixed(1);
+      if (p < 1) requestAnimationFrame(paso); else gab.classList.remove('en-estatica');
+    });
+    setTimeout(function () { if (turno === giro) { el.textContent = meta.toFixed(1); gab.classList.remove('en-estatica'); } }, 700);
+  }
+
+  function sintonizar(id) {
+    if (id === actual.id) { pintar(); return; }
+    var seguia = !!audio;
+    parar(); caida = false; actual = porId(id); vibrar();
+    if (seguia && actual.s) escuchar(); else pintar();
+  }
+
+  // Se puede arrastrar el dedo por el dial: la aguja sigue y al soltar queda en la emisora más cercana.
+  function arrastre(dial) {
+    var activo = false, sobre = null;
+    function mover(e) {
+      var c = dial.getBoundingClientRect(), f = 88 + Math.min(Math.max((e.clientX - c.left) / c.width, 0), 1) * 20, r = cercana(f);
+      giro++; visto = f;
+      q('.rd-aguja').style.left = x(f);
+      q('[data-freq]').textContent = f.toFixed(1);
+      q('[data-nombre]').textContent = Math.abs(r.f - f) < 0.6 ? r.n : '· · ·';
+      q('.rd-gab').classList.toggle('en-estatica', !quieto && Math.abs(r.f - f) >= 0.6);
+      if (r !== sobre) { if (sobre) vibrar(); sobre = r; }
+      return r;
+    }
+    dial.addEventListener('pointerdown', function (e) { activo = true; sobre = null; dial.setPointerCapture(e.pointerId); q('.rd-aguja').style.transition = 'none'; mover(e); });
+    dial.addEventListener('pointermove', function (e) { if (activo) mover(e); });
+    function soltar(e) {
+      if (!activo) return;
+      activo = false;
+      var r = e.type === 'pointercancel' ? actual : mover(e);
+      q('.rd-aguja').style.transition = '';
+      q('.rd-gab').classList.remove('en-estatica');
+      sintonizar(r.id);
+    }
+    dial.addEventListener('pointerup', soltar);
+    dial.addEventListener('pointercancel', soltar);
   }
 
   function parar() {
@@ -74,6 +131,9 @@
     var marcas = '';
     for (var i = 0; i <= 40; i++) marcas += '<i' + (i % 8 ? '' : ' class="m"') + ' style="left:' + i * 2.5 + '%"></i>';
     [88, 92, 96, 100, 104, 108].forEach(function (f) { marcas += '<b style="left:' + x(f) + '">' + f + '</b>'; });
+    R.forEach(function (r) { marcas += '<u style="left:' + x(r.f) + '"></u>'; });
+    var ruido = 'M0 15';
+    for (var k = 4; k <= 400; k += 4) ruido += ' L' + k + ' ' + (15 + ((k * 37) % 19 - 9)).toFixed(0);
     var onda = 'M0 15';
     for (var j = 0; j < 6; j++) onda += ' q10 -13 20 0 t20 0 q10 -6 20 0 t20 0';
     hoja = document.createElement('dialog');
@@ -84,7 +144,7 @@
       '<section class="rd-gab" aria-label="Receptor"><div class="rd-visor"><div class="rd-datos"><p class="rd-freq"><span data-freq></span><small>FM</small></p>' +
       '<p class="rd-nombre" data-nombre></p><p class="rd-estado" data-estado role="status"></p></div>' +
       '<a class="rd-perilla" target="_blank" rel="noopener">' + ICONOS + '</a></div>' +
-      '<svg class="rd-onda" viewBox="0 0 400 30" preserveAspectRatio="none" aria-hidden="true"><path d="' + onda + '"/></svg>' +
+      '<svg class="rd-onda" viewBox="0 0 400 30" preserveAspectRatio="none" aria-hidden="true"><path class="rd-limpia" d="' + onda + '"/><path class="rd-ruido" d="' + ruido + '"/></svg>' +
       '<div class="rd-dial" aria-hidden="true">' + marcas + '<span class="rd-aguja"></span></div></section>' +
       '<div class="rd-emisoras" role="group" aria-label="Emisoras">' + R.map(function (r) {
         return '<button type="button" data-id="' + r.id + '"><span>' + r.f.toFixed(1) + '</span>' + r.n + '<small>' + (r.s ? 'Suena acá' : 'Se abre en su web') + '</small></button>';
@@ -107,18 +167,15 @@
     perilla.addEventListener('keydown', function (e) { if (e.key === ' ') { e.preventDefault(); perilla.click(); } });
     q('.rd-emisoras').addEventListener('click', function (e) {
       var b = e.target.closest('button');
-      if (!b || b.dataset.id === actual.id) return;
-      var seguia = !!audio;
-      parar(); caida = false;
-      actual = R.filter(function (r) { return r.id === b.dataset.id; })[0];
-      if (seguia && actual.s) escuchar(); else pintar();
+      if (b) sintonizar(b.dataset.id);
     });
+    arrastre(q('.rd-dial'));
   }
 
   function crearBarra() {
     barra = document.createElement('div');
     barra.className = 'rd-barra';
-    barra.innerHTML = '<button type="button" class="rd-barra-ver"><i aria-hidden="true"></i><b data-que></b><span data-como></span></button>' +
+    barra.innerHTML = '<button type="button" class="rd-barra-ver"><i aria-hidden="true"><s></s><s></s><s></s></i><b data-que></b><span data-como></span></button>' +
       '<button type="button" class="rd-barra-parar" aria-label="Parar la radio">' + ICONOS + '</button>';
     barra.querySelector('.rd-barra-parar').dataset.ve = 'stop';
     document.body.appendChild(barra);
