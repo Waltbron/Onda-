@@ -448,10 +448,9 @@ h2{font-size:20px;margin:28px 0 10px;padding-bottom:6px;border-bottom:2px solid 
 /* ——— Candlelight (destacado): página propia. Cera, vino y luz de vela; no comparte estilos con el Medio y Medio. ——— */
 .g-candle{--cera:#F6EFE2;--vino:#2A1620;--vino-2:#3A2130;--llama:#E8A33C;--texto:#2A1620;background:var(--cera);color:var(--texto)}
 .cl-hero{position:relative;isolation:isolate;display:flex;align-items:flex-end;min-height:clamp(340px,60vh,540px);overflow:hidden;background:var(--vino)}
-.cl-velas{position:absolute;inset:0;z-index:-1;width:100%;height:100%}
-.cl-velas .llama{transform-box:fill-box;transform-origin:50% 100%;animation:cl-titila 2.6s ease-in-out infinite alternate}
-@keyframes cl-titila{0%{transform:scale(1,1)}50%{transform:scale(.92,1.08)}100%{transform:scale(1.05,.95)}}
-@media (prefers-reduced-motion:reduce){.cl-velas .llama{animation:none}}
+.cl-hero .cl-foto{position:absolute;inset:0;z-index:-2;background:var(--vino)}
+.cl-foto img{object-position:center 12%}
+.cl-hero .cl-foto figcaption{top:8px;bottom:auto;color:#fff;text-shadow:0 1px 3px #000}
 .cl-hero::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,rgba(42,22,32,0) 30%,rgba(42,22,32,.85) 100%)}
 .cl-copy{width:100%;max-width:760px;margin:0 auto;padding:70px 20px 34px;color:var(--cera)}
 .cl-kicker{margin:0;font-size:13px;font-weight:700;color:var(--llama)}

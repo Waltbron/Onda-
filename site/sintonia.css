@@ -81,6 +81,9 @@
 .teclas a.t-candle::before{background:#eeb02f}.teclas a.t-playa::before{background:#12917f}.teclas a.tecla-radio::before{background:var(--cobalt)}
 .teclas a:is(:active,.hundida){transform:translateY(3px);box-shadow:none}
 .teclas a[hidden]{display:none}
+.teclas a.hundida:not(.tecla-radio)::before{animation:tecla-carga .5s ease-in-out infinite alternate}
+@keyframes tecla-carga{from{transform:scaleX(.45);opacity:.5}to{transform:scaleX(1.5)}}
+@media(prefers-reduced-motion:reduce){.teclas a.hundida:not(.tecla-radio)::before{animation:none}}
 @media(prefers-reduced-motion:no-preference){.teclas a{transition:transform .09s ease-in,box-shadow .09s ease-in}}
 
 /* Sintonizador compacto, al bajar */

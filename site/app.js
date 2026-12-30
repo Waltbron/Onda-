@@ -512,11 +512,14 @@ if(/(^|\.)githack\.com$/.test(location.hostname))document.querySelectorAll('a[hr
  b.addEventListener('click',()=>{const nuevo=root.dataset.radio==='noche'?'dia':'noche';root.dataset.radio=nuevo;try{nuevo===ondaModoHora()?localStorage.removeItem('onda-modo'):localStorage.setItem('onda-modo',nuevo)}catch(e){}pintar()});
  document.addEventListener('visibilitychange',()=>{if(document.hidden)return;let m;try{m=localStorage.getItem('onda-modo')}catch(e){}root.dataset.radio=m==='dia'||m==='noche'?m:ondaModoHora();pintar()});
  pintar()})();
-// Las teclas se hunden como las de una radio y recién ahí abren su página (menos de dos décimas).
+// Las teclas se hunden como las de una radio y abren su página en el mismo toque; la rayita late mientras carga.
 (()=>{const teclas=document.querySelector('.teclas');if(!teclas)return;
- teclas.addEventListener('click',ev=>{const a=ev.target.closest('a');if(!a||ev.defaultPrevented||ev.button||ev.metaKey||ev.ctrlKey||ev.shiftKey||ev.altKey||matchMedia('(prefers-reduced-motion: reduce)').matches)return;ev.preventDefault();a.classList.add('hundida');setTimeout(()=>location.assign(a.href),140)});
+ let soltar=0;const arriba=()=>{clearTimeout(soltar);teclas.querySelectorAll('.hundida').forEach(k=>k.classList.remove('hundida'))};
+ teclas.addEventListener('click',ev=>{const a=ev.target.closest('a');if(!a||ev.defaultPrevented||ev.button||ev.metaKey||ev.ctrlKey||ev.shiftKey||ev.altKey)return;arriba();a.classList.add('hundida');soltar=setTimeout(arriba,8000)});
+ // Se adelantan las páginas de las teclas cuando el teléfono está libre (pesan poco), salvo con ahorro de datos.
+ if(!navigator.connection?.saveData)(window.requestIdleCallback||(f=>setTimeout(f,2000)))(()=>teclas.querySelectorAll('a[href^="/"]').forEach(a=>{const l=document.createElement('link');l.rel='prefetch';l.href=a.getAttribute('href');document.head.append(l)}));
  // Al volver atrás la tecla vuelve a su lugar.
- addEventListener('pageshow',()=>teclas.querySelectorAll('.hundida').forEach(k=>k.classList.remove('hundida')))})();
+ addEventListener('pageshow',arriba)})();
 // Especiales de temporada en la portada: cada acceso se oculta solo después de su fecha (data-hasta, hora de Uruguay).
 (function(){const hoy=uyToday();let quedan=0;document.querySelectorAll('.especial[data-hasta]').forEach(a=>{if(a.dataset.hasta<hoy)a.hidden=true;else quedan++});document.querySelectorAll('.mobile-menu-especial[data-hasta]').forEach(a=>{if(a.dataset.hasta<hoy)a.hidden=true});const s=$('especiales');if(s&&!quedan)s.hidden=true;
 // Menú del celular: se cierra al elegir una opción o al tocar fuera.

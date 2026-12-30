@@ -61,25 +61,48 @@ html[data-radio="noche"] .rd-logo img{filter:invert(1) hue-rotate(180deg)}
 .rd-aguja{position:absolute;bottom:14px;width:3.5px;height:30px;margin-left:-1.75px;border-radius:2px;background:var(--accent);transition:left .45s cubic-bezier(.3,1.3,.5,1)}
 .rd-gab.al-aire .rd-aguja{box-shadow:0 0 9px 2px var(--accent)}
 
-/* Las emisoras: primero las que suenan acá, destacadas. */
+/* Las emisoras: primero las que suenan acá, grandes y de color; el resto, chicas. */
 .rd-hoja h3{margin:22px 0 10px;font:400 24px/1.1 var(--serif);letter-spacing:-.3px}
-.rd-emisoras{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-.rd-card{display:flex;flex-direction:column;align-items:flex-start;gap:3px;min-height:82px;padding:11px 13px;border:1px solid var(--tecla-borde);border-radius:14px;background:var(--tecla);box-shadow:0 3px 0 var(--tecla-base);color:var(--ink);font:400 14px/1.25 var(--sans);text-align:left;text-decoration:none;cursor:pointer}
-.rd-card b{font-size:15px}
-.rd-num{font:400 25px/1 var(--serif);color:var(--cobalt)}
-.rd-card small{display:flex;align-items:center;gap:6px;margin-top:auto;font-size:12.5px;color:var(--quiet)}
-.rd-card small svg{width:13px;height:13px;fill:currentColor;flex:none}
+.rd-hoja h3.rd-chico{font:800 12px/1.4 var(--sans);letter-spacing:.6px;text-transform:uppercase;color:var(--quiet)}
+.rd-emisoras{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.rd-suenan{grid-template-columns:1fr;gap:13px}
+.rd-card{display:flex;flex-direction:column;align-items:flex-start;gap:3px;min-width:0;min-height:60px;padding:8px 10px;border:1px solid var(--tecla-borde);border-radius:11px;background:var(--tecla);box-shadow:0 2px 0 var(--tecla-base);color:var(--ink);font:400 14px/1.25 var(--sans);text-align:left;text-decoration:none;cursor:pointer}
+.rd-card b{font-size:12px;line-height:1.2}
+.rd-num{font:400 18px/1 var(--serif);color:var(--cobalt);font-variant-numeric:tabular-nums}
 .rd-card.elegida{border-color:var(--cobalt)}
-.rd-suenan .rd-card{min-height:104px;border:2px solid var(--accent);background:color-mix(in srgb,var(--accent) 8%,var(--tecla))}
-.rd-suenan .rd-num{font-size:34px}
-.rd-suenan b{font-size:16px}
-.rd-suenan small{font-weight:800;color:var(--accent)}
-.rd-suenan .rd-card.sonando{transform:translateY(3px);box-shadow:none;background:color-mix(in srgb,var(--accent) 16%,var(--tecla))}
+.rd-suenan .rd-card{flex-direction:row;align-items:center;gap:14px;min-height:92px;padding:14px 14px 14px 18px;border:0;border-radius:20px;background:linear-gradient(120deg,#F76457 0%,#FF9170 100%);box-shadow:0 5px 0 #c4463b,0 12px 22px #f7645733;color:#131B2C}
+.rd-suenan .rd-num{font-size:42px;letter-spacing:-1px;color:#131B2C}
+.rd-info{flex:1;min-width:0;display:flex;flex-direction:column;gap:4px}
+.rd-suenan b{font-size:17px}
+.rd-suenan small{display:flex;align-items:center;gap:6px;font-size:12.5px;font-weight:700}
+.rd-play{flex:none;width:54px;height:54px;display:grid;place-items:center;border-radius:50%;background:#FFFDF8;color:#131B2C;box-shadow:0 3px 0 #131b2c26}
+.rd-play svg{width:28px;height:28px;fill:currentColor}
+.rd-play .d,.rd-card.sonando .rd-play .p{display:none}
+.rd-card.sonando .rd-play .d{display:block}
+.rd-suenan .rd-card.sonando{transform:translateY(4px);box-shadow:0 1px 0 #c4463b;background:#131B2C;color:#FAF7EF}
+html[data-radio="noche"] .rd-suenan .rd-card.sonando{background:#27395f}
+.rd-suenan .rd-card.sonando .rd-num{color:#FF8F7E}
+.rd-suenan .rd-card.sonando .rd-play{background:#F76457}
 .rd-card i{display:none;align-items:flex-end;gap:2px;height:13px}
-.rd-card i s{width:3px;height:100%;border-radius:2px;background:var(--accent);transform:scaleY(.5);transform-origin:bottom}
+.rd-card i s{width:3px;height:100%;border-radius:2px;background:#FF8F7E;transform:scaleY(.5);transform-origin:bottom}
 .rd-card.sonando i{display:flex}
-.rd-card.sonando small svg{display:none}
-.rd-card.al-aire i s,.rd-barra-ver b{overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+.rd-card.al-aire i s{animation:rd-nivel .9s ease-in-out infinite alternate}
+.rd-card.al-aire i s:nth-child(2){animation-duration:.6s;animation-delay:-.3s}
+.rd-card.al-aire i s:nth-child(3){animation-duration:.75s;animation-delay:-.5s}
+.rd-nota{margin:16px 0 0;font-size:12.5px;line-height:1.5;color:var(--quiet);font-style:italic}
+.rd-nota a{color:var(--cobalt)}
+
+/* La barra que queda abajo mientras suena */
+.rd-barra{position:fixed;z-index:15;left:10px;right:10px;bottom:calc(10px + env(safe-area-inset-bottom));display:flex;align-items:center;max-width:500px;margin:0 auto;border:1px solid var(--gab-borde);border-radius:16px;background:var(--gabinete);box-shadow:0 8px 24px #0b122240;color:var(--ink)}
+.rd-barra[hidden]{display:none}
+.rd-barra-ver{flex:1;min-width:0;display:flex;align-items:center;gap:9px;min-height:54px;padding:0 6px 0 16px;border:0;background:none;color:inherit;font:700 14px var(--sans);text-align:left;cursor:pointer}
+.rd-barra-ver i{flex:none;display:flex;align-items:flex-end;gap:2px;height:14px}
+.rd-barra-ver s{width:3px;height:100%;border-radius:2px;background:var(--accent);transform:scaleY(.3);transform-origin:bottom}
+.rd-barra.al-aire s{animation:rd-nivel .9s ease-in-out infinite alternate}
+.rd-barra.al-aire s:nth-child(2){animation-duration:.6s;animation-delay:-.3s}
+.rd-barra.al-aire s:nth-child(3){animation-duration:.75s;animation-delay:-.5s}
+@keyframes rd-nivel{to{transform:scaleY(1)}}
+.rd-barra-ver b{overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
 .rd-barra-ver span{flex:none;font-weight:500;font-size:12.5px;color:var(--quiet)}
 .rd-barra-parar{flex:none;width:54px;height:54px;display:grid;place-items:center;border:0;background:none;color:var(--cobalt);cursor:pointer}
 body.con-radio{padding-bottom:76px}

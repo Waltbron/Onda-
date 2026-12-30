@@ -12,10 +12,6 @@ html[data-radio="noche"] .decision-panel{box-shadow:none;border-color:var(--line
 html[data-radio="noche"] .choice.active,html[data-radio="noche"] .filter-done{color:#101a2d}
 html[data-radio="noche"] .editor-note{color:var(--quiet)}
 html[data-radio="noche"] .manifesto{background:var(--paper2)}
-html[data-radio="noche"] .especial+.especial{background:#1f3f8f}
-html[data-radio="noche"] .especial.especial-playa{background:#0c5b54}
-html[data-radio="noche"] .especial.especial-candle{background:radial-gradient(120% 140% at 85% 110%,#5A3220 0%,#1C1626 55%,#0E0F1A 100%)}
-html[data-radio="noche"] .especial:first-child{color:#131b2c}
 html[data-radio="noche"] .save-btn,html[data-radio="noche"] .seguir-acciones a,html[data-radio="noche"] .map-panel{background:var(--boton);color:var(--ink);border-color:var(--gab-borde)}
 html[data-radio="noche"] .save-btn.on{color:var(--accent);border-color:var(--accent)}
 html[data-radio="noche"] .soon-badge,html[data-radio="noche"] .soon-badge.is-today{background:var(--boton);color:var(--ink)}
