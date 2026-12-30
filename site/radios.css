@@ -75,7 +75,7 @@ html[data-radio="noche"] .rd-logo img{filter:invert(1) hue-rotate(180deg)}
 .rd-suenan small{font-weight:800;color:var(--accent)}
 .rd-suenan .rd-card.sonando{transform:translateY(3px);box-shadow:none;background:color-mix(in srgb,var(--accent) 16%,var(--tecla))}
 .rd-card i{display:none;align-items:flex-end;gap:2px;height:13px}
-.rd-card i s{width:3px;height:100%;border-radius:2px;background:var(--accent);transform:scaleY(.3);transform-origin:bottom}
+.rd-card i s{width:3px;height:100%;border-radius:2px;background:var(--accent);transform:scaleY(.5);transform-origin:bottom}
 .rd-card.sonando i{display:flex}
 .rd-card.sonando small svg{display:none}
 .rd-card.al-aire i s,.rd-barra-ver b{overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
