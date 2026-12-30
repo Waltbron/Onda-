@@ -7,6 +7,7 @@ import {precioDeOferta, organizadorDe} from './datos-evento.mjs';
 import path from 'node:path';
 import {runInNewContext} from 'node:vm';
 import {INDEXAR_EN_GOOGLE} from './indexacion.mjs';
+import {estacionHead, estacionHeader} from './estaciones.mjs';
 
 const ROOT = path.resolve(path.dirname(new URL(import.meta.url).pathname), '..');
 const SITE = path.join(ROOT, 'site');
@@ -122,6 +123,13 @@ function follow(e) {
 }
 const out = (href, label, cls = '') => `<a${cls ? ` class="${cls}"` : ''} href="${esc(href)}" rel="nofollow noopener" target="_blank">${label}</a>`;
 
+// La fecha como en la agenda: número grande y día. Si dura varios días, el rango escrito.
+function fechaGrande(e) {
+  const d = day(e.date);
+  if (e.endDate && e.endDate !== e.date) return `<div class="f-fecha"><strong>Fecha</strong>${esc(dateLabel(e))}</div>`;
+  return `<div class="f-fecha"><strong>Fecha</strong><b>${d.day}</b> ${esc(d.weekday + ' · ' + d.month)}</div>`;
+}
+
 // Ficha estática: liviana, se lee sin JavaScript y lleva al plan dentro de la agenda con un toque.
 function page(e) {
   const url = `${ORIGIN}/e/${e.id}/`;
@@ -170,19 +178,16 @@ function page(e) {
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=DM+Serif+Display&display=swap">
 <link rel="stylesheet" href="/guias.css">
+${estacionHead()}<link rel="stylesheet" href="/ficha.css?v=se1">
 ${ld ? `<script type="application/ld+json">${ld}</script>\n` : ''}</head>
-<body>
-<header class="g-header">
-<a class="wordmark" href="/" aria-label="ONDA, inicio"><img src="/favicon.svg" alt="" width="34" height="34"><span aria-hidden="true">NDA</span></a>
-<nav aria-label="Guías"><a href="/que-hacer-hoy-punta-del-este/">Hoy</a><a href="/que-hacer-este-finde-maldonado-punta-del-este/">Este finde</a><a href="/planes-gratis-maldonado/">Gratis</a><a href="/agenda-punta-del-este-maldonado/">Agenda</a></nav>
-</header>
-<main class="g-main g-ficha">
+<body class="estacion g-plan">
+${estacionHeader({lang: 'es', L: {home: '/'}, homeLabel: 'ONDA, inicio', langNav: '', switchLabel: 'Idioma', actual: '', hrefDe: x => `/${x.slug}/`})}<main class="g-main g-ficha">
 ${cover(e)}
 <p class="f-kicker">${esc([e.category || 'Plan', e.city].filter(Boolean).join(' · '))}</p>
 <h1>${esc(e.title)}</h1>
 ${e.description ? `<p class="lead">${esc(e.description)}</p>` : ''}
-<div class="f-grid">
-${fact('Fecha', dateLabel(e))}
+<div class="f-grid${e.endDate && e.endDate !== e.date ? ' varios-dias' : ''}">
+${fechaGrande(e)}
 ${fact('Hora', hour)}
 ${fact('Lugar', placeLabel(e))}
 ${fact('Precio', price)}
@@ -202,7 +207,7 @@ ${follow(e)}
 <div class="f-links"><a class="more" href="${esc(app)}">Ver en la agenda de ONDA</a></div>
 ${upcoming(e) && e.category === 'Fiestas' ? `<details class="vuelta"><summary>¿Cómo volvés?</summary><p>En temporada, a la salida de una fiesta los autos pueden demorar y salir caros. Conviene dejar la vuelta resuelta antes de ir.</p><p class="vuelta-acciones"><a href="https://wa.me/?text=${encodeURIComponent(`¿Cómo volvemos de ${e.title} (${placeLabel(e)})? ¿Quién maneja, quién pide auto y a qué hora salimos?`)}" rel="noopener" target="_blank">Coordinar con el grupo</a><a href="https://repartija.app/" rel="noopener" target="_blank">Dividir el viaje en Repartija</a></p></details>` : ''}
 </main>
-<footer class="g-footer"><p><a href="/">ONDA</a>, la agenda de Punta del Este, Maldonado y alrededores. Confirmá horario y precio en la fuente antes de salir.</p></footer>
+<footer class="g-footer"><nav class="f-guias" aria-label="Guías"><a href="/que-hacer-hoy-punta-del-este/">Hoy</a><a href="/que-hacer-este-finde-maldonado-punta-del-este/">Este finde</a><a href="/planes-gratis-maldonado/">Gratis</a><a href="/agenda-punta-del-este-maldonado/">Agenda completa</a></nav><p><a href="/">ONDA</a>, la agenda de Punta del Este, Maldonado y alrededores. Confirmá horario y precio en la fuente antes de salir.</p></footer>
 </body>
 </html>
 `;
