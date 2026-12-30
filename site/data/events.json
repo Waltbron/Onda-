@@ -11125,13 +11125,13 @@
     "address": "Punta del Este, Maldonado, Uruguay",
     "cost": "Precio a confirmar",
     "priceTier": "sin-informar",
-    "description": "Corrida San Fernando desde la parada 17 de la Rambla Claudio Williman: 5K participativa a las 19:30 (cupos agotados) y 10K competitiva a las 21:00.",
-    "note": "Fecha según la Intendencia de Maldonado. Horarios y cupos según Montevideo Portal (28/12/2026).",
+    "description": "Corrida San Fernando desde la parada 17 de la Rambla Claudio Williman: 5K participativa a las 19:30 y 10K competitiva a las 21:00. Cupos agotados.",
+    "note": "Fecha según la Intendencia de Maldonado. Horarios, largada y cupos agotados según la Intendencia (29/12/2026).",
     "tags": [
       "deporte"
     ],
     "sourceName": "Intendencia de Maldonado · Turismo Deportivo",
-    "sourceUrl": "https://maldonado.gub.uy/turismo-deportivo",
+    "sourceUrl": "https://maldonado.gub.uy/noticias/corrida-san-fernando-se-agotaron-todos-los-cupos",
     "confidence": "A"
   },
   {
@@ -11940,7 +11940,7 @@
     "confidence": "B",
     "status": "verificado",
     "checkedAt": "2026-12-30",
-    "lastSeenAt": "2026-12-30T23:41:30.314Z",
+    "lastSeenAt": "2026-12-30T23:45:22.994Z",
     "evidence": [
       {
         "field": "date",
@@ -11997,7 +11997,7 @@
     "confidence": "B",
     "status": "verificado",
     "checkedAt": "2026-12-30",
-    "lastSeenAt": "2026-12-30T23:41:30.314Z",
+    "lastSeenAt": "2026-12-30T23:45:22.994Z",
     "evidence": [
       {
         "field": "date",
@@ -12050,7 +12050,7 @@
     "confidence": "B",
     "status": "verificado",
     "checkedAt": "2026-12-30",
-    "lastSeenAt": "2026-12-30T23:41:30.314Z",
+    "lastSeenAt": "2026-12-30T23:45:22.994Z",
     "evidence": [
       {
         "field": "date",
@@ -12107,7 +12107,7 @@
     "confidence": "B",
     "status": "verificado",
     "checkedAt": "2026-12-30",
-    "lastSeenAt": "2026-12-30T23:41:30.314Z",
+    "lastSeenAt": "2026-12-30T23:45:22.994Z",
     "evidence": [
       {
         "field": "date",
@@ -12160,7 +12160,7 @@
     "confidence": "B",
     "status": "verificado",
     "checkedAt": "2026-12-30",
-    "lastSeenAt": "2026-12-30T23:41:30.314Z",
+    "lastSeenAt": "2026-12-30T23:45:22.994Z",
     "evidence": [
       {
         "field": "date",
@@ -12213,7 +12213,7 @@
     "confidence": "B",
     "status": "verificado",
     "checkedAt": "2026-12-30",
-    "lastSeenAt": "2026-12-30T23:41:30.314Z",
+    "lastSeenAt": "2026-12-30T23:45:22.994Z",
     "evidence": [
       {
         "field": "date",
@@ -12266,7 +12266,7 @@
     "confidence": "B",
     "status": "verificado",
     "checkedAt": "2026-12-30",
-    "lastSeenAt": "2026-12-30T23:41:30.314Z",
+    "lastSeenAt": "2026-12-30T23:45:22.994Z",
     "evidence": [
       {
         "field": "date",
@@ -12319,7 +12319,7 @@
     "confidence": "B",
     "status": "verificado",
     "checkedAt": "2026-12-30",
-    "lastSeenAt": "2026-12-30T23:41:30.314Z",
+    "lastSeenAt": "2026-12-30T23:45:22.994Z",
     "evidence": [
       {
         "field": "date",
@@ -12372,7 +12372,7 @@
     "confidence": "B",
     "status": "verificado",
     "checkedAt": "2026-12-30",
-    "lastSeenAt": "2026-12-30T23:41:30.314Z",
+    "lastSeenAt": "2026-12-30T23:45:22.994Z",
     "evidence": [
       {
         "field": "date",
@@ -12429,7 +12429,7 @@
     "confidence": "B",
     "status": "verificado",
     "checkedAt": "2026-12-30",
-    "lastSeenAt": "2026-12-30T23:41:30.314Z",
+    "lastSeenAt": "2026-12-30T23:45:22.994Z",
     "evidence": [
       {
         "field": "date",
@@ -12600,7 +12600,7 @@
     "confidence": "B",
     "status": "verificado",
     "checkedAt": "2026-12-30",
-    "lastSeenAt": "2026-12-30T23:41:30.314Z",
+    "lastSeenAt": "2026-12-30T23:45:22.994Z",
     "evidence": [
       {
         "field": "date",
@@ -12657,7 +12657,7 @@
     "confidence": "B",
     "status": "verificado",
     "checkedAt": "2026-12-30",
-    "lastSeenAt": "2026-12-30T23:41:30.314Z",
+    "lastSeenAt": "2026-12-30T23:45:22.994Z",
     "evidence": [
       {
         "field": "date",
@@ -12829,7 +12829,7 @@
     "confidence": "B",
     "status": "verificado",
     "checkedAt": "2026-12-30",
-    "lastSeenAt": "2026-12-30T23:41:30.314Z",
+    "lastSeenAt": "2026-12-30T23:45:22.994Z",
     "evidence": [
       {
         "field": "date",
@@ -12886,7 +12886,7 @@
     "confidence": "B",
     "status": "verificado",
     "checkedAt": "2026-12-30",
-    "lastSeenAt": "2026-12-30T23:41:30.314Z",
+    "lastSeenAt": "2026-12-30T23:45:22.994Z",
     "evidence": [
       {
         "field": "date",
