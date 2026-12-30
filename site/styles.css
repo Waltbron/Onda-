@@ -414,6 +414,7 @@
 .especial-credito{position:absolute;right:10px;bottom:8px;font-size:9px;font-weight:600;opacity:.8;text-shadow:0 1px 3px #000}
 .especial-candle .especial-fecha,.especial-candle .especial-datos{color:#FFC46B}.especial-candle .especial-cta{background:#FFC46B}
 .especial-ny .especial-fecha{color:#FF9B8F}.especial-ny .especial-cta{background:var(--accent,#f76457)}.especial.especial-foto-card.especial-playa{background:#0B2E2B}.especial-playa .especial-fecha{color:#7FE0D0}.especial-playa .especial-cta{background:#7FE0D0}
+.especial.especial-ny::before,.especial.especial-playa::before{background:linear-gradient(0deg,rgba(8,14,26,.93) 0%,rgba(8,14,26,.6) 42%,rgba(8,14,26,0) 82%)}
 .especial-medio{background:#1A0F0B}.especial-medio .especial-fecha,.especial-medio .especial-datos{color:#FF9B73}.especial-medio .especial-cta{background:#FF8A5C}
 .especial-medio .especial-foto{object-position:center 45%}
 @media(max-width:720px){.especial.especial-foto-card{min-height:340px;padding:22px 18px 30px}.especial-foto-card strong{font-size:32px}}
