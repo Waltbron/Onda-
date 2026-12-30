@@ -3,7 +3,7 @@
 // Si la señal se corta o no arranca, reintenta dos veces antes de avisar. Recuerda la última emisora en el teléfono.
 // Lista revisada a mano el 30/12/2026: «s» (suena acá) solo si el reproductor es de la radio y sus condiciones no lo
 // prohíben; las demás se abren en su web. Las que suenan acá van en «En la onda» con tecla grande; «o» marca solo a la
-// que nos autorizó por escrito: va primera y con su sello.
+// que nos autorizó por escrito: va primera. Es un dato interno, no se muestra al oyente.
 (function () {
   var R = [
     {id: 'sol', f: 91.7, n: 'Cadena del Sol', l: 'Rocha', w: 'https://cadenadelsolfm.com/'}, // su señal no arrancó en la prueba del 30/12
@@ -195,13 +195,12 @@
       '<path class="rd-onda rd-eco" d="' + trazo(32, 5, 70, 5) + '"/><path class="rd-onda rd-limpia" d="' + trazo(32, 7, 0, 5) + '"/><path class="rd-onda rd-ruido" d="' + trazo(32, 3, 0, 4, true) + '"/></svg>';
   }
 
-  // En la onda: las que suenan acá, con tecla grande (la que nos autorizó lleva sello). Otras: teclas chicas que abren su web.
+  // En la onda: las que suenan acá, con tecla grande. Otras: teclas chicas que abren su web.
   var PLAY = '<span class="rd-play" aria-hidden="true"><svg class="p" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg><svg class="d" viewBox="0 0 24 24"><rect x="6.5" y="6.5" width="11" height="11" rx="1.5"/></svg></span>';
   var NIVEL = '<i aria-hidden="true"><s></s><s></s><s></s></i>';
   function grande(r) {
     return '<button type="button" class="rd-card" data-id="' + r.id + '"><span class="rd-num">' + r.f.toFixed(1) + '<small>FM</small></span>' +
-      '<span class="rd-info"><b>' + r.n + '</b><small>' + NIVEL + '<span data-pie data-pre="' + r.l + ' · ">' + r.l + ' · ' + T('Suena acá') + '</span></small>' +
-      (r.o ? '<em class="rd-sello"><span aria-hidden="true">✓</span> ' + T('Nos autorizó') + '</em>' : '') + '</span>' + PLAY + '</button>';
+      '<span class="rd-info"><b>' + r.n + '</b><small>' + NIVEL + '<span data-pie data-pre="' + r.l + ' · ">' + r.l + ' · ' + T('Suena acá') + '</span></small>' + '</span>' + PLAY + '</button>';
   }
   function tarjeta(r) {
     return '<a class="rd-card" data-id="' + r.id + '" href="' + r.w + '" target="_blank" rel="noopener" title="' + T('Abrir la web de {n}', {n: r.n}) + '"><span class="rd-num">' + r.f.toFixed(1) + '</span><b>' + r.n + '</b>' +
