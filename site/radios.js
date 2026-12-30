@@ -2,7 +2,8 @@
 // Sigue sonando mientras se recorre la agenda (misma página); no hay servidor ni copia del audio.
 // Si la señal se corta o no arranca, reintenta dos veces antes de avisar. Recuerda la última emisora en el teléfono.
 // Lista revisada a mano el 30/12/2026: «s» (suena acá) solo si el reproductor es de la radio y sus condiciones no lo
-// prohíben; las demás se abren en su web. «o» (En la onda) solo si la radio nos autorizó: va con tecla grande.
+// prohíben; las demás se abren en su web. Las que suenan acá van en «En la onda» con tecla grande; «o» marca solo a la
+// que nos autorizó por escrito: va primera y con su sello.
 (function () {
   var R = [
     {id: 'sol', f: 91.7, n: 'Cadena del Sol', l: 'Rocha', w: 'https://cadenadelsolfm.com/'}, // su señal no arrancó en la prueba del 30/12
@@ -194,18 +195,17 @@
       '<path class="rd-onda rd-eco" d="' + trazo(32, 5, 70, 5) + '"/><path class="rd-onda rd-limpia" d="' + trazo(32, 7, 0, 5) + '"/><path class="rd-onda rd-ruido" d="' + trazo(32, 3, 0, 4, true) + '"/></svg>';
   }
 
-  // En la onda: las que nos autorizaron, con tecla grande. Otras: teclas chicas que dicen si suenan acá o abren su web.
+  // En la onda: las que suenan acá, con tecla grande (la que nos autorizó lleva sello). Otras: teclas chicas que abren su web.
   var PLAY = '<span class="rd-play" aria-hidden="true"><svg class="p" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg><svg class="d" viewBox="0 0 24 24"><rect x="6.5" y="6.5" width="11" height="11" rx="1.5"/></svg></span>';
   var NIVEL = '<i aria-hidden="true"><s></s><s></s><s></s></i>';
   function grande(r) {
     return '<button type="button" class="rd-card" data-id="' + r.id + '"><span class="rd-num">' + r.f.toFixed(1) + '<small>FM</small></span>' +
-      '<span class="rd-info"><b>' + r.n + '</b><small>' + NIVEL + '<span data-pie data-pre="' + r.l + ' · ">' + r.l + ' · ' + T('Suena acá') + '</span></small></span>' + PLAY + '</button>';
+      '<span class="rd-info"><b>' + r.n + '</b><small>' + NIVEL + '<span data-pie data-pre="' + r.l + ' · ">' + r.l + ' · ' + T('Suena acá') + '</span></small>' +
+      (r.o ? '<em class="rd-sello"><span aria-hidden="true">✓</span> ' + T('Nos autorizó') + '</em>' : '') + '</span>' + PLAY + '</button>';
   }
   function tarjeta(r) {
-    var num = '<span class="rd-num">' + r.f.toFixed(1) + '</span><b>' + r.n + '</b>';
-    if (!r.s) return '<a class="rd-card" data-id="' + r.id + '" href="' + r.w + '" target="_blank" rel="noopener" title="' + T('Abrir la web de {n}', {n: r.n}) + '">' + num +
+    return '<a class="rd-card" data-id="' + r.id + '" href="' + r.w + '" target="_blank" rel="noopener" title="' + T('Abrir la web de {n}', {n: r.n}) + '"><span class="rd-num">' + r.f.toFixed(1) + '</span><b>' + r.n + '</b>' +
       '<small><span aria-hidden="true">↗</span> ' + T('Se escucha en su web') + '</small></a>';
-    return '<button type="button" class="rd-card aca" data-id="' + r.id + '">' + num + '<small><span aria-hidden="true">▶</span><span data-pie>' + T('Suena acá') + '</span></small></button>';
   }
 
   function crear() {
@@ -214,8 +214,8 @@
     [88, 92, 96, 100, 104, 108].forEach(function (f) { marcas += '<b style="left:' + x(f) + '">' + f + '</b>'; });
     R.forEach(function (r) { marcas += '<u style="left:' + x(r.f) + '"></u>'; });
     var logo = document.querySelector('.site-header .wordmark img');
-    var suenan = R.filter(function (r) { return r.s; }), enOnda = R.filter(function (r) { return r.o; });
-    var otras = suenan.filter(function (r) { return !r.o; }).concat(R.filter(function (r) { return !r.s; }));
+    var suenan = R.filter(function (r) { return r.o; }).concat(R.filter(function (r) { return r.s && !r.o; }));
+    var otras = R.filter(function (r) { return !r.s; });
     hoja = document.createElement('dialog');
     hoja.className = 'rd-hoja';
     hoja.setAttribute('aria-labelledby', 'rdTitulo');
@@ -229,8 +229,8 @@
       '<div class="rd-mando"><a class="rd-perilla" target="_blank" rel="noopener">' + ICONOS + '</a><span data-accion aria-hidden="true"></span></div></div>' +
       '<div class="rd-dial" aria-hidden="true">' + marcas + '<span class="rd-aguja"></span></div></section>' +
       '<h3 class="rd-titulo">' + T('En la onda.') + '<svg viewBox="0 0 64 20" aria-hidden="true"><path d="M3 13C13 1 22 3 32 10s19 9 29-3"/></svg></h3>' +
-      '<p class="rd-bajada">' + T('Emisoras que acompañan el proyecto y nos autorizan a reproducir su señal en ONDA.') + '</p>' +
-      '<div class="rd-emisoras rd-enonda">' + enOnda.map(grande).join('') + '</div>' +
+      '<p class="rd-bajada">' + T('Suenan directo en ONDA.') + '</p>' +
+      '<div class="rd-emisoras rd-enonda">' + suenan.map(grande).join('') + '</div>' +
       '<h3 class="rd-otras">' + T('Otras emisoras') + '</h3><div class="rd-emisoras">' + otras.map(tarjeta).join('') + '</div>' +
       '<p class="rd-nota">' + T('Cada emisora transmite desde su servicio oficial y usa tus datos. ONDA no guarda ni retransmite el audio.') + ' ' +
       suenan.map(function (r) { var d = r.w.split('/')[2].replace('www.', ''); return '<a href="' + r.w + '" target="_blank" rel="noopener">' + d + '</a>'; }).join(' · ') + '</p></div>';
