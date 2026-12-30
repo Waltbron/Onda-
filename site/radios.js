@@ -13,7 +13,7 @@
     {id: 'aspen', f: 103.5, n: 'Aspen Punta', l: 'Punta del Este', w: 'https://www.aspenpunta.com/'},
     {id: 'voces', f: 104.5, n: 'FM Voces', l: 'Maldonado', w: 'https://fmvoces.com/'},
     {id: 'mar', f: 106.5, n: 'Cadena del Mar', l: 'Maldonado', w: 'https://cadenadelmar.uy/', s: 'https://radios.solumedia.com/6454/stream'},
-    {id: 'gente', f: 107.1, n: 'FM Gente', l: 'Maldonado', w: 'https://www.fmgente.com.uy/online'}
+    {id: 'gente', f: 107.1, n: 'FM Gente', l: 'Maldonado', w: 'https://www.fmgente.com.uy/online', s: 'https://cast1.asurahosting.com/proxy/btsasalv/stream'} // autorizada por la radio por mail el 30/12
   ];
   // Idiomas: /en/ y /pt/ traen los textos en ONDA_I18N (site/i18n/); sin paquete queda en español.
   var T = function (s, v) {
