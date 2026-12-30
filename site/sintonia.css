@@ -77,6 +77,8 @@
 .teclas{display:flex;gap:5px;margin-top:7px;padding-bottom:3px}
 .teclas a{position:relative;flex:1 1 0;min-width:0;display:grid;place-items:center;min-height:44px;padding:8px 4px 2px;border:1px solid var(--tecla-borde);border-radius:10px;background:var(--tecla);color:var(--ink);box-shadow:0 3px 0 var(--tecla-base);font:700 13px/1.1 var(--sans);text-align:center;text-decoration:none}
 .teclas a::before{content:'';position:absolute;top:7px;left:calc(50% - 11px);width:22px;height:3px;border-radius:2px;background:var(--accent)}
+/* Cada destino con su color: Candlelight ámbar, la playa verde, las radios azul. */
+.teclas a.t-candle::before{background:#eeb02f}.teclas a.t-playa::before{background:#12917f}.teclas a.tecla-radio::before{background:var(--cobalt)}
 .teclas a:is(:active,.hundida){transform:translateY(3px);box-shadow:none}
 .teclas a[hidden]{display:none}
 @media(prefers-reduced-motion:no-preference){.teclas a{transition:transform .09s ease-in,box-shadow .09s ease-in}}
