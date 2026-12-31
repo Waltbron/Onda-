@@ -3,6 +3,10 @@
 // Los datos de cada plan (título, descripción, lugar, precio) quedan en español, como vienen de la fuente.
 globalThis.ONDA_I18N={lang:"en",locale:"en-US",
 t:{
+"El sol se pone {t}":"Sunset {t}",
+"Ese día":"That day",
+"Fuente: {s} · Entradas: {t}. ONDA no vende entradas.":"Source: {s} · Tickets: {t}. ONDA does not sell tickets.",
+"Fuente: {s}. ONDA no vende entradas.":"Source: {s}. ONDA does not sell tickets.",
 "reconectando…":"reconnecting…",
 "Sintonizada":"Tuned in","En la onda.":"On the wave.","La playa":"The beach","Otras emisoras":"Other stations","Se escucha en su web":"Plays on its website","Suenan directo en ONDA.":"They play right here on ONDA.","Radios del Este":"Radio from the East","Parar":"Stop","Escuchar":"Listen","Abrir web":"Open website","Sonando · tocá para parar":"Playing · tap to stop","Cada emisora transmite desde su servicio oficial y usa tus datos. ONDA no guarda ni retransmite el audio.":"Each station streams from its official service and uses your data. ONDA does not store or rebroadcast the audio.","en el aire":"on air","sintonizando…":"tuning in…","tocá para escuchar":"tap to listen","se escucha en su web":"plays on its website","no responde, probá en su web":"not responding, try its website","Parar {n}":"Stop {n}","Escuchar {n}":"Listen to {n}","Abrir la web de {n}":"Open the {n} website","ONDA · Radios del Este":"ONDA · Radio from the East","Agenda":"Events","Radios del Este, en vivo":"Live radio from the East","Sintonizá":"Tune into","el Este.":"the East.","Receptor":"Radio receiver","Emisoras":"Stations","Suena acá":"Plays here","Se abre en su web":"Opens on its website","El audio sale directo de cada radio a tu teléfono y usa tus datos. ONDA no lo guarda ni lo retransmite. Las marcas y la programación son de cada emisora:":"Audio goes straight from each station to your phone and uses your data. ONDA does not store or rebroadcast it. Brands and programming belong to each station:","Parar la radio":"Stop the radio",
 "Modo día":"Day mode","Modo noche":"Night mode",

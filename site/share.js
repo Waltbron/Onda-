@@ -49,7 +49,6 @@
       e.cost?'🎟️ '+String(e.cost).trim():'',
       // El enlace a ONDA va primero: WhatsApp arma la vista previa con el primer enlace del mensaje.
       '🔗 '+permalink(pageUrl,e.id),
-      T('🗺️ Cómo llegar: ')+directions(e),
       T('Confirmá horarios, entradas y cambios con el organizador.')
     ].filter(Boolean).join('\n');
   }

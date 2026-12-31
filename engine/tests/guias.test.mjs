@@ -127,10 +127,14 @@ test('Medio y Medio: solo los shows de ese lugar, por mes y por noche, con resum
 test('Medio y Medio: separa quién toca de quién abre y pone los botones de cada noche', () => {
   assert.deepEqual(plain(G0.lineup({title: 'Medio y Medio: la banda, abre Invitado'})), {head: 'La banda', opener: 'Invitado'});
   assert.deepEqual(plain(G0.lineup({title: 'Medio y Medio: Solista'})), {head: 'Solista', opener: ''});
-  const html = G0.render('medio-y-medio', [ev('noche', '2027-01-09', {place: 'Medio y Medio', city: 'Punta Ballena', title: 'Medio y Medio: Solista', ticketUrl: 'https://redtickets.uy/evento/1'})], '2026-12-13');
+  // Con site/share.js cargado, como en las páginas publicadas: el botón de calendario es el de Google.
+  const conShare = {URL, URLSearchParams}; conShare.globalThis = conShare;
+  for (const f of ['share.js', 'guias.js']) runInNewContext(fs.readFileSync(new URL('../../site/' + f, import.meta.url), 'utf8'), conShare);
+  const html = conShare.ONDAGuias.render('medio-y-medio', [ev('noche', '2027-01-09', {place: 'Medio y Medio', city: 'Punta Ballena', title: 'Medio y Medio: Solista', ticketUrl: 'https://redtickets.uy/evento/1'})], '2026-12-13');
   assert.match(html, /id="mes-2027-01"/);
   assert.match(html, /class="b-entradas" href="https:\/\/redtickets\.uy\/evento\/1"/);
-  assert.match(html, /href="\/e\/noche\/calendario\.ics"/);
+  assert.match(html, /href="https:\/\/calendar\.google\.com\/calendar\/render\?/);
+  assert.doesNotMatch(html, /calendario\.ics/);
 });
 
 test('Año Nuevo: tarjetas con zona, datos clave y sin frases de relleno', () => {
