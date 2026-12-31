@@ -1,4 +1,35 @@
-User-agent: *
+# ONDA · enonda.app
+# Contenido con derechos reservados. No se permite copiarlo, extraerlo ni usarlo para
+# entrenar IA sin autorización escrita. Condiciones: https://enonda.app/condiciones/
+
+# Google (buscador y Search Console)
+User-agent: Googlebot
+User-agent: Googlebot-Image
+User-agent: Google-InspectionTool
+User-agent: AdsBot-Google
+User-agent: AdsBot-Google-Mobile
+User-agent: Mediapartners-Google
+# Vistas previas de enlaces: WhatsApp y redes
+User-agent: WhatsApp
+User-agent: facebookexternalhit
+User-agent: Facebot
+User-agent: Twitterbot
+User-agent: LinkedInBot
+User-agent: TelegramBot
+User-agent: Slackbot
+User-agent: Slackbot-LinkExpanding
+User-agent: Discordbot
+User-agent: Pinterestbot
+# Herramientas de ONDA: publicación en redes y revisión
+User-agent: BufferLinkPreviewBot
+User-agent: Metricool
+User-agent: ChatGPT-User
+User-agent: Claude-User
 Allow: /
+
+# Todo lo demás, afuera
+User-agent: Google-Extended
+User-agent: *
+Disallow: /
 
 Sitemap: https://enonda.app/sitemap.xml

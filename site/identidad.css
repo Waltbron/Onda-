@@ -138,6 +138,7 @@
 .site-footer-identity { display: grid; justify-items: start; gap: 9px; }
 .site-footer .wordmark { font-size: 32px; }
 .site-footer-notes { max-width: 38ch; }
+.site-footer-legal { max-width: 36ch; font-size: 13px; line-height: 1.5; opacity: .75; }
 .site-footer-notes summary {
   color: var(--ink);
   font-weight: 800;
