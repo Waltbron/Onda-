@@ -1,0 +1,519 @@
+@font-face{font-family:'ONDA Flechas';src:url(/Waltbron/Onda-/claude/project-thread-ei7pks/vista-playa/assets/flechas.woff2) format('woff2');unicode-range:U+2190,U+2192,U+2197;font-display:swap}
+/* ONDA · guías estáticas (hoy, finde, gratis) y fichas. Liviano: sin fuentes externas ni scripts de terceros. */
+:root{--marfil:#FAF7EF;--tinta:#131B2C;--cobalto:#2559D9;--coral:#F76457;--gris:#5b6475;--linea:#e4ddcc}
+*{box-sizing:border-box}
+body{margin:0;background:var(--marfil);color:var(--tinta);font:16px/1.55 "ONDA Flechas",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+a{color:var(--cobalto)}
+.g-header{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:14px 20px;border-bottom:1px solid var(--linea);background:var(--marfil);position:sticky;top:0;z-index:2}
+.wordmark{display:inline-flex;align-items:center;gap:1px;color:var(--tinta);text-decoration:none;font:400 32px/.9 "DM Serif Display","ONDA Flechas","DM Serif Display",Georgia,serif;letter-spacing:-.08em}
+.wordmark img{display:block;width:.9em;height:.9em}
+.g-header nav{display:flex;gap:6px;flex-wrap:wrap}
+.g-header nav a{padding:6px 12px;border-radius:999px;text-decoration:none;font-weight:600;font-size:14px;color:var(--tinta)}
+.g-header nav a[aria-current]{background:#e3ecff;color:#1743b8}
+.g-main{max-width:760px;margin:0 auto;padding:20px 20px 40px}
+.crumbs{font-size:13px;color:var(--gris);margin:0 0 6px}
+h1{font:400 clamp(32px,7vw,48px)/1.05 "DM Serif Display","ONDA Flechas","DM Serif Display",Georgia,serif;letter-spacing:-.02em;margin:6px 0 12px}
+.lead{font-size:18px;margin:0 0 8px}
+.resumen{font-size:16px;font-weight:600;margin:0 0 8px}
+.updated{font-size:14px;color:var(--gris);margin:0 0 24px}
+h2{font-size:20px;margin:28px 0 10px;padding-bottom:6px;border-bottom:2px solid var(--tinta)}
+.weekend-title{font:400 26px/1.15 "ONDA Flechas","DM Serif Display",Georgia,serif;border:0;margin-top:36px;color:var(--cobalto)}
+.plans{list-style:none;margin:0;padding:0}
+.plan{padding:12px 0;border-bottom:1px solid var(--linea)}
+.plan-title{font-weight:700;font-size:17px;color:var(--tinta);text-decoration:none}
+.plan-title:hover,.plan-title:focus{color:var(--cobalto);text-decoration:underline}
+.plan-meta{display:flex;flex-wrap:wrap;gap:2px 14px;margin:4px 0 0;font-size:14px}
+.plan-meta span:empty{display:none}
+.plan-meta span:last-child{color:var(--coral);font-weight:600}
+.plan-source{margin:2px 0 0;font-size:13px;color:var(--gris)}
+.empty{padding:16px;background:#fff;border-radius:12px}
+.cta a{display:inline-block;margin-top:24px;padding:12px 20px;border-radius:999px;background:var(--tinta);color:var(--marfil);text-decoration:none;font-weight:700}
+.g-footer{max-width:760px;margin:0 auto;padding:20px;border-top:1px solid var(--linea);font-size:14px;color:var(--gris)}
+/* ——— Ficha compartida: el mismo aspecto que el detalle de la agenda (styles.css, .modal). ——— */
+.g-ficha{max-width:610px;font-family:"ONDA Flechas","DM Sans",system-ui,sans-serif;padding-top:16px}
+.g-ficha h1{margin:10px 0 14px}
+.g-ficha .lead{font-size:15px;line-height:1.65;color:#526070}
+.f-visual{margin:0 0 18px;border-radius:14px;overflow:hidden;background:#233b50;position:relative}
+.f-visual img{display:block;width:100%;aspect-ratio:4/3;object-fit:cover}
+.f-visual.poster{background:var(--tinta)}
+.f-visual.poster img{aspect-ratio:auto;height:auto}
+.f-visual .onda-photo{filter:sepia(.12) saturate(.84) contrast(1.12) brightness(.97)}
+.f-visual figcaption{position:absolute;bottom:8px;left:8px;max-width:90%;padding:5px 9px;border-radius:7px;background:rgba(249,247,240,.94);color:#183344;font-size:10px;font-weight:800}
+.f-visual figcaption a{color:inherit;text-underline-offset:2px}
+.f-kicker{margin:0;font-size:11px;font-weight:800;letter-spacing:2.3px;text-transform:uppercase;color:var(--cobalto)}
+.f-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:20px 0}
+.f-grid div{background:#fff;border:1px solid #dfdbd1;border-radius:9px;padding:11px;font-size:13px}
+.f-grid strong{display:block;color:var(--cobalto);font-size:10px;letter-spacing:1.3px;text-transform:uppercase;margin-bottom:5px}
+.f-note{margin:0;padding:15px;border-left:3px solid var(--coral);background:#f1eae2;font-size:13px;line-height:1.55}
+.f-links{display:flex;flex-wrap:wrap;gap:9px;margin:18px 0}
+.f-links a{display:inline-block;padding:12px 15px;border:1px solid var(--tinta);border-radius:30px;font-size:13px;font-weight:800;text-decoration:none;color:var(--tinta)}
+.f-links a.primary{background:var(--coral);border-color:var(--coral)}
+.f-links a.wa{width:100%;text-align:center;color:#0c6444;background:#e4f5e8;border-color:#9ad5ae}
+.f-links a.more{width:100%;text-align:center;background:var(--tinta);color:var(--marfil)}
+.f-source{font-size:13px;line-height:1.65;color:#526070}
+[hidden]{display:none!important}
+.g-links{margin:0 0 8px;font-size:15px;font-weight:600}
+.faq{margin-top:36px}
+.faq h3{font-size:17px;margin:18px 0 4px}
+.faq p{margin:0}
+.g-header .lang-switch{display:flex;gap:2px;margin-left:auto}
+.g-header .lang-switch a{padding:6px 7px;font-size:12px;font-weight:700;color:var(--tinta);opacity:.7}
+.g-header .lang-switch a[aria-current]{opacity:1;background:#e3ecff;color:#1743b8}
+
+/* ——— Festival Medio y Medio: noche de verano. Tinta de ONDA, marfil, ámbar de escenario y coral. ——— */
+.g-fest{--ambar:#F5B82E;--noche:#131B2C;--noche-2:#1C2740;--borde:#2E3B5C;--suave:#B9C3D8;
+ background:var(--noche);color:var(--marfil)}
+.g-fest a{color:#A9C4FF}
+.g-fest .g-header{background:var(--marfil)}
+.g-fest .g-header a{color:var(--tinta)}
+.g-fest .g-header nav a[aria-current]{color:#1743b8}
+.fest-hero{position:relative;isolation:isolate;display:flex;align-items:flex-end;min-height:clamp(380px,68vh,600px);overflow:hidden}
+.fest-hero::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,rgba(19,27,44,.15) 0%,rgba(19,27,44,.45) 45%,rgba(19,27,44,.96) 100%),radial-gradient(90% 60% at 12% 100%,rgba(247,100,87,.38),transparent 70%),radial-gradient(70% 55% at 92% 0%,rgba(245,184,46,.28),transparent 70%)}
+.fest-foto{position:absolute;inset:0;z-index:-2;width:100%;height:100%;object-fit:cover;filter:sepia(.12) saturate(.84) contrast(1.12) brightness(.97)}
+.fest-copy{width:100%;max-width:760px;margin:0 auto;padding:80px 20px 38px}
+.fest-kicker{margin:0;font-size:12px;font-weight:800;letter-spacing:.18em;text-transform:uppercase;color:var(--ambar)}
+.fest-hero h1{margin:8px 0 18px;font-size:clamp(40px,10vw,76px);line-height:.98;color:var(--marfil);text-shadow:0 2px 22px rgba(0,0,0,.45);text-wrap:balance}
+.fest-cta{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin:0}
+.g-fest .b-amber{display:inline-flex;align-items:center;min-height:46px;padding:0 22px;border-radius:999px;background:var(--ambar);color:var(--noche);font-weight:800;text-decoration:none;box-shadow:0 0 28px rgba(245,184,46,.4)}
+.fest-meses{display:flex;flex-wrap:wrap;gap:8px}
+.g-fest .fest-meses a{display:inline-flex;align-items:center;min-height:40px;padding:0 14px;border:1px solid rgba(250,247,239,.55);border-radius:999px;background:rgba(19,27,44,.45);color:var(--marfil);font-size:14px;font-weight:700;text-decoration:none}
+.fest-credito{position:absolute;right:10px;bottom:4px;margin:0;font-size:11px}
+.g-fest .fest-credito a{color:var(--suave);text-decoration:none}
+.fest-ondas{display:block;width:100%;height:44px}
+.fest-valor{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;max-width:760px;margin:10px auto 0;padding:0 20px;list-style:none}
+.fest-valor li{padding:7px 14px;border:1px solid var(--borde);border-radius:999px;font-size:13px;font-weight:700}
+.fest-valor li::before{content:"✦ ";color:var(--ambar)}
+.g-fest .crumbs,.g-fest .updated,.g-fest .g-footer{color:var(--suave)}
+.g-fest .crumbs a{color:var(--suave)}
+.g-fest .g-footer{border-color:var(--borde)}
+.g-fest .empty{background:var(--noche-2)}
+.g-fest h2{border-color:var(--borde)}
+.g-fest h2.mes{margin:34px 0 14px;border:0;font:400 34px/1.1 "ONDA Flechas","DM Serif Display",Georgia,serif;color:var(--ambar);scroll-margin-top:110px}
+#grilla{display:block;scroll-margin-top:120px}
+.shows{list-style:none;margin:0;padding:0;display:grid;gap:12px}
+.show{display:grid;grid-template-columns:74px minmax(0,1fr);gap:16px;padding:16px;border:1px solid var(--borde);border-radius:18px;background:linear-gradient(135deg,var(--noche-2),#172036)}
+.show:nth-child(5n+1){--luz:#F76457}.show:nth-child(5n+2){--luz:#F5B82E}.show:nth-child(5n+3){--luz:#2BB3A3}.show:nth-child(5n+4){--luz:#7FC8F8}.show:nth-child(5n){--luz:#8EA8FF}
+.show-fecha{margin:0;padding-right:12px;border-right:3px solid var(--luz);text-align:center}
+.show-dia{display:block;font:400 46px/1 "ONDA Flechas","DM Serif Display",Georgia,serif;color:var(--luz)}
+.show-mes{display:block;margin-top:4px;font-size:11px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--suave)}
+.show-info{min-width:0}
+.g-fest .show-titulo{font:400 24px/1.15 "ONDA Flechas","DM Serif Display",Georgia,serif;color:var(--marfil);text-decoration:none;overflow-wrap:anywhere}
+.g-fest .show-titulo:hover,.g-fest .show-titulo:focus{text-decoration:underline}
+.show-abre{margin:4px 0 0;font-size:14px;color:var(--suave)}
+.show-meta{display:flex;flex-wrap:wrap;gap:2px 14px;margin:6px 0 12px;font-size:14px;font-weight:700}
+.show-meta span:empty{display:none}
+.show-meta span:last-child{color:var(--ambar)}
+.show-acciones{display:flex;flex-wrap:wrap;gap:8px;margin:0}
+.g-fest .show-acciones a{display:inline-flex;align-items:center;justify-content:center;min-height:42px;padding:0 14px;border:1px solid var(--borde);border-radius:999px;color:var(--marfil);font-size:13px;font-weight:700;text-decoration:none}
+.g-fest .show-acciones a.b-entradas{background:var(--coral);border-color:var(--coral);color:var(--noche);font-size:14px;padding:0 22px}
+.g-fest .show-acciones a.b-wa{border-color:#2BB3A3}
+.g-fest a:focus-visible{outline:3px solid var(--ambar);outline-offset:2px}
+.g-fest .faq h3{color:var(--ambar)}
+.g-fest .cta a{background:var(--marfil);color:var(--noche)}
+.lang-off{padding:6px 7px;font-size:12px;font-weight:700;opacity:.3;cursor:not-allowed;color:var(--tinta)}
+.g-header .lang-switch{align-items:center}
+@media (max-width:640px){
+ .g-fest .g-header{flex-wrap:wrap;row-gap:8px;padding:10px 14px}
+ .g-fest .g-header nav:not(.lang-switch){order:3;width:100%;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}
+ .g-fest .g-header nav:not(.lang-switch)::-webkit-scrollbar{display:none}
+ .g-fest .g-header nav a{white-space:nowrap}
+ .show{grid-template-columns:58px minmax(0,1fr);gap:12px;padding:14px 12px}
+ .show-fecha{padding-right:8px}
+ .show-dia{font-size:36px}
+ .show-acciones{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+ .g-fest .show-acciones a{padding:0 4px;text-align:center;font-size:12px;line-height:1.15;border-radius:14px}
+ .g-fest .show-acciones a.b-entradas{grid-column:1/-1}
+}
+
+/* ——— Fin de Año: noche de fiesta arriba, marfil para leer los planes. ——— */
+.g-ny{--oro:#FFD166}
+.g-ny .g-header nav a{white-space:nowrap}
+.ny-hero{position:relative;isolation:isolate;display:flex;align-items:flex-end;min-height:clamp(440px,72vh,620px);overflow:hidden;color:var(--marfil)}
+.ny-hero .ny-foto{position:absolute;inset:0;z-index:-2;background:#0E1430}
+.ny-hero .ny-foto figcaption{top:8px;bottom:auto;z-index:2}
+.ny-hero::after{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;background:linear-gradient(180deg,rgba(14,20,48,.1) 0%,rgba(14,20,48,.45) 45%,rgba(14,20,48,.94) 100%)}
+.ny-copy{width:100%;max-width:760px;margin:0 auto;padding:110px 20px 72px}
+.ny-kicker{margin:0;font-size:12px;font-weight:800;letter-spacing:.16em;text-transform:uppercase;color:var(--oro)}
+.ny-hero h1{margin:8px 0 10px;font-size:clamp(46px,12vw,86px);line-height:.96;text-wrap:balance;text-shadow:0 3px 24px rgba(14,20,48,.6)}
+.ny-sub{margin:0 0 18px;max-width:30ch;font-size:18px;font-weight:600;text-shadow:0 1px 10px rgba(14,20,48,.8)}
+.g-ny .ny-go{display:inline-flex;align-items:center;min-height:48px;padding:0 24px;border-radius:999px;background:var(--oro);color:var(--tinta);font-weight:800;text-decoration:none;box-shadow:0 6px 24px rgba(14,20,48,.35)}
+.ny-stats{display:flex;justify-content:center;margin:0;padding:16px 12px;list-style:none;background:var(--tinta);color:var(--marfil)}
+.ny-stats li{flex:1;max-width:220px;text-align:center;padding:0 8px}
+.ny-stats li+li{border-left:1px solid #33405f}
+.ny-stats b{display:block;font:400 30px/1.1 "ONDA Flechas","DM Serif Display",Georgia,serif;color:var(--oro)}
+.ny-stats span{font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:#B9C3D8}
+.ny-tips{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:10px;max-width:760px;margin:22px auto 0;padding:0 20px;list-style:none}
+.ny-tips li{padding:14px 16px;border-radius:16px;background:#FFF1CF}
+.ny-tips li:nth-child(2){background:#FFE1DC}.ny-tips li:nth-child(3){background:#E3ECFF}
+.ny-tips b{display:block;font:400 20px/1.2 "ONDA Flechas","DM Serif Display",Georgia,serif}
+.ny-tips span{font-size:14px;line-height:1.45}
+.ny-tips a{display:block;margin-top:4px;padding:6px 0;font-size:14px;font-weight:700;color:inherit;text-decoration:underline}
+.ny-zonas{display:flex;flex-wrap:wrap;gap:8px;margin:0}
+.ny-zonas button{min-height:42px;padding:0 16px;border:1.5px solid var(--tinta);border-radius:999px;background:transparent;color:var(--tinta);font:700 14px/1 "ONDA Flechas",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;cursor:pointer}
+.ny-zonas button[aria-pressed="true"]{background:var(--tinta);color:var(--marfil)}
+#grilla{display:block;scroll-margin-top:120px}
+.tramo h2{margin:34px 0 14px;border:0;padding:0;font:400 clamp(26px,6vw,34px)/1.15 "ONDA Flechas","DM Serif Display",Georgia,serif}
+.tramo h2::after{content:"";display:block;width:74px;height:5px;margin-top:8px;border-radius:9px;background:linear-gradient(90deg,var(--coral),var(--oro))}
+.cards{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:14px}
+.plan-card{--luz:#F76457;display:flex;flex-direction:column;padding:16px;border-radius:20px;background:#fff;border-top:6px solid var(--luz);box-shadow:0 6px 22px rgba(19,27,44,.08)}
+.plan-card[data-zona="barra"]{--luz:#2559D9}.plan-card[data-zona="ignacio"]{--luz:#2BB3A3}.plan-card[data-zona="piria"]{--luz:#F5B82E}
+.card-hora{margin:0 0 4px;font-size:13px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--gris)}
+.g-ny .card-titulo{font:400 24px/1.15 "ONDA Flechas","DM Serif Display",Georgia,serif;color:var(--tinta);text-decoration:none;overflow-wrap:anywhere}
+.g-ny .card-titulo:hover,.g-ny .card-titulo:focus{text-decoration:underline}
+.card-lugar{margin:4px 0 0;font-size:14px;color:var(--gris)}
+.card-desc{margin:10px 0 0;font-size:14px}
+.card-datos{display:flex;flex-wrap:wrap;gap:6px;margin:12px 0;font-size:13px;font-weight:700}
+.card-datos span{padding:5px 10px;border-radius:999px;background:var(--marfil);border:1px solid var(--linea)}
+.card-datos .dato-precio{background:var(--tinta);border-color:var(--tinta);color:var(--oro)}
+.card-datos .sin-precio{background:var(--marfil);border-color:var(--linea);color:var(--gris)}
+.card-acciones{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin:auto 0 0}
+.g-ny .card-acciones a{display:flex;align-items:center;justify-content:center;min-height:42px;padding:0 4px;border:1px solid var(--linea);border-radius:14px;color:var(--tinta);font-size:12px;line-height:1.15;font-weight:700;text-align:center;text-decoration:none}
+.g-ny .card-acciones a.b-entradas{grid-column:1/-1;background:var(--coral);border-color:var(--coral);font-size:14px;border-radius:999px}
+.g-ny .card-acciones a.b-wa{border-color:#2BB3A3}
+.card-fuente{margin:10px 0 0;font-size:12px;color:var(--gris)}
+.g-ny a:focus-visible,.g-ny button:focus-visible{outline:3px solid var(--cobalto);outline-offset:2px}
+@media (max-width:640px){
+ .g-ny .g-header{flex-wrap:wrap;row-gap:8px;padding:10px 14px}
+ .g-ny .g-header nav:not(.lang-switch){order:3;width:100%;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}
+ .g-ny .g-header nav:not(.lang-switch)::-webkit-scrollbar{display:none}
+ .cards{grid-template-columns:minmax(0,1fr)}
+ .ny-tips{grid-template-columns:minmax(0,1fr)}
+ .ny-zonas{flex-wrap:nowrap;overflow-x:auto;margin:0 -20px;padding:4px 20px;scrollbar-width:none}
+ .ny-zonas button{white-space:nowrap;flex:none}
+ .ny-tips li{padding:12px 14px}
+}
+
+/* ——— Menú en celular: una sola fila que se desliza, en todas las guías. ——— */
+@media (max-width:640px){
+ .g-header{flex-wrap:wrap;row-gap:8px;padding:10px 14px}
+ .g-header nav:not(.lang-switch){order:3;width:100%;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}
+ .g-header nav:not(.lang-switch)::-webkit-scrollbar{display:none}
+ .g-header nav a{white-space:nowrap}
+}
+/* ——— Agenda: buscar, filtrar y leer día por día. ——— */
+.g-agenda h1{font-size:clamp(30px,6vw,44px)}
+.g-agenda .lead{font-size:15px;color:var(--gris)}
+.g-agenda .resumen{display:none}
+.g-agenda .updated{font-size:13px;margin-bottom:14px}
+.ag-tools{display:grid;grid-template-columns:minmax(0,1fr);gap:10px;margin:0 0 8px}
+.ag-js{display:grid;grid-template-columns:minmax(0,1fr);gap:10px}
+.ag-tools input{width:100%;min-height:48px;padding:0 18px;border:1.5px solid var(--tinta);border-radius:999px;background:#fff;color:var(--tinta);font:16px "ONDA Flechas",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+.ag-chips{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;padding:2px}
+.ag-chips::-webkit-scrollbar{display:none}
+.ag-chips button{flex:none;min-height:38px;padding:0 14px;border:1px solid var(--linea);border-radius:999px;background:#fff;color:var(--tinta);font:700 13px "ONDA Flechas",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;cursor:pointer}
+.ag-chips button[aria-pressed="true"]{background:var(--tinta);border-color:var(--tinta);color:var(--marfil)}
+.ag-count{margin:0;font-size:13px;font-weight:700;color:var(--cobalto)}
+.ag-count:empty{display:none}
+.ag-meses{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;padding:10px 0;border-block:1px solid var(--linea)}
+.ag-meses a{flex:none;padding:5px 12px;border-radius:999px;background:#e3ecff;color:#1743b8;font-size:13px;font-weight:800;text-decoration:none}
+.g-agenda h2.mes{margin:30px 0 4px;border:0;padding:0;font:400 34px/1.1 "ONDA Flechas","DM Serif Display",Georgia,serif;color:var(--cobalto);scroll-margin-top:120px}
+.dia h3{margin:20px 0 8px;font-size:13px;letter-spacing:.08em;text-transform:uppercase;border-bottom:2px solid var(--tinta);padding-bottom:5px}
+.varios{margin:14px 0;border-radius:14px;background:#FFF1CF}
+.varios summary{padding:14px 16px;font-weight:800;cursor:pointer}
+.varios summary b{display:inline-block;margin-left:6px;padding:1px 9px;border-radius:999px;background:var(--tinta);color:var(--marfil);font-size:12px}
+.varios .filas{padding:0 10px 10px}
+.filas{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.fila{--luz:#8a93a6;display:grid;grid-template-columns:52px minmax(0,1fr);gap:12px;padding:12px 14px 12px 12px;border-radius:14px;background:#fff;border-left:5px solid var(--luz)}
+.fila[data-cat="musica"]{--luz:#2559D9}.fila[data-cat="fiestas"]{--luz:#F76457}.fila[data-cat="cultura"]{--luz:#8B5CC7}.fila[data-cat="deporte"]{--luz:#1E9E8F}.fila[data-cat="gastro"]{--luz:#E59A12}
+.fila-hora{margin:2px 0 0;font-size:14px;font-weight:800;font-variant-numeric:tabular-nums}
+.fila-titulo{font-weight:700;font-size:16px;line-height:1.3;color:var(--tinta);text-decoration:none;overflow-wrap:anywhere}
+.fila-titulo:hover,.fila-titulo:focus{color:var(--cobalto);text-decoration:underline}
+.fila-lugar{margin:2px 0 0;font-size:13px;color:var(--gris)}
+.fila-datos{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;margin:7px 0 0;font-size:12px;font-weight:700}
+.fila-datos .tag{color:var(--luz);text-transform:uppercase;letter-spacing:.05em;font-size:11px}
+.p-gratis{padding:2px 9px;border-radius:999px;background:#D9F4E6;color:#0F6B45}
+.p-nose{font-weight:500;color:var(--gris)}
+.fila-fuente{margin-left:auto;font-weight:500}
+.fila-fuente a{color:var(--gris)}
+@media (max-width:640px){.g-agenda .lead,.g-agenda .crumbs{display:none}}
+@media (min-width:641px){.ag-chips{flex-wrap:wrap}}
+/* «Compartir por WhatsApp» va en su propio renglón para leerse entero. */
+.g-ny .card-acciones{grid-template-columns:repeat(2,minmax(0,1fr))}
+.g-ny .card-acciones a.b-wa{grid-column:1/-1}
+@media (max-width:640px){.g-fest .show-acciones{grid-template-columns:repeat(2,minmax(0,1fr))}.g-fest .show-acciones a.b-wa{grid-column:1/-1}}
+/* Prueba: «¿Cómo volvés?» y tabla del 31. */
+.vuelta{margin:10px 0 0;border:1px dashed #1E9E8F;border-radius:14px;background:#F1FBF8;color:#131B2C}
+.vuelta summary,.tabla31 summary{cursor:pointer;font-weight:800;padding:12px 14px}
+.vuelta p{margin:0;padding:0 14px 10px;font-size:13px}
+.vuelta-acciones{display:grid;gap:6px}
+.vuelta-acciones a{display:block;padding:10px;border-radius:999px;background:#fff;border:1px solid #1E9E8F;color:#0F6B45;text-align:center;font-weight:700;text-decoration:none}
+.tabla31{margin:16px 0;border-radius:14px;background:#fff;color:#131B2C;border:2px solid #131B2C}
+.tabla-caja{overflow-x:auto;padding:0 8px}
+.tabla31 table{width:100%;border-collapse:collapse;font-size:12px}
+.tabla31 th,.tabla31 td{padding:8px 5px;border-top:1px solid #ddd;text-align:left;vertical-align:top;color:#131B2C}
+.tabla31 th a{color:#131B2C;font-weight:700;text-decoration:none}
+.tabla31 small{display:block;font-weight:500;color:#5a6275}
+.tabla31>p{font-size:12px;padding:8px 14px 12px;margin:0;color:#5a6275}
+/* ONDA Playa v3: estado del mar en Cleach, sol del día y el pique de cada playa, con filtros por perfil */
+.g-playa .g-main{max-width:820px}
+.ph{display:grid;grid-template-columns:1.15fr 1fr;gap:10px;margin:4px 0 10px}
+.ph>div{border-radius:16px;padding:16px 18px}
+.ph-cleach{background:#0F3F3D;color:#F2FBF9}
+.ph-credito{display:flex;align-items:center;gap:8px;margin:0 0 6px;font-size:13px;font-weight:700;letter-spacing:.3px}
+.ph-credito img{display:block;width:40px;height:37px}
+.ph-credito b{font-size:15px}
+.ph-texto{margin:0 0 12px;font-size:15px;line-height:1.45;color:#CDEBE6}
+.b-cleach{display:inline-flex;align-items:center;gap:6px;padding:10px 16px;border-radius:999px;background:#6FD8C3;color:#0F3F3D;font-weight:800;font-size:15px;text-decoration:none}
+.b-cleach:hover{background:#8FE4D2}
+.ph-sol{background:linear-gradient(170deg,#FFE7C2 0%,#FDBA8C 60%,#F98A6E 100%);color:var(--tinta)}
+.ph-sol-hoy{display:flex;gap:22px;margin:0 0 8px}
+.ph-sol-hoy span{display:flex;flex-direction:column}
+.ph-sol-hoy small{font-size:12px;font-weight:700;letter-spacing:.3px}
+.ph-sol-hoy b{font:400 34px/1 "DM Serif Display",Georgia,serif}
+.ph-dias{list-style:none;margin:0 0 8px;padding:0;display:flex;flex-wrap:wrap;gap:2px 10px;font-size:12.5px}
+.ph-dias b{font-weight:700}
+.ph-nota{margin:0;font-size:13px}
+.ph-guardavidas{margin:0 0 28px;font-size:13px;color:var(--gris)}
+.planes-mar{margin:0 0 30px}
+.planes-mar h2{font:400 30px/1.1 "DM Serif Display",Georgia,serif;margin:0 0 12px}
+.pm{border-top:2px solid var(--tinta);padding:14px 0 16px}
+.pm-kicker{margin:0 0 4px;font-size:12px;font-weight:800;letter-spacing:.4px;color:var(--coral)}
+.pm h3{margin:0 0 8px;font:400 26px/1.1 "DM Serif Display",Georgia,serif}
+.pm-texto{margin:0 0 10px;font-size:16px;line-height:1.55;max-width:62ch}
+.pm-datos{margin:0;display:grid;gap:4px;font-size:14px}
+.pm-datos div{display:grid;grid-template-columns:7.5em minmax(0,1fr);gap:8px}
+.pm-datos dt{font-weight:800}
+.pm-datos dd{margin:0}
+.pm-fuente{margin:8px 0 0;font-size:12px;color:var(--gris)}
+.pm-fuente a{color:var(--gris)}
+.playas h2,.planes-playa{font:400 30px/1.1 "DM Serif Display",Georgia,serif;margin:0 0 10px}
+.pl-filtro{display:flex;gap:6px;overflow-x:auto;padding:2px 0 8px;margin:0 -20px 2px;padding-inline:20px;scrollbar-width:none}
+.pl-filtro::-webkit-scrollbar{display:none}
+.pl-filtro button{flex:none;border:1.5px solid var(--tinta);background:transparent;border-radius:999px;padding:7px 13px;font:700 13px/1 inherit;color:var(--tinta);cursor:pointer;min-height:38px}
+.pl-filtro button[aria-pressed=true]{background:var(--tinta);color:var(--marfil)}
+.pl-zona h3{margin:20px 0 8px;font-size:12px;font-weight:800;letter-spacing:1.2px;text-transform:uppercase;color:var(--cobalto)}
+.pl-cards{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.pl-card{background:#fff;border:1px solid var(--linea);border-radius:14px;padding:13px 15px 12px}
+.pl-card[hidden],.pl-zona[hidden]{display:none}
+.pl-top{display:flex;align-items:baseline;justify-content:space-between;gap:10px;margin:0 0 6px}
+.pl-card h4{margin:0;font:400 22px/1.1 "DM Serif Display",Georgia,serif}
+.pl-mar{flex:none;font-size:13px;font-weight:800;color:#0F7A70;text-decoration:none;padding:4px 10px;border-radius:999px;background:#E3F4F1}
+.pl-tags{display:flex;flex-wrap:wrap;gap:4px;margin:0 0 7px}
+.pl-tags span{font-size:11.5px;font-weight:700;padding:2px 8px;border-radius:999px;background:#F1EDE3;color:#4B5566}
+.pl-tags .t-surf,.pl-tags .t-deporte{background:#E3F4F1;color:#0B5F57}
+.pl-tags .t-atardecer,.pl-tags .t-fiesta{background:#FFE9DF;color:#A23A1F}
+.pl-tags .t-calma,.pl-tags .t-ninos{background:#E8EEFF;color:#1743B8}
+.pl-pique{margin:0;font-size:14.5px;line-height:1.5}
+.pl-tramos{display:flex;flex-wrap:wrap;align-items:center;gap:5px;margin:9px 0 0;font-size:12.5px}
+.pl-tramos span{font-weight:700;color:var(--gris);margin-right:2px}
+.pl-tramos a{padding:3px 9px;border-radius:999px;background:#E3F4F1;color:#0B5F57;font-weight:700;text-decoration:none}
+.pl-onda{margin:9px 0 0;padding-top:8px;border-top:1px dashed var(--linea);font-size:13px}
+.pl-onda span{font-weight:800;color:var(--coral);margin-right:4px}
+.pl-onda a{color:var(--tinta);font-weight:600}
+.pl-onda small{color:var(--gris)}
+.pl-fuentes{margin:20px 0 0;font-size:13px;color:var(--gris)}
+.pl-fuentes summary{cursor:pointer;font-weight:700;color:var(--tinta)}
+.pl-fuentes ul{padding-left:18px}
+.pl-fuentes a{color:var(--gris)}
+.planes-playa{margin-top:36px}
+.elegir{margin:0 0 22px;padding:16px 18px;border:1.5px solid var(--tinta);border-radius:16px;background:#fff}
+.elegir h2{font:400 26px/1.1 "DM Serif Display",Georgia,serif;margin:0 0 4px}
+.elegir-ayuda{margin:0 0 10px;font-size:14px;color:var(--gris)}
+.elegir .pl-filtro{margin:0 -18px;padding-inline:18px}
+.sugeridas{margin-top:12px}
+.sug-titulo{margin:0 0 8px;font-size:12px;font-weight:800;letter-spacing:1.2px;text-transform:uppercase;color:var(--coral)}
+.sugeridas p:last-child{margin:8px 0 0;font-size:14px;font-weight:700}
+.pl-historia{margin:8px 0 0;font-size:14px;font-style:italic}
+.pl-historia span{font-style:normal;font-weight:800;margin-right:4px}
+.cuidado{margin:26px 0 0;padding:16px 18px;border-radius:16px;background:#E8F3EA}
+.cuidado h3{margin:0 0 4px;font:400 24px/1.1 "DM Serif Display",Georgia,serif;color:#1F5130}
+.cuidado-ayuda{margin:0 0 8px;font-size:14px}
+.cuidado ul{margin:0;padding-left:18px;display:grid;gap:8px;font-size:14.5px}
+.cuidado small,.cuidado small a{color:var(--gris)}
+@media(max-width:620px){.ph,.pl-cards{grid-template-columns:1fr}.ph-sol-hoy b{font-size:30px}}
+.pl-card h4 a{color:inherit;text-decoration:none}.pl-card h4 a:hover{text-decoration:underline}
+.playa-pagina h1{margin:2px 0 8px}
+.pp-zona{margin:8px 0 0;font-size:12px;font-weight:800;letter-spacing:1.2px;text-transform:uppercase;color:var(--cobalto)}
+.pp-pique{font-size:18px;line-height:1.55;margin:0 0 14px;max-width:62ch}
+.pp-cleach{border-radius:16px;padding:16px 18px;margin:16px 0}
+.pp-cleach .pl-tramos span{color:#CDEBE6}
+.pp-despues h2{font:400 28px/1.1 "DM Serif Display",Georgia,serif;margin:26px 0 4px}
+.pp-despues h3{margin:0 0 8px;font-size:13px;font-weight:800;color:var(--coral)}
+.pp-planes{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.pp-planes li{background:#fff;border:1px solid var(--linea);border-radius:12px;padding:10px 14px}
+.pp-planes a{font-weight:700;color:var(--tinta);text-decoration:none;display:block}
+.pp-planes small{color:var(--gris);font-size:13px}
+/* ONDA Playa v4: más visual. Fotos de Wikimedia Commons con crédito al pie, color por zona,
+   íconos en los perfiles y un atardecer dibujado donde no hay foto libre. */
+.pf{position:relative;margin:0;overflow:hidden;background:#D9E6EA}
+.pf img{display:block;width:100%;height:100%;object-fit:cover}
+.pf figcaption{position:absolute;right:6px;bottom:4px;max-width:90%;font-size:10.5px;line-height:1.2;text-align:right}
+.pf figcaption a{color:rgba(255,255,255,.85);text-decoration:none;text-shadow:0 1px 3px rgba(0,0,0,.7)}
+.pl-hero{position:relative;isolation:isolate;display:flex;align-items:flex-end;min-height:clamp(360px,62vh,560px);overflow:hidden;color:#fff}
+.pl-hero .pl-hero-foto{position:absolute;inset:0;z-index:-2}
+.pl-hero::after{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;background:linear-gradient(180deg,rgba(10,30,50,.05) 0%,rgba(10,30,50,.25) 45%,rgba(8,24,40,.86) 100%)}
+.pl-hero-copy{width:100%;max-width:820px;margin:0 auto;padding:70px 20px 30px}
+.pl-kicker{margin:0;font-size:12px;font-weight:800;letter-spacing:.16em;text-transform:uppercase;color:#FFD48A}
+.pl-hero h1{margin:6px 0 16px;font-size:clamp(40px,10vw,72px);line-height:.98;color:#fff;text-shadow:0 2px 20px rgba(0,0,0,.45);text-wrap:balance}
+.pl-hero-cta{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin:0}
+.pl-hero-cta a{display:inline-flex;align-items:center;gap:6px;min-height:46px;padding:0 20px;border-radius:999px;background:#FFD48A;color:#0B2236;font-weight:800;text-decoration:none}
+.pl-hero-sol{display:inline-flex;align-items:center;gap:6px;min-height:40px;padding:0 14px;border-radius:999px;background:rgba(8,24,40,.5);border:1px solid rgba(255,255,255,.45);font-size:14px;font-weight:700}
+.pl-hero-sol::before{content:"";width:14px;height:14px;border-radius:50%;background:radial-gradient(circle,#FFE39A 0 45%,#F98A6E 100%)}
+.pl-hero-sol b{font-size:16px}
+.pl-hero~.g-main .crumbs{margin-top:14px}
+/* sol del día: un atardecer dibujado detrás de las horas */
+.ph-sol{position:relative;overflow:hidden;background:linear-gradient(180deg,#FFD9A8 0%,#FBA77E 52%,#F27C69 64%,#3A6F93 64.5%,#2B5878 100%);color:#2A1A12;padding-bottom:22px!important}
+.ph-sol::before{content:"";position:absolute;right:22px;top:48%;width:74px;height:74px;border-radius:50%;background:radial-gradient(circle,#FFF2C7 0 40%,#FFD27A 70%,rgba(255,210,122,0) 72%);transform:translateY(-50%);opacity:.9}
+.ph-sol>*{position:relative}
+.ph-sol .ph-nota{color:#F4F8FB}
+.ph-sol .ph-nota{text-shadow:0 1px 2px rgba(0,0,0,.3)}
+/* elegir playa y perfiles con íconos */
+.elegir{border:0;background:linear-gradient(135deg,#E6F4F1 0%,#FFF3E2 100%);box-shadow:0 1px 0 rgba(0,0,0,.04)}
+.pl-filtro button{border-color:rgba(11,34,54,.25);background:#fff}
+.pl-filtro button[data-t]:not([data-t=""])::before,.pl-tags span::before{margin-right:4px}
+[data-t=calma]::before,.pl-tags .t-calma::before{content:"🌊"}
+[data-t=ninos]::before,.pl-tags .t-ninos::before{content:"🧒"}
+[data-t=surf]::before,.pl-tags .t-surf::before{content:"🏄"}
+[data-t=atardecer]::before,.pl-tags .t-atardecer::before{content:"🌅"}
+[data-t=perro]::before,.pl-tags .t-perro::before{content:"🐕"}
+[data-t=accesible]::before,.pl-tags .t-accesible::before{content:"♿"}
+[data-t=deporte]::before,.pl-tags .t-deporte::before{content:"🏐"}
+[data-t=paseo]::before,.pl-tags .t-paseo::before{content:"🚶"}
+[data-t=pesca]::before,.pl-tags .t-pesca::before{content:"🎣"}
+[data-t=fiesta]::before,.pl-tags .t-fiesta::before{content:"🎶"}
+[data-t=nudista]::before,.pl-tags .t-nudista::before{content:"🌿"}
+/* zonas: una foto grande con el nombre encima, y su color en cada tarjeta */
+.pl-zona{--z:#1743B8}
+.pl-zona.z1{--z:#E2553F}.pl-zona.z2{--z:#0F7A70}.pl-zona.z3{--z:#3E7D3A}.pl-zona.z4{--z:#B9790A}
+.pl-zona-cab{position:relative;margin:26px 0 12px;border-radius:18px;overflow:hidden}
+.pl-zona-cab .pf{aspect-ratio:16/7}
+.pl-zona-cab::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(180deg,rgba(0,0,0,0) 55%,rgba(6,20,34,.6) 100%)}
+.pl-zona-cab h3{position:absolute;left:16px;bottom:12px;z-index:1;margin:0;font:400 clamp(26px,6vw,36px)/1.05 "DM Serif Display",Georgia,serif;letter-spacing:0;text-transform:none;color:#fff;text-shadow:0 2px 12px rgba(0,0,0,.5)}
+.pl-zona-cab .pf figcaption{z-index:2}
+.pl-card{border:0;border-top:4px solid var(--z,#1743B8);box-shadow:0 1px 3px rgba(11,34,54,.08),0 8px 22px rgba(11,34,54,.06);border-radius:16px}
+.sugeridas .pl-card{border-top-color:var(--coral)}
+.pl-card h4 a{color:var(--tinta)}
+/* planes: foto o atardecer dibujado al costado */
+.pm{display:grid;grid-template-columns:minmax(0,300px) minmax(0,1fr);gap:18px;align-items:start;border-top:0;padding:18px 0;border-bottom:1px solid var(--linea)}
+.pm-foto,.pm-dibujo{display:block;width:100%;border-radius:16px;aspect-ratio:4/3;overflow:hidden}
+.pm-dibujo{position:relative;min-height:170px;background:linear-gradient(180deg,#FFCF9E 0%,#F9906E 50%,#D9636A 61%,#264C6E 61.5%,#1B3A57 100%)}
+.pm-dibujo span{position:absolute;left:50%;top:61%;width:34%;aspect-ratio:1;border-radius:50%;transform:translate(-50%,-50%);background:radial-gradient(circle,#FFF4CF 0 38%,#FFC873 66%,rgba(255,200,115,0) 70%);clip-path:inset(0 0 50% 0)}
+.pm-dibujo::after{content:"";position:absolute;left:0;right:0;top:66%;height:24%;background:repeating-linear-gradient(180deg,rgba(255,214,160,.35) 0 2px,transparent 2px 11px)}
+.pm h3{font-size:28px}
+/* página de cada playa */
+.pp-hero{position:relative;margin:10px 0 14px;border-radius:20px;overflow:hidden;color:#fff}
+.pp-hero .pf{aspect-ratio:16/9}
+.pp-hero::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(180deg,rgba(0,0,0,0) 35%,rgba(6,20,34,.8) 100%)}
+.pp-hero-copy{position:absolute;left:18px;right:18px;bottom:16px;z-index:1}
+.pp-hero .pp-zona{color:#FFD48A;margin:0}
+.pp-hero h1{margin:2px 0 0;color:#fff;font-size:clamp(38px,9vw,60px);line-height:1;text-shadow:0 2px 16px rgba(0,0,0,.5)}
+.pp-hero .pf figcaption{z-index:2;top:6px;bottom:auto}
+.pp-planes li{border:0;border-left:4px solid var(--coral);box-shadow:0 1px 3px rgba(11,34,54,.08)}
+@media(max-width:620px){.pm{grid-template-columns:1fr;gap:10px}.pl-zona-cab .pf{aspect-ratio:16/9}.ph-sol::before{width:56px;height:56px}}
+/* Cada plan de las guías es una tarjeta que lleva entera a su ficha en ONDA; el enlace a la fuente queda encima */
+.plan{position:relative}
+.plan-title::after,.pp-planes li>a::after{content:"";position:absolute;inset:0}
+.plan-source a{position:relative;z-index:1}
+.pp-planes li{position:relative}
+.plan:hover .plan-title{color:var(--cobalto)}
+/* Playa: planes como tarjetas con imagen. En el teléfono, una tira por mes que se desliza de costado. */
+.g-playa #guia-lista{margin-top:6px}
+.pv-zonas{display:flex;gap:6px;overflow-x:auto;margin:0 -20px 6px;padding:2px 20px 8px;scrollbar-width:none}
+.pv-zonas::-webkit-scrollbar{display:none}
+.pv-zonas button{flex:none;min-height:38px;padding:7px 14px;border:1.5px solid rgba(11,34,54,.25);border-radius:999px;background:#fff;color:var(--tinta);font:700 13px/1 inherit;cursor:pointer}
+.pv-zonas button[aria-pressed=true]{background:var(--tinta);border-color:var(--tinta);color:var(--marfil)}
+.pv-mes{margin:18px 0 6px}
+.pv-mes[hidden],.pv-card[hidden]{display:none}
+.pv-mes h2{margin:0 0 10px;font:400 26px/1.1 "DM Serif Display",Georgia,serif;color:var(--tinta);border:0}
+.pv-cards{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.pv-card{--z:#1743B8;display:flex;flex-direction:column;border-radius:18px;overflow:hidden;background:#fff;box-shadow:0 1px 3px rgba(11,34,54,.08),0 10px 26px rgba(11,34,54,.07)}
+.pv-card[data-zona=barra]{--z:#E2553F}.pv-card[data-zona=ignacio]{--z:#0F7A70}.pv-card[data-zona=piria]{--z:#B9790A}
+.pv-link{display:flex;flex-direction:column;flex:1;color:inherit;text-decoration:none}
+.pv-img{position:relative;display:block;aspect-ratio:16/10;overflow:hidden;background:var(--z)}
+.pv-img img{display:block;width:100%;height:100%;object-fit:cover;transition:transform .3s}
+.pv-link:hover .pv-img img{transform:scale(1.04)}
+.pv-dibujo{position:absolute;inset:0;background:radial-gradient(circle at 50% 78%,#FFF1C4 0 9%,#FFC873 14%,rgba(255,200,115,0) 26%),linear-gradient(180deg,#FFCF9E 0%,#F9906E 55%,var(--z) 78%)}
+.pv-fecha{position:absolute;left:10px;top:10px;display:flex;flex-direction:column;align-items:center;min-width:48px;padding:5px 8px 6px;border-radius:12px;background:#fff;color:var(--tinta);font-size:11px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;line-height:1;box-shadow:0 2px 10px rgba(0,0,0,.18)}
+.pv-fecha b{font:400 24px/1 "DM Serif Display",Georgia,serif;letter-spacing:0;margin-bottom:2px}
+.pv-hora{position:absolute;right:10px;top:10px;padding:5px 9px;border-radius:999px;background:rgba(8,24,40,.72);color:#fff;font-size:12.5px;font-weight:800}
+.pv-cuerpo{display:flex;flex-direction:column;gap:3px;flex:1;padding:12px 14px 10px}
+.pv-zona{font-size:11px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--z)}
+.pv-titulo{font:400 20px/1.15 "DM Serif Display",Georgia,serif;color:var(--tinta)}
+.pv-lugar{font-size:13.5px;line-height:1.35;color:var(--gris)}
+.pv-datos{display:flex;flex-wrap:wrap;align-items:flex-start;gap:6px;margin-top:auto;padding-top:8px}
+.pv-precio,.pv-cat{display:inline-block;padding:4px 10px;border-radius:999px;font-size:12.5px;line-height:1.25;font-weight:800}
+.pv-precio.gratis{background:#DDF3E4;color:#1F6A3A}
+.pv-precio.pago{background:#FFE9DF;color:#A23A1F}
+.pv-precio.nose{background:#F1EDE3;color:#5B6372}
+.pv-cat{background:#EEF1F7;color:#3B4A66}
+.pv-fuente{margin:0;padding:0 14px 11px;font-size:11px;line-height:1.35;color:var(--gris)}
+.pv-fuente a{color:var(--gris)}
+@media(max-width:620px){
+ .pv-cards{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;margin:0 -20px;padding:2px 20px 12px;scrollbar-width:none}
+ .pv-cards::-webkit-scrollbar{display:none}
+ .pv-card{flex:0 0 78%;scroll-snap-align:start}
+ .pv-cards:has(.pv-card:only-child) .pv-card{flex-basis:100%}
+}
+
+/* ——— Candlelight (destacado): página propia. Cera, vino y luz de vela; no comparte estilos con el Medio y Medio. ——— */
+.g-candle{--cera:#F6EFE2;--vino:#2A1620;--vino-2:#3A2130;--llama:#E8A33C;--texto:#2A1620;background:var(--cera);color:var(--texto)}
+.cl-hero{position:relative;display:flex;flex-direction:column;overflow:hidden;background:var(--vino)}
+.cl-hero .cl-foto{position:relative;align-self:stretch;height:clamp(230px,38vh,340px);margin:0}
+.cl-foto img{display:block;width:100%;height:100%;object-fit:cover;object-position:center 18%}
+.cl-hero .cl-foto figcaption{top:8px;bottom:auto;color:#fff;text-shadow:0 1px 3px #000}
+.cl-copy{width:100%;max-width:760px;margin:0 auto;padding:22px 20px 34px;color:var(--cera)}
+.cl-kicker{margin:0;font-size:13px;font-weight:700;color:var(--llama)}
+.cl-hero h1{margin:8px 0 10px;font:400 clamp(38px,9vw,66px)/1.02 "DM Serif Display",Georgia,serif;color:var(--cera);text-wrap:balance}
+.cl-sub{margin:0 0 18px;max-width:34em;font-size:16px;line-height:1.5;color:#EADFCB}
+.cl-cta{display:flex;flex-wrap:wrap;gap:8px;margin:0}
+.cl-cta a{display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border-radius:999px;text-decoration:none;font-weight:700}
+.cl-go{background:var(--llama);color:var(--vino)}
+.cl-m{border:1px solid rgba(246,239,226,.6);color:var(--cera)}
+.g-candle .crumbs a,.g-candle .g-main a{color:#8A3B2A}
+#fechas{display:block;scroll-margin-top:110px}
+.cl-mes{margin:30px 0 12px;border:0;font:400 30px/1.1 "DM Serif Display",Georgia,serif;color:var(--vino);scroll-margin-top:110px}
+.cl-lista{list-style:none;margin:0;padding:0;display:grid;gap:12px}
+.cl-card{display:grid;grid-template-columns:70px minmax(0,1fr);gap:14px;padding:16px;border-radius:16px;background:#fff;border:1px solid #E6D9C2;box-shadow:0 2px 0 #E6D9C2}
+.cl-fecha{margin:0;text-align:center;font-size:11px;font-weight:700;text-transform:uppercase;color:#7A5A4A}
+.cl-fecha b{display:block;font:400 40px/1 "DM Serif Display",Georgia,serif;color:var(--llama)}
+.g-candle .cl-titulo{font:400 22px/1.15 "DM Serif Display",Georgia,serif;color:var(--vino);text-decoration:none;overflow-wrap:anywhere}
+.cl-meta{margin:6px 0 10px;font-size:14px;color:#5A4038}
+.cl-acciones{display:flex;flex-wrap:wrap;gap:8px;margin:0}
+.cl-acciones a{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border-radius:999px;font-weight:700;text-decoration:none}
+.g-candle .cl-entradas{background:var(--vino);color:var(--cera)}
+.g-candle .cl-cal{border:1px solid #CDBB9E;color:var(--vino)}
+/* Seguir este lugar (ficha): desplegable liviano, sin JavaScript */
+.seguir{margin:10px 0 0;border:1px solid #2559D9;border-radius:14px;background:#F2F5FD;color:#131B2C}
+.seguir summary{cursor:pointer;font-weight:800;padding:12px 14px}
+.seguir p{margin:0;padding:0 14px 10px;font-size:13px}
+.seguir-acciones{display:grid;gap:6px}
+.seguir-acciones a{display:block;padding:10px;border-radius:999px;background:#fff;border:1px solid #2559D9;color:#2559D9;text-align:center;font-weight:700;text-decoration:none}
+.seguir .seguir-ayuda{font-size:12px;color:#526070}
+
+/* Playa: destaque de NoctilucasUY (mapa colaborativo de noctilucas), con su logo y sus colores: noche y cian fluorescente,
+   como el brillo de la noctiluca. Solo enlaces a su sitio: no copiamos sus datos. Estrellas y ola con CSS y SVG, sin imágenes. */
+.noct{--neon:#00F0FF;--neon2:#00C2D9;position:relative;overflow:hidden;margin:16px 0 24px;padding:20px 20px 34px;border-radius:18px;color:#E9FDFF;
+ background:radial-gradient(1.6px 1.6px at 12% 22%,#7ff 50%,transparent 51%),radial-gradient(1.2px 1.2px at 34% 12%,#bff 50%,transparent 51%),
+ radial-gradient(1.6px 1.6px at 62% 30%,#5ff 50%,transparent 51%),radial-gradient(1.2px 1.2px at 82% 14%,#bff 50%,transparent 51%),
+ radial-gradient(1.2px 1.2px at 90% 44%,#7ff 50%,transparent 51%),radial-gradient(120% 70% at 50% 120%,rgba(0,240,255,.28),transparent 60%),
+ linear-gradient(160deg,#010509 0%,#04131A 55%,#062430 100%);
+ border:1px solid rgba(0,240,255,.55);box-shadow:0 0 0 1px rgba(0,240,255,.15) inset,0 0 22px rgba(0,240,255,.28),0 0 2px rgba(0,240,255,.9)}
+.noct-con{display:flex;align-items:center;gap:8px;margin:0 0 10px;font-size:13px;font-weight:700;letter-spacing:.3px;color:#8EF6FF}
+.noct-con img{display:block;width:40px;height:40px;border-radius:50%;box-shadow:0 0 0 1.5px var(--neon),0 0 16px rgba(0,240,255,.7)}
+.noct-con b{font-size:15px;color:var(--neon);text-shadow:0 0 8px rgba(0,240,255,.8)}
+.g-main .noct h2,.noct h2{margin:0 0 8px;padding:0;border:0;border-bottom:none;font-family:'DM Serif Display',Georgia,serif;font-weight:400;font-size:clamp(24px,6vw,32px);line-height:1.1;color:#F2FFFF;text-shadow:0 0 6px rgba(0,240,255,.9),0 0 18px rgba(0,240,255,.6),0 0 34px rgba(0,240,255,.35)}
+.noct-texto{margin:0 0 8px;font-size:15px;line-height:1.5;color:#DDF9FC}
+.noct-tip{margin:0 0 14px;font-size:13.5px;line-height:1.45;color:#7FF0F8}
+.noct-acciones{display:flex;flex-wrap:wrap;align-items:center;gap:10px 16px;margin:0}
+.g-main .noct .b-noct,.b-noct{display:inline-flex;white-space:nowrap;align-items:center;gap:6px;padding:11px 18px;border-radius:999px;background:var(--neon);color:#001318;font-weight:800;font-size:15px;text-decoration:none;box-shadow:0 0 10px rgba(0,240,255,.9),0 0 26px rgba(0,240,255,.5)}
+.g-main .noct .b-noct:hover{background:#6FFBFF}
+.g-main .noct .noct-guia,.noct-guia{color:var(--neon);font-weight:700;font-size:14px;text-decoration:none;text-shadow:0 0 8px rgba(0,240,255,.6)}
+.g-main .noct .noct-guia:hover{text-decoration:underline}
+.noct-ola{position:absolute;left:0;right:0;bottom:2px;width:100%;height:28px}
+.noct-ola path{fill:none;stroke:var(--neon);stroke-width:3;stroke-linecap:round;stroke-dasharray:6 9;filter:drop-shadow(0 0 3px #00F0FF) drop-shadow(0 0 8px #00F0FF);animation:noct-brillo 3.5s linear infinite}
+@keyframes noct-brillo{to{stroke-dashoffset:-60}}
+@media(prefers-reduced-motion:reduce){.noct-ola path{animation:none}}
+/* Playa: recuadro de Cleach (colores de cleach.app: verde azulado y menta) */
+.ph-cleach.cle{position:relative;overflow:hidden;background:linear-gradient(165deg,#19383A 0%,#0E5A55 58%,#137A70 100%);color:#F2FBF9;padding-bottom:30px;box-shadow:inset 0 0 0 1px rgba(143,228,210,.22)}
+.cle>*{position:relative}
+.cle .ph-credito img{border-radius:10px;box-shadow:0 0 0 1px rgba(143,228,210,.35)}
+.g-main .cle .cle-t,.cle .cle-t{margin:6px 0 6px;padding:0;border:0;border-bottom:none;font:400 25px/1.15 "DM Serif Display",Georgia,serif;color:#fff}
+.cle .ph-texto{margin:0 0 10px;color:#D8F1EC}
+.cle-datos{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 10px;padding:0;list-style:none}
+.cle-datos li{padding:4px 10px;border-radius:999px;background:rgba(143,228,210,.14);border:1px solid rgba(143,228,210,.35);font-size:13px;font-weight:700;color:#E6FAF5}
+.cle-tip{margin:0 0 14px;font-size:13.5px;line-height:1.4;color:#A9E6DA}
+.cle-acciones{display:flex;flex-wrap:wrap;align-items:center;gap:10px 16px;margin:0}
+.g-main .cle .b-cleach{background:linear-gradient(90deg,#F2FBF9,#8FE4D2);color:#0F3F3D;white-space:nowrap;box-shadow:0 4px 14px rgba(143,228,210,.28)}
+.g-main .cle .cle-uy,.cle .cle-uy{color:#BFF0E5;font-weight:700;font-size:14.5px;text-decoration:underline;text-underline-offset:3px}
+.cle-ola{position:absolute!important;left:0;right:0;bottom:0;width:100%;height:28px}
+@media(max-width:620px){.g-main .cle .cle-t,.cle .cle-t{font-size:23px}}
