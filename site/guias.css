@@ -554,35 +554,34 @@ html[data-radio="noche"] .luz{--luz-cielo:#26385c;--luz-sol:#ff7869}
 @media(max-width:620px){.luz-horas b{font-size:38px}.clima-banda{gap:10px;padding:10px 14px}.clima-temp{font-size:34px}.clima-ico .clima-svg{width:36px;height:36px}}
 .ci-sol{fill:#E47861}.ci-rayo{fill:none;stroke:#E47861;stroke-width:1.8;stroke-linecap:round}.ci-nube{fill:var(--boton,#fffdf8);stroke:var(--cobalt,#2559d9);stroke-width:1.7;stroke-linejoin:round}.ci-linea{fill:none;stroke:var(--cobalt,#2559d9);stroke-width:1.8;stroke-linecap:round}
 html[data-radio="noche"] .ci-sol{fill:#ff7869}html[data-radio="noche"] .ci-rayo{stroke:#ff7869}
-/* Playa: recuadro de Tidespots (alquiler de tablas entre surfistas), mismo lenguaje que «La última luz» */
-.tide{display:flex;align-items:center;gap:12px;margin:10px 0;padding:16px 18px;border:1px solid var(--line,#dfdbd1);border-radius:16px;background:var(--boton,#fffdf8);color:var(--ink,#131b2c);--tide-azul:var(--cobalt,#2559d9);--tide-coral:#e47861}
-html[data-radio="noche"] .tide{--tide-coral:#ff7869}
+/* Playa: cajas con la firma de ONDA (Tidespots y «Un día de playa»): papel, filete cobalto fino y la onda coral */
+.onda-caja{position:relative;overflow:hidden;margin:10px 0;padding:16px 18px 34px;border:1px solid var(--cobalt,#2559d9);border-radius:16px;background:var(--boton,#fffdf8);color:var(--ink,#131b2c);--o-azul:var(--cobalt,#2559d9);--o-coral:var(--accent,#f76457)}
+.o-firma{display:flex;align-items:center;gap:7px;margin:0 0 6px;font-size:11px;font-weight:800;letter-spacing:1px;white-space:nowrap;text-transform:uppercase;color:var(--o-azul)}
+.o-marca{flex:none;width:18px;height:18px;border-radius:50%}
+.o-olas{position:absolute;left:0;right:0;bottom:6px;width:100%;height:22px;pointer-events:none}
+.o-ola-a{stroke:var(--o-azul);opacity:.35}.o-ola-c{stroke:var(--o-coral)}
+.tide{display:flex;align-items:center;gap:12px}
 .tide-copy{flex:1;min-width:0}
-.tide-kicker{margin:0 0 4px;font-size:12px;font-weight:800;letter-spacing:1.6px;text-transform:uppercase;color:var(--tide-azul)}
 .g-main .tide h2,.tide h2{margin:0 0 6px;padding:0;border:0;border-bottom:none;font:400 25px/1.15 "DM Serif Display",Georgia,serif;color:var(--ink,#131b2c)}
 .tide-texto{margin:0 0 12px;font-size:14.5px;line-height:1.45;color:var(--quiet,#526070)}
 .tide-acciones{margin:0 0 8px}
-.g-main .tide .b-tide,.b-tide{display:inline-flex;align-items:center;gap:6px;padding:10px 16px;border-radius:999px;background:var(--tide-azul);color:var(--boton,#fffdf8);font-weight:800;font-size:15px;text-decoration:none;white-space:nowrap}
-.tide-nota{margin:0;font-size:12px;color:var(--quiet,#526070)}
+.g-main .tide .b-tide,.b-tide{display:inline-flex;align-items:center;gap:6px;padding:10px 16px;border-radius:999px;background:var(--o-azul);color:var(--boton,#fffdf8);font-weight:800;font-size:15px;text-decoration:none;white-space:nowrap}
+.tide-nota{margin:0;font-size:12px;font-weight:600;color:var(--quiet,#526070)}
 .tide-dibujo{flex:none;width:92px;height:auto}
-.td-tabla,.td-remo{stroke:var(--tide-azul)}
-.td-ola{stroke:var(--tide-coral)}
-@media(max-width:420px){.tide{padding:14px}.tide-dibujo{width:72px}.g-main .tide h2,.tide h2{font-size:23px}}
+.td-tabla,.td-remo,.td-ola2{stroke:var(--o-azul)}.td-ola,.td-sol{stroke:var(--o-coral)}
+@media(max-width:420px){.onda-caja{padding:14px 14px 32px}.tide-dibujo{width:72px}.g-main .tide h2,.tide h2{font-size:23px}}
 
 /* Playa: un día de verano con ONDA (índice con relato hacia los recuadros) */
-.verano{margin:10px 0;padding:16px 18px 14px;border-radius:16px;background:var(--paper2,#f3efe4);color:var(--ink,#131b2c)}
-.ver-kicker{margin:0 0 2px;font-size:11px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:#e47861}
-html[data-radio="noche"] .ver-kicker{color:#ff7869}
 .g-main .verano h2{margin:0 0 10px;padding:0;border:0;font-family:'DM Serif Display',Georgia,serif;font-weight:400;font-size:23px;line-height:1.15}
-.ver-pasos{list-style:none;margin:0;padding:0 0 0 14px;border-left:2px dotted var(--cobalt,#2559d9)}
+.ver-pasos{list-style:none;margin:0;padding:0 0 0 14px;border-left:1px solid var(--o-azul)}
 .ver-pasos li{position:relative;margin:0}
-.ver-pasos li::before{content:"";position:absolute;left:-20px;top:50%;width:10px;height:10px;margin-top:-5px;border-radius:50%;background:var(--paper2,#f3efe4);border:2px solid var(--cobalt,#2559d9)}
-.ver-pasos li:nth-child(4)::before{background:#e47861;border-color:#e47861}
+.ver-pasos li::before{content:"";position:absolute;left:-19px;top:50%;width:8px;height:8px;margin-top:-4px;border-radius:50%;background:var(--boton,#fffdf8);border:1px solid var(--o-azul)}
+.ver-pasos li:nth-child(4)::before{background:var(--o-coral);border-color:var(--o-coral)}
 .g-main .verano .ver-pasos a{display:flex;align-items:baseline;gap:10px;padding:8px 0;color:var(--ink,#131b2c);text-decoration:none;border-bottom:1px solid var(--line,#dfdbd1)}
 .ver-pasos li:last-child a{border-bottom:0}
 .ver-pasos small{flex:0 0 76px;font-size:12px;color:var(--quiet,#526070)}
 .ver-pasos span{flex:1;font-size:15px;font-weight:600}
-.ver-pasos b{color:var(--cobalt,#2559d9);font-weight:400}
-.ver-cierre{margin:10px 0 0;font-size:14px;color:var(--quiet,#526070)}
+.ver-pasos b{color:var(--o-azul);font-weight:400}
+.ver-cierre{margin:10px 0 0;font:400 17px/1.3 "DM Serif Display",Georgia,serif;color:var(--ink,#131b2c)}
 #mar-hoy,#ultima-luz,#tide,#planes-playa,#elegir{scroll-margin-top:72px}
-@media (min-width:700px){.ver-pasos{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;padding:12px 0 0;border-left:0;border-top:2px dotted var(--cobalt,#2559d9)}.ver-pasos li::before{left:0;top:-18px;margin:0}.g-main .verano .ver-pasos a{flex-direction:column;gap:2px;border:0;padding:6px 0}.ver-pasos small{flex:none}.ver-pasos b{display:none}}
+@media (min-width:700px){.ver-pasos{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;padding:12px 0 0;border-left:0;border-top:1px solid var(--o-azul)}.ver-pasos li::before{left:0;top:-16px;margin:0}.g-main .verano .ver-pasos a{flex-direction:column;gap:2px;border:0;padding:6px 0}.ver-pasos small{flex:none}.ver-pasos b{display:none}}
