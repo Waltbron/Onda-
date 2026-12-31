@@ -147,6 +147,8 @@ function page(e) {
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="tdm-reservation" content="1">
+<!-- © ONDA · enonda.app. Prohibido copiar, extraer con bots (scraping), republicar o usar para entrenar IA sin autorización escrita. Google puede indexarlo. https://enonda.app/condiciones/ -->
 <meta name="theme-color" content="#FAF7EF">
 <title>${esc(title)}</title>
 <meta name="description" content="${esc(desc)}">
@@ -202,7 +204,7 @@ ${follow(e)}
 <div class="f-links"><a class="more" href="${esc(app)}">Ver en la agenda de ONDA</a></div>
 ${upcoming(e) && e.category === 'Fiestas' ? `<details class="vuelta"><summary>¿Cómo volvés?</summary><p>En temporada, a la salida de una fiesta los autos pueden demorar y salir caros. Conviene dejar la vuelta resuelta antes de ir.</p><p class="vuelta-acciones"><a href="https://wa.me/?text=${encodeURIComponent(`¿Cómo volvemos de ${e.title} (${placeLabel(e)})? ¿Quién maneja, quién pide auto y a qué hora salimos?`)}" rel="noopener" target="_blank">Coordinar con el grupo</a><a href="https://repartija.app/" rel="noopener" target="_blank">Dividir el viaje en Repartija</a></p></details>` : ''}
 </main>
-<footer class="g-footer"><p><a href="/">ONDA</a>, la agenda de Punta del Este, Maldonado y alrededores. Confirmá horario y precio en la fuente antes de salir.</p></footer>
+<footer class="g-footer"><p><a href="/">ONDA</a>, la agenda de Punta del Este, Maldonado y alrededores. Confirmá horario y precio en la fuente antes de salir.</p><p>© ONDA. <a href="/condiciones/">Condiciones de uso</a></p></footer>
 </body>
 </html>
 `;

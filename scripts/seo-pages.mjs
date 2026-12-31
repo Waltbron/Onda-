@@ -379,7 +379,7 @@ const estacionHref = lang => x => `/${(guidesFor(lang).find(g => g.kind === x.ki
 const PAGE_ES = {navLabel: 'Guías', homeLabel: 'ONDA, inicio', switchLabel: 'Idioma',
   updated: 'Lista al {date}. Cada plan tiene su ficha y la fuente original; confirmá horario y precio ahí antes de salir.',
   cta: 'Ver toda la agenda de ONDA', more: 'Más guías:', onlyEs: 'Esta guía está solo en español', faq: 'Antes de salir',
-  footer: '<a href="/">ONDA</a>, la agenda de Punta del Este, Maldonado y alrededores. Una idea de <a href="https://hormiga.fyi">Hormiga</a>.'};
+  footer: '<a href="/">ONDA</a>, la agenda de Punta del Este, Maldonado y alrededores. Una idea de <a href="https://hormiga.fyi">Hormiga</a>.<br>© ONDA. No se permite copiar ni extraer este contenido sin autorización. <a href="/condiciones/">Condiciones de uso</a>'};
 // Las tres versiones de una guía (mismo tipo), para hreflang, el sitemap y el selector de idioma.
 export const guideAlternates = kind => Object.keys(LANGS).filter(lang => guidesFor(lang).some(g => g.kind === kind)).map(lang => ({lang, hreflang: LANGS[lang].hreflang, label: LANGS[lang].label,
   htmlLang: LANGS[lang].htmlLang, url: `${ORIGIN}/${guidesFor(lang).find(g => g.kind === kind).slug}/`}));
@@ -490,6 +490,8 @@ export function shell(g, list, hasPlans, resumen = '', items = [], lang = 'es') 
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="tdm-reservation" content="1">
+<!-- © ONDA · enonda.app. Prohibido copiar, extraer con bots (scraping), republicar o usar para entrenar IA sin autorización escrita. Google puede indexarlo. https://enonda.app/condiciones/ -->
 <meta name="theme-color" content="#FAF7EF">
 <title>${esc(g.title)}</title>
 <meta name="description" content="${esc(g.lead)}">
@@ -576,6 +578,8 @@ export function beachPage(zona, p, lang) {
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="tdm-reservation" content="1">
+<!-- © ONDA · enonda.app. Prohibido copiar, extraer con bots (scraping), republicar o usar para entrenar IA sin autorización escrita. Google puede indexarlo. https://enonda.app/condiciones/ -->
 <meta name="theme-color" content="#FAF7EF">
 <title>${esc(titulo)}</title>
 <meta name="description" content="${esc(pique)}">
@@ -613,7 +617,7 @@ ${hoy.length || prox.length ? `<ul class="pp-planes">${(hoy.length ? hoy : prox)
 </section>
 <p class="cta"><a href="/${guiaPlaya(lang)}/#piques">${esc(P.volver)}</a></p>
 </main>
-<footer class="g-footer"><p><a href="/">ONDA</a> · ${esc(U.por)} <a href="${CLEACH}" rel="noopener">Cleach</a></p></footer>
+<footer class="g-footer"><p><a href="/">ONDA</a> · ${esc(U.por)} <a href="${CLEACH}" rel="noopener">Cleach</a></p><p>© ONDA · <a href="/condiciones/${lang === 'es' ? '' : '#' + lang}">/condiciones/</a></p></footer>
 </body>
 </html>
 `;
