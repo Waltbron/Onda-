@@ -503,3 +503,17 @@ h2{font-size:20px;margin:28px 0 10px;padding-bottom:6px;border-bottom:2px solid 
 .noct-ola path{fill:none;stroke:var(--neon);stroke-width:3;stroke-linecap:round;stroke-dasharray:6 9;filter:drop-shadow(0 0 3px #00F0FF) drop-shadow(0 0 8px #00F0FF);animation:noct-brillo 3.5s linear infinite}
 @keyframes noct-brillo{to{stroke-dashoffset:-60}}
 @media(prefers-reduced-motion:reduce){.noct-ola path{animation:none}}
+/* Playa: recuadro de Cleach (colores de cleach.app: verde azulado y menta) */
+.ph-cleach.cle{position:relative;overflow:hidden;background:linear-gradient(165deg,#19383A 0%,#0E5A55 58%,#137A70 100%);color:#F2FBF9;padding-bottom:30px;box-shadow:inset 0 0 0 1px rgba(143,228,210,.22)}
+.cle>*{position:relative}
+.cle .ph-credito img{border-radius:10px;box-shadow:0 0 0 1px rgba(143,228,210,.35)}
+.g-main .cle .cle-t,.cle .cle-t{margin:6px 0 6px;padding:0;border:0;border-bottom:none;font:400 25px/1.15 "DM Serif Display",Georgia,serif;color:#fff}
+.cle .ph-texto{margin:0 0 10px;color:#D8F1EC}
+.cle-datos{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 10px;padding:0;list-style:none}
+.cle-datos li{padding:4px 10px;border-radius:999px;background:rgba(143,228,210,.14);border:1px solid rgba(143,228,210,.35);font-size:13px;font-weight:700;color:#E6FAF5}
+.cle-tip{margin:0 0 14px;font-size:13.5px;line-height:1.4;color:#A9E6DA}
+.cle-acciones{display:flex;flex-wrap:wrap;align-items:center;gap:10px 16px;margin:0}
+.g-main .cle .b-cleach{background:linear-gradient(90deg,#F2FBF9,#8FE4D2);color:#0F3F3D;white-space:nowrap;box-shadow:0 4px 14px rgba(143,228,210,.28)}
+.g-main .cle .cle-uy,.cle .cle-uy{color:#BFF0E5;font-weight:700;font-size:14.5px;text-decoration:underline;text-underline-offset:3px}
+.cle-ola{position:absolute!important;left:0;right:0;bottom:0;width:100%;height:28px}
+@media(max-width:620px){.g-main .cle .cle-t,.cle .cle-t{font-size:23px}}
