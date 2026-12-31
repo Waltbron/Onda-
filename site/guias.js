@@ -113,7 +113,7 @@ const place=e=>[e.place,e.city&&!String(e.place||'').includes(e.city)?e.city:'']
 function current(events,day){
  return (Array.isArray(events)?events:[])
   .filter(e=>e&&e.id&&/^\d{4}-\d{2}-\d{2}$/.test(e.date||'')&&!CLOSED.has(e.status)&&ZONE.has(e.city)&&end(e)>=day)
-  .sort((a,b)=>a.date.localeCompare(b.date)||String(a.time||'').localeCompare(String(b.time||''))||a.title.localeCompare(b.title));
+  .sort((a,b)=>a.date.localeCompare(b.date)||String(a.time||(a.horaPorConfirmar?'23:59':'')).localeCompare(String(b.time||(b.horaPorConfirmar?'23:59':'')))||a.title.localeCompare(b.title));
 }
 const singleOn=(list,day)=>list.filter(e=>!multiDay(e)&&e.date===day);
 const ongoing=(list,from,to)=>list.filter(e=>multiDay(e)&&e.date<=to&&end(e)>=from);

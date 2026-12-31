@@ -246,7 +246,7 @@ if (process.argv.includes('--manifest')) {
   const byVenue = new Map(share.venues().map(v => [v.slug, []]));
   for (const e of valid) { const v = share.venueOf(e); if (v && upcoming(e)) byVenue.get(v.slug).push(e); }
   for (const [slug, list] of byVenue) {
-    list.sort((a, b) => a.date.localeCompare(b.date) || String(a.time || '').localeCompare(String(b.time || '')));
+    list.sort((a, b) => a.date.localeCompare(b.date) || String(a.time || (a.horaPorConfirmar ? '23:59' : '')).localeCompare(String(b.time || (b.horaPorConfirmar ? '23:59' : ''))));
     fs.writeFileSync(path.join(lugares, slug + '.ics'), share.venueIcs(slug, list, ORIGIN + '/'));
   }
   for (const name of fs.readdirSync(lugares)) if (!byVenue.has(name.replace(/\.ics$/, ''))) fs.rmSync(path.join(lugares, name), {force: true});
