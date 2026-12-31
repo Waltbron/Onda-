@@ -11,7 +11,7 @@
     {id: 'bohemia', f: 98.9, n: 'Bohemia', l: 'Punta del Este', w: 'https://bohemiafm.com/'},
     {id: 'cero', f: 101.5, n: 'Radiocero', l: 'Punta del Este', w: 'https://www.radiocero.uy/'},
     {id: 'estena', f: 103.1, n: 'Esteña', l: 'Castillos, Rocha', w: 'https://estena.uy/en-vivo/', s: 'https://stream.radiopro.uy/listen/estena/estena'},
-    {id: 'aspen', f: 103.5, n: 'Aspen Punta', l: 'Punta del Este', w: 'https://www.aspenpunta.com/', s: 'https://streaming3.hostingmontevideo.com:8022/;'},
+    {id: 'aspen', f: 103.5, n: 'Aspen Punta', l: 'Punta del Este', w: 'https://www.aspenpunta.com/', a: 'http://streaming3.hostingmontevideo.com:8022/;'},
     {id: 'voces', f: 104.5, n: 'FM Voces', l: 'Maldonado', w: 'https://fmvoces.com/'},
     {id: 'mar', f: 106.5, n: 'Cadena del Mar', l: 'Maldonado', w: 'https://cadenadelmar.uy/', s: 'https://radios.solumedia.com/6454/stream'},
     {id: 'gente', f: 107.1, n: 'FM Gente', l: 'Maldonado', w: 'https://www.fmgente.com.uy/online', s: 'https://cast1.asurahosting.com/proxy/btsasalv/stream', o: true} // autorizada por la radio por mail el 30/12
@@ -36,7 +36,7 @@
 
   function pintar() {
     var suena = !!audio, directo = actual.s && !caida, ve = directo ? (suena ? 'stop' : 'play') : 'web';
-    var texto = estado || (directo ? T('Suena acá') : T('se escucha en su web'));
+    var texto = estado || (directo ? T('Suena acá') : actual.a ? T('se abre aparte') : T('se escucha en su web'));
     entrada.classList.toggle('sonando', suena);
     if (hoja) {
       rodar(actual.f);
@@ -48,7 +48,7 @@
       gab.classList.toggle('al-aire', estado === AIRE);
       gab.classList.toggle('buscando', estado === SINTONIZANDO || estado === RECONECTANDO);
       var p = q('.rd-perilla');
-      p.dataset.ve = ve; p.href = actual.w;
+      p.dataset.ve = ve; p.href = actual.a || actual.w;
       p.setAttribute('role', directo ? 'button' : 'link');
       var v = {n: actual.n};
       p.setAttribute('aria-label', ve === 'stop' ? T('Parar {n}', v) : ve === 'play' ? T('Escuchar {n}', v) : T('Abrir la web de {n}', v));
@@ -202,6 +202,11 @@
     return '<button type="button" class="rd-card" data-id="' + r.id + '"><span class="rd-num">' + r.f.toFixed(1) + '<small>FM</small></span>' +
       '<span class="rd-info"><b>' + r.n + '</b><small>' + NIVEL + '<span data-pie data-pre="' + r.l + ' · ">' + r.l + ' · ' + T('Suena acá') + '</span></small>' + '</span>' + PLAY + '</button>';
   }
+  // Señal solo http: ONDA (https) no puede reproducirla adentro, así que la tecla la abre aparte en el navegador.
+  function aparte(r) {
+    return '<a class="rd-card" data-id="' + r.id + '" href="' + r.a + '" target="_blank" rel="noopener"><span class="rd-num">' + r.f.toFixed(1) + '<small>FM</small></span>' +
+      '<span class="rd-info"><b>' + r.n + '</b><small>' + r.l + ' · ' + T('Se abre aparte') + ' <span aria-hidden="true">↗</span></small></span>' + PLAY + '</a>';
+  }
   function tarjeta(r) {
     return '<a class="rd-card" data-id="' + r.id + '" href="' + r.w + '" target="_blank" rel="noopener" title="' + T('Abrir la web de {n}', {n: r.n}) + '"><span class="rd-num">' + r.f.toFixed(1) + '</span><b>' + r.n + '</b>' +
       '<small><span aria-hidden="true">↗</span> ' + T('Se escucha en su web') + '</small></a>';
@@ -214,7 +219,8 @@
     R.forEach(function (r) { marcas += '<u style="left:' + x(r.f) + '"></u>'; });
     var logo = document.querySelector('.site-header .wordmark img');
     var suenan = R.filter(function (r) { return r.o; }).concat(R.filter(function (r) { return r.s && !r.o; }));
-    var otras = R.filter(function (r) { return !r.s; });
+    var otras = R.filter(function (r) { return !r.s && !r.a; });
+    var fuera = R.filter(function (r) { return r.a; });
     hoja = document.createElement('dialog');
     hoja.className = 'rd-hoja';
     hoja.setAttribute('aria-labelledby', 'rdTitulo');
@@ -229,7 +235,7 @@
       '<div class="rd-dial" aria-hidden="true">' + marcas + '<span class="rd-aguja"></span></div></section>' +
       '<h3 class="rd-titulo">' + T('En la onda.') + '<svg viewBox="0 0 64 20" aria-hidden="true"><path d="M3 13C13 1 22 3 32 10s19 9 29-3"/></svg></h3>' +
       '<p class="rd-bajada">' + T('Suenan directo en ONDA.') + '</p>' +
-      '<div class="rd-emisoras rd-enonda">' + suenan.map(grande).join('') + '</div>' +
+      '<div class="rd-emisoras rd-enonda">' + suenan.map(grande).join('') + fuera.map(aparte).join('') + '</div>' +
       '<h3 class="rd-otras">' + T('Otras emisoras') + '</h3><div class="rd-emisoras">' + otras.map(tarjeta).join('') + '</div>' +
       '<p class="rd-nota">' + T('Cada emisora transmite desde su servicio oficial y usa tus datos. ONDA no guarda ni retransmite el audio.') + ' ' +
       suenan.map(function (r) { var d = r.w.split('/')[2].replace('www.', ''); return '<a href="' + r.w + '" target="_blank" rel="noopener">' + d + '</a>'; }).join(' · ') + '</p></div>';
