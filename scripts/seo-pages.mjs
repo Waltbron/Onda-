@@ -92,6 +92,8 @@ const PLAYA_ES = {kicker: 'Guía ONDA · Verano en el Este', fotosTexto: 'Las fo
   cuidadoAyuda: 'La playa es de todos y la vamos a seguir usando. Cinco cosas simples que hacen la diferencia.',
   noct: 'Esta noche, el mar se prende', noctCon: 'Con', noctTexto: 'Algunas olas brillan azul en la oscuridad. Mirá dónde vieron noctilucas en el mapa colaborativo de NoctilucasUY. Gratis.',
   luz: 'La última luz', luzSale: 'Amanecer', luzPuesta: 'Puesta del sol', luzManana: 'Mañana', luzDias: 'Próximos días',
+  diaKicker: 'La guía del verano', diaT: 'Un día de playa, de punta a punta', diaCierre: 'Entrás a ONDA y tenés el día armado.',
+  diaPasos: [['Mañana', 'Mirá cómo está el mar'], ['Mediodía', 'Elegí tu playa'], ['Tarde', 'Al agua con una tabla'], ['Atardecer', 'Esperá la última luz'], ['Noche', 'Elegí el plan de la noche']],
   tideKicker: 'Para hacer en el agua', tideT: '¿Te pinta surfear?', tideTexto: 'En Tidespots alquilás tablas de surf y paddle de otros surfistas: las buscás en el mapa y coordinás por chat con quien la alquila.', tideBoton: 'Explorar Tidespots', tideNota: 'Servicio externo · Tidespots',
   cleachT: '¿Bandera roja o mar planchado?', cleachTexto: 'Vos elegís el plan; Cleach te cuenta cómo está el mar antes de salir, playa por playa.',
   cleachDatos: ['Olas', 'Viento', 'Temperatura', 'Índice UV', 'Avisos de la gente'], cleachTip: 'En su mapa aparecen los avisos recientes de la gente, como bandera roja o mucho viento.',
@@ -103,6 +105,8 @@ const PLAYA_EXTRA = {
     cuidadoAyuda: 'The beach belongs to everyone and we will keep using it. Five simple things that make a difference.',
     noct: 'Tonight, the sea lights up', noctCon: 'With', noctTexto: 'Some waves glow blue in the dark. See where people spotted noctilucas on the NoctilucasUY community map. Free.',
     luz: 'The last light', luzSale: 'Sunrise', luzPuesta: 'Sunset', luzManana: 'Tomorrow', luzDias: 'Next days',
+    diaKicker: 'The summer guide', diaT: 'A beach day, start to finish', diaCierre: 'Open ONDA and your day is sorted.',
+    diaPasos: [['Morning', 'Check the sea'], ['Midday', 'Pick your beach'], ['Afternoon', 'Into the water with a board'], ['Sunset', 'Catch the last light'], ['Night', 'Choose tonight\'s plan']],
     tideKicker: 'For time in the water', tideT: 'Up for a surf?', tideTexto: 'On Tidespots you rent surf and paddle boards from other surfers: find one on the map and arrange it by chat with the owner.', tideBoton: 'Explore Tidespots', tideNota: 'External service · Tidespots',
     cleachT: 'Red flag or glassy sea?', cleachTexto: 'You pick the plan; Cleach tells you what the sea is like before you go, beach by beach.',
     cleachDatos: ['Waves', 'Wind', 'Temperature', 'UV index', "People's reports"], cleachTip: "Its map shows people's recent reports, like a red flag or strong wind.",
@@ -113,6 +117,8 @@ const PLAYA_EXTRA = {
     cuidadoAyuda: 'A praia é de todos e vamos continuar usando. Cinco coisas simples que fazem a diferença.',
     noct: 'Esta noite, o mar acende', noctCon: 'Com', noctTexto: 'Algumas ondas brilham azul no escuro. Veja onde viram noctilucas no mapa colaborativo do NoctilucasUY. Grátis.',
     luz: 'A última luz', luzSale: 'Nascer do sol', luzPuesta: 'Pôr do sol', luzManana: 'Amanhã', luzDias: 'Próximos dias',
+    diaKicker: 'O guia do verão', diaT: 'Um dia de praia, do começo ao fim', diaCierre: 'Você entra no ONDA e tem o dia montado.',
+    diaPasos: [['Manhã', 'Veja como está o mar'], ['Meio-dia', 'Escolha sua praia'], ['Tarde', 'Para a água com uma prancha'], ['Pôr do sol', 'Espere a última luz'], ['Noite', 'Escolha o programa da noite']],
     tideKicker: 'Para fazer na água', tideT: 'Bora surfar?', tideTexto: 'No Tidespots você aluga pranchas de surf e stand up paddle de outros surfistas: encontra no mapa e combina pelo chat com quem aluga.', tideBoton: 'Explorar Tidespots', tideNota: 'Serviço externo · Tidespots',
     cleachT: 'Bandeira vermelha ou mar liso?', cleachTexto: 'Você escolhe o programa; o Cleach conta como está o mar antes de sair, praia por praia.',
     cleachDatos: ['Ondas', 'Vento', 'Temperatura', 'Índice UV', 'Avisos das pessoas'], cleachTip: 'No mapa aparecem os avisos recentes das pessoas, como bandeira vermelha ou muito vento.',
@@ -177,26 +183,29 @@ ${tags(t).length ? `<p class="pl-tags">${tags(t).map(k => `<span class="t-${k}">
   const planesTx = X ? X.planes : PLANES;
   return `<div class="clima-banda" id="clima-banda" aria-live="polite" hidden></div>
 <section class="ph">
-<div class="ph-cleach cle"><p class="ph-credito">${credito}</p>
+<div class="ph-cleach cle" id="mar-hoy"><p class="ph-credito">${credito}</p>
 <h2 class="cle-t">${esc(U.cleachT)}</h2>
 <p class="ph-texto">${esc(U.cleachTexto)}</p>
 <ul class="cle-datos">${U.cleachDatos.map(d => `<li>${esc(d)}</li>`).join('')}</ul>
 <p class="cle-tip">${esc(U.cleachTip)}</p>
 <p class="cle-acciones"><a class="b-cleach" href="${CLEACH}/mapa" target="_blank" rel="noopener">${esc(U.cleachMapa)} <span aria-hidden="true">↗</span></a> <a class="cle-uy" href="${CLEACH}/destino/uruguay/" target="_blank" rel="noopener">${esc(U.cleachUy)} <span aria-hidden="true">↗</span></a></p>
 <svg class="cle-ola" viewBox="0 0 400 40" preserveAspectRatio="none" aria-hidden="true"><path fill="#8FE4D2" fill-opacity=".18" d="M0 22 C50 8 90 8 140 20 S230 34 280 20 S360 6 400 16 L400 40 L0 40Z"/><path fill="none" stroke="#8FE4D2" stroke-opacity=".55" stroke-width="2" d="M0 22 C50 8 90 8 140 20 S230 34 280 20 S360 6 400 16"/></svg></div>
-<div class="luz"><p class="luz-cab"><span>${esc(U.luz)}</span> <span id="luz-fecha">${esc(fechaCorta(ref, lang))}</span></p>
+<div class="luz" id="ultima-luz"><p class="luz-cab"><span>${esc(U.luz)}</span> <span id="luz-fecha">${esc(fechaCorta(ref, lang))}</span></p>
 <svg class="luz-arco" viewBox="0 0 320 100" aria-hidden="true"><path class="la-arco" fill="none" stroke="#2559d9" stroke-width="1.6" stroke-dasharray="4 5" d="M29 74Q160-38 279 74"/><path class="la-sale" fill="none" stroke="#e47861" stroke-width="1.8" d="M22 74a7 7 0 0 1 14 0"/><path class="la-sol" fill="#e47861" d="M262 74a17 17 0 0 1 34 0z"/><path class="la-horizonte" fill="none" stroke="#2559d9" stroke-width="1.8" d="M14 74h292"/><path class="la-ola" fill="none" stroke="#2559d9" stroke-width="1.4" opacity=".55" d="M0 84c40-5 80 5 120 0s80-5 120 0 60 4 80 1"/><path class="la-ola" fill="none" stroke="#2559d9" stroke-width="1.4" opacity=".55" d="M0 94c40-5 80 5 120 0s80-5 120 0 60 4 80 1"/></svg>
 <p class="luz-horas"><span><small>${esc(U.luzSale)}</small><b id="sol-sale">${esc(GL.sunrise(ref))}</b></span><span><small>${esc(U.luzPuesta)}</small><b id="sol-hoy">${esc(GL.sunset(ref))}</b></span></p>
 <details class="luz-dias"><summary><span>${esc(U.luzManana)} · <b id="sol-manana">${esc(GL.sunset(diaSiguiente(ref)))}</b></span><span class="luz-mas">${esc(U.luzDias)} <span aria-hidden="true">›</span></span></summary>
 <ol class="ph-dias" id="sol-dias">${sun.html}</ol></details>
 <p class="ph-nota">${esc(U.nota)}</p></div>
 </section>
-<aside class="tide" aria-labelledby="tide-t"><div class="tide-copy"><p class="tide-kicker">${esc(U.tideKicker)}</p>
+<aside class="tide" id="tide" aria-labelledby="tide-t"><div class="tide-copy"><p class="tide-kicker">${esc(U.tideKicker)}</p>
 <h2 id="tide-t">${esc(U.tideT)}</h2>
 <p class="tide-texto">${esc(U.tideTexto)}</p>
 <p class="tide-acciones"><a class="b-tide" href="https://tidespots.com/alquilar-tabla.html" target="_blank" rel="noopener">${esc(U.tideBoton)} <span aria-hidden="true">↗</span></a></p>
 <p class="tide-nota">${esc(U.tideNota)}</p></div>
 <svg class="tide-dibujo" viewBox="0 0 120 140" aria-hidden="true"><path class="td-tabla" fill="none" stroke="#2559d9" stroke-width="2.2" stroke-linejoin="round" d="M42 12c-14 22-18 52-14 80 2 12 6 20 14 22 8-2 12-10 14-22 4-28 0-58-14-80z"/><path class="td-tabla" fill="none" stroke="#2559d9" stroke-width="1.6" d="M42 18v92"/><path class="td-remo" fill="none" stroke="#2559d9" stroke-width="2.2" stroke-linecap="round" d="M84 18v78"/><path class="td-remo" fill="none" stroke="#2559d9" stroke-width="2.2" stroke-linejoin="round" d="M76 18h16M84 96c-7 3-9 12-7 20 2 6 5 8 7 8s5-2 7-8c2-8 0-17-7-20z"/><path class="td-ola" fill="none" stroke="#e47861" stroke-width="2" stroke-linecap="round" d="M8 122c10-6 20-6 30 0s20 6 30 0 20-6 30 0 14 4 20 2M18 132c10-5 20-5 30 0s20 5 30 0 20-5 30 0"/></svg></aside>
+<aside class="verano" aria-labelledby="verano-t"><p class="ver-kicker">${esc(U.diaKicker)}</p><h2 id="verano-t">${esc(U.diaT)}</h2>
+<ol class="ver-pasos">${U.diaPasos.map(([h, t], i) => `<li><a href="#${['mar-hoy', 'elegir', 'tide', 'ultima-luz', 'planes-playa'][i]}"><small>${esc(h)}</small><span>${esc(t)}</span><b aria-hidden="true">›</b></a></li>`).join('')}</ol>
+<p class="ver-cierre">${esc(U.diaCierre)}</p></aside>
 <aside class="noct" aria-labelledby="noct-t"><p class="noct-con">${esc(U.noctCon)} <img src="/assets/noctilucasuy-logo.webp" alt="" width="40" height="40" loading="lazy" decoding="async"> <b>NoctilucasUY</b></p>
 <h2 id="noct-t">${esc(U.noct)}</h2>
 <p class="noct-texto">${esc(U.noctTexto)}</p>
@@ -225,7 +234,7 @@ ${PLAYAS.map(([zona, l], zi) => `<div class="pl-zona z${zi}"><div class="pl-zona
 </section>
 <details class="pl-fuentes"><summary>${esc(U.fuentes)}</summary><p>${esc(U.fuentesTexto)} <a href="${esc(FUENTES.guardavidas[1])}" rel="nofollow noopener">${esc(fl("guardavidas", X))}</a>.</p><p>${esc(U.fotosTexto)}</p><ul>${fuentesDe}</ul></details>
 </section>
-<h2 class="planes-playa">${esc(U.planesPlaya)}</h2>
+<h2 class="planes-playa" id="planes-playa">${esc(U.planesPlaya)}</h2>
 `;
 }
 
@@ -461,7 +470,7 @@ ${g.kind === 'playa' || g.hero?.theme === 'ny' ? '<link rel="preload" as="image"
 <link rel="icon" type="image/svg+xml" href="/favicon.svg">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&display=swap">
-<link rel="stylesheet" href="/guias.css?v=pl7t">
+<link rel="stylesheet" href="/guias.css?v=pl7u">
 ${estacionDe(g.kind) ? estacionHead() : ''}<script type="application/ld+json">${JSON.stringify(ld).replace(/</g, '\\u003c')}</script>
 ${faqLd ? `<script type="application/ld+json">${JSON.stringify(faqLd).replace(/</g, '\\u003c')}</script>\n` : ''}
 ${pack ? `<script>${pack}</script>\n` : ''}${g.hero ? '<script src="/share.js" defer></script>\n' : ''}${g.kind === 'playa' ? '<script src="/clima.js" defer></script>\n' : ''}<script src="/guias.js" defer></script>
@@ -546,7 +555,7 @@ ${alts.map(a => `<link rel="alternate" hreflang="${a.hreflang}" href="${a.url}">
 <link rel="icon" type="image/svg+xml" href="/favicon.svg">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&display=swap">
-<link rel="stylesheet" href="/guias.css?v=pl7t">
+<link rel="stylesheet" href="/guias.css?v=pl7u">
 ${estacionHead()}<script type="application/ld+json">${JSON.stringify(ld).replace(/</g, '\\u003c')}</script>
 <script src="/sw-register.js" defer></script>
 </head>

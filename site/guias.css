@@ -568,3 +568,21 @@ html[data-radio="noche"] .tide{--tide-coral:#ff7869}
 .td-tabla,.td-remo{stroke:var(--tide-azul)}
 .td-ola{stroke:var(--tide-coral)}
 @media(max-width:420px){.tide{padding:14px}.tide-dibujo{width:72px}.g-main .tide h2,.tide h2{font-size:23px}}
+
+/* Playa: un día de verano con ONDA (índice con relato hacia los recuadros) */
+.verano{margin:10px 0;padding:16px 18px 14px;border-radius:16px;background:var(--paper2,#f3efe4);color:var(--ink,#131b2c)}
+.ver-kicker{margin:0 0 2px;font-size:11px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:#e47861}
+html[data-radio="noche"] .ver-kicker{color:#ff7869}
+.g-main .verano h2{margin:0 0 10px;padding:0;border:0;font-family:'DM Serif Display',Georgia,serif;font-weight:400;font-size:23px;line-height:1.15}
+.ver-pasos{list-style:none;margin:0;padding:0 0 0 14px;border-left:2px dotted var(--cobalt,#2559d9)}
+.ver-pasos li{position:relative;margin:0}
+.ver-pasos li::before{content:"";position:absolute;left:-20px;top:50%;width:10px;height:10px;margin-top:-5px;border-radius:50%;background:var(--paper2,#f3efe4);border:2px solid var(--cobalt,#2559d9)}
+.ver-pasos li:nth-child(4)::before{background:#e47861;border-color:#e47861}
+.g-main .verano .ver-pasos a{display:flex;align-items:baseline;gap:10px;padding:8px 0;color:var(--ink,#131b2c);text-decoration:none;border-bottom:1px solid var(--line,#dfdbd1)}
+.ver-pasos li:last-child a{border-bottom:0}
+.ver-pasos small{flex:0 0 76px;font-size:12px;color:var(--quiet,#526070)}
+.ver-pasos span{flex:1;font-size:15px;font-weight:600}
+.ver-pasos b{color:var(--cobalt,#2559d9);font-weight:400}
+.ver-cierre{margin:10px 0 0;font-size:14px;color:var(--quiet,#526070)}
+#mar-hoy,#ultima-luz,#tide,#planes-playa,#elegir{scroll-margin-top:72px}
+@media (min-width:700px){.ver-pasos{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;padding:12px 0 0;border-left:0;border-top:2px dotted var(--cobalt,#2559d9)}.ver-pasos li::before{left:0;top:-18px;margin:0}.g-main .verano .ver-pasos a{flex-direction:column;gap:2px;border:0;padding:6px 0}.ver-pasos small{flex:none}.ver-pasos b{display:none}}
