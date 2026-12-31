@@ -70,7 +70,7 @@ export const LANGS = {
       navLabel: 'Guides', homeLabel: 'ONDA, home',
       updated: 'Updated {date}. Each plan links to its page and the original source; check time and price there before you go. Plan pages are in Spanish.',
       cta: 'See the full ONDA calendar', more: 'More guides:', faq: 'Before you go', onlyEs: 'This guide is only in Spanish',
-      footer: '<a href="/en/">ONDA</a>, the events calendar for Punta del Este, Maldonado and nearby. An idea by <a href="https://hormiga.fyi">Hormiga</a>.'},
+      footer: '<a href="/en/">ONDA</a>, the events calendar for Punta del Este, Maldonado and nearby. An idea by <a href="https://hormiga.fyi">Hormiga</a>.<br>© ONDA. Copying or scraping this content without permission is not allowed. <a href="/condiciones/#en">Terms of use</a>'},
     homeTexts: [
       ['ONDA · Afuera pasan cosas. Descubrí qué hacer en Punta del Este, Maldonado y alrededores. Tres buenas ideas, cerca y sin vueltas.', 'ONDA · Things are happening out there. Find what to do in Punta del Este, Maldonado and nearby. Three good ideas, close by and no fuss.'],
       ['ONDA · Qué hacer en Punta del Este y Maldonado: agenda de eventos', 'ONDA · Things to do in Punta del Este and Maldonado: events calendar'],
@@ -145,6 +145,7 @@ export const LANGS = {
       ['Elegí qué hacer, <em>sin dar mil vueltas.</em>', 'Choose what to do, <em>without overthinking it.</em>'],
       ['Decinos cuándo querés salir y qué te pinta. Te mostramos opciones con lo que necesitás para decidir.', "Tell us when you want to go out and what you're into. We'll show you options with what you need to decide. Plan details stay in Spanish, as published by each source."],
       ['Pronóstico oficial de INUMET ↗', 'Official INUMET weather forecast ↗'],
+      ['<span class="site-footer-legal">© ONDA. No se permite copiar ni extraer esta agenda sin autorización. <a href="/condiciones/">Condiciones de uso</a></span>', '<span class="site-footer-legal">© ONDA. Copying or scraping this calendar without permission is not allowed. <a href="/condiciones/#en">Terms of use</a></span>'],
       ['<span>Una idea de <a href="https://hormiga.fyi">Hormiga</a>.</span>', '<span>An idea by <a href="https://hormiga.fyi">Hormiga</a>.</span>'],
       ['aria-label="Guías"', 'aria-label="Guides"'],
       ['href="/que-hacer-hoy-punta-del-este/">Qué hacer hoy</a>', 'href="/en/things-to-do-today-punta-del-este/">Things to do today</a>'],
@@ -239,7 +240,7 @@ export const LANGS = {
       navLabel: 'Guias', homeLabel: 'ONDA, início',
       updated: 'Atualizado em {date}. Cada programa tem sua ficha e a fonte original; confira horário e preço lá antes de sair. As fichas estão em espanhol.',
       cta: 'Ver toda a agenda da ONDA', more: 'Mais guias:', faq: 'Antes de sair', onlyEs: 'Este guia está só em espanhol',
-      footer: '<a href="/pt/">ONDA</a>, a agenda de Punta del Este, Maldonado e arredores. Uma ideia da <a href="https://hormiga.fyi">Hormiga</a>.'},
+      footer: '<a href="/pt/">ONDA</a>, a agenda de Punta del Este, Maldonado e arredores. Uma ideia da <a href="https://hormiga.fyi">Hormiga</a>.<br>© ONDA. Não é permitido copiar nem extrair este conteúdo sem autorização. <a href="/condiciones/#pt">Condições de uso</a>'},
     homeTexts: [
       ['ONDA · Afuera pasan cosas. Descubrí qué hacer en Punta del Este, Maldonado y alrededores. Tres buenas ideas, cerca y sin vueltas.', 'ONDA · Lá fora tem coisa acontecendo. Descubra o que fazer em Punta del Este, Maldonado e arredores. Três boas ideias, perto e sem complicação.'],
       ['ONDA · Qué hacer en Punta del Este y Maldonado: agenda de eventos', 'ONDA · O que fazer em Punta del Este e Maldonado: agenda de eventos'],
@@ -314,6 +315,7 @@ export const LANGS = {
       ['Elegí qué hacer, <em>sin dar mil vueltas.</em>', 'Escolha o que fazer, <em>sem mil voltas.</em>'],
       ['Decinos cuándo querés salir y qué te pinta. Te mostramos opciones con lo que necesitás para decidir.', 'Diga quando você quer sair e do que está a fim. A gente mostra opções com o que você precisa para decidir. Os dados de cada programa ficam em espanhol, como a fonte publicou.'],
       ['Pronóstico oficial de INUMET ↗', 'Previsão oficial do INUMET ↗'],
+      ['<span class="site-footer-legal">© ONDA. No se permite copiar ni extraer esta agenda sin autorización. <a href="/condiciones/">Condiciones de uso</a></span>', '<span class="site-footer-legal">© ONDA. Não é permitido copiar nem extrair esta agenda sem autorização. <a href="/condiciones/#pt">Condições de uso</a></span>'],
       ['<span>Una idea de <a href="https://hormiga.fyi">Hormiga</a>.</span>', '<span>Uma ideia da <a href="https://hormiga.fyi">Hormiga</a>.</span>'],
       ['aria-label="Guías"', 'aria-label="Guias"'],
       ['href="/que-hacer-hoy-punta-del-este/">Qué hacer hoy</a>', 'href="/pt/o-que-fazer-hoje-punta-del-este/">O que fazer hoje</a>'],

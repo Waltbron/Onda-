@@ -174,6 +174,8 @@ function page(e) {
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="tdm-reservation" content="1">
+<!-- © ONDA · enonda.app. Prohibido copiar, extraer con bots (scraping), republicar o usar para entrenar IA sin autorización escrita. Google puede indexarlo. https://enonda.app/condiciones/ -->
 <meta name="theme-color" content="#FAF7EF">
 <title>${esc(title)}</title>
 <meta name="description" content="${esc(desc)}">
@@ -218,7 +220,7 @@ ${src ? out(src, datos ? 'Publicación del organizador ↗' : 'Fuente original �
 ${upcoming(e) && e.category === 'Fiestas' ? `<details class="vuelta"><summary>¿Cómo volvés?</summary><p>En temporada, a la salida de una fiesta los autos pueden demorar y salir caros. Conviene dejar la vuelta resuelta antes de ir.</p><p class="vuelta-acciones"><a href="https://wa.me/?text=${encodeURIComponent(`¿Cómo volvemos de ${e.title} (${placeLabel(e)})? ¿Quién maneja, quién pide auto y a qué hora salimos?`)}" rel="noopener" target="_blank">Coordinar con el grupo</a><a href="https://repartija.app/" rel="noopener" target="_blank">Dividir el viaje en Repartija</a></p></details>` : ''}
 </main>
 <script src="/clima.js" defer></script>
-<footer class="g-footer"><nav class="f-guias" aria-label="Guías"><a href="/que-hacer-hoy-punta-del-este/">Hoy</a><a href="/que-hacer-este-finde-maldonado-punta-del-este/">Este finde</a><a href="/planes-gratis-maldonado/">Gratis</a><a href="/agenda-punta-del-este-maldonado/">Agenda completa</a></nav><p><a href="/">ONDA</a>, la agenda de Punta del Este, Maldonado y alrededores. Confirmá horario y precio en la fuente antes de salir.</p></footer>
+<footer class="g-footer"><nav class="f-guias" aria-label="Guías"><a href="/que-hacer-hoy-punta-del-este/">Hoy</a><a href="/que-hacer-este-finde-maldonado-punta-del-este/">Este finde</a><a href="/planes-gratis-maldonado/">Gratis</a><a href="/agenda-punta-del-este-maldonado/">Agenda completa</a></nav><p><a href="/">ONDA</a>, la agenda de Punta del Este, Maldonado y alrededores. Confirmá horario y precio en la fuente antes de salir.</p><p>© ONDA. <a href="/condiciones/">Condiciones de uso</a></p></footer>
 </body>
 </html>
 `;
