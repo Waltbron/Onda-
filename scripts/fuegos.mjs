@@ -1,8 +1,11 @@
 // ONDA · guía corta «Fuegos de fin de año» (31/12/2026), en español, inglés y portugués.
-// Páginas sueltas, sin scripts; solo la tipografía de ONDA, como las otras guías. Se arman a mano: node scripts/fuegos.mjs
+// Mismo lenguaje que «La playa hoy»: cabecera y teclas de estación, papel, línea fina, día y noche.
+// Se arman a mano: node scripts/fuegos.mjs
 // Datos verificados el 31/12/2026; las fuentes van al pie de cada página.
 import fs from 'node:fs';
 import path from 'node:path';
+import {LANGS} from './idiomas-textos.mjs';
+import {estacionHead, estacionHeader} from './estaciones.mjs';
 
 const SITE = path.resolve(path.dirname(new URL(import.meta.url).pathname), '..', 'site');
 const ORIGIN = 'https://enonda.app';
@@ -22,8 +25,8 @@ const FUENTES = [
 const T = {
   es: {lang: 'es-UY', label: 'ES', home: '/', title: 'Fuegos artificiales de fin de año en Punta del Este: dónde verlos · ONDA',
     desc: 'Esta noche, 31 de diciembre: dónde mirar los fuegos de medianoche en Punta del Este, cómo volver y qué tener en cuenta.',
-    kicker: 'Guía ONDA · Esta noche, 31 de diciembre', h1: 'Fuegos de medianoche en el Este',
-    lead: 'Este año no hay un show de la Intendencia: lo que se ilumine a las 12 lo ponen privados. La buena noticia es que el cielo se mira desde la costa, y la costa es de todos.',
+    kicker: 'Esta noche · 31 de diciembre', h1: 'Fuegos de medianoche en el Este',
+    lead: 'A las 12, mirá hacia el agua. Este año no hay show de la Intendencia: lo que se encienda lo ponen privados, y el cielo es de todos.',
     donde: 'Dónde mirar',
     spots: [
       ['Playa Mansa, por la rambla', 'El punto clásico', 'Frente a la bahía y con la mayor concentración de gente. El año pasado el show grande salió del parador OVO, en la parada 3½, a las 00:00, con drones al lado; lo más lleno fue entre las bajadas 1 y 5. Para este año no encontramos el anuncio de que se repita.'],
@@ -46,8 +49,8 @@ const T = {
     nota: 'Verificado el 31/12/2026 por la tarde. Los shows privados pueden cambiar sin aviso.', switch: 'Idioma'},
   en: {lang: 'en', label: 'EN', home: '/en/', title: 'New Year’s Eve fireworks in Punta del Este: where to watch · ONDA',
     desc: 'Tonight, December 31: where to watch the midnight fireworks in Punta del Este, how to get back and what to keep in mind.',
-    kicker: 'ONDA guide · Tonight, December 31', h1: 'Midnight fireworks in the East',
-    lead: 'There is no city show this year: whatever lights up at midnight is privately run. The good news is that you watch the sky from the shore, and the shore belongs to everyone.',
+    kicker: 'Tonight · December 31', h1: 'Midnight fireworks in the East',
+    lead: 'At midnight, look toward the water. There is no city show this year: whatever lights up is privately run, and the sky belongs to everyone.',
     donde: 'Where to watch',
     spots: [
       ['Playa Mansa, along the rambla', 'The classic spot', 'Facing the bay, with the biggest crowds. Last year the main show was launched from the OVO beach club at stop 3½ at 00:00, with drones next to it; the busiest stretch was between beach accesses 1 and 5. We found no announcement that it returns this year.'],
@@ -70,8 +73,8 @@ const T = {
     nota: 'Checked on the afternoon of December 31, 2026. Private shows can change without notice.', switch: 'Language'},
   pt: {lang: 'pt-BR', label: 'PT', home: '/pt/', title: 'Fogos de Réveillon em Punta del Este: onde assistir · ONDA',
     desc: 'Hoje, 31 de dezembro: onde ver os fogos da meia-noite em Punta del Este, como voltar e o que levar em conta.',
-    kicker: 'Guia ONDA · Hoje, 31 de dezembro', h1: 'Fogos da meia-noite no Leste',
-    lead: 'Este ano não há show da prefeitura: o que brilhar à meia-noite é de iniciativa privada. A boa notícia é que o céu se vê da orla, e a orla é de todos.',
+    kicker: 'Hoje · 31 de dezembro', h1: 'Fogos da meia-noite no Leste',
+    lead: 'À meia-noite, olhe para a água. Este ano não há show da prefeitura: o que acender é de iniciativa privada, e o céu é de todos.',
     donde: 'Onde assistir',
     spots: [
       ['Playa Mansa, pela orla', 'O ponto clássico', 'De frente para a baía, onde se junta mais gente. No ano passado o show principal saiu do parador OVO, na parada 3½, à 00:00, com drones ao lado; o trecho mais cheio foi entre os acessos 1 e 5. Não encontramos anúncio de que se repita este ano.'],
@@ -95,35 +98,73 @@ const T = {
 };
 
 const esc = s => String(s).replace(/[&<>"]/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;'}[c]));
-// Tres estallidos de líneas finas, dibujados acá (sin imágenes).
-const burst = (cx, cy, r, color, n) => Array.from({length: n}, (_, i) => {
-  const a = i / n * 2 * Math.PI, k = i % 2 ? .72 : 1, p = f => [(cx + Math.cos(a) * r * f * k).toFixed(1), (cy + Math.sin(a) * r * f * k).toFixed(1)];
-  const [x1, y1] = p(.28), [x2, y2] = p(1);
-  return `<path d="M${x1} ${y1}L${x2} ${y2}" stroke="${color}"/><circle cx="${x2}" cy="${y2}" r="1.6" fill="${color}" stroke="none"/>`;
-}).join('');
-export const CIELO = `<svg class="cielo" viewBox="0 0 400 170" preserveAspectRatio="xMidYMid meet" aria-hidden="true"><g fill="none" stroke-width="1.3" stroke-linecap="round">${burst(92, 80, 62, '#F76457', 22)}${burst(262, 66, 52, '#fff', 20)}${burst(345, 112, 34, '#FFB4AC', 16)}<path d="M0 156C50 146 100 166 150 156S250 146 300 156S375 164 400 156" stroke="#fff" opacity=".75"/><path d="M0 164C50 154 100 174 150 164S250 154 300 164S375 172 400 164" stroke="#F76457"/></g></svg>`;
+const n1 = x => x.toFixed(1);
+// El color va como atributo (por si no carga el estilo) y la clase lo cambia en modo noche.
+const COLOR = {fa: '#2559d9', fc: '#f76457'};
+const linea = (d, clase, ancho = 1.1) => `<path class="${clase}" stroke="${COLOR[clase]}" d="${d}" stroke-width="${ancho}"/>`;
+// Un fuego: hebras finas que se abren y caen apenas, como se ven de verdad. Cada una termina en un punto.
+function fuego(cx, cy, r, clase, n, giro = 0) {
+  return Array.from({length: n}, (_, i) => {
+    const a = (i + giro) / n * 2 * Math.PI, k = [1, .78, .9][i % 3];
+    const x1 = cx + Math.cos(a) * r * .2, y1 = cy + Math.sin(a) * r * .2;
+    const x2 = cx + Math.cos(a) * r * k, y2 = cy + Math.sin(a) * r * k + r * .26 * k;
+    const qx = cx + Math.cos(a) * r * k * .72, qy = cy + Math.sin(a) * r * k * .72 - r * .02;
+    return linea(`M${n1(x1)} ${n1(y1)}Q${n1(qx)} ${n1(qy)} ${n1(x2)} ${n1(y2)}`, clase, .9) + `<circle class="${clase}-p" fill="${COLOR[clase]}" cx="${n1(x2)}" cy="${n1(y2 + 2.6)}" r=".9"/>`;
+  }).join('');
+}
+const agua = (y, clase, x = 0, l = 360) => linea(`M${x} ${y}c15-3 30 3 45 0s30-3 45 0 30 3 45 0 30-3 45 0 30 3 45 0 30-3 45 0 30 3 45 0 30-3 45 0`, clase, .9);
+// La escena: la bahía con la península y su faro, un velero y tres fuegos. Dibujo propio, solo líneas.
+export const CIELO = `<svg class="cielo" viewBox="0 0 360 236" aria-hidden="true"><g fill="none" stroke-linecap="round" stroke-linejoin="round">
+${fuego(104, 74, 56, 'fc', 21)}${fuego(225, 52, 42, 'fa', 17, .5)}${fuego(289, 108, 27, 'fc', 13)}
+<path class="fc sube" stroke="#f76457" d="M112 186C110 160 106 132 104 104" stroke-width=".9" stroke-dasharray="1 6"/>
+${linea('M0 188H206', 'fa', 1)}${linea('M206 188C224 186 232 178 246 178H262V170H270V178H278V166H290V178H300V172H312V178C330 178 344 184 360 188', 'fa', 1.1)}
+${linea('M320 178L323 142H331L334 178M321 142H333M323 142V135H331V142M322 135Q327 128 332 135M327 128V123M324 160H330', 'fa', 1.1)}
+${linea('M46 183H78L72 191H53ZM62 183V152M62 154C72 164 76 172 77 180H62M59 160C54 167 50 173 49 180H59', 'fa', 1.1)}
+${linea('M90 200h28M97 209h15M214 198h22M222 206h9M282 197h15', 'fc', .9)}${agua(218, 'fa')}${agua(230, 'fc', -20)}
+</g></svg>`;
+const ICONOS = [
+  // Mansa: agua quieta y un destello encima.
+  linea('M8 34h32M12 40h24', 'fa', 1.2) + linea('M24 8v7M24 23v5M14 18h6M28 18h7M18 12l3 3M27 21l3 3M30 12l-3 3M21 21l-3 3', 'fc', 1.1),
+  // Puerto: un velero.
+  linea('M10 34h28l-5 7H15ZM24 34V8M24 10c8 8 11 15 12 21H24M21 16c-4 5-7 10-8 15h8', 'fa', 1.2),
+  // Brava: viento y mar movido.
+  linea('M8 14h22c6 0 6-8 1-8M8 21h29c6 0 6 8 0 8', 'fc', 1.1) + linea('M6 38c4-7 10-7 13-2 2 3 5 3 6 0 4-7 10-7 13-2l4 4', 'fa', 1.2),
+];
+const icono = i => `<svg class="ico" viewBox="0 0 48 48" aria-hidden="true"><g fill="none" stroke-linecap="round" stroke-linejoin="round">${ICONOS[i]}</g></svg>`;
+const OLAS = `<svg class="o-olas" viewBox="0 0 400 28" preserveAspectRatio="none" aria-hidden="true"><path class="o-ola-a" fill="none" stroke-width="1.2" vector-effect="non-scaling-stroke" d="M0 10c40-7 80 7 120 0s80-7 120 0 80 7 120 0 30-4 40-2"/><path class="o-ola-c" fill="none" stroke-width="1.4" vector-effect="non-scaling-stroke" d="M0 19c40-7 80 7 120 0s80-7 120 0 80 7 120 0 30-4 40-2"/></svg>`;
 
-const CSS = `*{box-sizing:border-box}body{margin:0;background:#fff;color:#131B2C;font:16px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}a{color:#2559D9}
-header{display:flex;align-items:center;justify-content:space-between;padding:12px 20px;border-bottom:1px solid #e3e6ee}.wm{font:400 30px/1 "DM Serif Display",Georgia,serif;letter-spacing:-.06em;color:#131B2C;text-decoration:none}
-.langs a{font-size:12px;font-weight:700;padding:6px 8px;text-decoration:none;color:#131B2C;opacity:.6}.langs a[aria-current]{opacity:1;border-bottom:2px solid #F76457}
-.hero{background:#1E47C4;color:#fff;padding:14px 20px 26px}.hero>div{max-width:640px;margin:0 auto}.cielo{display:block;width:100%;max-height:200px}
-.kicker{margin:10px 0 6px;font-size:11px;font-weight:800;letter-spacing:2px;text-transform:uppercase;color:#FFD0CB}
-h1{margin:0 0 10px;font:400 clamp(36px,10vw,54px)/1 "DM Serif Display",Georgia,serif;letter-spacing:-.02em}.lead{margin:0;font-size:17px}
-main{max-width:640px;margin:0 auto;padding:6px 20px 30px}h2{font:400 26px/1.15 "DM Serif Display",Georgia,serif;margin:30px 0 4px}
-ol,ul{list-style:none;margin:0;padding:0}li{padding:14px 0;border-bottom:1px solid #e3e6ee}li b{display:block}li p{margin:4px 0 0;font-size:15px;color:#3d4759}
-.tag{display:block;font-size:11px;font-weight:800;letter-spacing:1.6px;text-transform:uppercase;color:#D6453A;margin-bottom:2px}
-.piro{margin:10px 0 0;padding:2px 0 2px 14px;border-left:2px solid #F76457}
-.cta{display:inline-block;margin:22px 0 0;padding:12px 20px;border-radius:999px;background:#2559D9;color:#fff;text-decoration:none;font-weight:700}
-footer{max-width:640px;margin:0 auto;padding:16px 20px 30px;border-top:1px solid #e3e6ee;font-size:13px;color:#5b6475}footer li{border:0;padding:2px 0}`;
+const CSS = `.fu .g-main{padding-top:0}
+.fu-firma{display:flex;justify-content:center;align-items:center;gap:7px;margin:18px 0 0;font-size:11px;font-weight:800;letter-spacing:1.8px;text-transform:uppercase;color:var(--cobalt)}
+.fu-firma img{width:18px;height:18px;border-radius:50%}
+.cielo{display:block;width:100%;max-width:520px;margin:2px auto 0;height:auto}
+.fa{stroke:var(--cobalt)}.fc{stroke:var(--accent)}circle.fa-p{fill:var(--cobalt)}circle.fc-p{fill:var(--accent)}
+.estacion.fu h1{margin:14px 0 10px;text-align:center;font:400 clamp(38px,11vw,56px)/1.02 "DM Serif Display",Georgia,serif;letter-spacing:-.8px;text-wrap:balance}
+.fu .lead{max-width:34ch;margin:0 auto;text-align:center;font-size:16px;color:var(--quiet)}
+.estacion.fu .g-main h2{margin:36px 0 2px;padding:0 0 8px;border-bottom:1px solid var(--ink);font:400 25px/1.15 "DM Serif Display",Georgia,serif}
+.fu ol,.fu ul{list-style:none;margin:0;padding:0}
+.sitio{display:grid;grid-template-columns:48px minmax(0,1fr);gap:14px;padding:18px 0;border-bottom:1px solid var(--line)}
+.ico{width:48px;height:48px}
+.sitio small{display:block;font-size:10.5px;font-weight:800;letter-spacing:1.6px;text-transform:uppercase;color:var(--accent)}
+.sitio b,.fiesta a{display:block;font:400 21px/1.2 "DM Serif Display",Georgia,serif}
+.sitio p,.fiesta p{margin:5px 0 0;font-size:14.5px;line-height:1.5;color:var(--quiet)}
+.otras{margin:12px 0 0;font-size:15px;line-height:1.55;color:var(--quiet)}
+.fiesta{padding:14px 0;border-bottom:1px solid var(--line)}.estacion.fu .g-main .fiesta a{color:var(--ink);text-decoration:none}
+.antes li{display:grid;grid-template-columns:104px minmax(0,1fr);gap:12px;padding:13px 0;border-bottom:1px solid var(--line);font-size:14.5px;line-height:1.45}
+.antes b{font-size:13.5px;color:var(--cobalt);line-height:1.5}
+.fu .onda-caja{margin-top:28px}.fu .onda-caja p{margin:0;font-size:14.5px;line-height:1.5}
+.fu .onda-caja .emerg{margin-top:8px;font-weight:800}
+.fu details{margin-top:24px;font-size:13px;color:var(--quiet)}.fu summary{min-height:44px;display:flex;align-items:center;cursor:pointer;font-weight:700}
+.fu details li{padding:3px 0}`;
 
 export function pagina(lang) {
-  const t = T[lang], url = k => `${ORIGIN}/${FUEGOS_SLUGS[k]}/`;
+  const t = T[lang], L = LANGS[lang], url = k => `${ORIGIN}/${FUEGOS_SLUGS[k]}/`;
+  const langNav = Object.keys(T).map(k => `<a href="/${FUEGOS_SLUGS[k]}/" hreflang="${k}" lang="${LANGS[k].htmlLang}"${k === lang ? ' aria-current="page"' : ''}>${T[k].label}</a>`).join('');
   return `<!doctype html>
 <html lang="${t.lang}">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#1E47C4">
+<meta name="theme-color" content="#FAF7EF">
 <title>${esc(t.title)}</title>
 <meta name="description" content="${esc(t.desc)}">
 <link rel="canonical" href="${url(lang)}">
@@ -137,26 +178,27 @@ ${Object.keys(T).map(k => `<link rel="alternate" hreflang="${k}" href="${url(k)}
 <link rel="icon" type="image/svg+xml" href="/favicon.svg">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&display=swap">
-<style>${CSS}</style>
+<link rel="stylesheet" href="/guias.css?v=pl6a">
+${estacionHead()}<style>${CSS}</style>
 </head>
-<body>
-<header><a class="wm" href="${t.home}">ONDA</a><nav class="langs" aria-label="${t.switch}">${Object.keys(T).map(k => `<a href="/${FUEGOS_SLUGS[k]}/" hreflang="${k}"${k === lang ? ' aria-current="page"' : ''}>${T[k].label}</a>`).join('')}</nav></header>
-<section class="hero"><div>${CIELO}<p class="kicker">${esc(t.kicker)}</p><h1>${esc(t.h1)}</h1><p class="lead">${esc(t.lead)}</p></div></section>
-<main>
+<body class="estacion g-playa fu">
+${estacionHeader({lang, L, homeLabel: 'ONDA', langNav, switchLabel: t.switch, actual: null, hrefDe: x => `/${L.guides?.[x.kind]?.slug || x.slug}/`})}<main class="g-main">
+<p class="fu-firma"><img src="/favicon.svg" alt="" width="18" height="18"><span>${esc(t.kicker)}</span></p>
+${CIELO}
+<h1>${esc(t.h1)}</h1>
+<p class="lead">${esc(t.lead)}</p>
 <h2>${esc(t.donde)}</h2>
-<ol>${t.spots.map(([n, tag, d]) => `<li><span class="tag">${esc(tag)}</span><b>${esc(n)}</b><p>${esc(d)}</p></li>`).join('')}</ol>
+<ol>${t.spots.map(([n, tag, d], i) => `<li class="sitio">${icono(i)}<div><small>${esc(tag)}</small><b>${esc(n)}</b><p>${esc(d)}</p></div></li>`).join('')}</ol>
 <h2>${esc(t.otrasT)}</h2>
-<p>${esc(t.otras)}</p>
+<p class="otras">${esc(t.otras)}</p>
 <h2>${esc(t.fiestasT)}</h2>
-<ul>${t.fiestas.map(([k, n, d]) => `<li><b><a href="${FIESTAS[k]}">${esc(n)}</a></b><p>${esc(d)}</p></li>`).join('')}</ul>
+<ul>${t.fiestas.map(([k, n, d]) => `<li class="fiesta"><a href="${FIESTAS[k]}">${esc(n)}</a><p>${esc(d)}</p></li>`).join('')}</ul>
 <h2>${esc(t.antesT)}</h2>
-<ul>${t.antes.map(([n, d]) => `<li><b>${esc(n)}</b><p>${esc(d)}</p></li>`).join('')}</ul>
-<h2>${esc(t.piroT)}</h2>
-<p class="piro">${esc(t.piro)}</p>
-<p><b>${esc(t.emerg)}</b></p>
-<a class="cta" href="/ano-nuevo-punta-del-este/">${esc(t.planes)}</a>
+<ul class="antes">${t.antes.map(([n, d]) => `<li><b>${esc(n)}</b><span>${esc(d)}</span></li>`).join('')}</ul>
+<aside class="onda-caja"><p class="o-firma"><img class="o-marca" src="/favicon.svg" alt="" width="18" height="18"><span>${esc(t.piroT)}</span></p><p>${esc(t.piro)}</p><p class="emerg">${esc(t.emerg)}</p>${OLAS}</aside>
+<p class="cta"><a href="/ano-nuevo-punta-del-este/">${esc(t.planes)}</a></p>
+<details><summary>${esc(t.fuentesT)}</summary><p>${esc(t.nota)}</p><ul>${FUENTES.map(([u, n]) => `<li><a href="${esc(u)}" rel="noopener">${esc(n)}</a></li>`).join('')}</ul></details>
 </main>
-<footer><p>${esc(t.nota)}</p><p><b>${esc(t.fuentesT)}</b></p><ul>${FUENTES.map(([u, n]) => `<li><a href="${esc(u)}" rel="noopener">${esc(n)}</a></li>`).join('')}</ul></footer>
 </body>
 </html>
 `;
