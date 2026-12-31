@@ -554,3 +554,17 @@ html[data-radio="noche"] .luz{--luz-cielo:#26385c;--luz-sol:#ff7869}
 @media(max-width:620px){.luz-horas b{font-size:38px}.clima-banda{gap:10px;padding:10px 14px}.clima-temp{font-size:34px}.clima-ico .clima-svg{width:36px;height:36px}}
 .ci-sol{fill:#E47861}.ci-rayo{fill:none;stroke:#E47861;stroke-width:1.8;stroke-linecap:round}.ci-nube{fill:var(--boton,#fffdf8);stroke:var(--cobalt,#2559d9);stroke-width:1.7;stroke-linejoin:round}.ci-linea{fill:none;stroke:var(--cobalt,#2559d9);stroke-width:1.8;stroke-linecap:round}
 html[data-radio="noche"] .ci-sol{fill:#ff7869}html[data-radio="noche"] .ci-rayo{stroke:#ff7869}
+/* Playa: recuadro de Tidespots (alquiler de tablas entre surfistas), mismo lenguaje que «La última luz» */
+.tide{display:flex;align-items:center;gap:12px;margin:10px 0;padding:16px 18px;border:1px solid var(--line,#dfdbd1);border-radius:16px;background:var(--boton,#fffdf8);color:var(--ink,#131b2c);--tide-azul:var(--cobalt,#2559d9);--tide-coral:#e47861}
+html[data-radio="noche"] .tide{--tide-coral:#ff7869}
+.tide-copy{flex:1;min-width:0}
+.tide-kicker{margin:0 0 4px;font-size:12px;font-weight:800;letter-spacing:1.6px;text-transform:uppercase;color:var(--tide-azul)}
+.g-main .tide h2,.tide h2{margin:0 0 6px;padding:0;border:0;border-bottom:none;font:400 25px/1.15 "DM Serif Display",Georgia,serif;color:var(--ink,#131b2c)}
+.tide-texto{margin:0 0 12px;font-size:14.5px;line-height:1.45;color:var(--quiet,#526070)}
+.tide-acciones{margin:0 0 8px}
+.g-main .tide .b-tide,.b-tide{display:inline-flex;align-items:center;gap:6px;padding:10px 16px;border-radius:999px;background:var(--tide-azul);color:var(--boton,#fffdf8);font-weight:800;font-size:15px;text-decoration:none;white-space:nowrap}
+.tide-nota{margin:0;font-size:12px;color:var(--quiet,#526070)}
+.tide-dibujo{flex:none;width:92px;height:auto}
+.td-tabla,.td-remo{stroke:var(--tide-azul)}
+.td-ola{stroke:var(--tide-coral)}
+@media(max-width:420px){.tide{padding:14px}.tide-dibujo{width:72px}.g-main .tide h2,.tide h2{font-size:23px}}
