@@ -598,3 +598,11 @@ html[data-radio="noche"] .ci-sol{fill:#ff7869}html[data-radio="noche"] .ci-rayo{
 .cle-firma{display:flex;align-items:center;gap:6px;margin:12px 0 0;font-size:12px;font-weight:600;color:var(--quiet,#526070)}
 .cle-firma img{display:block;width:28px;height:26px;border-radius:7px}
 .estacion .g-main .cle.onda-caja a.b-cleach{color:var(--boton,#fffdf8)}
+/* Cleach se reconoce: raya fina en su verde, chips y una línea de la onda en su color */
+.cle.onda-caja{--cle-verde:#0E7A70;--cle-menta:#6FD8C3}
+html[data-radio="noche"] .cle.onda-caja{--cle-verde:#8FE4D2}
+.cle.onda-caja::before{content:"";position:absolute;left:0;right:0;top:0;height:4px;background:var(--cle-menta)}
+.cle.onda-caja .cle-datos li{border-color:var(--cle-menta);color:var(--cle-verde)}
+.cle.onda-caja .o-ola-c{stroke:var(--cle-menta)}
+.cle.onda-caja .cle-firma{color:var(--cle-verde)}
+.cle-firma img{width:34px;height:31px}
