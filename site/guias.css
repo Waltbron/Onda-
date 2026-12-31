@@ -636,3 +636,30 @@ html[data-radio="noche"] .g-main .sail .b-sail{background:rgba(127,211,222,.14);
 @media(min-width:700px){.aliado-puntos{grid-template-columns:repeat(3,1fr)}}
 .sail-nombre{margin:2px 0 4px;padding-right:66px;font-size:22px;font-weight:800;line-height:1.1;letter-spacing:-.2px;color:var(--sail-verde)}
 .g-main .sail h2,.sail h2{font-size:21px;padding-right:0}
+/* Playa Deportiva (ficha de ONDA): misma ficha que Sailing, con la raya en coral */
+.dep{--sail-verde:var(--o-azul)}
+.dep::before{background:var(--o-coral)}
+.dep .o-ola-c{stroke:var(--o-coral)}
+.dep .sail-nombre{color:var(--o-azul)}
+.dep-nota{margin:0 0 12px;font:400 16px/1.35 "DM Serif Display",Georgia,serif;color:var(--ink,#131b2c)}
+.g-main .dep .b-dep{background:var(--o-azul);color:var(--boton,#fffdf8);border:0}
+.dep .dep-fuente{color:var(--quiet,#526070);font-weight:500}
+.dp-red,.dp-ola{stroke:var(--o-azul)}.dp-pelota{stroke:var(--o-coral)}
+/* Con tu perro: tarjeta de ONDA con dibujo propio; el botón abre las zonas habilitadas */
+.perro{position:relative}
+.perro .o-firma,.g-main .perro h2,.perro h2{padding-right:96px}
+.g-main .perro h2,.perro h2{margin:0 0 6px;padding-top:0;border:0;font:400 24px/1.15 "DM Serif Display",Georgia,serif;color:var(--ink,#131b2c)}
+.per-dibujo{position:absolute;top:12px;right:12px;width:96px;height:auto}
+.pr-perro{stroke:var(--o-azul)}.pr-ojo{fill:var(--o-azul)}.pr-cola,.pr-ola{stroke:var(--o-coral)}
+.per-dias{margin:0}
+.per-dias>summary{list-style:none;cursor:pointer;display:inline-flex}
+.per-dias>summary::-webkit-details-marker{display:none}
+.g-main .perro .b-per{background:var(--o-azul);color:var(--boton,#fffdf8);border:0}
+.per-dias[open]>summary span{display:inline-block;transform:rotate(90deg)}
+.per-lista{list-style:none;margin:14px 0 10px;padding:0}
+.per-lista li{padding:8px 0;border-top:1px solid var(--o-azul)}
+.per-lista b{display:block;font-size:15px;color:var(--ink,#131b2c)}
+.per-lista span{display:block;font-size:14px;line-height:1.35;color:var(--quiet,#526070)}
+.per-tip{margin:0 0 8px;font-size:14px;line-height:1.4;color:var(--ink,#131b2c)}
+.g-main .perro .per-fuente a{color:var(--o-azul);font-weight:700}
+#playa-deportiva,#con-perro{scroll-margin-top:72px}
