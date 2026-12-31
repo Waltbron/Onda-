@@ -1,0 +1,20 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//ONDA//Agenda del Este//ES
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:agro-en-punta-foro-de-agronegocios-2027-02-03@enonda.app
+DTSTAMP:20261211T120000Z
+DTSTART:20270203T120000Z
+DTEND:20270203T140000Z
+SUMMARY:Agro en Punta · foro de agronegocios
+LOCATION:Centro de Convenciones de Punta del Este\, Punta del Este\, Maldon
+ ado\, Uruguay
+DESCRIPTION:Foro de agronegocios.\nPrecio: Consultar precio en la fuente\nF
+ icha en ONDA: https://enonda.app/e/agro-en-punta-foro-de-agronegocios-2027
+ -02-03/\nConfirmá horario y entradas con el organizador antes de salir.
+URL:https://enonda.app/e/agro-en-punta-foro-de-agronegocios-2027-02-03/
+STATUS:CONFIRMED
+END:VEVENT
+END:VCALENDAR

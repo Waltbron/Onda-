@@ -1,0 +1,22 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//ONDA//Agenda del Este//ES
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:candlelight-tributo-a-adele-2027-02-21@enonda.app
+DTSTAMP:20261217T120000Z
+DTSTART:20270221T233000Z
+DTEND:20270222T013000Z
+SUMMARY:Candlelight: Tributo a Adele
+LOCATION:Jean Clevers Parque Hotel\, Parada 7\, Bulevar General José Gerva
+ sio Artigas\, Punta del Este\, Maldonado\, Uruguay
+DESCRIPTION:Canciones de Adele a la luz de las velas\, en versión de cuart
+ eto de cuerdas. Interpreta el Cuarteto Ciudadela; dura unos 60 minutos.\nP
+ recio: Desde UYU 1.650\nFicha en ONDA: https://enonda.app/e/candlelight-tr
+ ibuto-a-adele-2027-02-21/\nConfirmá horario y entradas con el organizador
+  antes de salir.
+URL:https://enonda.app/e/candlelight-tributo-a-adele-2027-02-21/
+STATUS:CONFIRMED
+END:VEVENT
+END:VCALENDAR

@@ -1,0 +1,21 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//ONDA//Agenda del Este//ES
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:redtickets-fernando-cabrera-narakan-2027-02-05@enonda.app
+DTSTAMP:20261224T120000Z
+DTSTART:20270206T010000Z
+DTEND:20270206T030000Z
+SUMMARY:Fernando Cabrera en Narakan
+LOCATION:Juan Díaz de Solís 678\, Pueblo Narakan\, Punta del Este\, Maldo
+ nado\, Uruguay
+DESCRIPTION:Show íntimo del cantautor uruguayo Fernando Cabrera.\nPrecio: 
+ Precio a confirmar\nFicha en ONDA: https://enonda.app/e/redtickets-fernand
+ o-cabrera-narakan-2027-02-05/\nConfirmá horario y entradas con el organiz
+ ador antes de salir.
+URL:https://enonda.app/e/redtickets-fernando-cabrera-narakan-2027-02-05/
+STATUS:CONFIRMED
+END:VEVENT
+END:VCALENDAR

@@ -1,0 +1,21 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//ONDA//Agenda del Este//ES
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:venti-festivalona-2027-01-07@enonda.app
+DTSTAMP:20261224T120000Z
+DTSTART:20270107T200000Z
+DTEND:20270107T220000Z
+SUMMARY:Festivalona
+LOCATION:Ferona\, Albatros\, La Juanita\, José Ignacio\, Maldonado\, Urugu
+ ay
+DESCRIPTION:Festival de música en el predio de Ferona\, en La Juanita.\nPr
+ ecio: Precio a confirmar\nFicha en ONDA: https://enonda.app/e/venti-festiv
+ alona-2027-01-07/\nConfirmá horario y entradas con el organizador antes d
+ e salir.
+URL:https://enonda.app/e/venti-festivalona-2027-01-07/
+STATUS:CONFIRMED
+END:VEVENT
+END:VCALENDAR

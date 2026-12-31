@@ -1,0 +1,22 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//ONDA//Agenda del Este//ES
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:candlelight-lo-mejor-de-hans-zimmer-2027-01-23@enonda.app
+DTSTAMP:20261217T120000Z
+DTSTART:20270123T203000Z
+DTEND:20270123T223000Z
+SUMMARY:Candlelight: Lo Mejor de Hans Zimmer
+LOCATION:Jean Clevers Parque Hotel\, Parada 7\, Bulevar General José Gerva
+ sio Artigas\, Punta del Este\, Maldonado\, Uruguay
+DESCRIPTION:Bandas sonoras de Hans Zimmer a la luz de las velas\, en versi
+ ón de cuarteto de cuerdas. Interpreta el Cuarteto Ciudadela; dura unos 60
+  minutos.\nPrecio: Desde UYU 1.650\nFicha en ONDA: https://enonda.app/e/ca
+ ndlelight-lo-mejor-de-hans-zimmer-2027-01-23/\nConfirmá horario y entrada
+ s con el organizador antes de salir.
+URL:https://enonda.app/e/candlelight-lo-mejor-de-hans-zimmer-2027-01-23/
+STATUS:CONFIRMED
+END:VEVENT
+END:VCALENDAR

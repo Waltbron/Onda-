@@ -1,0 +1,21 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//ONDA//Agenda del Este//ES
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:entraste-blavicio-3rd-chapter-open-park-2027-01-16@enonda.app
+DTSTAMP:20261224T120000Z
+DTSTART:20270117T025900Z
+DTEND:20270117T090000Z
+SUMMARY:Blavicio · Third Chapter en Open Park
+LOCATION:Open Park\, El Placer\, La Barra\, Maldonado\, Uruguay
+DESCRIPTION:Tercera fecha de Blavicio en Open Park\, hasta las 6.\nPrecio: 
+ Desde USD 40\nFicha en ONDA: https://enonda.app/e/entraste-blavicio-3rd-ch
+ apter-open-park-2027-01-16/\nConfirmá horario y entradas con el organizad
+ or antes de salir.
+URL:https://enonda.app/e/entraste-blavicio-3rd-chapter-open-park-2027-01-16
+ /
+STATUS:CONFIRMED
+END:VEVENT
+END:VCALENDAR

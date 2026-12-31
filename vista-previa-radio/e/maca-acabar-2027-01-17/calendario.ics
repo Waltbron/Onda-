@@ -1,0 +1,22 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//ONDA//Agenda del Este//ES
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:maca-acabar-2027-01-17@enonda.app
+DTSTAMP:20261224T120000Z
+DTSTART:20270117T230000Z
+DTEND:20270118T000000Z
+SUMMARY:ACABAR
+LOCATION:Teatro MACA\, MACA\, Ruta 104 km 4\,5\, Manantiales\, Maldonado\, 
+ Uruguay
+DESCRIPTION:Entrada libre y gratuita\, con reserva previa. Un evento del MA
+ CA · Museo de Arte Contemporáneo Atchugarry\, en Manantiales\, Maldonado
+ .\nPrecio: Gratis · requiere reserva\nFicha en ONDA: https://enonda.app/e
+ /maca-acabar-2027-01-17/\nConfirmá horario y entradas con el organizador 
+ antes de salir.
+URL:https://enonda.app/e/maca-acabar-2027-01-17/
+STATUS:CONFIRMED
+END:VEVENT
+END:VCALENDAR

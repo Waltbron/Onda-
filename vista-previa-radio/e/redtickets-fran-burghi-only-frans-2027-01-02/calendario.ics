@@ -1,0 +1,20 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//ONDA//Agenda del Este//ES
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:redtickets-fran-burghi-only-frans-2027-01-02@enonda.app
+DTSTAMP:20261211T120000Z
+DTSTART:20270103T000000Z
+DTEND:20270103T020000Z
+SUMMARY:Fran Burghi · Only Frans
+LOCATION:Casa Trompo Club de Teatro\, Maldonado\, Maldonado\, Uruguay
+DESCRIPTION:Espectáculo con entradas a la venta en RedTickets.\nPrecio: Pr
+ ecio en la ticketera\nFicha en ONDA: https://enonda.app/e/redtickets-fran-
+ burghi-only-frans-2027-01-02/\nConfirmá horario y entradas con el organiz
+ ador antes de salir.
+URL:https://enonda.app/e/redtickets-fran-burghi-only-frans-2027-01-02/
+STATUS:CONFIRMED
+END:VEVENT
+END:VCALENDAR

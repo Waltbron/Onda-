@@ -1,0 +1,22 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//ONDA//Agenda del Este//ES
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:idm-pueblo-gaucho-2027-01-10@enonda.app
+DTSTAMP:20261228T120000Z
+DTSTART:20270110T213000Z
+DTEND:20270110T233000Z
+SUMMARY:Pablo Santana\, Los Mistoles y Rogelio Correa en Pueblo Gaucho
+LOCATION:Parque Temático Pueblo Gaucho\, Elías Regules y Los Tilos\, Rinc
+ ón del Indio\, Punta del Este\, Uruguay
+DESCRIPTION:Tarde de música criolla en el Parque Temático Pueblo Gaucho: 
+ Pablo Santana (18:30)\, Los Mistoles (19:15) y Rogelio Correa (20:00).\nPr
+ ecio: Precio a confirmar\nFicha en ONDA: https://enonda.app/e/idm-pueblo-g
+ aucho-2027-01-10/\nConfirmá horario y entradas con el organizador antes d
+ e salir.
+URL:https://enonda.app/e/idm-pueblo-gaucho-2027-01-10/
+STATUS:CONFIRMED
+END:VEVENT
+END:VCALENDAR

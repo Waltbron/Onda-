@@ -1,0 +1,21 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//ONDA//Agenda del Este//ES
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:redtickets-primer-sabado-del-ano-la-rinconada-2027-01-02@enonda.app
+DTSTAMP:20261218T120000Z
+DTSTART:20270103T025900Z
+DTEND:20270103T045900Z
+SUMMARY:Primer Sábado del Año en La Rinconada
+LOCATION:La Rinconada\, Piriápolis\, Maldonado\, Uruguay
+DESCRIPTION:El primer sábado del año en La Rinconada\, en Piriápolis. Ma
+ yores de 18.\nPrecio: Precio a confirmar\nFicha en ONDA: https://enonda.ap
+ p/e/redtickets-primer-sabado-del-ano-la-rinconada-2027-01-02/\nConfirmá h
+ orario y entradas con el organizador antes de salir.
+URL:https://enonda.app/e/redtickets-primer-sabado-del-ano-la-rinconada-2027
+ -01-02/
+STATUS:CONFIRMED
+END:VEVENT
+END:VCALENDAR

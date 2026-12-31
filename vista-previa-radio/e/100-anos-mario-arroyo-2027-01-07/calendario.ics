@@ -1,0 +1,20 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//ONDA//Agenda del Este//ES
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:100-anos-mario-arroyo-2027-01-07@enonda.app
+DTSTAMP:20261211T120000Z
+DTSTART;VALUE=DATE:20270107
+DTEND;VALUE=DATE:20270123
+SUMMARY:100 años Mario Arroyo
+LOCATION:Museo Ralli\, Punta del Este\, Maldonado\, Uruguay
+DESCRIPTION:Muestra homenaje a Mario Arroyo; inaugura el 7 de enero a las 1
+ 9.\nHorario: 19:00 h\nPrecio: Entrada libre\nFicha en ONDA: https://enonda
+ .app/e/100-anos-mario-arroyo-2027-01-07/\nConfirmá horario y entradas con
+  el organizador antes de salir.
+URL:https://enonda.app/e/100-anos-mario-arroyo-2027-01-07/
+STATUS:CONFIRMED
+END:VEVENT
+END:VCALENDAR

@@ -1,0 +1,189 @@
+diff --git a/scripts/estaciones.mjs b/scripts/estaciones.mjs
+index b9a62f0..cda1aca 100644
+--- a/scripts/estaciones.mjs
++++ b/scripts/estaciones.mjs
+@@ -1,9 +1,9 @@
+ // Las tres «estaciones» de la portada (Medio y Medio, Candlelight y La playa hoy) comparten con ella la
+ // cabecera, las teclas y el modo día/noche («Sintonía editorial»). Cada una conserva su color y su portada.
+ export const ESTACIONES = [
++  {id: 'pl', kind: 'playa', slug: 'playas-punta-del-este', label: {es: 'La playa hoy', en: 'The beach today', pt: 'A praia hoje'}},
+   {id: 'mm', kind: 'medio-y-medio', slug: 'festival-medio-y-medio-punta-ballena', label: {es: 'Medio y Medio', en: 'Medio y Medio', pt: 'Medio y Medio'}},
+   {id: 'cl', kind: 'candlelight', slug: 'candlelight-punta-del-este', label: {es: 'Candlelight', en: 'Candlelight', pt: 'Candlelight'}},
+-  {id: 'pl', kind: 'playa', slug: 'playas-punta-del-este', label: {es: 'La playa hoy', en: 'The beach today', pt: 'A praia hoje'}},
+ ];
+ export const estacionDe = kind => ESTACIONES.find(x => x.kind === kind);
+ const TX = {es: {accesos: 'Accesos', agenda: 'Agenda', dia: 'Modo día', noche: 'Modo noche'},
+diff --git a/scripts/idiomas-textos.mjs b/scripts/idiomas-textos.mjs
+index fe3598c..815d537 100644
+--- a/scripts/idiomas-textos.mjs
++++ b/scripts/idiomas-textos.mjs
+@@ -166,6 +166,7 @@ export const LANGS = {
+       ['<span class="especial-fecha">30 dic al 2 ene</span><strong>Año Nuevo en Punta del Este</strong><span class="especial-texto">Fiestas, brindis y qué hacer esos días.</span>', '<span class="especial-fecha">Dec 30 to Jan 2</span><strong>New Year\'s Eve in Punta del Este</strong><span class="especial-texto">Parties, the midnight toast and what to do (in Spanish).</span>'],
+       ['<span class="especial-fecha">27 dic al 27 feb</span><strong>Festival Medio y Medio</strong><span class="especial-texto">Los shows noche por noche en Punta Ballena.</span>', '<span class="especial-fecha">Dec 27 to Feb 27</span><strong>Medio y Medio festival</strong><span class="especial-texto">Every night\'s show in Punta Ballena.</span>'],
+       ['data-hasta="2027-03-31">La playa hoy</a>', 'data-hasta="2027-03-31">The beach today</a>'],
++      ['<p class="teclas-titulo">Estaciones favoritas</p>', '<p class="teclas-titulo">Favorite stations</p>'],
+       ['hidden>Radios</a>', 'hidden>Radio</a>'],
+       ['href="/playas-punta-del-este/">La playa</a>', 'href="/en/beaches-punta-del-este/">The beach</a>'],
+       ['<span class="especial-fecha">Todo el verano</span><strong>La playa hoy</strong><span class="especial-texto">Cómo está el mar, el atardecer y planes en paradores.</span>', '<span class="especial-fecha">All summer</span><strong>The beach today</strong><span class="especial-texto">Sea conditions, sunset time and beach-bar plans.</span>'],
+@@ -333,6 +334,7 @@ export const LANGS = {
+       ['<span class="especial-fecha">30 dic al 2 ene</span><strong>Año Nuevo en Punta del Este</strong><span class="especial-texto">Fiestas, brindis y qué hacer esos días.</span>', '<span class="especial-fecha">30 dez a 2 jan</span><strong>Réveillon em Punta del Este</strong><span class="especial-texto">Festas, o brinde e o que fazer (em espanhol).</span>'],
+       ['<span class="especial-fecha">27 dic al 27 feb</span><strong>Festival Medio y Medio</strong><span class="especial-texto">Los shows noche por noche en Punta Ballena.</span>', '<span class="especial-fecha">27 dez a 27 fev</span><strong>Festival Medio y Medio</strong><span class="especial-texto">Os shows noite a noite em Punta Ballena.</span>'],
+       ['data-hasta="2027-03-31">La playa hoy</a>', 'data-hasta="2027-03-31">A praia hoje</a>'],
++      ['<p class="teclas-titulo">Estaciones favoritas</p>', '<p class="teclas-titulo">Estações favoritas</p>'],
+       ['hidden>Radios</a>', 'hidden>Rádios</a>'],
+       ['href="/playas-punta-del-este/">La playa</a>', 'href="/pt/praias-punta-del-este/">A praia</a>'],
+       ['<span class="especial-fecha">Todo el verano</span><strong>La playa hoy</strong><span class="especial-texto">Cómo está el mar, el atardecer y planes en paradores.</span>', '<span class="especial-fecha">Todo o verão</span><strong>A praia hoje</strong><span class="especial-texto">Como está o mar, o pôr do sol e programas em paradores.</span>'],
+diff --git a/site/i18n/en.js b/site/i18n/en.js
+index 1b18d07..c0bbc8e 100644
+--- a/site/i18n/en.js
++++ b/site/i18n/en.js
+@@ -4,7 +4,7 @@
+ globalThis.ONDA_I18N={lang:"en",locale:"en-US",
+ t:{
+ "reconectando…":"reconnecting…",
+-"Sintonizada":"Tuned in","En la onda.":"On the wave.","Otras emisoras":"Other stations","Se escucha en su web":"Plays on its website","Suenan directo en ONDA.":"They play right here on ONDA.","Radios del Este":"Radio from the East","Parar":"Stop","Escuchar":"Listen","Abrir web":"Open website","Sonando · tocá para parar":"Playing · tap to stop","Cada emisora transmite desde su servicio oficial y usa tus datos. ONDA no guarda ni retransmite el audio.":"Each station streams from its official service and uses your data. ONDA does not store or rebroadcast the audio.","en el aire":"on air","sintonizando…":"tuning in…","tocá para escuchar":"tap to listen","se escucha en su web":"plays on its website","no responde, probá en su web":"not responding, try its website","Parar {n}":"Stop {n}","Escuchar {n}":"Listen to {n}","Abrir la web de {n}":"Open the {n} website","ONDA · Radios del Este":"ONDA · Radio from the East","Agenda":"Events","Radios del Este, en vivo":"Live radio from the East","Sintonizá":"Tune into","el Este.":"the East.","Receptor":"Radio receiver","Emisoras":"Stations","Suena acá":"Plays here","Se abre en su web":"Opens on its website","El audio sale directo de cada radio a tu teléfono y usa tus datos. ONDA no lo guarda ni lo retransmite. Las marcas y la programación son de cada emisora:":"Audio goes straight from each station to your phone and uses your data. ONDA does not store or rebroadcast it. Brands and programming belong to each station:","Parar la radio":"Stop the radio",
++"Sintonizada":"Tuned in","En la onda.":"On the wave.","La playa":"The beach","Otras emisoras":"Other stations","Se escucha en su web":"Plays on its website","Suenan directo en ONDA.":"They play right here on ONDA.","Radios del Este":"Radio from the East","Parar":"Stop","Escuchar":"Listen","Abrir web":"Open website","Sonando · tocá para parar":"Playing · tap to stop","Cada emisora transmite desde su servicio oficial y usa tus datos. ONDA no guarda ni retransmite el audio.":"Each station streams from its official service and uses your data. ONDA does not store or rebroadcast the audio.","en el aire":"on air","sintonizando…":"tuning in…","tocá para escuchar":"tap to listen","se escucha en su web":"plays on its website","no responde, probá en su web":"not responding, try its website","Parar {n}":"Stop {n}","Escuchar {n}":"Listen to {n}","Abrir la web de {n}":"Open the {n} website","ONDA · Radios del Este":"ONDA · Radio from the East","Agenda":"Events","Radios del Este, en vivo":"Live radio from the East","Sintonizá":"Tune into","el Este.":"the East.","Receptor":"Radio receiver","Emisoras":"Stations","Suena acá":"Plays here","Se abre en su web":"Opens on its website","El audio sale directo de cada radio a tu teléfono y usa tus datos. ONDA no lo guarda ni lo retransmite. Las marcas y la programación son de cada emisora:":"Audio goes straight from each station to your phone and uses your data. ONDA does not store or rebroadcast it. Brands and programming belong to each station:","Parar la radio":"Stop the radio",
+ "Modo día":"Day mode","Modo noche":"Night mode",
+ "Gratis":"Free","Precio a confirmar":"Price TBC","Guardados":"Saved","Ayer":"Last night","a conf.":"TBC","Siguen estos días ({n})":"Still on these days ({n})","Ver {n}":"Show {n}","Ver detalle":"See details","Desde {p}":"From {p}","Sin planes":"No plans","con estos filtros":"with these filters",
+ "Mañana":"Tomorrow","Varios días":"Several days","En curso":"On now","Empieza en {n} min":"Starts in {n} min","Empieza en {n} h":"Starts in {n} h","Hoy":"Today","Sacar {t} de guardados":"Remove {t} from saved","Guardar {t}":"Save {t}","Guardado":"Saved","Guardar":"Save","Todavía no guardaste planes. Tocá el ♡ de un plan para tenerlo acá.":"You haven't saved any plans yet. Tap a plan's ♡ to keep it here.","{n} plan":"{n} plan","{n} planes":"{n} plans","Cargando el mapa…":"Loading the map…","No pudimos cargar el mapa. Revisá la conexión y probá de nuevo.":"We couldn't load the map. Check your connection and try again.","Planes en {z}":"Plans in {z}","Quitar la zona {z}":"Remove the {z} area","Ver todas las zonas":"See all areas",
+diff --git a/site/i18n/pt.js b/site/i18n/pt.js
+index b25a149..1574af5 100644
+--- a/site/i18n/pt.js
++++ b/site/i18n/pt.js
+@@ -4,7 +4,7 @@
+ globalThis.ONDA_I18N={lang:"pt",locale:"pt-BR",
+ t:{
+ "reconectando…":"reconectando…",
+-"Sintonizada":"Sintonizada","En la onda.":"Na onda.","Otras emisoras":"Outras rádios","Se escucha en su web":"Toca no site da rádio","Suenan directo en ONDA.":"Tocam direto na ONDA.","Radios del Este":"Rádios do Leste","Parar":"Parar","Escuchar":"Ouvir","Abrir web":"Abrir o site","Sonando · tocá para parar":"Tocando · toque para parar","Cada emisora transmite desde su servicio oficial y usa tus datos. ONDA no guarda ni retransmite el audio.":"Cada rádio transmite do seu serviço oficial e usa os seus dados. A ONDA não guarda nem retransmite o áudio.","en el aire":"no ar","sintonizando…":"sintonizando…","tocá para escuchar":"toque para ouvir","se escucha en su web":"toca no site da rádio","no responde, probá en su web":"sem resposta, tente no site","Parar {n}":"Parar {n}","Escuchar {n}":"Ouvir {n}","Abrir la web de {n}":"Abrir o site da {n}","ONDA · Radios del Este":"ONDA · Rádios do Leste","Agenda":"Agenda","Radios del Este, en vivo":"Rádios do Leste, ao vivo","Sintonizá":"Sintonize","el Este.":"o Leste.","Receptor":"Receptor","Emisoras":"Emissoras","Suena acá":"Toca aqui","Se abre en su web":"Abre no site","El audio sale directo de cada radio a tu teléfono y usa tus datos. ONDA no lo guarda ni lo retransmite. Las marcas y la programación son de cada emisora:":"O áudio vai direto de cada rádio para o seu celular e usa os seus dados. A ONDA não grava nem retransmite. As marcas e a programação são de cada emissora:","Parar la radio":"Parar a rádio",
++"Sintonizada":"Sintonizada","En la onda.":"Na onda.","La playa":"A praia","Otras emisoras":"Outras rádios","Se escucha en su web":"Toca no site da rádio","Suenan directo en ONDA.":"Tocam direto na ONDA.","Radios del Este":"Rádios do Leste","Parar":"Parar","Escuchar":"Ouvir","Abrir web":"Abrir o site","Sonando · tocá para parar":"Tocando · toque para parar","Cada emisora transmite desde su servicio oficial y usa tus datos. ONDA no guarda ni retransmite el audio.":"Cada rádio transmite do seu serviço oficial e usa os seus dados. A ONDA não guarda nem retransmite o áudio.","en el aire":"no ar","sintonizando…":"sintonizando…","tocá para escuchar":"toque para ouvir","se escucha en su web":"toca no site da rádio","no responde, probá en su web":"sem resposta, tente no site","Parar {n}":"Parar {n}","Escuchar {n}":"Ouvir {n}","Abrir la web de {n}":"Abrir o site da {n}","ONDA · Radios del Este":"ONDA · Rádios do Leste","Agenda":"Agenda","Radios del Este, en vivo":"Rádios do Leste, ao vivo","Sintonizá":"Sintonize","el Este.":"o Leste.","Receptor":"Receptor","Emisoras":"Emissoras","Suena acá":"Toca aqui","Se abre en su web":"Abre no site","El audio sale directo de cada radio a tu teléfono y usa tus datos. ONDA no lo guarda ni lo retransmite. Las marcas y la programación son de cada emisora:":"O áudio vai direto de cada rádio para o seu celular e usa os seus dados. A ONDA não grava nem retransmite. As marcas e a programação são de cada emissora:","Parar la radio":"Parar a rádio",
+ "Modo día":"Modo dia","Modo noche":"Modo noite",
+ "Gratis":"Grátis","Precio a confirmar":"Preço a confirmar","Guardados":"Salvos","Ayer":"Ontem","a conf.":"a conf.","Siguen estos días ({n})":"Continuam nestes dias ({n})","Ver {n}":"Ver {n}","Ver detalle":"Ver detalhes","Desde {p}":"A partir de {p}","Sin planes":"Sem programas","con estos filtros":"com esses filtros",
+ "Mañana":"Amanhã","Varios días":"Vários dias","En curso":"Acontecendo agora","Empieza en {n} min":"Começa em {n} min","Empieza en {n} h":"Começa em {n} h","Hoy":"Hoje","Sacar {t} de guardados":"Tirar {t} dos salvos","Guardar {t}":"Salvar {t}","Guardado":"Salvo","Guardar":"Salvar","Todavía no guardaste planes. Tocá el ♡ de un plan para tenerlo acá.":"Você ainda não salvou programas. Toque no ♡ de um programa para guardá-lo aqui.","{n} plan":"{n} programa","{n} planes":"{n} programas","Cargando el mapa…":"Carregando o mapa…","No pudimos cargar el mapa. Revisá la conexión y probá de nuevo.":"Não conseguimos carregar o mapa. Verifique a conexão e tente de novo.","Planes en {z}":"Programas em {z}","Quitar la zona {z}":"Tirar a região {z}","Ver todas las zonas":"Ver todas as regiões",
+diff --git a/site/index.html b/site/index.html
+index 3ed0e41..558ae08 100644
+--- a/site/index.html
++++ b/site/index.html
+@@ -93,7 +93,8 @@
+         </div>
+         <div class="spectrum" id="spectrum" role="group" aria-label="Planes por día"></div>
+         </div>
+-        <nav class="teclas" aria-label="Accesos"><a href="/festival-medio-y-medio-punta-ballena/" class="mobile-menu-especial" data-hasta="2027-02-27">Medio y Medio</a><a href="/candlelight-punta-del-este/" class="mobile-menu-especial t-candle" data-hasta="2027-03-06">Candlelight</a><a href="/playas-punta-del-este/" class="mobile-menu-especial t-playa" data-hasta="2027-03-31">La playa hoy</a><a href="#radios" id="radioAbrir" class="tecla-radio" aria-haspopup="dialog" hidden>Radios</a></nav>
++        <p class="teclas-titulo">Estaciones favoritas</p>
++        <nav class="teclas" aria-label="Accesos"><a href="/playas-punta-del-este/" class="mobile-menu-especial t-playa" data-hasta="2027-03-31">La playa hoy</a><a href="#radios" id="radioAbrir" class="tecla-radio" aria-haspopup="dialog" hidden>Radios</a><a href="/festival-medio-y-medio-punta-ballena/" class="mobile-menu-especial" data-hasta="2027-02-27">Medio y Medio</a><a href="/candlelight-punta-del-este/" class="mobile-menu-especial t-candle" data-hasta="2027-03-06">Candlelight</a></nav>
+       </div>
+       <dialog class="filter-sheet" id="filterSheet" aria-label="Filtrar y buscar">
+         <div class="filter-sheet-body" tabindex="-1" autofocus>
+diff --git a/site/radios.css b/site/radios.css
+index 535b9e3..b638346 100644
+--- a/site/radios.css
++++ b/site/radios.css
+@@ -112,4 +112,22 @@ html[data-radio="noche"] .rd-enonda .rd-card{background:#24365f}
+ .rd-barra-ver span{flex:none;font-weight:500;font-size:12.5px;color:var(--quiet)}
+ .rd-barra-parar{flex:none;width:54px;height:54px;display:grid;place-items:center;border:0;background:none;color:var(--cobalt);cursor:pointer}
+ body.con-radio{padding-bottom:76px}
++/* La playa encima de la agenda para que la radio no se corte; la barra de la radio queda abajo. */
++.rd-playa{position:fixed;inset:0;z-index:40;box-sizing:border-box;overflow:auto;-webkit-overflow-scrolling:touch;background:var(--gabinete,#f3efe4)}
++.rd-playa iframe{display:block;width:1px;min-width:100%;height:100%;border:0}
++body.con-radio .rd-playa{padding-bottom:calc(74px + env(safe-area-inset-bottom))}
++html.con-playa{overflow:hidden}
++html.con-playa .rd-barra{z-index:41}
+ @media(prefers-reduced-motion:reduce){.rd-gab.al-aire .rd-onda,.rd-gab.buscando .rd-ruido,.rd-barra.al-aire s,.rd-card.al-aire i s,.rd-gab.al-aire .rd-perilla,.rd-gab.al-aire .rd-perilla::before,.rd-gab.al-aire .rd-perilla::after,.teclas a.tecla-radio.sonando::before{animation:none}}
++
++/* El título de los cuatro accesos y, en la variante «con iconos» (clase con-iconos), un dibujo de línea arriba del nombre. */
++.teclas-titulo{margin:10px 0 0;color:var(--quiet);font:700 11px/1.2 var(--sans);letter-spacing:.09em;text-transform:uppercase}
++.teclas-titulo+.teclas{margin-top:5px}
++.compacto .teclas-titulo{display:none}
++.teclas.con-iconos a{align-content:center;gap:4px}
++.teclas.con-iconos a::after{content:'';order:-1;width:20px;height:20px;background:currentColor;-webkit-mask:var(--ico) center/contain no-repeat;mask:var(--ico) center/contain no-repeat}
++.teclas:has(.tecla-radio:not([hidden])).con-iconos a{min-height:64px;padding-top:14px}
++.teclas a.t-playa{--ico:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='12' cy='7.5' r='3.5'/%3E%3Cpath d='M3 15c2-2 4-2 6 0s4 2 6 0 4-2 6 0M3 20c2-2 4-2 6 0s4 2 6 0 4-2 6 0'/%3E%3C/svg%3E")}
++.teclas a.tecla-radio{--ico:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='3' y='9' width='18' height='11' rx='2'/%3E%3Cpath d='M6 9l11-5M14 13h4M14 16h4'/%3E%3Ccircle cx='8.5' cy='14.5' r='2.3'/%3E%3C/svg%3E")}
++.teclas a[href*=medio-y-medio]{--ico:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M9 18V6l10-2v12'/%3E%3Ccircle cx='6.5' cy='18' r='2.5'/%3E%3Ccircle cx='16.5' cy='16' r='2.5'/%3E%3C/svg%3E")}
++.teclas a.t-candle{--ico:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 3c2 2.2 2.6 3.5 2.6 4.6a2.6 2.6 0 0 1-5.2 0C9.4 6.5 10 5.2 12 3zM8.5 14h7v7h-7zM12 11v3'/%3E%3C/svg%3E")}
+diff --git a/site/radios.js b/site/radios.js
+index 4d87665..b8c3a09 100644
+--- a/site/radios.js
++++ b/site/radios.js
+@@ -1,5 +1,5 @@
+ // Radios del Este: el receptor se arma recién al tocarlo y el audio va directo de la radio al teléfono.
+-// Sigue sonando mientras se recorre la agenda (misma página); no hay servidor ni copia del audio.
++// Sigue sonando mientras se recorre la agenda y la playa (misma página); no hay servidor ni copia del audio.
+ // Si la señal se corta o no arranca, reintenta dos veces antes de avisar. Recuerda la última emisora en el teléfono.
+ // Lista revisada a mano el 30/12/2026: «s» (suena acá) solo si el reproductor es de la radio y sus condiciones no lo
+ // prohíben; las demás se abren en su web. Las que suenan acá van en «En la onda» con tecla grande; «o» marca solo a la
+@@ -274,6 +274,63 @@
+     if (!hoja.open) hoja.showModal();
+   }
+ 
++  // La playa sin cortar la radio: son páginas aparte, así que mientras algo suena se abren encima de la agenda
++  // (#playa) y el audio sigue en esta. Sin radio sonando, o en una pestaña nueva, el enlace funciona como siempre.
++  var PLAYAS = /^\/(playas-punta-del-este|en\/beaches-punta-del-este|pt\/praias-punta-del-este)\//;
++  var PORTADA = /^\/(en\/|pt\/)?$/;
++  var playa = null;
++  function modificado(e) { return e.defaultPrevented || e.button || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey; }
++  function abrirPlaya(url) {
++    cerrarPlaya();
++    var cargas = 0, marco = document.createElement('iframe');
++    playa = document.createElement('div');
++    playa.className = 'rd-playa';
++    marco.title = T('La playa');
++    marco.addEventListener('load', function () {
++      cargas++;
++      var d; try { d = marco.contentDocument; } catch (e) { return; }
++      if (!d) return;
++      d.addEventListener('click', function (e) {
++        var a = e.target.closest && e.target.closest('a[href]');
++        if (!a || modificado(e)) return;
++        if (a.origin !== location.origin) { a.target = '_blank'; a.rel = 'noopener'; return; } // otros sitios, aparte
++        if (!PORTADA.test(a.pathname)) return;
++        e.preventDefault(); // volver a la agenda es cerrar la playa: cargar la portada adentro cortaría el sentido
++        salirPlaya(a.hash, cargas);
++      });
++    });
++    marco.src = url;
++    playa.appendChild(marco);
++    document.body.appendChild(playa);
++    document.documentElement.classList.add('con-playa');
++    if (location.hash !== '#playa') history.pushState({playa: url}, '', location.pathname + location.search + '#playa');
++  }
++  function cerrarPlaya() {
++    if (!playa) return;
++    playa.remove(); playa = null;
++    document.documentElement.classList.remove('con-playa');
++  }
++  function salirPlaya(hash, cargas) {
++    if (cargas === 1 && history.state && history.state.playa) history.back();
++    else { cerrarPlaya(); history.replaceState(null, '', location.pathname + location.search); }
++    if (hash === '#radios') { setTimeout(abrir, 60); return; }
++    var destino = hash && document.getElementById(hash.slice(1));
++    if (destino) setTimeout(function () { destino.scrollIntoView(); }, 60);
++  }
++  document.addEventListener('click', function (e) {
++    var a = e.target.closest && e.target.closest('a[href]');
++    if (!audio || !a || a.target === '_blank' || modificado(e)) return;
++    if (a.origin !== location.origin || !PLAYAS.test(a.pathname)) return;
++    e.preventDefault();
++    var menu = a.closest('details'); if (menu) menu.open = false;
++    abrirPlaya(a.pathname + a.search + a.hash);
++  });
++  // Si se recarga estando en la playa, se vuelve a la playa (la radio se corta, como en cualquier recarga).
++  if (location.hash === '#playa') {
++    var volver = history.state && history.state.playa;
++    if (volver && PLAYAS.test(volver)) location.replace(volver); else history.replaceState(null, '', location.pathname + location.search);
++  }
++
+   entrada.hidden = false;
+   entrada.addEventListener('click', function (e) {
+     e.preventDefault(); // no navegar: la radio tiene que seguir al volver a la agenda
+@@ -282,7 +339,10 @@
+     setTimeout(function () { entrada.classList.remove('hundida'); }, 180);
+   });
+   addEventListener('popstate', function () {
+-    if (location.hash === '#radios') abrir(); else if (hoja && hoja.open) hoja.close();
++    if (location.hash === '#radios') { abrir(); return; }
++    if (hoja && hoja.open) hoja.close();
++    if (location.hash !== '#playa') cerrarPlaya();
++    else if (!playa && history.state && history.state.playa) abrirPlaya(history.state.playa);
+   });
+   if (location.hash === '#radios') abrir();
+ })();

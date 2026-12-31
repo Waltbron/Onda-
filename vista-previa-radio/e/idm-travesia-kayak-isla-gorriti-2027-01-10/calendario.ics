@@ -1,0 +1,21 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//ONDA//Agenda del Este//ES
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:idm-travesia-kayak-isla-gorriti-2027-01-10@enonda.app
+DTSTAMP:20261228T120000Z
+DTSTART;VALUE=DATE:20270110
+DTEND;VALUE=DATE:20270111
+SUMMARY:Travesía en kayak a la Isla Gorriti
+LOCATION:Isla Gorriti\, Punta del Este\, Maldonado\, Uruguay
+DESCRIPTION:Travesía en kayak a la Isla Gorriti organizada por la Intenden
+ cia. Inscripción por Acceso Fácil.\nHorario a confirmar\nPrecio: Precio 
+ a confirmar\nFicha en ONDA: https://enonda.app/e/idm-travesia-kayak-isla-g
+ orriti-2027-01-10/\nConfirmá horario y entradas con el organizador antes 
+ de salir.
+URL:https://enonda.app/e/idm-travesia-kayak-isla-gorriti-2027-01-10/
+STATUS:CONFIRMED
+END:VEVENT
+END:VCALENDAR

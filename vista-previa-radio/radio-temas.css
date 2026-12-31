@@ -1,0 +1,19 @@
+/* ONDA · «Sintonía editorial»: una sola identidad en modo día y modo noche. Solo cambia la iluminación.
+   data-radio="dia" | "noche" en <html> lo pone un script chico en el <head> según la hora de Uruguay. */
+html[data-radio="dia"]{--paper:#faf7ef;--paper2:#f3efe4;--gabinete:#f3efe4;--ink:#131b2c;--quiet:#526070;--accent:#f76457;--cobalt:#2559d9;--line:#dfdbd1;--gab-borde:#dfdbd1;--boton:#fffdf8;--barra:#9aa6b6;--tecla:#fffdf8;--tecla-borde:#dfdbd1;--tecla-base:#d2cec2}
+html[data-radio="noche"]{--paper:#101a2d;--paper2:#17253f;--gabinete:#17253f;--ink:#faf7ef;--quiet:#b3bdd1;--accent:#ff7869;--cobalt:#92b4ff;--line:#2c3a57;--gab-borde:#33436a;--boton:#1c2b47;--barra:#5a6f95;--tecla:#1c2b47;--tecla-borde:#33436a;--tecla-base:#0a1121;color-scheme:dark}
+html[data-radio="noche"] .modo .luna{display:none}
+html[data-radio="noche"] .modo .sol{display:block}
+
+/* Resto de la portada en modo noche */
+html[data-radio="noche"] .site-header .wordmark img{filter:invert(1) hue-rotate(180deg)}
+html[data-radio="noche"] .decision-panel,html[data-radio="noche"] .rec-card,html[data-radio="noche"] .agenda-search,html[data-radio="noche"] .agenda-free,html[data-radio="noche"] .type-chip,html[data-radio="noche"] .agenda-saved,html[data-radio="noche"] .agenda-map,html[data-radio="noche"] .map-zone,html[data-radio="noche"] .zone-active button,html[data-radio="noche"] .modal-grid>div,html[data-radio="noche"] .modal-note,html[data-radio="noche"] .seguir,html[data-radio="noche"] .save-btn.on{background:var(--paper2);color:var(--ink)}
+html[data-radio="noche"] .decision-panel{box-shadow:none;border-color:var(--line)}
+html[data-radio="noche"] .choice.active,html[data-radio="noche"] .filter-done{color:#101a2d}
+html[data-radio="noche"] .editor-note{color:var(--quiet)}
+html[data-radio="noche"] .manifesto{background:var(--paper2)}
+html[data-radio="noche"] .save-btn,html[data-radio="noche"] .seguir-acciones a,html[data-radio="noche"] .map-panel{background:var(--boton);color:var(--ink);border-color:var(--gab-borde)}
+html[data-radio="noche"] .save-btn.on{color:var(--accent);border-color:var(--accent)}
+html[data-radio="noche"] .soon-badge,html[data-radio="noche"] .soon-badge.is-today{background:var(--boton);color:var(--ink)}
+html[data-radio="noche"] .soon-badge.is-soon{background:var(--accent);color:#131b2c}
+html[data-radio="noche"] .plan-row .soon-badge{background:transparent;color:var(--quiet)}

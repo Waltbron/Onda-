@@ -1,0 +1,22 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//ONDA//Agenda del Este//ES
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:idm-pueblo-gaucho-2027-01-03@enonda.app
+DTSTAMP:20261228T120000Z
+DTSTART:20270103T213000Z
+DTEND:20270103T233000Z
+SUMMARY:Raúl Cejas\, Agustín Cima y Trovadores Esteños en Pueblo Gaucho
+LOCATION:Parque Temático Pueblo Gaucho\, Elías Regules y Los Tilos\, Rinc
+ ón del Indio\, Punta del Este\, Uruguay
+DESCRIPTION:Tarde de música criolla en el Parque Temático Pueblo Gaucho: 
+ Raúl Cejas (18:30)\, Agustín Cima (19:15) y Trovadores Esteños (20:00).
+ \nPrecio: Precio a confirmar\nFicha en ONDA: https://enonda.app/e/idm-pueb
+ lo-gaucho-2027-01-03/\nConfirmá horario y entradas con el organizador ant
+ es de salir.
+URL:https://enonda.app/e/idm-pueblo-gaucho-2027-01-03/
+STATUS:CONFIRMED
+END:VEVENT
+END:VCALENDAR

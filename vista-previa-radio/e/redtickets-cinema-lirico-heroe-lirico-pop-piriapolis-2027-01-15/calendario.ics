@@ -1,0 +1,22 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//ONDA//Agenda del Este//ES
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:redtickets-cinema-lirico-heroe-lirico-pop-piriapolis-2027-01-15@enonda.
+ app
+DTSTAMP:20261211T120000Z
+DTSTART:20270116T003000Z
+DTEND:20270116T023000Z
+SUMMARY:Cinema Lírico · Héroe lírico pop (Piriápolis)
+LOCATION:Argentino Hotel\, Piriápolis\, Maldonado\, Uruguay
+DESCRIPTION:Show en vivo con entradas a la venta en RedTickets.\nPrecio: Pr
+ ecio en la ticketera\nFicha en ONDA: https://enonda.app/e/redtickets-cinem
+ a-lirico-heroe-lirico-pop-piriapolis-2027-01-15/\nConfirmá horario y entr
+ adas con el organizador antes de salir.
+URL:https://enonda.app/e/redtickets-cinema-lirico-heroe-lirico-pop-piriapol
+ is-2027-01-15/
+STATUS:CONFIRMED
+END:VEVENT
+END:VCALENDAR

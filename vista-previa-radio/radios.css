@@ -1,0 +1,133 @@
+/* Radios del Este dentro de «Sintonía editorial»: entrada en la portada, receptor y barra que acompaña. */
+/* La tecla «Radios», cuarta de la fila: cada una toma el ancho de su nombre para entrar en 360 px. */
+.teclas a.tecla-radio{flex:0 1 auto}
+.teclas a.tecla-radio[hidden]{display:none}
+.teclas:has(.tecla-radio:not([hidden])) a{min-height:48px;padding:13px 3px 4px;font-size:12px}
+.teclas:has(.tecla-radio:not([hidden])) a:not(.tecla-radio){flex:1 1 auto}
+.teclas a.tecla-radio{padding-left:10px;padding-right:10px}
+@media(min-width:721px){.teclas:has(.tecla-radio:not([hidden])) a,.teclas:has(.tecla-radio:not([hidden])) a:not(.tecla-radio),.teclas a.tecla-radio{flex:1 1 0}}
+.teclas a.tecla-radio.sonando{border-color:var(--accent)}
+.teclas a.tecla-radio.sonando::before{animation:rd-late 1.4s ease-in-out infinite}
+@keyframes rd-late{50%{opacity:.25}}
+
+.rd-hoja{box-sizing:border-box;width:100%;max-width:100%;height:100%;max-height:100%;margin:0;padding:0;border:0;background:var(--paper);color:var(--ink);overflow:auto}
+.rd-cuerpo{max-width:520px;margin:0 auto;padding:8px 16px calc(22px + env(safe-area-inset-bottom))}
+.rd-tope{position:relative;display:flex;align-items:center;justify-content:center;min-height:48px;margin-bottom:10px}
+.rd-volver{position:absolute;left:0;display:inline-flex;align-items:center;gap:5px;min-height:44px;padding:0 4px;border:0;background:none;color:var(--ink);font:700 14px var(--sans);cursor:pointer}
+.rd-logo{display:inline-flex;align-items:center;gap:1px;font:400 34px/.85 var(--serif);letter-spacing:-.085em;padding-right:.085em}
+.rd-logo img{display:block;width:.89em;height:.89em}
+html[data-radio="noche"] .rd-logo img{filter:invert(1) hue-rotate(180deg)}
+.rd-kicker{margin:0;font:800 12px/1.4 var(--sans);letter-spacing:.6px;text-transform:uppercase;color:var(--cobalt)}
+.rd-hoja h2{margin:2px 0 14px;font:400 clamp(34px,11vw,52px)/1.02 var(--serif);letter-spacing:-1px}
+.rd-hoja h2 em{font-style:italic;color:inherit}
+
+/* El gabinete: rejilla de parlante, onda azul, frecuencia grande, botón redondo y dial. */
+.rd-gab{position:relative;margin:0;padding:12px 18px 10px;border:1px solid var(--gab-borde);border-radius:24px;background:var(--gabinete);box-shadow:0 10px 26px #0b122214;overflow:hidden}
+.rd-cabeza{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;font:800 12px/1.4 var(--sans);letter-spacing:.6px;text-transform:uppercase;color:var(--quiet)}
+.rd-parlante{display:block;width:52%;max-width:220px;height:auto;overflow:hidden}
+.rd-puntos{fill:var(--ink)}
+.rd-onda{fill:none;stroke:var(--cobalt);stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+.rd-eco{stroke-width:1.6;opacity:0;transition:opacity .4s}
+.rd-ruido{display:none;stroke-width:1.6}
+.rd-gab.al-aire .rd-limpia{animation:rd-anda 3.2s linear infinite}
+.rd-gab.al-aire .rd-eco{opacity:.45;animation:rd-anda 2s linear infinite}
+.rd-gab.en-estatica .rd-limpia,.rd-gab.buscando .rd-limpia{display:none}
+.rd-gab.en-estatica .rd-ruido,.rd-gab.buscando .rd-ruido{display:block;animation:rd-anda .7s steps(9) infinite}
+@keyframes rd-anda{to{transform:translateX(-200px)}}
+.rd-visor{display:flex;align-items:center;gap:12px}
+.rd-datos{flex:1;min-width:0}
+.rd-freq{margin:0;font:400 clamp(58px,19vw,80px)/.92 var(--serif);letter-spacing:-2px;font-variant-numeric:tabular-nums;white-space:nowrap}
+.rd-freq small{margin-left:6px;font:800 13px var(--sans);letter-spacing:0;color:var(--quiet)}
+.rd-nombre{margin:6px 0 0;font-weight:800;font-size:21px;line-height:1.15}
+.rd-estado{margin:2px 0 0;font-size:14px;color:var(--quiet)}
+.rd-mando{flex:none;display:flex;flex-direction:column;align-items:center;gap:9px;font:700 13.5px var(--sans)}
+.rd-perilla{position:relative;width:92px;height:92px;display:grid;place-items:center;border:1px solid var(--tecla-borde);border-radius:50%;background:var(--tecla);box-shadow:0 5px 0 var(--tecla-base),0 10px 18px #0b12221f;color:var(--ink);cursor:pointer;text-decoration:none}
+.rd-perilla:active{transform:translateY(4px);box-shadow:none}
+.rd-perilla svg,.rd-barra-parar svg{width:36px;height:36px;fill:currentColor}
+.rd-barra-parar svg{width:24px;height:24px}
+.rd-perilla [data-icono],.rd-barra-parar [data-icono]{display:none}
+[data-ve="play"] [data-icono="play"],[data-ve="stop"] [data-icono="stop"],[data-ve="web"] [data-icono="web"]{display:block!important}
+/* Al aire: el botón late y salen ondas. */
+.rd-perilla::before,.rd-perilla::after{content:'';position:absolute;inset:0;border:2px solid var(--accent);border-radius:50%;opacity:0;pointer-events:none}
+.rd-gab.al-aire .rd-perilla{color:var(--accent);animation:rd-botonlate 1.2s ease-in-out infinite}
+.rd-gab.al-aire .rd-perilla::before,.rd-gab.al-aire .rd-perilla::after{animation:rd-emite 2.2s ease-out infinite}
+.rd-gab.al-aire .rd-perilla::after{animation-delay:1.1s}
+@keyframes rd-botonlate{50%{transform:scale(1.06)}}
+@keyframes rd-emite{from{transform:scale(1);opacity:.7}to{transform:scale(1.4);opacity:0}}
+.rd-dial{position:relative;height:56px;margin:14px 4px 0;border-top:1px solid var(--gab-borde);touch-action:none;cursor:ew-resize;user-select:none;-webkit-user-select:none}
+.rd-dial u{position:absolute;top:11px;width:7px;height:7px;margin-left:-3.5px;border-radius:50%;background:var(--cobalt)}
+.rd-dial i{position:absolute;bottom:17px;width:1px;height:9px;background:var(--barra)}
+.rd-dial i.m{height:16px;width:1.5px}
+.rd-dial b{position:absolute;bottom:0;transform:translateX(-50%);font:700 11px var(--sans);color:var(--quiet)}
+.rd-aguja{position:absolute;bottom:14px;width:3.5px;height:30px;margin-left:-1.75px;border-radius:2px;background:var(--accent);transition:left .45s cubic-bezier(.3,1.3,.5,1)}
+.rd-gab.al-aire .rd-aguja{box-shadow:0 0 9px 2px var(--accent)}
+
+/* Las emisoras: «En la onda» (suenan acá) con tecla grande; las demás en teclas chicas. */
+.rd-hoja h3{margin:24px 0 8px;font:400 28px/1.1 var(--serif);letter-spacing:-.3px}
+.rd-titulo{display:flex;align-items:center;gap:12px}
+.rd-titulo svg{width:56px;height:18px;fill:none;stroke:var(--accent);stroke-width:4;stroke-linecap:round}
+.rd-bajada{margin:0 0 12px;font-size:14px;line-height:1.45;color:var(--quiet)}
+.rd-hoja h3.rd-otras{margin-top:26px;padding-top:18px;border-top:1px solid var(--gab-borde)}
+.rd-emisoras{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+.rd-enonda{grid-template-columns:1fr;gap:13px}
+.rd-card{display:flex;flex-direction:column;align-items:flex-start;gap:3px;min-width:0;padding:10px 12px;border:1px solid var(--tecla-borde);border-radius:13px;background:var(--tecla);box-shadow:0 3px 0 var(--tecla-base);color:var(--ink);font:400 14px/1.25 var(--sans);text-align:left;text-decoration:none;cursor:pointer}
+.rd-card b{font-size:14.5px;line-height:1.2}
+.rd-num{font:400 22px/1 var(--serif);color:var(--cobalt);font-variant-numeric:tabular-nums}
+.rd-card small{display:flex;align-items:center;gap:5px;font-size:11.5px;color:var(--quiet)}
+.rd-card.elegida{border-color:var(--cobalt)}
+.rd-card.sonando{transform:translateY(3px);box-shadow:none;border-width:2px}
+.rd-enonda .rd-card{flex-direction:row;align-items:center;gap:16px;min-height:104px;padding:14px 14px 14px 20px;border:0;border-left:6px solid #F76457;border-radius:18px;background:#131B2C;box-shadow:0 5px 0 var(--tecla-base),0 12px 22px #0b122226;color:#FAF7EF}
+html[data-radio="noche"] .rd-enonda .rd-card{background:#24365f}
+.rd-enonda .rd-num{display:flex;flex-direction:column;gap:5px;font-size:42px;letter-spacing:-1px;color:#FF7869}
+.rd-enonda .rd-num small{font:800 11px var(--sans);letter-spacing:0;color:#FAF7EF}
+.rd-info{flex:1;min-width:0;display:flex;flex-direction:column;gap:5px}
+.rd-enonda b{font-size:21px}
+.rd-enonda .rd-info small{color:#C9D1E3;font-size:13px}
+.rd-play{flex:none;width:56px;height:56px;display:grid;place-items:center;border-radius:50%;background:#F76457;color:#131B2C}
+.rd-play svg{width:28px;height:28px;fill:currentColor}
+.rd-play .d,.rd-card.sonando .rd-play .p{display:none}
+.rd-card.sonando .rd-play .d{display:block}
+.rd-enonda .rd-card.sonando{transform:translateY(4px);border-width:0 0 0 6px;box-shadow:0 1px 0 var(--tecla-base)}
+.rd-card.sonando .rd-play{background:#FFFDF8}
+.rd-card i{display:none;align-items:flex-end;gap:2px;height:13px}
+.rd-card i s{width:3px;height:100%;border-radius:2px;background:#FF8F7E;transform:scaleY(.5);transform-origin:bottom}
+.rd-card.sonando i{display:flex}
+.rd-card.al-aire i s{animation:rd-nivel .9s ease-in-out infinite alternate}
+.rd-card.al-aire i s:nth-child(2){animation-duration:.6s;animation-delay:-.3s}
+.rd-card.al-aire i s:nth-child(3){animation-duration:.75s;animation-delay:-.5s}
+.rd-nota{margin:16px 0 0;font-size:12.5px;line-height:1.5;color:var(--quiet);font-style:italic}
+.rd-nota a{color:var(--cobalt)}
+
+/* La barra que queda abajo mientras suena */
+.rd-barra{position:fixed;z-index:15;left:10px;right:10px;bottom:calc(10px + env(safe-area-inset-bottom));display:flex;align-items:center;max-width:500px;margin:0 auto;border:1px solid var(--gab-borde);border-radius:16px;background:var(--gabinete);box-shadow:0 8px 24px #0b122240;color:var(--ink)}
+.rd-barra[hidden]{display:none}
+.rd-barra-ver{flex:1;min-width:0;display:flex;align-items:center;gap:9px;min-height:54px;padding:0 6px 0 16px;border:0;background:none;color:inherit;font:700 14px var(--sans);text-align:left;cursor:pointer}
+.rd-barra-ver i{flex:none;display:flex;align-items:flex-end;gap:2px;height:14px}
+.rd-barra-ver s{width:3px;height:100%;border-radius:2px;background:var(--accent);transform:scaleY(.3);transform-origin:bottom}
+.rd-barra.al-aire s{animation:rd-nivel .9s ease-in-out infinite alternate}
+.rd-barra.al-aire s:nth-child(2){animation-duration:.6s;animation-delay:-.3s}
+.rd-barra.al-aire s:nth-child(3){animation-duration:.75s;animation-delay:-.5s}
+@keyframes rd-nivel{to{transform:scaleY(1)}}
+.rd-barra-ver b{overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+.rd-barra-ver span{flex:none;font-weight:500;font-size:12.5px;color:var(--quiet)}
+.rd-barra-parar{flex:none;width:54px;height:54px;display:grid;place-items:center;border:0;background:none;color:var(--cobalt);cursor:pointer}
+body.con-radio{padding-bottom:76px}
+/* La playa encima de la agenda para que la radio no se corte; la barra de la radio queda abajo. */
+.rd-playa{position:fixed;inset:0;z-index:40;box-sizing:border-box;overflow:auto;-webkit-overflow-scrolling:touch;background:var(--gabinete,#f3efe4)}
+.rd-playa iframe{display:block;width:1px;min-width:100%;height:100%;border:0}
+body.con-radio .rd-playa{padding-bottom:calc(74px + env(safe-area-inset-bottom))}
+html.con-playa{overflow:hidden}
+html.con-playa .rd-barra{z-index:41}
+@media(prefers-reduced-motion:reduce){.rd-gab.al-aire .rd-onda,.rd-gab.buscando .rd-ruido,.rd-barra.al-aire s,.rd-card.al-aire i s,.rd-gab.al-aire .rd-perilla,.rd-gab.al-aire .rd-perilla::before,.rd-gab.al-aire .rd-perilla::after,.teclas a.tecla-radio.sonando::before{animation:none}}
+
+/* El título de los cuatro accesos y, en la variante «con iconos» (clase con-iconos), un dibujo de línea arriba del nombre. */
+.teclas-titulo{margin:10px 0 0;color:var(--quiet);font:700 11px/1.2 var(--sans);letter-spacing:.09em;text-transform:uppercase}
+.teclas-titulo+.teclas{margin-top:5px}
+.compacto .teclas-titulo{display:none}
+.teclas.con-iconos a{align-content:center;gap:4px}
+.teclas.con-iconos a::after{content:'';order:-1;width:20px;height:20px;background:currentColor;-webkit-mask:var(--ico) center/contain no-repeat;mask:var(--ico) center/contain no-repeat}
+.teclas:has(.tecla-radio:not([hidden])).con-iconos a{min-height:64px;padding-top:14px}
+.teclas a.t-playa{--ico:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='12' cy='7.5' r='3.5'/%3E%3Cpath d='M3 15c2-2 4-2 6 0s4 2 6 0 4-2 6 0M3 20c2-2 4-2 6 0s4 2 6 0 4-2 6 0'/%3E%3C/svg%3E")}
+.teclas a.tecla-radio{--ico:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='3' y='9' width='18' height='11' rx='2'/%3E%3Cpath d='M6 9l11-5M14 13h4M14 16h4'/%3E%3Ccircle cx='8.5' cy='14.5' r='2.3'/%3E%3C/svg%3E")}
+.teclas a[href*=medio-y-medio]{--ico:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M9 18V6l10-2v12'/%3E%3Ccircle cx='6.5' cy='18' r='2.5'/%3E%3Ccircle cx='16.5' cy='16' r='2.5'/%3E%3C/svg%3E")}
+.teclas a.t-candle{--ico:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 3c2 2.2 2.6 3.5 2.6 4.6a2.6 2.6 0 0 1-5.2 0C9.4 6.5 10 5.2 12 3zM8.5 14h7v7h-7zM12 11v3'/%3E%3C/svg%3E")}

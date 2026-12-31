@@ -1,0 +1,20 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//ONDA//Agenda del Este//ES
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:punta-tech-meetup-27-2027-01-11@enonda.app
+DTSTAMP:20261211T120000Z
+DTSTART:20270111T210000Z
+DTEND:20270111T230000Z
+SUMMARY:Punta Tech Meetup '27
+LOCATION:MACA\, Manantiales\, Maldonado\, Uruguay
+DESCRIPTION:Encuentro de tecnología y emprendimiento.\nPrecio: Consultar p
+ recio en la fuente\nFicha en ONDA: https://enonda.app/e/punta-tech-meetup-
+ 27-2027-01-11/\nConfirmá horario y entradas con el organizador antes de s
+ alir.
+URL:https://enonda.app/e/punta-tech-meetup-27-2027-01-11/
+STATUS:CONFIRMED
+END:VEVENT
+END:VCALENDAR

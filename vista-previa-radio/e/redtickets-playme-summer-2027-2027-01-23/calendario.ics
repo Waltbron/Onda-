@@ -1,0 +1,20 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//ONDA//Agenda del Este//ES
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:redtickets-playme-summer-2027-2027-01-23@enonda.app
+DTSTAMP:20261211T120000Z
+DTSTART:20270123T230000Z
+DTEND:20270124T010000Z
+SUMMARY:PlayMe Summer 2027
+LOCATION:Roll and Rock Beach House\, Punta del Este\, Maldonado\, Uruguay
+DESCRIPTION:Fiesta de la temporada con entradas a la venta en RedTickets.\n
+ Precio: Precio en la ticketera\nFicha en ONDA: https://enonda.app/e/redtic
+ kets-playme-summer-2027-2027-01-23/\nConfirmá horario y entradas con el o
+ rganizador antes de salir.
+URL:https://enonda.app/e/redtickets-playme-summer-2027-2027-01-23/
+STATUS:CONFIRMED
+END:VEVENT
+END:VCALENDAR

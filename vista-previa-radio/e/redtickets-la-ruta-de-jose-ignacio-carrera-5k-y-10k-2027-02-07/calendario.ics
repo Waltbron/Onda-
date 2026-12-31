@@ -1,0 +1,22 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//ONDA//Agenda del Este//ES
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:redtickets-la-ruta-de-jose-ignacio-carrera-5k-y-10k-2027-02-07@enonda.a
+ pp
+DTSTAMP:20261211T120000Z
+DTSTART:20270207T110000Z
+DTEND:20270207T130000Z
+SUMMARY:La Ruta de José Ignacio · carrera 5K y 10K
+LOCATION:Faro de José Ignacio\, José Ignacio\, Maldonado\, Uruguay
+DESCRIPTION:Competencia deportiva con inscripción o entradas en RedTickets
+ .\nPrecio: Precio en la ticketera\nFicha en ONDA: https://enonda.app/e/red
+ tickets-la-ruta-de-jose-ignacio-carrera-5k-y-10k-2027-02-07/\nConfirmá ho
+ rario y entradas con el organizador antes de salir.
+URL:https://enonda.app/e/redtickets-la-ruta-de-jose-ignacio-carrera-5k-y-10
+ k-2027-02-07/
+STATUS:CONFIRMED
+END:VEVENT
+END:VCALENDAR

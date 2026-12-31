@@ -1,0 +1,21 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//ONDA//Agenda del Este//ES
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:redtickets-nito-mestre-narakan-2027-02-26@enonda.app
+DTSTAMP:20261224T120000Z
+DTSTART:20270227T010000Z
+DTEND:20270227T030000Z
+SUMMARY:Nito Mestre en Narakan
+LOCATION:Juan Díaz de Solís 678\, Pueblo Narakan\, Punta del Este\, Maldo
+ nado\, Uruguay
+DESCRIPTION:Show íntimo de Nito Mestre\, cofundador de Sui Generis\, con c
+ lásicos y canciones nuevas.\nPrecio: Precio a confirmar\nFicha en ONDA: h
+ ttps://enonda.app/e/redtickets-nito-mestre-narakan-2027-02-26/\nConfirmá 
+ horario y entradas con el organizador antes de salir.
+URL:https://enonda.app/e/redtickets-nito-mestre-narakan-2027-02-26/
+STATUS:CONFIRMED
+END:VEVENT
+END:VCALENDAR

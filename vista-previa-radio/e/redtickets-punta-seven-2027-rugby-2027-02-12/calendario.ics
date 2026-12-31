@@ -1,0 +1,20 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//ONDA//Agenda del Este//ES
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:redtickets-punta-seven-2027-rugby-2027-02-12@enonda.app
+DTSTAMP:20261211T120000Z
+DTSTART:20270212T230000Z
+DTEND:20270213T010000Z
+SUMMARY:Punta Seven 2027 · rugby
+LOCATION:International College\, Punta del Este\, Maldonado\, Uruguay
+DESCRIPTION:Competencia deportiva con inscripción o entradas en RedTickets
+ .\nPrecio: Precio en la ticketera\nFicha en ONDA: https://enonda.app/e/red
+ tickets-punta-seven-2027-rugby-2027-02-12/\nConfirmá horario y entradas c
+ on el organizador antes de salir.
+URL:https://enonda.app/e/redtickets-punta-seven-2027-rugby-2027-02-12/
+STATUS:CONFIRMED
+END:VEVENT
+END:VCALENDAR

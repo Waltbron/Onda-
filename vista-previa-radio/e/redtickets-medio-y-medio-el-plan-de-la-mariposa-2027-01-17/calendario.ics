@@ -1,0 +1,21 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//ONDA//Agenda del Este//ES
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:redtickets-medio-y-medio-el-plan-de-la-mariposa-2027-01-17@enonda.app
+DTSTAMP:20261213T120000Z
+DTSTART:20270118T003000Z
+DTEND:20270118T023000Z
+SUMMARY:Medio y Medio: El Plan de la Mariposa\, abre Diego González
+LOCATION:Medio y Medio\, Punta Ballena\, Maldonado\, Uruguay
+DESCRIPTION:Show del Festival Medio y Medio 2027 (31 años) en Punta Ballen
+ a. Entradas en RedTickets.\nPrecio: Precio en la ticketera\nFicha en ONDA:
+  https://enonda.app/e/redtickets-medio-y-medio-el-plan-de-la-mariposa-2027
+ -01-17/\nConfirmá horario y entradas con el organizador antes de salir.
+URL:https://enonda.app/e/redtickets-medio-y-medio-el-plan-de-la-mariposa-20
+ 27-01-17/
+STATUS:CONFIRMED
+END:VEVENT
+END:VCALENDAR
