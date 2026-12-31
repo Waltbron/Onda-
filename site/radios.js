@@ -1,5 +1,5 @@
 // Radios del Este: el receptor se arma recién al tocarlo y el audio va directo de la radio al teléfono.
-// Sigue sonando mientras se recorre la agenda (misma página); no hay servidor ni copia del audio.
+// Sigue sonando mientras se recorre la agenda y la playa (misma página); no hay servidor ni copia del audio.
 // Si la señal se corta o no arranca, reintenta dos veces antes de avisar. Recuerda la última emisora en el teléfono.
 // Lista revisada a mano el 30/12/2026: «s» (suena acá) solo si el reproductor es de la radio y sus condiciones no lo
 // prohíben; las demás se abren en su web. Las que suenan acá van en «En la onda» con tecla grande; «o» marca solo a la
@@ -274,6 +274,63 @@
     if (!hoja.open) hoja.showModal();
   }
 
+  // La playa sin cortar la radio: son páginas aparte, así que mientras algo suena se abren encima de la agenda
+  // (#playa) y el audio sigue en esta. Sin radio sonando, o en una pestaña nueva, el enlace funciona como siempre.
+  var PLAYAS = /^\/(playas-punta-del-este|en\/beaches-punta-del-este|pt\/praias-punta-del-este)\//;
+  var PORTADA = /^\/(en\/|pt\/)?$/;
+  var playa = null;
+  function modificado(e) { return e.defaultPrevented || e.button || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey; }
+  function abrirPlaya(url) {
+    cerrarPlaya();
+    var cargas = 0, marco = document.createElement('iframe');
+    playa = document.createElement('div');
+    playa.className = 'rd-playa';
+    marco.title = T('La playa');
+    marco.addEventListener('load', function () {
+      cargas++;
+      var d; try { d = marco.contentDocument; } catch (e) { return; }
+      if (!d) return;
+      d.addEventListener('click', function (e) {
+        var a = e.target.closest && e.target.closest('a[href]');
+        if (!a || modificado(e)) return;
+        if (a.origin !== location.origin) { a.target = '_blank'; a.rel = 'noopener'; return; } // otros sitios, aparte
+        if (!PORTADA.test(a.pathname)) return;
+        e.preventDefault(); // volver a la agenda es cerrar la playa: cargar la portada adentro cortaría el sentido
+        salirPlaya(a.hash, cargas);
+      });
+    });
+    marco.src = url;
+    playa.appendChild(marco);
+    document.body.appendChild(playa);
+    document.documentElement.classList.add('con-playa');
+    if (location.hash !== '#playa') history.pushState({playa: url}, '', location.pathname + location.search + '#playa');
+  }
+  function cerrarPlaya() {
+    if (!playa) return;
+    playa.remove(); playa = null;
+    document.documentElement.classList.remove('con-playa');
+  }
+  function salirPlaya(hash, cargas) {
+    if (cargas === 1 && history.state && history.state.playa) history.back();
+    else { cerrarPlaya(); history.replaceState(null, '', location.pathname + location.search); }
+    if (hash === '#radios') { setTimeout(abrir, 60); return; }
+    var destino = hash && document.getElementById(hash.slice(1));
+    if (destino) setTimeout(function () { destino.scrollIntoView(); }, 60);
+  }
+  document.addEventListener('click', function (e) {
+    var a = e.target.closest && e.target.closest('a[href]');
+    if (!audio || !a || a.target === '_blank' || modificado(e)) return;
+    if (a.origin !== location.origin || !PLAYAS.test(a.pathname)) return;
+    e.preventDefault();
+    var menu = a.closest('details'); if (menu) menu.open = false;
+    abrirPlaya(a.pathname + a.search + a.hash);
+  });
+  // Si se recarga estando en la playa, se vuelve a la playa (la radio se corta, como en cualquier recarga).
+  if (location.hash === '#playa') {
+    var volver = history.state && history.state.playa;
+    if (volver && PLAYAS.test(volver)) location.replace(volver); else history.replaceState(null, '', location.pathname + location.search);
+  }
+
   entrada.hidden = false;
   entrada.addEventListener('click', function (e) {
     e.preventDefault(); // no navegar: la radio tiene que seguir al volver a la agenda
@@ -282,7 +339,10 @@
     setTimeout(function () { entrada.classList.remove('hundida'); }, 180);
   });
   addEventListener('popstate', function () {
-    if (location.hash === '#radios') abrir(); else if (hoja && hoja.open) hoja.close();
+    if (location.hash === '#radios') { abrir(); return; }
+    if (hoja && hoja.open) hoja.close();
+    if (location.hash !== '#playa') cerrarPlaya();
+    else if (!playa && history.state && history.state.playa) abrirPlaya(history.state.playa);
   });
   if (location.hash === '#radios') abrir();
 })();

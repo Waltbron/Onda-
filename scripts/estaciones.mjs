@@ -1,9 +1,9 @@
 // Las tres «estaciones» de la portada (Medio y Medio, Candlelight y La playa hoy) comparten con ella la
 // cabecera, las teclas y el modo día/noche («Sintonía editorial»). Cada una conserva su color y su portada.
 export const ESTACIONES = [
+  {id: 'pl', kind: 'playa', slug: 'playas-punta-del-este', label: {es: 'La playa hoy', en: 'The beach today', pt: 'A praia hoje'}},
   {id: 'mm', kind: 'medio-y-medio', slug: 'festival-medio-y-medio-punta-ballena', label: {es: 'Medio y Medio', en: 'Medio y Medio', pt: 'Medio y Medio'}},
   {id: 'cl', kind: 'candlelight', slug: 'candlelight-punta-del-este', label: {es: 'Candlelight', en: 'Candlelight', pt: 'Candlelight'}},
-  {id: 'pl', kind: 'playa', slug: 'playas-punta-del-este', label: {es: 'La playa hoy', en: 'The beach today', pt: 'A praia hoje'}},
 ];
 export const estacionDe = kind => ESTACIONES.find(x => x.kind === kind);
 const TX = {es: {accesos: 'Accesos', agenda: 'Agenda', dia: 'Modo día', noche: 'Modo noche'},
