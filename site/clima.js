@@ -31,8 +31,8 @@
   const local = t => { const p = Object.fromEntries(partes.formatToParts(new Date(t)).map(x => [x.type, x.value])); return {dia: `${p.year}-${p.month}-${p.day}`, hora: +p.hour}; };
   const horaTxt = t => lang === 'en' ? new Intl.DateTimeFormat('en-US', {timeZone: ZONA, hour: 'numeric'}).format(new Date(t))
     : local(t).hora + (lang === 'es' ? ' h' : 'h');
-  const reloj = t => new Intl.DateTimeFormat(locale, {timeZone: ZONA, hour: '2-digit', minute: '2-digit', hourCycle: 'h23'}).format(new Date(t));
-  const fecha = t => new Intl.DateTimeFormat(locale, {timeZone: ZONA, day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit', hourCycle: 'h23'}).format(new Date(t));
+  const reloj = t => new Intl.DateTimeFormat(locale, {timeZone: ZONA, hour: lang === 'en' ? 'numeric' : '2-digit', minute: '2-digit', hourCycle: lang === 'en' ? 'h12' : 'h23'}).format(new Date(t));
+  const fecha = t => new Intl.DateTimeFormat(locale, {timeZone: ZONA, day: 'numeric', month: 'short', hour: lang === 'en' ? 'numeric' : '2-digit', minute: '2-digit', hourCycle: lang === 'en' ? 'h12' : 'h23'}).format(new Date(t));
 
   // Símbolos de MET Norway a una condición general y a un icono propio.
   function condicion(sym) {
