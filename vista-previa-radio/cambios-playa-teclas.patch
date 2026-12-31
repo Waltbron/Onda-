@@ -74,10 +74,10 @@ index 3ed0e41..558ae08 100644
        <dialog class="filter-sheet" id="filterSheet" aria-label="Filtrar y buscar">
          <div class="filter-sheet-body" tabindex="-1" autofocus>
 diff --git a/site/radios.css b/site/radios.css
-index 535b9e3..b638346 100644
+index 535b9e3..ee59700 100644
 --- a/site/radios.css
 +++ b/site/radios.css
-@@ -112,4 +112,22 @@ html[data-radio="noche"] .rd-enonda .rd-card{background:#24365f}
+@@ -112,4 +112,23 @@ html[data-radio="noche"] .rd-enonda .rd-card{background:#24365f}
  .rd-barra-ver span{flex:none;font-weight:500;font-size:12.5px;color:var(--quiet)}
  .rd-barra-parar{flex:none;width:54px;height:54px;display:grid;place-items:center;border:0;background:none;color:var(--cobalt);cursor:pointer}
  body.con-radio{padding-bottom:76px}
@@ -93,6 +93,7 @@ index 535b9e3..b638346 100644
 +.teclas-titulo{margin:10px 0 0;color:var(--quiet);font:700 11px/1.2 var(--sans);letter-spacing:.09em;text-transform:uppercase}
 +.teclas-titulo+.teclas{margin-top:5px}
 +.compacto .teclas-titulo{display:none}
++.teclas:has(.tecla-radio:not([hidden])) a.tecla-radio{flex:1 1 auto}
 +.teclas.con-iconos a{align-content:center;gap:4px}
 +.teclas.con-iconos a::after{content:'';order:-1;width:20px;height:20px;background:currentColor;-webkit-mask:var(--ico) center/contain no-repeat;mask:var(--ico) center/contain no-repeat}
 +.teclas:has(.tecla-radio:not([hidden])).con-iconos a{min-height:64px;padding-top:14px}

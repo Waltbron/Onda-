@@ -505,7 +505,6 @@ document.addEventListener('click',ev=>{
  const cal=t.closest('.cal-cta');if(cal){push({event:'onda_agregar_calendario',event_id:idOf(cal),destino:cal.dataset.cal||''})}
 });
 // En la vista previa (githack) las guías y especiales no existen: esos accesos abren las páginas publicadas.
-if(/(^|\.)githack\.com$/.test(location.hostname))document.querySelectorAll('a[href^="/"]').forEach(a=>{a.href='https://enonda.app'+a.getAttribute('href')});
 // Día o noche: sigue la hora de Uruguay; el botón permite cambiarlo a mano y se recuerda en el teléfono.
 (()=>{const b=document.getElementById('modoBtn'),root=document.documentElement;if(!b||!window.ondaModoHora)return;
  const pintar=()=>{const noche=root.dataset.radio==='noche',label=T(noche?'Modo día':'Modo noche');b.setAttribute('aria-label',label);b.title=label;document.querySelector('meta[name="theme-color"]')?.setAttribute('content',noche?'#101a2d':'#FAF7EF')};

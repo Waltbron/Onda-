@@ -124,6 +124,7 @@ html.con-playa .rd-barra{z-index:41}
 .teclas-titulo{margin:10px 0 0;color:var(--quiet);font:700 11px/1.2 var(--sans);letter-spacing:.09em;text-transform:uppercase}
 .teclas-titulo+.teclas{margin-top:5px}
 .compacto .teclas-titulo{display:none}
+.teclas:has(.tecla-radio:not([hidden])) a.tecla-radio{flex:1 1 auto}
 .teclas.con-iconos a{align-content:center;gap:4px}
 .teclas.con-iconos a::after{content:'';order:-1;width:20px;height:20px;background:currentColor;-webkit-mask:var(--ico) center/contain no-repeat;mask:var(--ico) center/contain no-repeat}
 .teclas:has(.tecla-radio:not([hidden])).con-iconos a{min-height:64px;padding-top:14px}
