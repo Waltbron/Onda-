@@ -95,6 +95,7 @@ const PLAYA_ES = {kicker: 'Guía ONDA · Verano en el Este', fotosTexto: 'Las fo
   diaKicker: 'La guía del verano', diaT: 'Un día de playa, de punta a punta', diaCierre: 'Entrás a ONDA y tenés el día armado.',
   diaPasos: [['Mañana', 'Mirá cómo está el mar'], ['Mediodía', 'Elegí tu playa'], ['Tarde', 'Al agua con una tabla'], ['Atardecer', 'Esperá la última luz'], ['Noche', 'Elegí el plan de la noche']],
   tideKicker: 'Para hacer en el agua', tideT: '¿Te pinta surfear?', tideTexto: 'En Tidespots alquilás tablas de surf y paddle de otros surfistas: las buscás en el mapa y coordinás por chat con quien la alquila.', tideBoton: 'Explorar Tidespots', tideNota: 'Con Tidespots · servicio externo',
+  cleKicker: 'Antes de salir', cleExterno: 'servicio externo',
   cleachT: '¿Bandera roja o mar planchado?', cleachTexto: 'Vos elegís el plan; Cleach te cuenta cómo está el mar antes de salir, playa por playa.',
   cleachDatos: ['Olas', 'Viento', 'Temperatura', 'Índice UV', 'Avisos de la gente'], cleachTip: 'En su mapa aparecen los avisos recientes de la gente, como bandera roja o mucho viento.',
   cleachMapa: 'Ver el mapa de playas', cleachUy: 'Playas de Uruguay',
@@ -108,6 +109,7 @@ const PLAYA_EXTRA = {
     diaKicker: 'The summer guide', diaT: 'A beach day, start to finish', diaCierre: 'Open ONDA and your day is sorted.',
     diaPasos: [['Morning', 'Check the sea'], ['Midday', 'Pick your beach'], ['Afternoon', 'Into the water with a board'], ['Sunset', 'Catch the last light'], ['Night', 'Choose tonight\'s plan']],
     tideKicker: 'For time in the water', tideT: 'Up for a surf?', tideTexto: 'On Tidespots you rent surf and paddle boards from other surfers: find one on the map and arrange it by chat with the owner.', tideBoton: 'Explore Tidespots', tideNota: 'With Tidespots · external service',
+    cleKicker: 'Before you go', cleExterno: 'external service',
     cleachT: 'Red flag or glassy sea?', cleachTexto: 'You pick the plan; Cleach tells you what the sea is like before you go, beach by beach.',
     cleachDatos: ['Waves', 'Wind', 'Temperature', 'UV index', "People's reports"], cleachTip: "Its map shows people's recent reports, like a red flag or strong wind.",
     cleachMapa: 'See the beach map', cleachUy: 'Uruguay beaches',
@@ -120,6 +122,7 @@ const PLAYA_EXTRA = {
     diaKicker: 'O guia do verão', diaT: 'Um dia de praia, do começo ao fim', diaCierre: 'Você entra no ONDA e tem o dia montado.',
     diaPasos: [['Manhã', 'Veja como está o mar'], ['Meio-dia', 'Escolha sua praia'], ['Tarde', 'Para a água com uma prancha'], ['Pôr do sol', 'Espere a última luz'], ['Noite', 'Escolha o programa da noite']],
     tideKicker: 'Para fazer na água', tideT: 'Bora surfar?', tideTexto: 'No Tidespots você aluga pranchas de surf e stand up paddle de outros surfistas: encontra no mapa e combina pelo chat com quem aluga.', tideBoton: 'Explorar Tidespots', tideNota: 'Com Tidespots · serviço externo',
+    cleKicker: 'Antes de sair', cleExterno: 'serviço externo',
     cleachT: 'Bandeira vermelha ou mar liso?', cleachTexto: 'Você escolhe o programa; o Cleach conta como está o mar antes de sair, praia por praia.',
     cleachDatos: ['Ondas', 'Vento', 'Temperatura', 'Índice UV', 'Avisos das pessoas'], cleachTip: 'No mapa aparecem os avisos recentes das pessoas, como bandeira vermelha ou muito vento.',
     cleachMapa: 'Ver o mapa de praias', cleachUy: 'Praias do Uruguai',
@@ -183,13 +186,13 @@ ${tags(t).length ? `<p class="pl-tags">${tags(t).map(k => `<span class="t-${k}">
   const planesTx = X ? X.planes : PLANES;
   return `<div class="clima-banda" id="clima-banda" aria-live="polite" hidden></div>
 <section class="ph">
-<div class="ph-cleach cle" id="mar-hoy"><p class="ph-credito">${credito}</p>
+<div class="ph-cleach cle onda-caja" id="mar-hoy"><p class="o-firma"><img class="o-marca" src="/favicon.svg" alt="" width="18" height="18" loading="lazy" decoding="async"><span>${esc(U.cleKicker)}</span></p>
 <h2 class="cle-t">${esc(U.cleachT)}</h2>
 <p class="ph-texto">${esc(U.cleachTexto)}</p>
 <ul class="cle-datos">${U.cleachDatos.map(d => `<li>${esc(d)}</li>`).join('')}</ul>
 <p class="cle-tip">${esc(U.cleachTip)}</p>
 <p class="cle-acciones"><a class="b-cleach" href="${CLEACH}/mapa" target="_blank" rel="noopener">${esc(U.cleachMapa)} <span aria-hidden="true">↗</span></a> <a class="cle-uy" href="${CLEACH}/destino/uruguay/" target="_blank" rel="noopener">${esc(U.cleachUy)} <span aria-hidden="true">↗</span></a></p>
-<svg class="cle-ola" viewBox="0 0 400 40" preserveAspectRatio="none" aria-hidden="true"><path fill="#8FE4D2" fill-opacity=".18" d="M0 22 C50 8 90 8 140 20 S230 34 280 20 S360 6 400 16 L400 40 L0 40Z"/><path fill="none" stroke="#8FE4D2" stroke-opacity=".55" stroke-width="2" d="M0 22 C50 8 90 8 140 20 S230 34 280 20 S360 6 400 16"/></svg></div>
+<p class="cle-firma">${esc(U.noctCon)} ${CLEACH_LOGO ? '<img src="/assets/cleach-logo.png" alt="Cleach" width="28" height="26" loading="lazy" decoding="async">' : '<b>Cleach</b>'} <span>· ${esc(U.cleExterno)}</span></p><svg class="o-olas" viewBox="0 0 400 28" preserveAspectRatio="none" aria-hidden="true"><path class="o-ola-a" fill="none" stroke="#2559d9" stroke-width="1.2" vector-effect="non-scaling-stroke" d="M0 10c40-7 80 7 120 0s80-7 120 0 80 7 120 0 30-4 40-2"/><path class="o-ola-c" fill="none" stroke="#e47861" stroke-width="1.6" vector-effect="non-scaling-stroke" d="M0 17c40-7 80 7 120 0s80-7 120 0 80 7 120 0 30-4 40-2"/><path class="o-ola-a" fill="none" stroke="#2559d9" stroke-width="1.2" vector-effect="non-scaling-stroke" d="M0 24c40-7 80 7 120 0s80-7 120 0 80 7 120 0 30-4 40-2"/></svg></div>
 <div class="luz" id="ultima-luz"><p class="luz-cab"><span>${esc(U.luz)}</span> <span id="luz-fecha">${esc(fechaCorta(ref, lang))}</span></p>
 <svg class="luz-arco" viewBox="0 0 320 100" aria-hidden="true"><path class="la-arco" fill="none" stroke="#2559d9" stroke-width="1.6" stroke-dasharray="4 5" d="M29 74Q160-38 279 74"/><path class="la-sale" fill="none" stroke="#e47861" stroke-width="1.8" d="M22 74a7 7 0 0 1 14 0"/><path class="la-sol" fill="#e47861" d="M262 74a17 17 0 0 1 34 0z"/><path class="la-horizonte" fill="none" stroke="#2559d9" stroke-width="1.8" d="M14 74h292"/><path class="la-ola" fill="none" stroke="#2559d9" stroke-width="1.4" opacity=".55" d="M0 84c40-5 80 5 120 0s80-5 120 0 60 4 80 1"/><path class="la-ola" fill="none" stroke="#2559d9" stroke-width="1.4" opacity=".55" d="M0 94c40-5 80 5 120 0s80-5 120 0 60 4 80 1"/></svg>
 <p class="luz-horas"><span><small>${esc(U.luzSale)}</small><b id="sol-sale">${esc(GL.sunrise(ref))}</b></span><span><small>${esc(U.luzPuesta)}</small><b id="sol-hoy">${esc(GL.sunset(ref))}</b></span></p>
@@ -470,7 +473,7 @@ ${g.kind === 'playa' || g.hero?.theme === 'ny' ? '<link rel="preload" as="image"
 <link rel="icon" type="image/svg+xml" href="/favicon.svg">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&display=swap">
-<link rel="stylesheet" href="/guias.css?v=pl7v">
+<link rel="stylesheet" href="/guias.css?v=pl7w">
 ${estacionDe(g.kind) ? estacionHead() : ''}<script type="application/ld+json">${JSON.stringify(ld).replace(/</g, '\\u003c')}</script>
 ${faqLd ? `<script type="application/ld+json">${JSON.stringify(faqLd).replace(/</g, '\\u003c')}</script>\n` : ''}
 ${pack ? `<script>${pack}</script>\n` : ''}${g.hero ? '<script src="/share.js" defer></script>\n' : ''}${g.kind === 'playa' ? '<script src="/clima.js" defer></script>\n' : ''}<script src="/guias.js" defer></script>
@@ -555,7 +558,7 @@ ${alts.map(a => `<link rel="alternate" hreflang="${a.hreflang}" href="${a.url}">
 <link rel="icon" type="image/svg+xml" href="/favicon.svg">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&display=swap">
-<link rel="stylesheet" href="/guias.css?v=pl7v">
+<link rel="stylesheet" href="/guias.css?v=pl7w">
 ${estacionHead()}<script type="application/ld+json">${JSON.stringify(ld).replace(/</g, '\\u003c')}</script>
 <script src="/sw-register.js" defer></script>
 </head>
