@@ -167,7 +167,7 @@ ${tags(t).length ? `<p class="pl-tags">${tags(t).map(k => `<span class="t-${k}">
 <p class="noct-texto">${esc(U.noctTexto)}</p>
 <p class="noct-tip">${esc(U.noctTip)}</p>
 <p class="noct-acciones"><a class="b-noct" href="https://noctilucasuy.com/" target="_blank" rel="noopener">${esc(U.noctBoton)} <span aria-hidden="true">↗</span></a> <a class="noct-guia" href="${esc(U.noctGuiaUrl)}" target="_blank" rel="noopener">${esc(U.noctGuia)} <span aria-hidden="true">↗</span></a></p>
-<svg class="noct-ola" viewBox="0 0 400 40" preserveAspectRatio="none" aria-hidden="true"><path d="M0 26 C40 10 70 10 100 24 S160 38 200 24 S260 8 300 22 S360 38 400 22"/></svg></aside>
+<svg class="noct-ola" viewBox="0 0 400 40" preserveAspectRatio="none" aria-hidden="true"><path fill="none" stroke="#00F0FF" d="M0 26 C40 10 70 10 100 24 S160 38 200 24 S260 8 300 22 S360 38 400 22"/></svg></aside>
 <section class="elegir" id="elegir"><h2>${esc(U.elegir)}</h2>
 <p class="elegir-ayuda">${esc(U.elegirAyuda)}</p>
 <div class="pl-filtro" id="pl-filtro" role="group" aria-label="${esc(U.filtro)}" hidden><button type="button" data-t="" aria-pressed="true">${esc(U.todas)}</button>${usadas.map(k => `<button type="button" data-t="${k}" aria-pressed="false">${esc(label[k])}</button>`).join('')}</div>
@@ -426,7 +426,7 @@ ${g.kind === 'playa' || g.hero?.theme === 'ny' ? '<link rel="preload" as="image"
 <link rel="icon" type="image/svg+xml" href="/favicon.svg">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&display=swap">
-<link rel="stylesheet" href="/guias.css?v=pl4e">
+<link rel="stylesheet" href="/guias.css?v=pl4f">
 ${estacionDe(g.kind) ? estacionHead() : ''}<script type="application/ld+json">${JSON.stringify(ld).replace(/</g, '\\u003c')}</script>
 ${faqLd ? `<script type="application/ld+json">${JSON.stringify(faqLd).replace(/</g, '\\u003c')}</script>\n` : ''}
 ${pack ? `<script>${pack}</script>\n` : ''}${g.hero ? '<script src="/share.js" defer></script>\n' : ''}<script src="/guias.js" defer></script>
@@ -511,7 +511,7 @@ ${alts.map(a => `<link rel="alternate" hreflang="${a.hreflang}" href="${a.url}">
 <link rel="icon" type="image/svg+xml" href="/favicon.svg">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&display=swap">
-<link rel="stylesheet" href="/guias.css?v=pl4e">
+<link rel="stylesheet" href="/guias.css?v=pl4f">
 ${estacionHead()}<script type="application/ld+json">${JSON.stringify(ld).replace(/</g, '\\u003c')}</script>
 <script src="/sw-register.js" defer></script>
 </head>
