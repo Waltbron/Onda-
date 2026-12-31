@@ -597,7 +597,7 @@ html[data-radio="noche"] .ci-sol{fill:#ff7869}html[data-radio="noche"] .ci-rayo{
 .g-main .cle.onda-caja .cle-uy,.cle.onda-caja .cle-uy{color:var(--o-azul)}
 .cle-firma{display:flex;align-items:center;gap:6px;margin:12px 0 0;font-size:13px;font-weight:600;color:var(--quiet,#526070)}
 .cle-firma img{display:block;width:28px;height:26px;border-radius:7px}
-.estacion .g-main .cle.onda-caja a.b-cleach{color:var(--boton,#fffdf8)}
+
 /* Cleach se reconoce: raya fina en su verde, chips y una línea de la onda en su color */
 .cle.onda-caja{--cle-verde:#0E7A70;--cle-menta:#6FD8C3}
 html[data-radio="noche"] .cle.onda-caja{--cle-verde:#8FE4D2}
@@ -606,9 +606,8 @@ html[data-radio="noche"] .cle.onda-caja{--cle-verde:#8FE4D2}
 .cle.onda-caja .o-ola-c{stroke:var(--cle-menta)}
 .cle.onda-caja .cle-firma{color:var(--cle-verde)}
 .cle-firma img{width:34px;height:31px}
-/* Flechas que ondulan, suave (cajas de la playa); quietas si el teléfono pide menos movimiento */
-@keyframes o-ondula{0%,100%{transform:translate(0,0)}25%{transform:translate(1.5px,-1.5px)}50%{transform:translate(3px,0)}75%{transform:translate(1.5px,1.5px)}}
-.b-tide span[aria-hidden],.cle-acciones a span[aria-hidden],.noct-acciones a span[aria-hidden],.ver-pasos b{display:inline-block;animation:o-ondula 2.6s ease-in-out infinite}
-.ver-pasos li:nth-child(2) b{animation-delay:.2s}.ver-pasos li:nth-child(3) b{animation-delay:.4s}.ver-pasos li:nth-child(4) b{animation-delay:.6s}.ver-pasos li:nth-child(5) b{animation-delay:.8s}
 .cle-firma{flex-wrap:wrap}
-@media(prefers-reduced-motion:reduce){.b-tide span[aria-hidden],.cle-acciones a span[aria-hidden],.noct-acciones a span[aria-hidden],.ver-pasos b{animation:none}}
+/* Botón de Cleach: verde pálido, relleno suave y borde en su verde */
+.g-main .cle.onda-caja .b-cleach,.estacion .g-main .cle.onda-caja a.b-cleach{background:#E3F6F1;color:#0B5F57;border:1.5px solid #6FD8C3}
+html[data-radio="noche"] .g-main .cle.onda-caja .b-cleach,html[data-radio="noche"] .estacion .g-main .cle.onda-caja a.b-cleach{background:rgba(143,228,210,.14);color:#BFF0E5;border-color:#8FE4D2}
+.ver-pasos b{font-family:"ONDA Flechas",system-ui,sans-serif}

@@ -207,7 +207,7 @@ ${tags(t).length ? `<p class="pl-tags">${tags(t).map(k => `<span class="t-${k}">
 <p class="tide-nota">${esc(U.tideNota)}</p></div>
 <svg class="tide-dibujo" viewBox="0 0 120 140" aria-hidden="true"><path class="td-tabla" fill="none" stroke="#2559d9" stroke-width="1.4" stroke-linejoin="round" d="M44 10c-15 23-19 54-15 82 2 13 7 21 15 23 8-2 13-10 15-23 4-28 0-59-15-82z"/><path class="td-tabla" fill="none" stroke="#2559d9" stroke-width="1" d="M44 18v92"/><path class="td-remo" fill="none" stroke="#2559d9" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" d="M88 16v78M80 16h16M88 94c-7 3-9 12-7 20 2 6 5 8 7 8s5-2 7-8c2-8 0-17-7-20z"/><path class="td-sol" fill="none" stroke="#e47861" stroke-width="1.4" d="M8 40a10 10 0 0 1 20 0"/><path class="td-ola" fill="none" stroke="#e47861" stroke-width="1.6" stroke-linecap="round" d="M4 124c10-9 19-9 29-2 7 5 14 5 19-2"/><path class="td-ola2" fill="none" stroke="#2559d9" stroke-width="1" stroke-linecap="round" d="M56 128c10-6 20-6 30 0s20 6 30 0"/></svg><svg class="o-olas" viewBox="0 0 400 28" preserveAspectRatio="none" aria-hidden="true"><path class="o-ola-a" fill="none" stroke="#2559d9" stroke-width="1.2" vector-effect="non-scaling-stroke" d="M0 10c40-7 80 7 120 0s80-7 120 0 80 7 120 0 30-4 40-2"/><path class="o-ola-c" fill="none" stroke="#e47861" stroke-width="1.6" vector-effect="non-scaling-stroke" d="M0 17c40-7 80 7 120 0s80-7 120 0 80 7 120 0 30-4 40-2"/><path class="o-ola-a" fill="none" stroke="#2559d9" stroke-width="1.2" vector-effect="non-scaling-stroke" d="M0 24c40-7 80 7 120 0s80-7 120 0 80 7 120 0 30-4 40-2"/></svg></aside>
 <aside class="verano onda-caja" aria-labelledby="verano-t"><p class="ver-kicker o-firma"><img class="o-marca" src="/favicon.svg" alt="" width="18" height="18" loading="lazy" decoding="async"><span>${esc(U.diaKicker)}</span></p><h2 id="verano-t">${esc(U.diaT)}</h2>
-<ol class="ver-pasos">${U.diaPasos.map(([h, t], i) => `<li><a href="#${['mar-hoy', 'elegir', 'tide', 'ultima-luz', 'planes-playa'][i]}"><small>${esc(h)}</small><span>${esc(t)}</span><b aria-hidden="true">›</b></a></li>`).join('')}</ol>
+<ol class="ver-pasos">${U.diaPasos.map(([h, t], i) => `<li><a href="#${['mar-hoy', 'elegir', 'tide', 'ultima-luz', 'planes-playa'][i]}"><small>${esc(h)}</small><span>${esc(t)}</span><b aria-hidden="true">→</b></a></li>`).join('')}</ol>
 <p class="ver-cierre">${esc(U.diaCierre)}</p><svg class="o-olas" viewBox="0 0 400 28" preserveAspectRatio="none" aria-hidden="true"><path class="o-ola-a" fill="none" stroke="#2559d9" stroke-width="1.2" vector-effect="non-scaling-stroke" d="M0 10c40-7 80 7 120 0s80-7 120 0 80 7 120 0 30-4 40-2"/><path class="o-ola-c" fill="none" stroke="#e47861" stroke-width="1.6" vector-effect="non-scaling-stroke" d="M0 17c40-7 80 7 120 0s80-7 120 0 80 7 120 0 30-4 40-2"/><path class="o-ola-a" fill="none" stroke="#2559d9" stroke-width="1.2" vector-effect="non-scaling-stroke" d="M0 24c40-7 80 7 120 0s80-7 120 0 80 7 120 0 30-4 40-2"/></svg></aside>
 <aside class="noct" aria-labelledby="noct-t"><p class="noct-con">${esc(U.noctCon)} <img src="/assets/noctilucasuy-logo.webp" alt="" width="40" height="40" loading="lazy" decoding="async"> <b>NoctilucasUY</b></p>
 <h2 id="noct-t">${esc(U.noct)}</h2>
@@ -473,7 +473,7 @@ ${g.kind === 'playa' || g.hero?.theme === 'ny' ? '<link rel="preload" as="image"
 <link rel="icon" type="image/svg+xml" href="/favicon.svg">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&display=swap">
-<link rel="stylesheet" href="/guias.css?v=pl7y">
+<link rel="stylesheet" href="/guias.css?v=pl7z">
 ${estacionDe(g.kind) ? estacionHead() : ''}<script type="application/ld+json">${JSON.stringify(ld).replace(/</g, '\\u003c')}</script>
 ${faqLd ? `<script type="application/ld+json">${JSON.stringify(faqLd).replace(/</g, '\\u003c')}</script>\n` : ''}
 ${pack ? `<script>${pack}</script>\n` : ''}${g.hero ? '<script src="/share.js" defer></script>\n' : ''}${g.kind === 'playa' ? '<script src="/clima.js" defer></script>\n' : ''}<script src="/guias.js" defer></script>
@@ -558,7 +558,7 @@ ${alts.map(a => `<link rel="alternate" hreflang="${a.hreflang}" href="${a.url}">
 <link rel="icon" type="image/svg+xml" href="/favicon.svg">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&display=swap">
-<link rel="stylesheet" href="/guias.css?v=pl7y">
+<link rel="stylesheet" href="/guias.css?v=pl7z">
 ${estacionHead()}<script type="application/ld+json">${JSON.stringify(ld).replace(/</g, '\\u003c')}</script>
 <script src="/sw-register.js" defer></script>
 </head>
