@@ -554,3 +554,112 @@ html[data-radio="noche"] .luz{--luz-cielo:#26385c;--luz-sol:#ff7869}
 @media(max-width:620px){.luz-horas b{font-size:38px}.clima-banda{gap:10px;padding:10px 14px}.clima-temp{font-size:34px}.clima-ico .clima-svg{width:36px;height:36px}}
 .ci-sol{fill:#E47861}.ci-rayo{fill:none;stroke:#E47861;stroke-width:1.8;stroke-linecap:round}.ci-nube{fill:var(--boton,#fffdf8);stroke:var(--cobalt,#2559d9);stroke-width:1.7;stroke-linejoin:round}.ci-linea{fill:none;stroke:var(--cobalt,#2559d9);stroke-width:1.8;stroke-linecap:round}
 html[data-radio="noche"] .ci-sol{fill:#ff7869}html[data-radio="noche"] .ci-rayo{stroke:#ff7869}
+/* Playa: cajas con la firma de ONDA (Tidespots y «Un día de playa»): papel, filete cobalto fino y la onda coral */
+.onda-caja{position:relative;overflow:hidden;margin:10px 0;padding:16px 18px 34px;border:1px solid var(--cobalt,#2559d9);border-radius:16px;background:var(--boton,#fffdf8);color:var(--ink,#131b2c);--o-azul:var(--cobalt,#2559d9);--o-coral:var(--accent,#f76457)}
+.o-firma{display:flex;align-items:center;gap:7px;margin:0 0 6px;font-size:11px;font-weight:800;letter-spacing:1px;white-space:nowrap;text-transform:uppercase;color:var(--o-azul)}
+.o-marca{flex:none;width:18px;height:18px;border-radius:50%}
+.o-olas{position:absolute;left:0;right:0;bottom:6px;width:100%;height:22px;pointer-events:none}
+.o-ola-a{stroke:var(--o-azul);opacity:.35}.o-ola-c{stroke:var(--o-coral)}
+.tide{display:flex;align-items:center;gap:12px}
+.tide-copy{flex:1;min-width:0}
+.g-main .tide h2,.tide h2{margin:0 0 6px;padding:0;border:0;border-bottom:none;font:400 25px/1.15 "DM Serif Display",Georgia,serif;color:var(--ink,#131b2c)}
+.tide-texto{margin:0 0 12px;font-size:14.5px;line-height:1.45;color:var(--quiet,#526070)}
+.tide-acciones{margin:0 0 8px}
+.g-main .tide .b-tide,.b-tide{display:inline-flex;align-items:center;gap:6px;padding:10px 16px;border-radius:999px;background:var(--o-azul);color:var(--boton,#fffdf8);font-weight:800;font-size:15px;text-decoration:none;white-space:nowrap}
+.tide-nota{margin:0;font-size:13px;font-weight:600;line-height:1.35;color:var(--o-azul)}
+.tide-dibujo{flex:none;width:92px;height:auto}
+.td-tabla,.td-remo,.td-ola2{stroke:var(--o-azul)}.td-ola,.td-sol{stroke:var(--o-coral)}
+@media(max-width:420px){.onda-caja{padding:14px 14px 32px}.tide-dibujo{width:72px}.g-main .tide h2,.tide h2{font-size:23px}}
+
+/* Playa: un día de verano con ONDA (índice con relato hacia los recuadros) */
+.g-main .verano h2{margin:0 0 10px;padding:0;border:0;font-family:'DM Serif Display',Georgia,serif;font-weight:400;font-size:23px;line-height:1.15}
+.ver-pasos{list-style:none;margin:0;padding:0 0 0 14px;border-left:1px solid var(--o-azul)}
+.ver-pasos li{position:relative;margin:0}
+.ver-pasos li::before{content:"";position:absolute;left:-19px;top:50%;width:8px;height:8px;margin-top:-4px;border-radius:50%;background:var(--boton,#fffdf8);border:1px solid var(--o-azul)}
+.ver-pasos li:nth-child(4)::before{background:var(--o-coral);border-color:var(--o-coral)}
+.g-main .verano .ver-pasos a{display:flex;align-items:baseline;gap:10px;padding:8px 0;color:var(--ink,#131b2c);text-decoration:none;border-bottom:1px solid var(--line,#dfdbd1)}
+.ver-pasos li:last-child a{border-bottom:0}
+.ver-pasos small{flex:0 0 76px;font-size:12px;color:var(--quiet,#526070)}
+.ver-pasos span{flex:1;font-size:15px;font-weight:600}
+.ver-pasos b{color:var(--o-azul);font-weight:400}
+.ver-cierre{margin:10px 0 0;font:400 17px/1.3 "DM Serif Display",Georgia,serif;color:var(--ink,#131b2c)}
+#mar-hoy,#ultima-luz,#tide,#planes-playa,#elegir{scroll-margin-top:72px}
+@media (min-width:700px){.ver-pasos{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;padding:12px 0 0;border-left:0;border-top:1px solid var(--o-azul)}.ver-pasos li::before{left:0;top:-16px;margin:0}.g-main .verano .ver-pasos a{flex-direction:column;gap:2px;border:0;padding:6px 0}.ver-pasos small{flex:none}.ver-pasos b{display:none}}
+
+/* Playa: Cleach con la firma de ONDA (mismo lenguaje que Tidespots; el relato y los enlaces no cambian) */
+.ph>.onda-caja{margin:0;padding:16px 18px 34px}
+.ph-cleach.cle.onda-caja{background:var(--boton,#fffdf8);color:var(--ink,#131b2c);box-shadow:none;border:1px solid var(--cobalt,#2559d9)}
+.g-main .cle.onda-caja .cle-t,.cle.onda-caja .cle-t{margin:0 0 6px;color:var(--ink,#131b2c)}
+.cle.onda-caja .ph-texto{color:var(--quiet,#526070)}
+.cle.onda-caja .cle-datos li{background:none;border:1px solid var(--o-azul);color:var(--o-azul);font-weight:700}
+.cle.onda-caja .cle-tip{color:var(--quiet,#526070)}
+.g-main .cle.onda-caja .b-cleach{background:var(--o-azul);color:var(--boton,#fffdf8);box-shadow:none}
+.g-main .cle.onda-caja .cle-uy,.cle.onda-caja .cle-uy{color:var(--o-azul)}
+.cle-firma{display:flex;align-items:center;gap:6px;margin:12px 0 0;font-size:13px;font-weight:600;color:var(--quiet,#526070)}
+.cle-firma img{display:block;width:28px;height:26px;border-radius:7px}
+
+/* Cleach se reconoce: raya fina en su verde, chips y una línea de la onda en su color */
+.cle.onda-caja{--cle-verde:#0E7A70;--cle-menta:#6FD8C3}
+html[data-radio="noche"] .cle.onda-caja{--cle-verde:#8FE4D2}
+.cle.onda-caja::before{content:"";position:absolute;left:0;right:0;top:0;height:4px;background:var(--cle-menta)}
+.cle.onda-caja .cle-datos li{border-color:var(--cle-menta);color:var(--cle-verde)}
+.cle.onda-caja .o-ola-c{stroke:var(--cle-menta)}
+.cle.onda-caja .cle-firma{color:var(--cle-verde)}
+.cle-firma img{width:34px;height:31px}
+.cle-firma{flex-wrap:wrap}
+/* Botón de Cleach: verde pálido, relleno suave y borde en su verde */
+.g-main .cle.onda-caja .b-cleach,.estacion .g-main .cle.onda-caja a.b-cleach{background:#E3F6F1;color:#0B5F57;border:1.5px solid #6FD8C3}
+html[data-radio="noche"] .g-main .cle.onda-caja .b-cleach,html[data-radio="noche"] .estacion .g-main .cle.onda-caja a.b-cleach{background:rgba(143,228,210,.14);color:#BFF0E5;border-color:#8FE4D2}
+.ver-pasos b{font-family:"ONDA Flechas",system-ui,sans-serif}
+/* Regla de botones: lo de ONDA en azul lleno; el que lleva a la web de un aliado, en su color suave. Tidespots usa azul (su acento) */
+.g-main .tide:not(.sail) .b-tide{background:#E8EEFC;color:#1A3FA8;border:1.5px solid var(--o-azul)}
+html[data-radio="noche"] .g-main .tide:not(.sail) .b-tide{background:rgba(146,180,255,.14);color:#DCE6FF}
+/* Playa: Sailing Punta del Este (prueba): raya fina en su verde azulado */
+.sail{--sail-verde:#1C8C9C}
+html[data-radio="noche"] .sail{--sail-verde:#7FD3DE}
+.sail::before{content:"";position:absolute;left:0;right:0;top:0;height:4px;background:var(--sail-verde)}
+.sail .o-ola-c,.sl-vela{stroke:var(--sail-verde)}.sl-casco,.sl-ola2{stroke:var(--o-azul)}.sl-ola,.sl-sol{stroke:var(--o-coral)}
+.sail-acciones{display:flex;flex-wrap:wrap;align-items:center;gap:10px 16px}
+.g-main .sail .b-sail{background:#E2F3F5;color:#0F5E69;border:1.5px solid var(--sail-verde)}
+html[data-radio="noche"] .g-main .sail .b-sail{background:rgba(127,211,222,.14);color:#C9EEF3}
+.g-main .sail .sail-ig,.sail .sail-ig{color:var(--sail-verde);font-weight:700;font-size:14.5px;text-decoration:underline;text-underline-offset:3px}
+.sail .sail-firma{color:var(--sail-verde)}
+#sailing{scroll-margin-top:72px}
+/* Molde de ficha editorial para aliados de planes de playa: relato + seis puntos */
+.sail{display:block}
+.sail .tide-dibujo{position:absolute;top:14px;right:14px;width:62px}
+.sail .o-firma,.g-main .sail h2,.sail h2{padding-right:66px}
+.aliado-puntos{display:grid;grid-template-columns:1fr 1fr;gap:8px 12px;margin:0 0 14px;padding:0;list-style:none}
+.aliado-puntos li{padding:8px 0 0;border-top:1px solid var(--sail-verde,var(--o-azul))}
+.aliado-puntos b{display:block;font-size:14.5px;line-height:1.2;color:var(--ink,#131b2c)}
+.aliado-puntos span{display:block;font-size:13px;line-height:1.3;color:var(--quiet,#526070)}
+@media(min-width:700px){.aliado-puntos{grid-template-columns:repeat(3,1fr)}}
+.sail-nombre{margin:2px 0 4px;padding-right:66px;font-size:22px;font-weight:800;line-height:1.1;letter-spacing:-.2px;color:var(--sail-verde)}
+.g-main .sail h2,.sail h2{font-size:21px;padding-right:0}
+/* Playa Deportiva (ficha de ONDA): misma ficha que Sailing, con la raya en coral */
+.dep{--sail-verde:var(--o-azul)}
+.dep::before{background:var(--o-coral)}
+.dep .o-ola-c{stroke:var(--o-coral)}
+.dep .sail-nombre{color:var(--o-azul)}
+.dep-nota{margin:0 0 12px;font:400 16px/1.35 "DM Serif Display",Georgia,serif;color:var(--ink,#131b2c)}
+.g-main .dep .b-dep{background:var(--o-azul);color:var(--boton,#fffdf8);border:0}
+.dep .dep-fuente{color:var(--quiet,#526070);font-weight:500}
+.dp-red,.dp-ola{stroke:var(--o-azul)}.dp-pelota{stroke:var(--o-coral)}
+/* Con tu perro: tarjeta de ONDA con dibujo propio; el botón abre las zonas habilitadas */
+.perro{position:relative}
+.perro .o-firma,.g-main .perro h2,.perro h2{padding-right:124px}
+.g-main .perro h2,.perro h2{margin:0 0 6px;padding-top:0;border:0;font:400 24px/1.15 "DM Serif Display",Georgia,serif;color:var(--ink,#131b2c)}
+.per-dibujo{position:absolute;top:8px;right:8px;width:128px;height:auto}
+.pr-linea{stroke:var(--o-azul)}.pr-ojo{fill:var(--o-azul)}.pr-cola,.pr-ola{stroke:var(--o-coral)}
+.per-dias{margin:0}
+.per-dias>summary{list-style:none;cursor:pointer;display:inline-flex}
+.per-dias>summary::-webkit-details-marker{display:none}
+.g-main .perro .b-per{background:var(--o-azul);color:var(--boton,#fffdf8);border:0}
+.per-dias[open]>summary span{display:inline-block;transform:rotate(90deg)}
+.per-lista{list-style:none;margin:14px 0 10px;padding:0}
+.per-lista li{padding:8px 0;border-top:1px solid var(--o-azul)}
+.per-lista b{display:block;font-size:15px;color:var(--ink,#131b2c)}
+.per-lista span{display:block;font-size:14px;line-height:1.35;color:var(--quiet,#526070)}
+.per-tip{margin:0 0 8px;font-size:14px;line-height:1.4;color:var(--ink,#131b2c)}
+.g-main .perro .per-fuente a{color:var(--o-azul);font-weight:700}
+#playa-deportiva,#con-perro{scroll-margin-top:72px}

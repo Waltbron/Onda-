@@ -19,11 +19,13 @@ export function parteDe(time){
   const h=Number(time.slice(0,2));
   return h>=5&&h<12?'after':h>=12&&h<20?'sunset':'noche';
 }
+// Sur Beat conserva su criterio para la hora de relleno de las ticketeras.
+const horaDe=e=>e.time||(e.horaPorConfirmar?'23:59':null);
 export function fiestasSurBeat(eventos,{curado={},desde,base=''}={}){
   return eventos
     .filter(e=>(e.endDate||e.date)>=desde&&esElectronica(e,curado))
-    .sort((a,b)=>(a.date+(a.time||'99')).localeCompare(b.date+(b.time||'99')))
-    .map(e=>({id:e.id,title:e.title,date:e.date,time:e.time||null,parte:parteDe(e.time),city:e.city,
+    .sort((a,b)=>(a.date+(horaDe(a)||'99')).localeCompare(b.date+(horaDe(b)||'99')))
+    .map(e=>({id:e.id,title:e.title,date:e.date,time:horaDe(e),parte:parteDe(horaDe(e)),city:e.city,
       place:e.place||null,
       description:e.description||null,cost:e.cost||null,ticketUrl:e.ticketUrl||null,sourceName:e.sourceName||null,
       sourceUrl:e.sourceUrl||null,checkedAt:e.checkedAt||null,note:e.note||null,ondaUrl:`${base}/e/${encodeURIComponent(e.id)}/`}));

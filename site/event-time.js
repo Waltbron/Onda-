@@ -59,12 +59,14 @@
     if (e.endTime != null && !validTime(e.endTime)) return null;
     const finalDate = validDate(e.endDate) ? e.endDate : e.date;
     if (finalDate < e.date) return null;
-    const hasStart=validTime(e.time), hasEnd=validTime(e.endTime);
-    let start=hasStart ? uyInstant(e.date,e.time) : uyInstant(e.date,'00:00');
+    // Hora de relleno (scripts/hora-real.mjs): no se muestra, pero la fiesta sigue vigente como antes.
+    const time=e.time ?? (e.horaPorConfirmar ? '23:59' : null);
+    const hasStart=validTime(time), hasEnd=validTime(e.endTime);
+    let start=hasStart ? uyInstant(e.date,time) : uyInstant(e.date,'00:00');
     let until, basis, hours=null;
     if (hasEnd) {
       let date=finalDate;
-      if (date===e.date && hasStart && e.endTime < e.time) date=addDays(date,1);
+      if (date===e.date && hasStart && e.endTime < time) date=addDays(date,1);
       until=uyInstant(date,e.endTime);
       basis='explicit_end';
     } else if (e.endDate && finalDate > e.date) {
