@@ -195,7 +195,7 @@ ${tags(t).length ? `<p class="pl-tags">${tags(t).map(k => `<span class="t-${k}">
   const planesTx = X ? X.planes : PLANES;
   return `<div class="clima-banda" id="clima-banda" aria-live="polite" hidden></div>
 <aside class="perro onda-caja" id="con-perro" aria-labelledby="per-t"><p class="o-firma"><img class="o-marca" src="/favicon.svg" alt="" width="18" height="18" loading="lazy" decoding="async"><span>${esc(U.perKicker)}</span></p>
-<svg class="per-dibujo" viewBox="0 0 120 100" aria-hidden="true"><path class="pr-perro" fill="none" stroke="#2559d9" stroke-width="1.4" stroke-linejoin="round" stroke-linecap="round" d="M30 72c0-14 8-24 22-26l10-14c2-3 6-4 9-2l6 4h8c4 0 6 3 5 6l-3 6-8 1-6 10c4 6 5 14 3 22M30 72c-6 0-10-4-11-9M30 72v14M40 74v12M66 74v12M74 70v16M71 32l-4-10c-1-3 2-5 4-3l7 9"/><circle class="pr-ojo" cx="78" cy="36" r="1.6" fill="#2559d9"/><path class="pr-cola" fill="none" stroke="#e47861" stroke-width="1.6" stroke-linecap="round" d="M19 63c-4-6-4-14 2-18"/><path class="pr-ola" fill="none" stroke="#e47861" stroke-width="1.4" stroke-linecap="round" d="M8 94c10-6 20-6 30 0s20 6 30 0 20-6 30 0 12 4 16 2"/></svg>
+<svg class="per-dibujo" viewBox="0 0 120 104" aria-hidden="true"><g class="pr-linea" fill="none" stroke="#2559d9" stroke-width="1.4" stroke-linejoin="round" stroke-linecap="round"><path d="M26 36C26 30 29 26 34 24C44 18 58 22 60 34C61 40 59 45 55 49"/><path d="M33 25l-1.5-5 4.5 3 1-5.5 3.5 4.5 2.5-4.5 1.5 5.5"/><path d="M26 36C20 37 16 40 16 46c-1 7 1 13 5 18 1-2 3-2 4 1 1-3 3-3 5 0 1-2 3-3 5-1 2-4 3-8 3-13"/><path d="M19 41.5c3-2.5 7-2.5 10-1"/><path d="M48 24C56 20 65 24 65 33C65 41 61 47 56 47C56 39 53 31 48 24Z"/><path d="M29.5 31l1.5-3.5 2 2.2 2-3.6 2 2.6 2.5-3 1.2 3"/><path d="M38 51c.5 2.5 0 5-1.5 7l2 1-3 4 2 1.5-2.5 4.5 2 1C36 76 37 82 40 86V96M50 96V89C56 92 66 94 74 94L92 96C97 86 95 72 87 64C79 56 67 52 56 50"/><path d="M46 72V96M37 96h3M50 96h3M92 96h4M74 94C72 81 78 73 86 71"/><path d="M86 66C94 61 97 53 94 45l3 .5-1.5-3.5 3-1.5-4-2"/><path stroke-width="1" d="M63 60l4 1M66 66l3 .5M57 84l3 1"/></g><path fill="none" stroke="#f76457" class="pr-cola" stroke-width="1.8" stroke-linecap="round" d="M38 56.5C44 59 52 58 58 52.5"/><circle class="pr-ojo" cx="35.5" cy="36" r="1.7" fill="#2559d9"/><ellipse class="pr-ojo" cx="17.4" cy="43.4" rx="2.6" ry="2.1" fill="#2559d9"/><path fill="none" stroke="#f76457" class="pr-ola" stroke-width="1.4" stroke-linecap="round" d="M4 100c10-6 20-6 30 0s20 6 30 0 20-6 30 0 14 4 20 2"/></svg>
 <h2 id="per-t">${esc(U.perT)}</h2>
 <p class="tide-texto">${esc(U.perTexto)}</p>
 <details class="per-dias"><summary class="b-tide b-per">${esc(U.perBoton)} <span aria-hidden="true">→</span></summary>
@@ -508,7 +508,7 @@ ${g.kind === 'playa' || g.hero?.theme === 'ny' ? '<link rel="preload" as="image"
 <link rel="icon" type="image/svg+xml" href="/favicon.svg">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&display=swap">
-<link rel="stylesheet" href="/guias.css?v=pl85">
+<link rel="stylesheet" href="/guias.css?v=pl87">
 ${estacionDe(g.kind) ? estacionHead() : ''}<script type="application/ld+json">${JSON.stringify(ld).replace(/</g, '\\u003c')}</script>
 ${faqLd ? `<script type="application/ld+json">${JSON.stringify(faqLd).replace(/</g, '\\u003c')}</script>\n` : ''}
 ${pack ? `<script>${pack}</script>\n` : ''}${g.hero ? '<script src="/share.js" defer></script>\n' : ''}${g.kind === 'playa' ? '<script src="/clima.js" defer></script>\n' : ''}<script src="/guias.js" defer></script>
@@ -593,7 +593,7 @@ ${alts.map(a => `<link rel="alternate" hreflang="${a.hreflang}" href="${a.url}">
 <link rel="icon" type="image/svg+xml" href="/favicon.svg">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&display=swap">
-<link rel="stylesheet" href="/guias.css?v=pl85">
+<link rel="stylesheet" href="/guias.css?v=pl87">
 ${estacionHead()}<script type="application/ld+json">${JSON.stringify(ld).replace(/</g, '\\u003c')}</script>
 <script src="/sw-register.js" defer></script>
 </head>

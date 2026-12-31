@@ -647,10 +647,10 @@ html[data-radio="noche"] .g-main .sail .b-sail{background:rgba(127,211,222,.14);
 .dp-red,.dp-ola{stroke:var(--o-azul)}.dp-pelota{stroke:var(--o-coral)}
 /* Con tu perro: tarjeta de ONDA con dibujo propio; el botón abre las zonas habilitadas */
 .perro{position:relative}
-.perro .o-firma,.g-main .perro h2,.perro h2{padding-right:96px}
+.perro .o-firma,.g-main .perro h2,.perro h2{padding-right:124px}
 .g-main .perro h2,.perro h2{margin:0 0 6px;padding-top:0;border:0;font:400 24px/1.15 "DM Serif Display",Georgia,serif;color:var(--ink,#131b2c)}
-.per-dibujo{position:absolute;top:12px;right:12px;width:96px;height:auto}
-.pr-perro{stroke:var(--o-azul)}.pr-ojo{fill:var(--o-azul)}.pr-cola,.pr-ola{stroke:var(--o-coral)}
+.per-dibujo{position:absolute;top:8px;right:8px;width:128px;height:auto}
+.pr-linea{stroke:var(--o-azul)}.pr-ojo{fill:var(--o-azul)}.pr-cola,.pr-ola{stroke:var(--o-coral)}
 .per-dias{margin:0}
 .per-dias>summary{list-style:none;cursor:pointer;display:inline-flex}
 .per-dias>summary::-webkit-details-marker{display:none}
