@@ -72,6 +72,10 @@ export const LANGS = {
       cta: 'See the full ONDA calendar', more: 'More guides:', faq: 'Before you go', onlyEs: 'This guide is only in Spanish',
       footer: '<a href="/en/">ONDA</a>, the events calendar for Punta del Este, Maldonado and nearby. An idea by <a href="https://hormiga.fyi">Hormiga</a>.<br>© ONDA. Copying or scraping this content without permission is not allowed. <a href="/condiciones/#en">Terms of use</a>'},
     homeTexts: [
+      ['href="/fuegos-fin-de-ano-punta-del-este/"', 'href="/new-years-eve-fireworks-punta-del-este/"'],
+      ['<small>Esta noche, a las 12</small>', '<small>Tonight at midnight</small>'],
+      ['<strong>Fuegos de medianoche</strong>', '<strong>Midnight fireworks</strong>'],
+      ['<span>Dónde mirarlos →</span>', '<span>Where to watch →</span>'],
       ['ONDA · Afuera pasan cosas. Descubrí qué hacer en Punta del Este, Maldonado y alrededores. Tres buenas ideas, cerca y sin vueltas.', 'ONDA · Things are happening out there. Find what to do in Punta del Este, Maldonado and nearby. Three good ideas, close by and no fuss.'],
       ['ONDA · Qué hacer en Punta del Este y Maldonado: agenda de eventos', 'ONDA · Things to do in Punta del Este and Maldonado: events calendar'],
       ['ONDA · Afuera pasan cosas', 'ONDA · Things are happening out there'],
@@ -242,6 +246,10 @@ export const LANGS = {
       cta: 'Ver toda a agenda da ONDA', more: 'Mais guias:', faq: 'Antes de sair', onlyEs: 'Este guia está só em espanhol',
       footer: '<a href="/pt/">ONDA</a>, a agenda de Punta del Este, Maldonado e arredores. Uma ideia da <a href="https://hormiga.fyi">Hormiga</a>.<br>© ONDA. Não é permitido copiar nem extrair este conteúdo sem autorização. <a href="/condiciones/#pt">Condições de uso</a>'},
     homeTexts: [
+      ['href="/fuegos-fin-de-ano-punta-del-este/"', 'href="/fogos-reveillon-punta-del-este/"'],
+      ['<small>Esta noche, a las 12</small>', '<small>Hoje à meia-noite</small>'],
+      ['<strong>Fuegos de medianoche</strong>', '<strong>Fogos da meia-noite</strong>'],
+      ['<span>Dónde mirarlos →</span>', '<span>Onde assistir →</span>'],
       ['ONDA · Afuera pasan cosas. Descubrí qué hacer en Punta del Este, Maldonado y alrededores. Tres buenas ideas, cerca y sin vueltas.', 'ONDA · Lá fora tem coisa acontecendo. Descubra o que fazer em Punta del Este, Maldonado e arredores. Três boas ideias, perto e sem complicação.'],
       ['ONDA · Qué hacer en Punta del Este y Maldonado: agenda de eventos', 'ONDA · O que fazer em Punta del Este e Maldonado: agenda de eventos'],
       ['ONDA · Afuera pasan cosas', 'ONDA · Lá fora tem coisa acontecendo'],

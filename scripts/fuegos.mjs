@@ -212,3 +212,14 @@ if (import.meta.url === `file://${process.argv[1]}`) {
   }
   console.log('ONDA fuegos: 3 páginas');
 }
+
+// Destaque en la portada, hasta la 1:00 del 1/1 en Uruguay (04:00 UTC): se va solo en el teléfono.
+// Se pegó en site/index.html; los textos en inglés y portugués están en scripts/idiomas-textos.mjs.
+export function destaque() {
+  const dibujo = `<svg viewBox="0 0 96 80" aria-hidden="true"><g fill="none" stroke-linecap="round">${fuego(34, 30, 27, 'fc', 15)}${fuego(72, 24, 18, 'fa', 11, .5)}${linea('M4 70c11-4 22 4 33 0s22-4 33 0 15 3 22 0', 'fa', 1)}${linea('M4 76c11-4 22 4 33 0s22-4 33 0 15 3 22 0', 'fc', 1)}</g></svg>`;
+  return `<aside class="fuegos-hoy" id="fuegos-hoy">
+      <style>.fuegos-hoy{max-width:828px;margin:10px 16px 0;border:1.5px solid var(--accent,#f76457);border-radius:16px;background:var(--boton,#fffdf8)}@media(min-width:861px){.fuegos-hoy{margin-inline:auto}}.fuegos-hoy a{display:flex;align-items:center;gap:12px;padding:12px 14px;color:var(--ink,#131b2c);text-decoration:none}.fuegos-hoy svg{flex:none;width:86px;height:72px}.fuegos-hoy .fa{stroke:var(--cobalt,#2559d9)}.fuegos-hoy .fc{stroke:var(--accent,#f76457)}.fuegos-hoy circle.fa-p{stroke:none;fill:var(--cobalt,#2559d9)}.fuegos-hoy circle.fc-p{stroke:none;fill:var(--accent,#f76457)}.fuegos-hoy small{display:block;font-size:11px;font-weight:800;letter-spacing:1.4px;text-transform:uppercase;color:var(--accent,#f76457)}.fuegos-hoy strong{display:block;margin:2px 0;font:400 22px/1.15 "DM Serif Display",Georgia,serif}.fuegos-hoy span span{font-size:13.5px;font-weight:700;color:var(--cobalt,#2559d9)}</style>
+      <a href="/fuegos-fin-de-ano-punta-del-este/">${dibujo}<span><small>Esta noche, a las 12</small><strong>Fuegos de medianoche</strong><span>Dónde mirarlos →</span></span></a>
+    </aside>
+    <script>(function(){var f=document.getElementById('fuegos-hoy');function q(){if(Date.now()>=Date.UTC(2027,0,1,4))f.remove()}q();setInterval(q,60000)})()</script>`;
+}
