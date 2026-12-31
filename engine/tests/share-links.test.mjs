@@ -15,9 +15,9 @@ test('WhatsApp contiene evento, fecha, lugar, direcciones y enlace profundo',()=
  const u=new URL(share.whatsapp(e,'https://onda-lab-hormiga.netlify.app/'));
  assert.equal(u.hostname,'api.whatsapp.com');assert.equal(u.pathname,'/send');const text=u.searchParams.get('text');
  assert.ok(text.includes('Jam del bosque'));assert.ok(text.includes('28/11/2026 a las 19:30 h'));
- assert.ok(text.includes('Cómo llegar: https://www.google.com/maps/search/'));
+ // Un solo enlace en el mensaje: el de ONDA.
+ assert.deepEqual(text.match(/https?:\/\/\S+/g).map(u=>new URL(u).hostname),['onda-lab-hormiga.netlify.app']);
  assert.ok(text.includes('https://onda-lab-hormiga.netlify.app/e/onda-abc123/'));
- assert.ok(text.indexOf('/e/onda-abc123/')<text.indexOf('google.com/maps'),'el enlace de ONDA va antes que Maps para la vista previa');
 });
 test('no acepta identificadores maliciosos ni enlaces sin protocolo web',()=>{
  assert.throws(()=>share.permalink('https://onda-lab-hormiga.netlify.app/','<script>alert</script>'));
@@ -54,7 +54,7 @@ test('WhatsApp incluye un enlace directo para cada opción y no una pantalla int
 });
 test('WhatsApp conserva los emojis del mensaje (sin pasar por wa.me)',()=>{
  const text=new URL(share.whatsapp(e,'https://enonda.app/')).searchParams.get('text');
- for(const emoji of ['✨','📅','📍','🔗','🗺️'])assert.ok(text.includes(emoji),'falta '+emoji);
+ for(const emoji of ['✨','📅','📍','🔗'])assert.ok(text.includes(emoji),'falta '+emoji);
  assert.ok(!share.whatsapp(e,'https://enonda.app/').includes('wa.me'));
 });
 test('AhiVoy: arma el enlace con coordenadas, nombre y via=onda solo para lugares revisados',()=>{

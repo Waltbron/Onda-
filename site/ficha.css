@@ -1,0 +1,63 @@
+/* ONDA · «Sintonía editorial» en la ficha de cada plan (/e/…). Usa la cabecera, las teclas y el modo día/noche
+   de estaciones.css y radio-temas.css. Pensado para el celular. */
+body.g-plan{--estacion:var(--accent)}
+.estacion .g-main.g-ficha{max-width:642px}
+.estacion .g-ficha .f-visual{border-radius:15px;background:var(--gabinete)}
+.estacion .g-ficha .f-kicker{font:800 11.5px/1.4 "DM Sans",system-ui,sans-serif;letter-spacing:.3px;color:var(--cobalt)}
+.estacion .g-ficha h1{margin:8px 0 12px;font-size:clamp(32px,8.6vw,46px);line-height:1.06;letter-spacing:-.6px}
+.estacion .g-ficha .lead{color:var(--quiet)}
+
+/* Los datos en un gabinete, con la fecha como en el sintonizador */
+.estacion .g-ficha .f-grid{gap:0;overflow:hidden;border:1px solid var(--gab-borde);border-radius:15px;background:var(--gabinete)}
+.estacion .g-ficha .f-grid div{padding:13px 14px;border:0;border-radius:0;background:none;font-size:14px}
+.estacion .g-ficha .f-grid div:nth-child(even){border-left:1px solid var(--line)}
+.estacion .g-ficha .f-grid div:nth-child(n+3){border-top:1px solid var(--line)}
+.estacion .g-ficha .f-grid strong{color:var(--quiet)}
+.estacion .g-ficha .f-grid b{display:block;font:400 46px/1 "DM Serif Display",Georgia,serif;color:var(--accent)}
+.estacion .g-ficha .f-note{border-radius:0 12px 12px 0;background:var(--gabinete)}
+
+/* Botones como los de las estaciones */
+.estacion .g-ficha .f-links{gap:8px}
+.estacion .g-ficha .f-links a{display:inline-flex;align-items:center;justify-content:center;min-height:46px;padding:0 15px;border:1px solid var(--gab-borde);background:var(--tecla);color:var(--ink)}
+.estacion .g-ficha .f-links a.primary{width:100%;border-color:var(--ink);background:var(--ink);color:var(--paper);font-size:15px}
+.estacion .g-ficha .f-links a.wa{color:#0c6444;background:#e4f5e8;border-color:#9ad5ae}
+.estacion .g-ficha .f-links a.more{border-color:var(--cobalt);color:var(--cobalt);background:transparent}
+.estacion .g-ficha .f-source{color:var(--quiet)}
+
+/* Desplegables: seguir el lugar y la vuelta */
+.estacion .g-ficha .seguir,.estacion .g-ficha .vuelta{border-radius:15px;background:var(--gabinete);color:var(--ink)}
+.estacion .g-ficha .seguir{border:1px solid var(--gab-borde)}
+.estacion .g-ficha .seguir summary,.estacion .g-ficha .vuelta summary{min-height:44px}
+.estacion .g-ficha .seguir-acciones a,.estacion .g-ficha .vuelta-acciones a{background:var(--tecla);color:var(--ink)}
+.estacion .g-ficha .seguir .seguir-ayuda{color:var(--quiet)}
+
+.estacion .f-guias{display:flex;flex-wrap:wrap;gap:4px 18px;margin:0 0 6px}
+.estacion .f-guias a{display:inline-flex;align-items:center;min-height:40px;font-weight:700;text-decoration:none}
+
+html[data-radio="noche"] .estacion .g-ficha .f-links a.wa{color:#a8e0bd;background:#14302a;border-color:#2f6b55}
+html[data-radio="noche"] .estacion .g-ficha .f-visual figcaption{background:rgba(16,26,45,.88);color:var(--ink)}
+
+/* Tarjeta del plan en línea fina: la usan la ficha /e/ y el detalle de la agenda. */
+.fl{position:relative;margin:16px 0;padding:4px 16px 24px;overflow:hidden;border:1px solid var(--cobalt);border-radius:15px}
+.fl dl{margin:0}
+.fl dl>div{padding:11px 0;border-top:1px solid var(--line)}
+.fl dl>div:first-child{border-top:0}
+.fl dt{font:800 10px/1.4 "DM Sans",system-ui,sans-serif;letter-spacing:1.3px;text-transform:uppercase;color:var(--quiet)}
+.fl dd{margin:2px 0 0;font-size:15px;line-height:1.4;color:var(--ink)}
+.fl .fl-fecha{padding-right:84px}
+.fl .fl-fecha b{font:400 46px/1 "DM Serif Display",Georgia,serif;color:var(--accent);margin-right:6px}
+.fl .fl-rango{font:400 24px/1.2 "DM Serif Display",Georgia,serif}
+.fl .fl-accion{display:flex;flex-wrap:wrap;gap:0 18px}
+.fl .fl-accion a{display:inline-flex;align-items:center;min-height:40px;padding:0;border:0;font-size:13.5px;font-weight:700;color:var(--cobalt);text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:4px}
+.fl-dia dd{display:flex;flex-wrap:wrap;gap:2px 16px;align-items:center}
+.fl-dia span[hidden]{display:none}
+.fl .fl-clima{display:inline-flex;align-items:center;gap:5px}
+.fl .fl-clima[hidden]{display:none}
+.fl .clima-svg{width:18px;height:18px;flex:none}
+.fl-dibujo{position:absolute;top:14px;right:14px;width:70px}
+.fl .fl-coral{stroke:var(--accent)}
+.fl .fl-azul{stroke:var(--cobalt)}
+.fl-olas{position:absolute;left:0;bottom:2px;width:100%;height:18px}
+.estacion .g-ficha .f-links a.wa,.estacion .g-ficha .f-links a.primary{flex:1 1 100%}
+.estacion .g-ficha .f-links a:not(.primary):not(.wa){flex:1 1 140px;text-align:center}
+.estacion .g-ficha .fl .fl-accion a{color:var(--cobalt)}
