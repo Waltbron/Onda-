@@ -7,6 +7,7 @@ import {precioDeOferta, organizadorDe} from './datos-evento.mjs';
 import path from 'node:path';
 import {runInNewContext} from 'node:vm';
 import {INDEXAR_EN_GOOGLE} from './indexacion.mjs';
+import {estacionHead, estacionHeader} from './estaciones.mjs';
 
 const ROOT = path.resolve(path.dirname(new URL(import.meta.url).pathname), '..');
 const SITE = path.join(ROOT, 'site');
@@ -113,14 +114,41 @@ function eventLd(e, url, image) {
   return JSON.stringify(ld).replace(/</g, '\\u003c');
 }
 
-// Seguir este lugar: suscribirse al calendario del lugar (todos sus planes próximos, se actualiza solo).
-// Va en un desplegable para no sumar botones a la ficha; funciona sin JavaScript.
-function follow(e) {
-  const v = share.venueOf(e);
-  if (!v) return '';
-  return `<details class="seguir"><summary>Seguir ${esc(v.name)}</summary><p>Sus planes próximos y los nuevos te aparecen solos en el calendario del celular.</p><p class="seguir-acciones"><a href="${esc(share.venueWebcal(ORIGIN + '/', v.slug))}" rel="nofollow">iPhone, Mac u Outlook</a>${out(share.venueGoogle(ORIGIN + '/', v.slug), 'Google Calendar ↗')}</p><p class="seguir-ayuda">En Google los planes nuevos pueden tardar hasta un día en aparecer. Para dejar de seguirlo, borrás el calendario «ONDA · ${esc(v.name)}».</p></details>`;
-}
 const out = (href, label, cls = '') => `<a${cls ? ` class="${cls}"` : ''} href="${esc(href)}" rel="nofollow noopener" target="_blank">${label}</a>`;
+
+// Tarjeta del plan en línea fina (como las de La playa hoy): cada dato con su acción al lado.
+const guias = (() => {
+  const ctx = {Intl}; ctx.globalThis = ctx;
+  runInNewContext(fs.readFileSync(path.join(SITE, 'guias.js'), 'utf8'), ctx);
+  return ctx.ONDAGuias;
+})();
+const DIBUJO = '<svg class="fl-dibujo" viewBox="0 0 72 48" aria-hidden="true"><g fill="none" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"><path class="fl-coral" d="M24 30a12 12 0 0 1 24 0M36 10v-5M20 16l-3-3M52 16l3-3"/><path class="fl-azul" d="M4 36c8-4 16 4 24 0s16-4 24 0 12 2 16 0M14 43c7-3 14 3 22 0s14-3 22 0"/></g></svg>';
+const OLAS = '<svg class="fl-olas" viewBox="0 0 400 20" preserveAspectRatio="none" aria-hidden="true"><path class="fl-coral" fill="none" stroke-width="1.2" vector-effect="non-scaling-stroke" d="M0 9c40-6 80 6 120 0s80-6 120 0 80 6 120 0 30-3 40-3"/><path class="fl-azul" fill="none" stroke-width="1" vector-effect="non-scaling-stroke" d="M0 14c40-5 80 5 120 0s80-5 120 0 80 5 120 0 30-3 40-3"/></svg>';
+function tarjeta(e, hour, price) {
+  const vigente = upcoming(e), rango = e.endDate && e.endDate !== e.date, d = day(e.date);
+  const fecha = rango ? `<span class="fl-rango">${esc(dateLabel(e))}</span>` : `<b>${d.day}</b> <span>${esc(d.weekday + ' · ' + d.month)}</span>`;
+  const gcal = vigente ? out(share.calendarGoogle(e, ORIGIN + '/'), 'Google Calendar ↗') : '';
+  const mapa = out(share.directions(e), 'Cómo llegar ↗') + (vigente && share.bus(e) ? out(share.bus(e), 'En ómnibus con AhiVoy ↗') : '');
+  const aire = e.weatherSensitive || guias.beach(e);
+  const sol = aire && !rango ? `<span>El sol se pone ${guias.sunset(e.date)}</span>` : '';
+  const dia = vigente && !rango ? `<div class="fl-dia" data-clima-fila${sol ? '' : ' hidden'}><dt>Ese día</dt><dd><span class="fl-clima" data-clima-dia="${esc(e.date)}" hidden></span>${sol}</dd></div>\n` : '';
+  return `<section class="fl" aria-label="El plan">
+${DIBUJO}<dl>
+<div class="fl-fecha"><dt>Fecha</dt><dd class="fl-dato">${fecha}</dd>${gcal ? `<dd class="fl-accion">${gcal}</dd>` : ''}</div>
+<div><dt>Hora</dt><dd class="fl-dato">${esc(hour)}</dd></div>
+<div><dt>Lugar</dt><dd class="fl-dato">${esc(placeLabel(e))}</dd><dd class="fl-accion">${mapa}</dd></div>
+<div><dt>Precio</dt><dd class="fl-dato">${esc(price)}</dd></div>
+${dia}</dl>
+${OLAS}
+</section>`;
+}
+
+// Aviso útil para la gente: sin de dónde sacamos cada dato (eso ya está en «Fuente»).
+const PROCEDENCIA = /^(datos?|fecha|hora|horario|lugar|precios?|fecha y lugar|informaci[oó]n)\b[^.]{0,90}?\bseg[uú]n\b/i;
+const aviso = note => String(note || '')
+  .replace(/\s*\((consultad[oa] el )?\d{1,2}\/\d{1,2}(\/\d{2,4})?\)/g, '')
+  .replace(/,\s*consultad[oa] el \d{1,2}\/\d{1,2}\/\d{4}/g, '')
+  .split(/(?<=\.)\s+/).filter(f => !PROCEDENCIA.test(f)).join(' ').trim();
 
 // Ficha estática: liviana, se lee sin JavaScript y lleva al plan dentro de la agenda con un toque.
 function page(e) {
@@ -141,7 +169,6 @@ function page(e) {
   const access = tickets_.access(e);
   const price = e.priceTier === 'gratis' ? priceText(e) : e.cost || priceText(e);
   const hour = timeLabel(e) ? timeLabel(e) + (isoTime(e.endTime) ? ` — ${e.endTime} h` : '') : 'Horario a confirmar';
-  const fact = (k, v) => `<div><strong>${k}</strong>${esc(v)}</div>`;
   return `<!doctype html>
 <html lang="es-UY">
 <head>
@@ -172,39 +199,28 @@ function page(e) {
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=DM+Serif+Display&display=swap">
 <link rel="stylesheet" href="/guias.css">
+${estacionHead()}<link rel="stylesheet" href="/ficha.css?v=fl1">
 ${ld ? `<script type="application/ld+json">${ld}</script>\n` : ''}</head>
-<body>
-<header class="g-header">
-<a class="wordmark" href="/" aria-label="ONDA, inicio"><img src="/favicon.svg" alt="" width="34" height="34"><span aria-hidden="true">NDA</span></a>
-<nav aria-label="Guías"><a href="/que-hacer-hoy-punta-del-este/">Hoy</a><a href="/que-hacer-este-finde-maldonado-punta-del-este/">Este finde</a><a href="/planes-gratis-maldonado/">Gratis</a><a href="/agenda-punta-del-este-maldonado/">Agenda</a></nav>
-</header>
-<main class="g-main g-ficha">
+<body class="estacion g-plan">
+${estacionHeader({lang: 'es', L: {home: '/'}, homeLabel: 'ONDA, inicio', langNav: '', switchLabel: 'Idioma', actual: '', hrefDe: x => `/${x.slug}/`})}<main class="g-main g-ficha">
 ${cover(e)}
 <p class="f-kicker">${esc([e.category || 'Plan', e.city].filter(Boolean).join(' · '))}</p>
 <h1>${esc(e.title)}</h1>
 ${e.description ? `<p class="lead">${esc(e.description)}</p>` : ''}
-<div class="f-grid">
-${fact('Fecha', dateLabel(e))}
-${fact('Hora', hour)}
-${fact('Lugar', placeLabel(e))}
-${fact('Precio', price)}
-</div>
+${tarjeta(e, hour, price)}
 ${upcoming(e) ? '' : '<p class="empty">Este plan ya pasó. Mirá qué hay en la agenda.</p>'}
-<p class="f-note"><strong>Antes de salir:</strong> ${esc(String(e.note || '').replace(/\s*\(consultad[oa] el \d{1,2}\/\d{1,2}\/\d{4}\)/g, '').replace(/,\s*consultad[oa] el \d{1,2}\/\d{1,2}\/\d{4}/g, '').trim() || 'Comprobá posibles cambios de horario y disponibilidad en la fuente.')}${e.weatherSensitive ? ' · Si es al aire libre, consultá el pronóstico.' : ''}</p>
 <div class="f-links">
 ${access.hasDirectTicket && upcoming(e) ? out(access.url, esc(access.label), 'primary') : ''}
-${upcoming(e) ? `${out(share.whatsapp(e, ORIGIN + '/'), 'Compartir por WhatsApp ↗', 'wa')}
-<a href="calendario.ics" rel="nofollow">Agregar al calendario</a>
-${out(share.calendarGoogle(e, ORIGIN + '/'), 'Google Calendar ↗')}` : ''}
-${out(share.directions(e), 'Cómo llegar ↗')}${upcoming(e) && share.bus(e) ? '\n' + out(share.bus(e), 'En ómnibus con AhiVoy ↗') : ''}
+${upcoming(e) ? out(share.whatsapp(e, ORIGIN + '/'), 'Compartir por WhatsApp ↗', 'wa') : ''}
 ${src ? out(src, datos ? 'Publicación del organizador ↗' : 'Fuente original ↗') : ''}
+<a class="more" href="${esc(app)}">Ver en la agenda de ONDA</a>
 </div>
-${follow(e)}
-<p class="f-source">${esc('Fuente: ' + (e.sourceName || 'no informada'))}. La publicación original es la referencia para reprogramaciones, suspensión o cambios de precio. ONDA no vende entradas.${datos ? ` Datos abiertos de <a href="https://github.com/${esc(datos[1])}" rel="nofollow noopener">${esc(datos[1].split('/')[1])}</a>.` : ''}</p>
-<div class="f-links"><a class="more" href="${esc(app)}">Ver en la agenda de ONDA</a></div>
+<p class="f-note"><strong>Antes de salir:</strong> ${esc(aviso(e.note) || 'Comprobá posibles cambios de horario y disponibilidad en la fuente.')}${e.weatherSensitive ? ' · Si es al aire libre, consultá el pronóstico.' : ''}</p>
+<p class="f-source">${esc('Fuente: ' + (e.sourceName || 'no informada'))}. ONDA no vende entradas.${datos ? ` Datos abiertos de <a href="https://github.com/${esc(datos[1])}" rel="nofollow noopener">${esc(datos[1].split('/')[1])}</a>.` : ''}</p>
 ${upcoming(e) && e.category === 'Fiestas' ? `<details class="vuelta"><summary>¿Cómo volvés?</summary><p>En temporada, a la salida de una fiesta los autos pueden demorar y salir caros. Conviene dejar la vuelta resuelta antes de ir.</p><p class="vuelta-acciones"><a href="https://wa.me/?text=${encodeURIComponent(`¿Cómo volvemos de ${e.title} (${placeLabel(e)})? ¿Quién maneja, quién pide auto y a qué hora salimos?`)}" rel="noopener" target="_blank">Coordinar con el grupo</a><a href="https://repartija.app/" rel="noopener" target="_blank">Dividir el viaje en Repartija</a></p></details>` : ''}
 </main>
-<footer class="g-footer"><p><a href="/">ONDA</a>, la agenda de Punta del Este, Maldonado y alrededores. Confirmá horario y precio en la fuente antes de salir.</p><p>© ONDA. <a href="/condiciones/">Condiciones de uso</a></p></footer>
+<script src="/clima.js" defer></script>
+<footer class="g-footer"><nav class="f-guias" aria-label="Guías"><a href="/que-hacer-hoy-punta-del-este/">Hoy</a><a href="/que-hacer-este-finde-maldonado-punta-del-este/">Este finde</a><a href="/planes-gratis-maldonado/">Gratis</a><a href="/agenda-punta-del-este-maldonado/">Agenda completa</a></nav><p><a href="/">ONDA</a>, la agenda de Punta del Este, Maldonado y alrededores. Confirmá horario y precio en la fuente antes de salir.</p><p>© ONDA. <a href="/condiciones/">Condiciones de uso</a></p></footer>
 </body>
 </html>
 `;

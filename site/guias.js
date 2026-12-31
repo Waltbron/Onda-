@@ -221,7 +221,7 @@ function show(e){
  return `<li class="show" data-hasta="${end(e)}"><p class="show-fecha"><span class="show-dia">${d.getUTCDate()}</span><span class="show-mes">${esc(DAYS[d.getUTCDay()].slice(0,3))} · ${esc(MONTHS[d.getUTCMonth()].slice(0,3))}</span></p>
 <div class="show-info"><a class="show-titulo" href="${ficha}">${x}</a>
 ${opener?`<p class="show-abre">${esc(fill(TX.opens,{x:opener}))}</p>`:''}<p class="show-meta"><span class="show-hora">${esc(hour)}</span><span>${esc(price(e))}</span></p>
-<p class="show-acciones">${ticket?btn(ticket,'b-entradas',TX.tickets,TX.ticketsLabel,true):''}${btn(ficha+'calendario.ics','b-cal',TX.addCal,TX.addCalLabel)}${gcal?btn(gcal,'b-cal',TX.gcal,TX.gcalLabel,true):''}${wa?btn(wa,'b-wa',TX.whatsapp,TX.whatsappLabel,true):''}</p></div></li>`;
+<p class="show-acciones">${ticket?btn(ticket,'b-entradas',TX.tickets,TX.ticketsLabel,true):''}${gcal?btn(gcal,'b-cal',TX.gcal,TX.gcalLabel,true):''}${wa?btn(wa,'b-wa',TX.whatsapp,TX.whatsappLabel,true):''}</p></div></li>`;
 }
 // Fin de Año: cada plan es una tarjeta con la hora grande, lo que hay que saber antes de comprar y los mismos botones.
 // Las frases de relleno de las ticketeras no dicen nada del plan: no se muestran.
@@ -264,7 +264,7 @@ function party(e){
 <a class="card-titulo" href="${ficha}">${x}</a>
 <p class="card-lugar">${esc(place(e))}</p>
 ${desc?`<p class="card-desc">${esc(desc)}</p>\n`:''}<p class="card-datos"><span class="dato-precio${known?'':' sin-precio'}">${esc(cost)}</span>${age?`<span>${age}</span>`:''}${bar?'<span>Barra libre</span>':''}</p>
-<p class="card-acciones">${ticket?btn(ticket,'b-entradas',e.category==='Deporte'?'Ver info':TX.tickets,e.category==='Deporte'?'Información de {x}':'Entradas para {x}',true):''}${btn(ficha+'calendario.ics','b-cal',TX.addCal,TX.addCalLabel)}${gcal?btn(gcal,'b-cal',TX.gcal,TX.gcalLabel,true):''}${wa?btn(wa,'b-wa',TX.whatsapp,TX.whatsappLabel,true):''}</p>${ride(e)}
+<p class="card-acciones">${ticket?btn(ticket,'b-entradas',e.category==='Deporte'?'Ver info':TX.tickets,e.category==='Deporte'?'Información de {x}':'Entradas para {x}',true):''}${gcal?btn(gcal,'b-cal',TX.gcal,TX.gcalLabel,true):''}${wa?btn(wa,'b-wa',TX.whatsapp,TX.whatsappLabel,true):''}</p>${ride(e)}
 ${source?`<p class="card-fuente">${fill(esc(TX.source),{s:source})}</p>`:''}</li>`;
 }
 function renderNewYear(list){
@@ -377,11 +377,12 @@ function candleCard(e){
  const d=toDate(e.date),ficha=`/e/${encodeURIComponent(e.id)}/`,ticket=link(e.ticketUrl)||srcOf(e);
  const name=String(e.title||'').replace(CANDLE,'').replace(/^:\s*/,'');
  const hour=/^([01]\d|2[0-3]):[0-5]\d$/.test(e.time||'')?fill(TX.hour,{t:e.time}):'';
+ let gcal=null;try{gcal=root.ONDAShare?root.ONDAShare.calendarGoogle(e,ORIGIN):null}catch{}
  const more=(/^(Funciones a las [^.]+)\./.exec(e.note||'')||[])[1];
  return `<li class="cl-card"><p class="cl-fecha"><b>${d.getUTCDate()}</b>${esc(DAYS[d.getUTCDay()].slice(0,3))} · ${esc(MONTHS[d.getUTCMonth()].slice(0,3))}</p>
 <div class="cl-info"><a class="cl-titulo" href="${ficha}">${esc(name)}</a>
 <p class="cl-meta">${esc(more||hour)}${more||hour?' · ':''}${esc(price(e))}</p>
-<p class="cl-acciones">${ticket?`<a class="cl-entradas" href="${esc(ticket)}" rel="noopener" target="_blank" aria-label="${esc(fill(TX.ticketsLabelAt||'Entradas para {x} en {s}',{x:name,s:e.sourceName||'Fever'}))}">${esc(TX.tickets)}</a>`:''}<a class="cl-cal" href="${ficha}calendario.ics">${esc(TX.addCal)}</a></p></div></li>`;
+<p class="cl-acciones">${ticket?`<a class="cl-entradas" href="${esc(ticket)}" rel="noopener" target="_blank" aria-label="${esc(fill(TX.ticketsLabelAt||'Entradas para {x} en {s}',{x:name,s:e.sourceName||'Fever'}))}">${esc(TX.tickets)}</a>`:''}${gcal?`<a class="cl-cal" href="${esc(gcal)}" rel="noopener" target="_blank" aria-label="${esc(fill(TX.gcalLabel,{x:name}))}">${esc(TX.gcal)}</a>`:''}</p></div></li>`;
 }
 function renderCandle(list){
  return list.map(s=>`<h2 class="cl-mes" id="mes-${s.month}">${esc(s.title)}</h2>\n<ul class="cl-lista">\n${s.items.map(candleCard).join('\n')}\n</ul>\n`).join('');

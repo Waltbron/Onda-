@@ -39,6 +39,7 @@
   <link rel="stylesheet" href="./sintonia.css" />
   <link rel="stylesheet" href="./radios.css">
   <link rel="stylesheet" href="./radio-temas.css" />
+  <link rel="stylesheet" href="./ficha.css?v=fl1" />
   <script>window.ondaModoHora=function(){var h=+new Intl.DateTimeFormat('en-US',{timeZone:'America/Montevideo',hour:'2-digit',hourCycle:'h23'}).format(new Date());return h>=7&&h<20?'dia':'noche'};(function(){var m;try{m=localStorage.getItem('onda-modo')}catch(e){}document.documentElement.dataset.radio=m==='dia'||m==='noche'?m:ondaModoHora()})()</script>
   <!-- Celulares lentos: la agenda empieza a bajar junto con el HTML, sin esperar al CSS ni a los scripts. -->
   <link rel="preload" href="./data/events.json" as="fetch" crossorigin />

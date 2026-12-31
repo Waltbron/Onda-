@@ -108,12 +108,25 @@
     el.innerHTML = `${icono(x.c)}<span>${dia === hoy ? '' : esc(TX.max) + ' '}${grados(x.temp)} · ${esc(cuando)}${esc(d.lugar)}</span>`;
     el.title = x.c.texto + ' · MET Norway';
     el.hidden = false;
+    const fila = el.closest('[data-clima-fila]');
+    if (fila) fila.hidden = false;
   }
 
+  document.querySelectorAll('[data-clima-dia]').forEach(el => micro(el, el.dataset.climaDia));
   const b = document.getElementById('clima-banda');
   if (b) banda(b);
   const m = document.getElementById('climaMicro');
   let ultimo = null;
   if (m) document.addEventListener('onda:dia', e => { if (e.detail !== ultimo) { ultimo = e.detail; micro(m, e.detail); } });
-  window.ONDAClima = {condicion, proxima, maxima, local};
+  // Puesta del sol en Punta del Este para la tarjeta del plan (mismo cálculo NOAA que site/guias.js).
+  function puesta(ymd, lat = -34.9667, lon = -54.95) {
+    const [y, m, d] = ymd.split('-').map(Number), rad = Math.PI / 180;
+    const g = 2 * Math.PI / ((Date.UTC(y + 1, 0, 0) - Date.UTC(y, 0, 0)) / 864e5) * (Math.round((Date.UTC(y, m - 1, d) - Date.UTC(y, 0, 0)) / 864e5) - 1);
+    const eqt = 229.18 * (.000075 + .001868 * Math.cos(g) - .032077 * Math.sin(g) - .014615 * Math.cos(2 * g) - .040849 * Math.sin(2 * g));
+    const decl = .006918 - .399912 * Math.cos(g) + .070257 * Math.sin(g) - .006758 * Math.cos(2 * g) + .000907 * Math.sin(2 * g) - .002697 * Math.cos(3 * g) + .00148 * Math.sin(3 * g);
+    const ha = Math.acos(Math.cos(90.833 * rad) / (Math.cos(lat * rad) * Math.cos(decl)) - Math.tan(lat * rad) * Math.tan(decl)) / rad;
+    const t = Math.round(720 - 4 * (lon - ha) - eqt - 180);
+    return String(Math.floor(t / 60)).padStart(2, '0') + ':' + String(t % 60).padStart(2, '0');
+  }
+  window.ONDAClima = {condicion, proxima, maxima, local, micro, puesta};
 })();
