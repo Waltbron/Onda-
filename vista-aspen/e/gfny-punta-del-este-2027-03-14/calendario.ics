@@ -1,0 +1,20 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//ONDA//Agenda del Este//ES
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:gfny-punta-del-este-2027-03-14@enonda.app
+DTSTAMP:20261230T120000Z
+DTSTART;VALUE=DATE:20270314
+DTEND;VALUE=DATE:20270315
+SUMMARY:GFNY Punta del Este
+LOCATION:Punta del Este\, Uruguay
+DESCRIPTION:Modalidades/distancias: 146 km\, 86 km.\nHorario a confirmar\nP
+ recio: Consultar en fuente\nFicha en ONDA: https://enonda.app/e/gfny-punta
+ -del-este-2027-03-14/\nConfirmá horario y entradas con el organizador ant
+ es de salir.
+URL:https://enonda.app/e/gfny-punta-del-este-2027-03-14/
+STATUS:CONFIRMED
+END:VEVENT
+END:VCALENDAR

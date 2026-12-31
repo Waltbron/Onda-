@@ -1,0 +1,22 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//ONDA//Agenda del Este//ES
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:redtickets-retiro-de-conexion-y-sanacion-con-noelia-pace-2027-02-12@eno
+ nda.app
+DTSTAMP:20261211T120000Z
+DTSTART:20270212T110000Z
+DTEND:20270212T130000Z
+SUMMARY:Retiro de conexión y sanación con Noelia Pace
+LOCATION:Big Bang Nature Stays\, Punta del Este\, Maldonado\, Uruguay
+DESCRIPTION:Propuesta de bienestar con cupos en RedTickets.\nPrecio: Precio
+  en la ticketera\nFicha en ONDA: https://enonda.app/e/redtickets-retiro-de
+ -conexion-y-sanacion-con-noelia-pace-2027-02-12/\nConfirmá horario y entr
+ adas con el organizador antes de salir.
+URL:https://enonda.app/e/redtickets-retiro-de-conexion-y-sanacion-con-noeli
+ a-pace-2027-02-12/
+STATUS:CONFIRMED
+END:VEVENT
+END:VCALENDAR

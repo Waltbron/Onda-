@@ -1,0 +1,20 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//ONDA//Agenda del Este//ES
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:entraste-volve-mi-negra-el-bosque-2027-01-02@enonda.app
+DTSTAMP:20261224T120000Z
+DTSTART:20270103T025900Z
+DTEND:20270103T045900Z
+SUMMARY:Volvé mi Negra en El Bosque
+LOCATION:El Bosque\, Ruta 10 km 169\, Punta del Este\, Maldonado\, Uruguay
+DESCRIPTION:Fiesta Volvé mi Negra en El Bosque. Hombres desde 25 y mujeres
+  desde 23 años.\nPrecio: Preventa USD 65\nFicha en ONDA: https://enonda.a
+ pp/e/entraste-volve-mi-negra-el-bosque-2027-01-02/\nConfirmá horario y en
+ tradas con el organizador antes de salir.
+URL:https://enonda.app/e/entraste-volve-mi-negra-el-bosque-2027-01-02/
+STATUS:CONFIRMED
+END:VEVENT
+END:VCALENDAR

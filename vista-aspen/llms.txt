@@ -1,0 +1,28 @@
+# ONDA
+
+> ONDA (enonda.app) es una agenda gratuita de eventos y planes en Punta del Este, Maldonado y alrededores (Uruguay): La Barra, José Ignacio, Manantiales, Punta Ballena, Piriápolis, San Carlos y más. Cada plan tiene fecha, hora, lugar, precio y el enlace a la fuente original. Se actualiza todos los días.
+
+Las páginas de abajo son HTML que se lee sin JavaScript. Cada ficha de evento lleva datos estructurados schema.org/Event.
+
+## Guías
+
+- [Qué hacer hoy en Punta del Este](https://enonda.app/que-hacer-hoy-punta-del-este/): planes de hoy y de los próximos 7 días.
+- [Qué hacer este finde en Maldonado y Punta del Este](https://enonda.app/que-hacer-este-finde-maldonado-punta-del-este/): de viernes a domingo, este finde y el siguiente.
+- [Planes gratis en Maldonado](https://enonda.app/planes-gratis-maldonado/): eventos y actividades gratis, por mes.
+- [Agenda de eventos en Punta del Este y Maldonado](https://enonda.app/agenda-punta-del-este-maldonado/): todos los planes vigentes, día por día.
+- [Fin de Año y Año Nuevo en Punta del Este](https://enonda.app/ano-nuevo-punta-del-este/): fiestas, réveillons y planes del 30 de diciembre al 2 de enero, con precio, edad y fuente.
+- [Festival Medio y Medio 2027 en Punta Ballena](https://enonda.app/festival-medio-y-medio-punta-ballena/): grilla día por día (27 de diciembre al 27 de febrero), bandas y teloneros, horarios, entradas e info para ir.
+
+## In English · Em português
+
+- [Things to do today in Punta del Este](https://enonda.app/en/things-to-do-today-punta-del-este/), [this weekend](https://enonda.app/en/things-to-do-this-weekend-punta-del-este/), [free](https://enonda.app/en/free-things-to-do-maldonado-punta-del-este/), [full calendar](https://enonda.app/en/events-punta-del-este-maldonado/). Plan pages (/e/) are in Spanish.
+- [O que fazer hoje em Punta del Este](https://enonda.app/pt/o-que-fazer-hoje-punta-del-este/), [no fim de semana](https://enonda.app/pt/o-que-fazer-no-fim-de-semana-punta-del-este/), [grátis](https://enonda.app/pt/programas-gratis-maldonado-punta-del-este/), [agenda completa](https://enonda.app/pt/agenda-de-eventos-punta-del-este-maldonado/). As fichas (/e/) estão em espanhol.
+
+## Datos
+
+- [Mapa del sitio](https://enonda.app/sitemap.xml): portada, guías y una ficha por cada plan vigente (/e/<plan>/).
+- [Agenda en JSON](https://enonda.app/data/events.json): todos los planes con fecha, lugar, precio y fuente.
+
+## Notas
+
+- Horarios y precios pueden cambiar: cada ficha enlaza a la fuente original para confirmarlos.

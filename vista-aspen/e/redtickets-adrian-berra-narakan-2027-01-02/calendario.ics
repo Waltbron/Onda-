@@ -1,0 +1,21 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//ONDA//Agenda del Este//ES
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:redtickets-adrian-berra-narakan-2027-01-02@enonda.app
+DTSTAMP:20261224T120000Z
+DTSTART:20270103T010000Z
+DTEND:20270103T030000Z
+SUMMARY:Adrián Berra en Narakan
+LOCATION:Juan Díaz de Solís 678\, Pueblo Narakan\, Punta del Este\, Maldo
+ nado\, Uruguay
+DESCRIPTION:Adrián Berra presenta su disco «Antes de saltar»\, con sus c
+ anciones e historias más queridas.\nPrecio: Precio a confirmar\nFicha en 
+ ONDA: https://enonda.app/e/redtickets-adrian-berra-narakan-2027-01-02/\nCo
+ nfirmá horario y entradas con el organizador antes de salir.
+URL:https://enonda.app/e/redtickets-adrian-berra-narakan-2027-01-02/
+STATUS:CONFIRMED
+END:VEVENT
+END:VCALENDAR

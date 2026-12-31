@@ -1,0 +1,21 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//ONDA//Agenda del Este//ES
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:arcana-experience-adriatique-2027-01-03@enonda.app
+DTSTAMP:20261211T120000Z
+DTSTART:20270103T190000Z
+DTEND:20270103T210000Z
+SUMMARY:Arcana Experience: Adriatique
+LOCATION:MACA · Museo de Arte Contemporáneo Atchugarry\, Manantiales\, Ma
+ ldonado\, Uruguay
+DESCRIPTION:Adriatique en el parque del MACA. Mayores de 18.\nPrecio: Consu
+ ltar precio en la fuente\nFicha en ONDA: https://enonda.app/e/arcana-exper
+ ience-adriatique-2027-01-03/\nConfirmá horario y entradas con el organiza
+ dor antes de salir.
+URL:https://enonda.app/e/arcana-experience-adriatique-2027-01-03/
+STATUS:CONFIRMED
+END:VEVENT
+END:VCALENDAR

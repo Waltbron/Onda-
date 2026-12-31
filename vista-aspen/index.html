@@ -1,0 +1,197 @@
+<!doctype html>
+<html lang="es-UY">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1,viewport-fit=cover" />
+  <meta name="theme-color" content="#FAF7EF" />
+  <meta name="description" content="ONDA · Afuera pasan cosas. Descubrí qué hacer en Punta del Este, Maldonado y alrededores. Tres buenas ideas, cerca y sin vueltas." />
+  <title>ONDA · Qué hacer en Punta del Este y Maldonado: agenda de eventos</title>
+  <link rel="canonical" href="https://enonda.app/" />
+  <link rel="alternate" hreflang="es" href="https://enonda.app/" />
+  <link rel="alternate" hreflang="en" href="https://enonda.app/en/" />
+  <link rel="alternate" hreflang="pt" href="https://enonda.app/pt/" />
+  <link rel="alternate" hreflang="x-default" href="https://enonda.app/" />
+  <meta name="robots" content="index, follow" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="ONDA" />
+  <meta property="og:locale" content="es_UY" />
+  <meta property="og:url" content="https://enonda.app/" />
+  <meta property="og:title" content="ONDA · Afuera pasan cosas" />
+  <meta property="og:description" content="Descubrí qué hacer en Punta del Este, Maldonado y alrededores. Planes reales, con fuente a un toque y sin registro." />
+  <meta property="og:image" content="https://enonda.app/assets/og-onda.jpg" />
+  <meta property="og:image:type" content="image/jpeg" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="ONDA, la agenda de planes del Este" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="ONDA · Afuera pasan cosas" />
+  <meta name="twitter:description" content="Descubrí qué hacer en Punta del Este, Maldonado y alrededores." />
+  <meta name="twitter:image" content="https://enonda.app/assets/og-onda.jpg" />
+  <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"ONDA","url":"https://enonda.app/","inLanguage":"es-UY","description":"Agenda de planes y eventos de Punta del Este, Maldonado y alrededores."}</script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=DM+Serif+Display&family=Manrope:wght@800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./styles.css" />
+  <link rel="stylesheet" href="./identidad.css" />
+  <link rel="stylesheet" href="./sintonia.css" />
+  <link rel="stylesheet" href="./radios.css">
+  <link rel="stylesheet" href="./radio-temas.css" />
+  <script>window.ondaModoHora=function(){var h=+new Intl.DateTimeFormat('en-US',{timeZone:'America/Montevideo',hour:'2-digit',hourCycle:'h23'}).format(new Date());return h>=7&&h<20?'dia':'noche'};(function(){var m;try{m=localStorage.getItem('onda-modo')}catch(e){}document.documentElement.dataset.radio=m==='dia'||m==='noche'?m:ondaModoHora()})()</script>
+  <!-- Celulares lentos: la agenda empieza a bajar junto con el HTML, sin esperar al CSS ni a los scripts. -->
+  <link rel="preload" href="./data/events.json" as="fetch" crossorigin />
+  <link rel="preload" href="./data/event-images.json" as="fetch" crossorigin />
+  <!-- Google Tag Manager (contenedor GTM-59DDX8RT). La etiqueta de Google Analytics 4 (G-...) se configura dentro de GTM. -->
+  
+  <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());</script>
+  <!-- End Google Tag Manager -->
+</head>
+<body>
+  <!-- Google Tag Manager (noscript) -->
+  
+  <!-- End Google Tag Manager (noscript) -->
+<div class="app-shell">
+  <header class="site-header" id="inicio">
+    <a href="#inicio" class="wordmark" aria-label="ONDA, inicio"><img src="./favicon.svg" alt="" width="42" height="42" /><span aria-hidden="true">NDA</span></a>
+    <span class="location"><span class="location-pulse"></span> <span class="loc-largo">EL ESTE · URUGUAY</span><span class="loc-corto" aria-hidden="true">EL ESTE · UY</span></span>
+    <nav aria-label="Navegación principal" class="header-nav">
+      <a href="#descubrir" class="nav-link">Descubrir</a>
+      <a href="#agenda" class="nav-link">Agenda</a>
+      <a href="#radios" class="nav-link nav-radios">Radios</a>
+      <a href="#nosotros" class="nav-link">La idea</a>
+    </nav>
+    <nav class="lang-switch" aria-label="Idioma"><a href="/Waltbron/Onda-/claude/project-thread-ei7pks/vista-aspen/index.html" hreflang="es" lang="es" aria-current="page">ES</a><a href="/Waltbron/Onda-/claude/project-thread-ei7pks/vista-aspen/en/index.html" hreflang="en" lang="en">EN</a><a href="/Waltbron/Onda-/claude/project-thread-ei7pks/vista-aspen/pt/index.html" hreflang="pt" lang="pt-BR">PT</a></nav>
+    <button type="button" class="modo" id="modoBtn"><svg class="luna" viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5Z"/></svg><svg class="sol" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M19.1 4.9l-1.8 1.8M6.7 17.3l-1.8 1.8"/></svg></button>
+    <details class="mobile-menu">
+      <summary class="mobile-nav" aria-label="Abrir el menú"><svg viewBox="0 0 24 24" width="25" height="25" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg></summary>
+      <nav class="mobile-menu-list" aria-label="Menú"><a href="#descubrir">Dame una idea</a><a href="#agenda">La agenda</a><a href="/Waltbron/Onda-/claude/project-thread-ei7pks/vista-aspen/ano-nuevo-punta-del-este/index.html" class="mobile-menu-especial" data-hasta="2027-01-02">Año Nuevo en Punta del Este</a><a href="/Waltbron/Onda-/claude/project-thread-ei7pks/vista-aspen/festival-medio-y-medio-punta-ballena/index.html" class="mobile-menu-especial" data-hasta="2027-02-27">Festival Medio y Medio</a><a href="/Waltbron/Onda-/claude/project-thread-ei7pks/vista-aspen/playas-punta-del-este/index.html" class="mobile-menu-especial" data-hasta="2027-03-31">La playa hoy</a><a href="/Waltbron/Onda-/claude/project-thread-ei7pks/vista-aspen/candlelight-punta-del-este/index.html" class="mobile-menu-especial" data-hasta="2027-03-06">Candlelight a la luz de las velas</a><a href="#radios" class="menu-radios">Radios</a><a href="#nosotros">La idea</a></nav>
+    </details>
+  </header>
+
+  <main>
+    <section class="agenda sintonia" id="agenda" aria-labelledby="agenda-title">
+      <div class="sintonia-intro">
+        <h1>Agenda de eventos del Este</h1>
+        <h2 id="agenda-title">Sintonizá <em>tu onda.</em></h2>
+      </div>
+      <div class="tuner-mark" id="tunerMark" aria-hidden="true"></div>
+      <div class="tuner" id="tuner">
+        <div class="gabinete">
+        <div class="tuner-head">
+          <div class="dial" id="dial" role="slider" tabindex="0" aria-label="Perilla de fecha">
+            <svg viewBox="0 0 80 80" aria-hidden="true">
+              <defs><clipPath id="dial-face"><circle cx="40" cy="40" r="19"/></clipPath></defs>
+              <g id="dialRing" class="dial-ring"><circle class="dial-ticks" cx="40" cy="40" r="37"/><circle class="dial-o" cx="40" cy="40" r="29"/></g>
+              <circle class="dial-face" cx="40" cy="40" r="19"/>
+              <g clip-path="url(#dial-face)"><g id="dialWave" class="dial-wave"><path transform="translate(0 -4)" d="M-9 41c10-10 18-9 29-2 7 5 14 5 19-2 10-10 18-9 29-2 7 5 14 5 19-2v9c-6 6-14 7-24 1-8-5-15-7-24 1-6 6-14 7-24 1-8-5-15-7-24 1z"/></g></g>
+              <rect class="dial-needle" x="39" y="-1" width="2.4" height="8" rx="1.2"/>
+            </svg>
+          </div>
+          <div class="tuner-date" aria-live="polite"><b id="tunerNum"></b><div><strong id="tunerDay">ONDA</strong><span id="tunerMeta">Cargando propuestas…</span></div></div>
+          <button type="button" class="tuner-today" id="todayBtn" aria-label="Volver a hoy" hidden>Hoy</button>
+          <button type="button" class="tuner-filter" id="filterBtn" aria-haspopup="dialog" aria-label="Filtrar y buscar"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 21 21"/></svg><span class="filter-count" id="filterCount"></span></button>
+        </div>
+        <div class="spectrum" id="spectrum" role="group" aria-label="Planes por día"></div>
+        </div>
+        <p class="teclas-titulo">Estaciones favoritas</p>
+        <nav class="teclas con-iconos" aria-label="Accesos"><a href="/Waltbron/Onda-/claude/project-thread-ei7pks/vista-aspen/playas-punta-del-este/index.html" class="mobile-menu-especial t-playa" data-hasta="2027-03-31">La playa hoy</a><a href="#radios" id="radioAbrir" class="tecla-radio" aria-haspopup="dialog" hidden>Radios</a><a href="/Waltbron/Onda-/claude/project-thread-ei7pks/vista-aspen/festival-medio-y-medio-punta-ballena/index.html" class="mobile-menu-especial" data-hasta="2027-02-27">Medio y Medio</a><a href="/Waltbron/Onda-/claude/project-thread-ei7pks/vista-aspen/candlelight-punta-del-este/index.html" class="mobile-menu-especial t-candle" data-hasta="2027-03-06">Candlelight</a></nav>
+      </div>
+      <dialog class="filter-sheet" id="filterSheet" aria-label="Filtrar y buscar">
+        <div class="filter-sheet-body" tabindex="-1" autofocus>
+          <div class="agenda-toolbar"><label class="agenda-search"><span aria-hidden="true">⌕</span><input id="searchInput" type="search" placeholder="Evento, lugar, etiqueta o ticketera…" aria-label="Buscar eventos" /></label><div class="agenda-types" id="categoryChoices" role="group" aria-label="Tipo de plan"><button type="button" class="type-chip active" data-cat="todos" aria-pressed="true">Todos los planes</button></div><label class="agenda-free"><input type="checkbox" id="freeOnly"/> Gratis</label><button type="button" class="agenda-saved" id="savedOnly" aria-pressed="false"><span aria-hidden="true">♥</span> Guardados <span class="saved-count" id="savedCount"></span></button><button type="button" class="agenda-map" id="mapToggle" aria-expanded="false" aria-controls="mapPanel"><span aria-hidden="true">⌖</span> Mapa</button></div>
+          <div class="map-panel" id="mapPanel" hidden><div class="map-canvas" id="mapCanvas" role="region" aria-label="Mapa de planes por zona"></div><p class="map-note" id="mapNote" hidden></p><p class="map-hint">Tocá una zona para ver sus planes.</p><div class="map-zones" id="mapZones"></div></div>
+          <button type="button" class="filter-done" id="filterDone">Listo</button>
+        </div>
+      </dialog>
+      <div class="zone-active" id="zoneActive" hidden></div>
+      <div class="filter-line"><p id="resultCount" role="status"></p><button type="button" id="filterClear" hidden>Quitar filtros ✕</button></div>
+      <div id="eventGrid" class="plan-list"></div>
+      <div class="empty hidden" id="empty"><h3>Por acá, nada que coincida.</h3><p>Probá ampliando la búsqueda o cambiando los filtros.</p><button type="button" id="resetFilters" class="button-secondary">Ver todos los próximos →</button></div>
+      <button class="load-more hidden" id="loadMore" type="button">Ver más actividades ↓</button>
+    </section>
+
+    <section class="especiales" id="especiales" aria-labelledby="especiales-title">
+      <h2 class="overline" id="especiales-title">ESPECIALES DE LA TEMPORADA</h2>
+      <div class="especiales-grid">
+        <a class="especial especial-foto-card especial-ny" href="/Waltbron/Onda-/claude/project-thread-ei7pks/vista-aspen/ano-nuevo-punta-del-este/index.html" data-hasta="2027-01-02"><img class="especial-foto" src="./assets/playa/puerto-480.webp" srcset="./assets/playa/puerto-480.webp 480w, ./assets/playa/puerto.webp 958w" sizes="(max-width:720px) 100vw, 620px" width="958" height="718" alt="La península de Punta del Este desde el aire, con el puerto lleno de veleros" loading="lazy" decoding="async"><span class="especial-fecha">30 dic al 2 ene</span><strong>Año Nuevo en Punta del Este</strong><span class="especial-texto">Fiestas, brindis y qué hacer esos días.</span><span class="especial-cta">Ver los planes</span><span class="especial-credito">Foto: Jimmy Baikovicius · CC BY-SA 2.0</span></a>
+        <a class="especial especial-foto-card especial-medio" href="/Waltbron/Onda-/claude/project-thread-ei7pks/vista-aspen/festival-medio-y-medio-punta-ballena/index.html" data-hasta="2027-02-27"><img class="especial-foto" src="./assets/festival/medio-y-medio-escenario-720.webp" srcset="./assets/festival/medio-y-medio-escenario-720.webp 720w, ./assets/festival/medio-y-medio-escenario.webp 1296w" sizes="(max-width:720px) 100vw, 620px" width="1296" height="864" alt="Banda tocando en el escenario de Medio y Medio, con el público adelante" loading="lazy" decoding="async"><span class="especial-fecha">27 dic al 27 feb</span><strong>Festival Medio y Medio</strong><span class="especial-texto">Los shows noche por noche en Punta Ballena.</span><span class="especial-datos" data-datos="^Medio y Medio$" data-campo="place" data-unidad="shows"></span><span class="especial-cta">Ver la grilla</span><span class="especial-credito">Foto: Medio y Medio</span></a>
+        <a class="especial especial-foto-card especial-playa" href="/Waltbron/Onda-/claude/project-thread-ei7pks/vista-aspen/playas-punta-del-este/index.html" data-hasta="2027-03-31"><img class="especial-foto" src="./assets/playa/ignacio-480.webp" srcset="./assets/playa/ignacio-480.webp 480w, ./assets/playa/ignacio.webp 958w" sizes="(max-width:720px) 100vw, 620px" width="958" height="718" alt="El faro de José Ignacio desde el aire, entre las rocas y la playa" loading="lazy" decoding="async"><span class="especial-fecha">Todo el verano</span><strong>La playa hoy</strong><span class="especial-texto">Cómo está el mar, el atardecer y planes en paradores.</span><span class="especial-cta">Ver la playa</span><span class="especial-credito">Foto: Jimmy Baikovicius · CC BY-SA 2.0</span></a>
+        <a class="especial especial-foto-card especial-candle" href="/Waltbron/Onda-/claude/project-thread-ei7pks/vista-aspen/candlelight-punta-del-este/index.html" data-hasta="2027-03-06"><img class="especial-foto" src="./assets/candlelight/fever-publico-480.webp" srcset="./assets/candlelight/fever-publico-480.webp 480w, ./assets/candlelight/fever-publico.webp 720w" sizes="(max-width:720px) 100vw, 1180px" width="720" height="720" alt="Público aplaudiendo frente a una pared de velas en un concierto Candlelight" loading="lazy" decoding="async"><span class="especial-fecha">9 ene al 6 mar</span><strong>Candlelight a la luz de las velas</strong><span class="especial-texto">Vivaldi, Queen, Serrat y más, en cuarteto de cuerdas.</span><span class="especial-datos" data-datos="^Candlelight\b" data-unidad="funciones" data-lugar></span><span class="especial-cta">Ver fechas y entradas</span><span class="especial-credito">Foto: Fever</span></a>
+      </div>
+    </section>
+
+    <section class="shared-plans" id="plan-del-grupo" aria-labelledby="shared-plans-title" hidden>
+      <div class="overline">PARA DECIDIR EN GRUPO</div>
+      <h2 id="shared-plans-title">¿Cuál hacemos?</h2>
+      <p id="shared-plans-hint">Elegí una opción y respondé con su número en el chat.</p>
+      <ol id="shared-plan-items" class="shared-plan-items"></ol>
+      <a href="#descubrir" class="card-action">Buscá otras ideas en ONDA →</a>
+    </section>
+    <section class="decision" id="descubrir" aria-labelledby="decision-title">
+      <div class="section-intro"><div><div class="overline">MENOS SCROLL, MÁS SALIR</div><h2 id="decision-title">¿Qué onda <em>para hoy?</em></h2></div><p>Dos o tres pistas. Y nosotros hacemos el resto.</p></div>
+      <div class="decision-panel">
+        <div class="field-head"><span class="field-index">01</span><h3>¿Cuándo?</h3></div>
+        <div id="whenChoices" class="choice-list" role="group" aria-label="Elegí cuándo"><button class="choice" type="button" data-time="finde" aria-pressed="false">Este finde</button><button class="choice" type="button" data-time="hoy" aria-pressed="false">Hoy</button><button class="choice" type="button" data-time="manana" aria-pressed="false">Mañana</button><button class="choice active" type="button" data-time="todos" aria-pressed="true">Próximos días</button></div>
+        <div class="decision-divider"></div>
+        <div class="field-head"><span class="field-index">02</span><h3>¿Qué te pinta?</h3></div>
+        <div id="moodChoices" class="choice-list mood-list" role="group" aria-label="Elegí un interés"><button class="choice active" type="button" data-mood="todos" aria-pressed="true">Tirame una onda <span class="onda-ico" aria-hidden="true">✳</span></button><button class="choice" type="button" data-mood="cultura" aria-pressed="false">Arte & cultura</button><button class="choice" type="button" data-mood="musica" aria-pressed="false">Música</button><button class="choice" type="button" data-mood="gastro" aria-pressed="false">Comer algo</button><button class="choice" type="button" data-mood="aire" aria-pressed="false">Aire libre</button><button class="choice" type="button" data-mood="noche" aria-pressed="false">Salir de noche</button><button class="choice" type="button" data-mood="gratis" aria-pressed="false">Gratis</button><button class="choice" type="button" data-mood="techo" aria-pressed="false">Si llueve ☔</button></div>
+        <div class="decision-bottom"><label class="zone-label" for="zoneSelect"><span>03</span> ¿Por dónde? <select id="zoneSelect"><option value="todos">Todo el Este</option></select></label><button class="decision-submit" id="recommendBtn" type="button">Encontrá mi onda <span>→</span></button></div>
+      </div>
+    </section>
+
+    <section class="recs" id="recomendaciones" aria-labelledby="recs-title">
+      <div class="section-intro recs-head"><div><div class="overline">ENCONTRÁ TU PRÓXIMO PLAN</div><h2 id="recs-title">Tres para <em>vos.</em></h2></div><p id="recs-summary" aria-live="polite">Basado en cuándo y qué te pinta. Siempre con fuentes.</p></div>
+      <div id="recommendations" class="recs-grid" aria-live="polite"><div class="loading">Buscando buenas ideas…</div></div>
+      <div class="share-recommendations" id="share-recommendations" hidden>
+        <p>¿Salen en grupo? Compartí estas opciones para decidir.</p>
+        <div class="share-recommendations-actions">
+          <button class="card-action" type="button" id="another-recommendations" hidden>Ver otras ideas ↻</button>
+          <a class="card-action wa-cta" id="share-group-whatsapp" target="_blank" rel="noopener noreferrer">Mandá tres al grupo ↗</a>
+        </div>
+      </div>
+      <div class="recs-footer"><span>Confirmá horarios y entradas en el enlace de cada plan.</span><a href="#agenda">Prefiero explorar todo <span aria-hidden="true">→</span></a></div>
+    </section>
+
+
+    <section class="manifesto" id="nosotros" aria-labelledby="nosotros-title">
+      <div>
+        <div class="overline">UNA IDEA DE HORMIGA</div>
+        <h2 id="nosotros-title">Elegí qué hacer, <em>sin dar mil vueltas.</em></h2>
+      </div>
+      <div class="manifesto-copy">
+        <p>Decinos cuándo querés salir y qué te pinta. Te mostramos opciones con lo que necesitás para decidir.</p>
+        <a href="https://www.inumet.gub.uy/" target="_blank" rel="noopener noreferrer">Pronóstico oficial de INUMET ↗</a>
+      </div>
+    </section>
+  </main>
+  <footer class="site-footer">
+    <div class="site-footer-identity">
+      <a href="#inicio" class="wordmark" aria-label="ONDA, inicio"><img src="./favicon.svg" alt="" width="42" height="42" /><span aria-hidden="true">NDA</span></a>
+      <span>Una idea de <a href="https://hormiga.fyi">Hormiga</a>.</span>
+    </div>
+    <nav class="site-footer-guides" aria-label="Guías"><a href="/Waltbron/Onda-/claude/project-thread-ei7pks/vista-aspen/que-hacer-hoy-punta-del-este/index.html">Qué hacer hoy</a> · <a href="/Waltbron/Onda-/claude/project-thread-ei7pks/vista-aspen/que-hacer-este-finde-maldonado-punta-del-este/index.html">Este finde</a> · <a href="/Waltbron/Onda-/claude/project-thread-ei7pks/vista-aspen/planes-gratis-maldonado/index.html">Planes gratis</a> · <a href="/Waltbron/Onda-/claude/project-thread-ei7pks/vista-aspen/que-hacer-si-llueve-punta-del-este/index.html">Si llueve</a> · <a href="/Waltbron/Onda-/claude/project-thread-ei7pks/vista-aspen/agenda-punta-del-este-maldonado/index.html">Agenda completa</a> · <a href="/Waltbron/Onda-/claude/project-thread-ei7pks/vista-aspen/ano-nuevo-punta-del-este/index.html">Año Nuevo</a> · <a href="/Waltbron/Onda-/claude/project-thread-ei7pks/vista-aspen/festival-medio-y-medio-punta-ballena/index.html">Festival Medio y Medio</a> · <a href="/Waltbron/Onda-/claude/project-thread-ei7pks/vista-aspen/playas-punta-del-este/index.html">La playa</a></nav>
+    <details class="site-footer-notes">
+      <summary>Privacidad y créditos</summary>
+      <p>Usamos Google Analytics para medir el uso del sitio. <a href="https://policies.google.com/technologies/partner-sites?hl=es">Cómo usa Google los datos de sitios asociados ↗</a></p>
+      <p>Ilustración del faro: adaptación de <a href="https://commons.wikimedia.org/wiki/File:El_faro_y_la_playa.JPG">El faro y la playa</a>, de FlorenciaGomez (<a href="https://creativecommons.org/licenses/by-sa/3.0/">CC BY-SA 3.0</a>).</p>
+      <p>Foto de Candlelight: Fever, de la página pública del evento.</p>
+      <p>Foto de Medio y Medio: <a href="https://www.medioymedio.com/shows">sitio del festival</a>.</p>
+    </details>
+    <a class="site-footer-top" href="#inicio">Volver arriba ↑</a>
+    <span id="dataStatus" hidden></span>
+  </footer>
+</div>
+<div class="overlay hidden" id="overlay" aria-hidden="true"><div class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle"><button class="close" type="button" id="closeModal" aria-label="Cerrar detalle">×</button><div id="modalBody"></div></div></div>
+<script src="./event-time.js" defer></script>
+<script src="./share.js" defer></script>
+<script src="./ticket-actions.js" defer></script>
+<script src="./format-registry.js" defer></script>
+<script src="./visual-selector.js" defer></script>
+<script src="./visuals.js" defer></script>
+<script src="./image-layout.js" defer></script>
+<script src="./tuner.js" defer></script>
+<script src="./radios.js" defer></script>
+<script src="./app.js" defer></script>
+<script src="./sw-register.js" defer></script>
+</body>
+</html>

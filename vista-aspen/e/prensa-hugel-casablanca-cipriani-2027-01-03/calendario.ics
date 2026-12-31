@@ -1,0 +1,21 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//ONDA//Agenda del Este//ES
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:prensa-hugel-casablanca-cipriani-2027-01-03@enonda.app
+DTSTAMP:20261224T120000Z
+DTSTART;VALUE=DATE:20270103
+DTEND;VALUE=DATE:20270104
+SUMMARY:Hugel en Casablanca by Cipriani
+LOCATION:Casablanca by Cipriani\, Casablanca Beach Club\, Ruta 10 parada 48
+ \, La Barra\, Maldonado\, Uruguay
+DESCRIPTION:Hugel en Casablanca by Cipriani\, con open bar.\nHorario a conf
+ irmar\nPrecio: USD 200 con open bar\nFicha en ONDA: https://enonda.app/e/p
+ rensa-hugel-casablanca-cipriani-2027-01-03/\nConfirmá horario y entradas 
+ con el organizador antes de salir.
+URL:https://enonda.app/e/prensa-hugel-casablanca-cipriani-2027-01-03/
+STATUS:CONFIRMED
+END:VEVENT
+END:VCALENDAR

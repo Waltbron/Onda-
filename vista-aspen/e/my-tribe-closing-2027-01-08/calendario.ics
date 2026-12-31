@@ -1,0 +1,20 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//ONDA//Agenda del Este//ES
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:my-tribe-closing-2027-01-08@enonda.app
+DTSTAMP:20261211T120000Z
+DTSTART;VALUE=DATE:20270108
+DTEND;VALUE=DATE:20270109
+SUMMARY:My Tribe Closing
+LOCATION:Narbona\, La Barra\, Maldonado\, Uruguay
+DESCRIPTION:Cierre de My Tribe en Narbona. Mayores de 18.\nHorario a confir
+ mar\nPrecio: Consultar precio en la fuente\nFicha en ONDA: https://enonda.
+ app/e/my-tribe-closing-2027-01-08/\nConfirmá horario y entradas con el or
+ ganizador antes de salir.
+URL:https://enonda.app/e/my-tribe-closing-2027-01-08/
+STATUS:CONFIRMED
+END:VEVENT
+END:VCALENDAR

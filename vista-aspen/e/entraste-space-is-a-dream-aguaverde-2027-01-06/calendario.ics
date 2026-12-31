@@ -1,0 +1,21 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//ONDA//Agenda del Este//ES
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:entraste-space-is-a-dream-aguaverde-2027-01-06@enonda.app
+DTSTAMP:20261224T120000Z
+DTSTART:20270107T010000Z
+DTEND:20270107T030000Z
+SUMMARY:Space is a Dream en Aguaverde
+LOCATION:Aguaverde Wine Lodge\, Camino del Cerro Eguzquiza km 7\, La Barra\
+ , Maldonado\, Uruguay
+DESCRIPTION:Fiesta Space is a Dream en Aguaverde Wine Lodge.\nPrecio: Preve
+ nta agotada; tandas en Entraste\nFicha en ONDA: https://enonda.app/e/entra
+ ste-space-is-a-dream-aguaverde-2027-01-06/\nConfirmá horario y entradas c
+ on el organizador antes de salir.
+URL:https://enonda.app/e/entraste-space-is-a-dream-aguaverde-2027-01-06/
+STATUS:CONFIRMED
+END:VEVENT
+END:VCALENDAR

@@ -1,0 +1,138 @@
+/* ONDA · «Sintonía editorial» en las tres estaciones: Medio y Medio, Candlelight y La playa hoy.
+   Comparten con la portada la cabecera, las teclas, las tipografías y el modo día/noche (colores en
+   radio-temas.css). Cada una conserva su portada y su color de estación. Pensado para el celular. */
+html[data-radio]{--tecla:#fffdf8;--tecla-borde:#dfdbd1;--tecla-base:#d2cec2}
+html[data-radio="noche"]{--tecla:#1c2b47;--tecla-borde:#33436a;--tecla-base:#0a1121}
+
+body.estacion{--tinta:var(--ink);--marfil:var(--paper);--cobalto:var(--cobalt);--coral:var(--accent);--gris:var(--quiet);--linea:var(--line);
+ background:var(--paper);color:var(--ink);font-family:"ONDA Flechas","DM Sans",system-ui,sans-serif}
+.estacion.g-fest{--estacion:#8f5b00}
+.estacion.g-candle{--estacion:#8a3b2a}
+.estacion.g-playa{--estacion:#0c6b62}
+html[data-radio="noche"] .estacion.g-fest{--estacion:#f5b82e}
+html[data-radio="noche"] .estacion.g-candle{--estacion:#ffc46b}
+html[data-radio="noche"] .estacion.g-playa{--estacion:#6fd8c3}
+.estacion .g-main a{color:var(--cobalt)}
+
+/* Cabecera y teclas, como en la portada */
+.estacion .g-header{position:static;flex-wrap:nowrap;gap:8px;max-width:860px;margin:0 auto;padding:10px 16px;background:var(--paper);border-bottom:1px solid var(--line)}
+.estacion .wordmark{color:var(--ink);font-size:33px}
+html[data-radio="noche"] .estacion .wordmark img{filter:invert(1) hue-rotate(180deg)}
+.estacion .est-agenda{display:inline-flex;align-items:center;gap:4px;min-height:44px;padding:0 4px;font:700 12.5px "DM Sans",system-ui,sans-serif;color:var(--ink);text-decoration:none;white-space:nowrap}
+.estacion .g-header .lang-switch{margin-left:auto;gap:0}
+.estacion .g-header .lang-switch a,.estacion .g-header .lang-switch a[aria-current]{padding:9px 6px;background:none;color:var(--ink);white-space:nowrap}
+.estacion .g-header .lang-switch a[aria-current]{color:var(--cobalt)}
+.estacion .lang-off{color:var(--ink)}
+.modo{position:relative;flex:none;width:36px;height:36px;display:grid;place-items:center;padding:0;border:1px solid var(--gab-borde);border-radius:50%;background:transparent;color:var(--ink);cursor:pointer}
+.modo::after{content:'';position:absolute;inset:-4px}
+.modo .sol{display:none;color:var(--accent)}
+.modo .sol circle{fill:var(--accent)}
+.est-teclas{position:sticky;top:0;z-index:10;display:flex;gap:5px;max-width:860px;margin:0 auto;padding:8px 16px 10px;background:var(--paper)}
+.est-teclas a{position:relative;flex:1 1 0;min-width:0;display:grid;place-items:center;min-height:44px;padding:8px 4px 2px;border:1px solid var(--tecla-borde);border-radius:10px;background:var(--tecla);color:var(--ink);box-shadow:0 3px 0 var(--tecla-base);font:700 13px/1.1 "DM Sans",system-ui,sans-serif;text-align:center;text-decoration:none}
+.est-teclas a::before{content:'';position:absolute;top:7px;left:calc(50% - 11px);width:22px;height:3px;border-radius:2px;background:var(--accent)}
+.est-teclas a:active{transform:translateY(3px);box-shadow:none}
+/* La estación en la que estás queda hundida y con su color */
+.est-teclas a[aria-current]{transform:translateY(3px);box-shadow:none;background:var(--gabinete);border-color:var(--estacion)}
+.est-teclas a[aria-current]::before{background:var(--estacion);left:calc(50% - 16px);width:32px}
+.est-teclas a[data-est="cl"]::before{background:#eeb02f}.est-teclas a[data-est="pl"]::before{background:#12917f}
+.estacion a:focus-visible,.estacion button:focus-visible{outline:3px solid var(--cobalt);outline-offset:2px}
+
+/* Portada de cada estación: un gabinete con la foto o el dibujo */
+.estacion .fest-hero,.estacion .cl-hero,.estacion .pl-hero,.estacion .pp-hero{max-width:828px;margin:2px 16px 0;border-radius:15px;overflow:hidden;min-height:clamp(330px,52vh,480px)}
+.estacion .pp-hero{margin:10px 0 14px;min-height:0}
+.estacion .fest-copy,.estacion .cl-copy,.estacion .pl-hero-copy{padding:60px 18px 22px}
+.estacion .fest-hero h1,.estacion .cl-hero h1,.estacion .pl-hero h1{font-size:clamp(36px,10.2vw,64px);line-height:1.04;letter-spacing:-.8px}
+.estacion .fest-hero h1{color:#faf7ef}
+.estacion .fest-kicker,.estacion .cl-kicker,.estacion .pl-kicker{font:800 11.5px/1.4 "DM Sans",system-ui,sans-serif;letter-spacing:.3px;text-transform:uppercase}
+.estacion .b-amber{background:#f5b82e;color:#131b2c;box-shadow:none}
+.estacion .fest-meses a{color:#faf7ef}
+.estacion .cl-go,.estacion .b-amber,.estacion .pl-hero-cta a{min-height:44px;border-radius:999px}
+@media(min-width:861px){.estacion .fest-hero,.estacion .cl-hero,.estacion .pl-hero{margin-inline:auto}}
+
+.estacion .cl-hero{min-height:0}
+.estacion .cl-copy{padding:20px 18px 22px}
+
+/* Lectura */
+.estacion .g-main{max-width:860px;padding:16px 16px 40px}
+.estacion .lead{font-size:16px}
+.estacion .resumen{font-size:15px}
+.estacion .updated{font-size:12.5px;margin-bottom:18px;color:var(--quiet)}
+.estacion .crumbs,.estacion .crumbs a{color:var(--quiet)}
+.estacion h2{border-bottom:1.5px solid var(--ink)}
+.estacion .faq h3{color:var(--ink)}
+.estacion .faq h2,.estacion .g-main>h2{font:400 clamp(24px,6.4vw,28px)/1.1 "DM Serif Display",Georgia,serif}
+.estacion .empty{background:var(--gabinete)}
+.estacion .g-footer{max-width:860px;border-color:var(--line);color:var(--quiet)}
+.estacion .g-footer a{color:var(--cobalt)}
+.estacion .g-main .cta a{border-radius:50px;background:var(--ink);color:var(--paper)}
+@media(max-width:640px){.estacion .crumbs{display:none}}
+
+/* Listas de fechas: las mismas filas de la agenda (número grande, título en serif, líneas finas) */
+.estacion .g-main h2.mes,.estacion .g-main h2.cl-mes{margin:22px 0 0;padding:0 0 10px;border-bottom:1.5px solid var(--ink);font:400 clamp(24px,6.4vw,28px)/1.1 "ONDA Flechas","DM Serif Display",Georgia,serif;letter-spacing:-.3px;color:var(--ink);scroll-margin-top:80px}
+.estacion .shows,.estacion .cl-lista{display:block}
+.estacion .show,.estacion .cl-card{display:grid;grid-template-columns:52px minmax(0,1fr);gap:12px;padding:16px 0;border:0;border-bottom:1px solid var(--line);border-radius:0;background:none;box-shadow:none}
+.estacion .show-fecha,.estacion .cl-fecha{padding:0;border:0;text-align:center;font:700 10px/1.3 "DM Sans",system-ui,sans-serif;letter-spacing:.4px;text-transform:uppercase;color:var(--quiet)}
+.estacion .show-dia,.estacion .cl-fecha b{display:block;margin-bottom:3px;font:400 38px/1 "ONDA Flechas","DM Serif Display",Georgia,serif;color:var(--estacion)}
+.estacion .show-mes{margin:0;font:inherit;color:inherit}
+.estacion .g-main .show-titulo,.estacion .g-main .cl-titulo{font:400 22px/1.18 "ONDA Flechas","DM Serif Display",Georgia,serif;letter-spacing:-.2px;color:var(--ink);text-decoration:none}
+.estacion .show-abre,.estacion .cl-meta{margin:5px 0 0;font-size:14px;color:var(--quiet)}
+.estacion .show-meta{margin:6px 0 0;font-size:13.5px}
+.estacion .show-meta span:last-child{color:var(--ink)}
+.estacion .cl-meta{font-weight:700}
+.estacion .show-acciones,.estacion .cl-acciones{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0 0}
+.estacion .g-main .show-acciones a,.estacion .g-main .cl-acciones a{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0 14px;border:1px solid var(--gab-borde);border-radius:999px;background:var(--tecla);color:var(--ink);font-size:13px;font-weight:700;line-height:1.15;text-decoration:none}
+.estacion .g-main .show-acciones a.b-entradas,.estacion .g-main .cl-acciones a.cl-entradas{border-color:var(--ink);background:var(--ink);color:var(--paper)}
+
+/* Medio y Medio: conserva la ola de colores del escenario y el ámbar en las entradas */
+.estacion .show-acciones{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;max-width:420px}
+.estacion .g-main .show-acciones a.b-entradas{grid-column:auto;border-color:#f5b82e;background:#f5b82e;color:#131b2c;font-size:14px}
+.estacion .g-main .show-acciones a.b-wa{grid-column:auto}
+.estacion .fest-valor{max-width:860px;justify-content:flex-start;gap:4px 14px;margin-top:4px;padding:0 16px}
+.estacion .fest-valor li{padding:0;border:0;font-size:12.5px;font-weight:500;color:var(--quiet)}
+.estacion .fest-valor li::before{color:var(--estacion)}
+.estacion .fest-ondas{height:30px;margin-top:8px}
+#grilla,#fechas{scroll-margin-top:80px}
+
+/* La playa hoy */
+.estacion .ph>div,.estacion .pp-cleach{border-radius:15px}
+.estacion .ph-sol{color:#131b2c}
+.estacion .g-main a.b-cleach{color:#0f3f3d}
+.estacion .elegir{border:1px solid var(--gab-borde);border-radius:15px;background:var(--gabinete)}
+.estacion .elegir h2,.estacion .playas h2,.estacion .planes-mar h2,.estacion .planes-playa,.estacion .pp-despues h2{padding:0;border:0}
+.estacion .pl-filtro button{border:1px solid var(--tecla-borde);border-radius:10px;background:var(--tecla);color:var(--ink);box-shadow:0 3px 0 var(--tecla-base);margin-bottom:3px;font-family:inherit}
+.estacion .pl-filtro button[aria-pressed=true]{transform:translateY(3px);box-shadow:none;border-color:var(--estacion);background:var(--ink);color:var(--paper)}
+.estacion .pl-card,.estacion .pp-planes li{background:var(--tecla);border-color:var(--line)}
+.estacion .pl-zona h3,.estacion .pp-zona{color:var(--estacion)}
+.estacion .pp-hero .pp-zona{color:#ffd48a}
+.estacion .g-main .pl-card h4 a,.estacion .g-main .pl-onda a,.estacion .g-main .pp-planes a{color:var(--ink)}
+.estacion .g-main .pm-fuente a,.estacion .g-main .cuidado small a,.estacion .g-main .pl-fuentes a{color:var(--quiet)}
+.estacion .cuidado{border-radius:15px}
+html[data-radio="noche"] .estacion .cuidado{background:#14302a}
+html[data-radio="noche"] .estacion .cuidado h3{color:#a8e0bd}
+html[data-radio="noche"] .estacion .pl-tags span,html[data-radio="noche"] .estacion .g-main .pl-mar,html[data-radio="noche"] .estacion .g-main .pl-tramos a{background:#25385c;color:var(--ink)}
+.estacion .g-main .pp-cleach a.b-cleach{color:#0f3f3d}
+
+@media(max-width:370px){
+ .estacion .g-header{gap:6px;padding-inline:12px}
+ .estacion .est-agenda{font-size:12px}
+ .est-teclas{padding-inline:12px}
+ .est-teclas a{font-size:12.5px}
+}
+.estacion .g-main>section>.pl-filtro,.estacion .playas>.pl-filtro,.estacion .pv-zonas{margin-inline:-16px;padding-inline:16px}
+.estacion .elegir .pl-filtro{margin-inline:-18px;padding-inline:18px}
+.estacion .pv-zonas button{border:1px solid var(--tecla-borde);border-radius:10px;background:var(--tecla);color:var(--ink);box-shadow:0 3px 0 var(--tecla-base);margin-bottom:3px;font-family:inherit}
+.estacion .pv-zonas button[aria-pressed=true]{transform:translateY(3px);box-shadow:none;border-color:var(--estacion);background:var(--ink);color:var(--paper)}
+.estacion .pv-card{background:var(--tecla);border:1px solid var(--line);box-shadow:none;border-radius:15px}
+.estacion .g-main a.pv-link{color:var(--ink)}
+.estacion .pv-fecha{color:#131b2c}
+html[data-radio="noche"] .estacion .pv-zona{color:var(--estacion)}
+@media(max-width:620px){.estacion .pv-cards{margin-inline:-16px;padding-inline:16px}}
+/* El crédito de la foto queda por encima del degradado, legible */
+.estacion .pl-hero .pl-hero-foto{z-index:auto}
+.estacion .pl-hero::after{z-index:0}
+.estacion .pl-hero .pf figcaption{z-index:2}
+.estacion .pl-hero-copy{position:relative;z-index:1}
+.estacion .pl-hero-cta a{padding:8px 18px;font-size:14.5px;line-height:1.25}
+html[data-radio="noche"] .estacion .modo .luna{display:none}
+html[data-radio="noche"] .estacion .modo .sol{display:block}
+.estacion .g-main .pf figcaption a{color:rgba(255,255,255,.92)}

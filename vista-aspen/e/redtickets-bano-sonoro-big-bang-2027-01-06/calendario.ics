@@ -1,0 +1,21 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//ONDA//Agenda del Este//ES
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:redtickets-bano-sonoro-big-bang-2027-01-06@enonda.app
+DTSTAMP:20261224T120000Z
+DTSTART:20270106T220000Z
+DTEND:20270107T000000Z
+SUMMARY:Baño sonoro en Big Bang
+LOCATION:Calle de los Eucaliptus\, Big Bang Nature Stays\, Sauce de Portezu
+ elo\, Maldonado\, Uruguay
+DESCRIPTION:Baño sonoro de relajación con gongs\, cuencos\, tambores y ot
+ ros instrumentos acústicos.\nPrecio: Precio a confirmar\nFicha en ONDA: h
+ ttps://enonda.app/e/redtickets-bano-sonoro-big-bang-2027-01-06/\nConfirmá
+  horario y entradas con el organizador antes de salir.
+URL:https://enonda.app/e/redtickets-bano-sonoro-big-bang-2027-01-06/
+STATUS:CONFIRMED
+END:VEVENT
+END:VCALENDAR

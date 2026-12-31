@@ -1,0 +1,22 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//ONDA//Agenda del Este//ES
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:entraste-martinez-brothers-seth-troxler-open-park-2027-02-06@enonda.app
+DTSTAMP:20261224T120000Z
+DTSTART:20270207T020000Z
+DTEND:20270207T090000Z
+SUMMARY:The Martínez Brothers y Seth Troxler en Open Park
+LOCATION:Open Park\, El Placer\, La Barra\, Maldonado\, Uruguay
+DESCRIPTION:Key presenta a The Martínez Brothers y Seth Troxler en Open Pa
+ rk\, hasta las 6.\nPrecio: Desde USD 30 (lote 3\, acceso hasta las 00:00)\
+ nFicha en ONDA: https://enonda.app/e/entraste-martinez-brothers-seth-troxl
+ er-open-park-2027-02-06/\nConfirmá horario y entradas con el organizador 
+ antes de salir.
+URL:https://enonda.app/e/entraste-martinez-brothers-seth-troxler-open-park-
+ 2027-02-06/
+STATUS:CONFIRMED
+END:VEVENT
+END:VCALENDAR

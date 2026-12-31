@@ -1,0 +1,20 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//ONDA//Agenda del Este//ES
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:maraton-de-punta-del-este-2027-09-05@enonda.app
+DTSTAMP:20261230T120000Z
+DTSTART;VALUE=DATE:20270905
+DTEND;VALUE=DATE:20270906
+SUMMARY:Maratón de Punta del Este
+LOCATION:Punta del Este\, Uruguay
+DESCRIPTION:Modalidades/distancias: 42K\, 21K\, 10K\, 5K.\nHorario a confir
+ mar\nPrecio: Consultar en fuente\nFicha en ONDA: https://enonda.app/e/mara
+ ton-de-punta-del-este-2027-09-05/\nConfirmá horario y entradas con el org
+ anizador antes de salir.
+URL:https://enonda.app/e/maraton-de-punta-del-este-2027-09-05/
+STATUS:CONFIRMED
+END:VEVENT
+END:VCALENDAR

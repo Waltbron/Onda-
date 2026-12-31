@@ -1,0 +1,20 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//ONDA//Agenda del Este//ES
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:idm-arboretum-son-de-sierra-2027-01-09@enonda.app
+DTSTAMP:20261228T120000Z
+DTSTART:20270109T213000Z
+DTEND:20270109T233000Z
+SUMMARY:Son de Sierra en el Arboretum Lussich
+LOCATION:Arboretum Lussich\, Punta Ballena\, Maldonado\, Uruguay
+DESCRIPTION:Violín\, guitarra y percusión con música barroca\, celta\, g
+ itana y folk.\nPrecio: Precio a confirmar\nFicha en ONDA: https://enonda.a
+ pp/e/idm-arboretum-son-de-sierra-2027-01-09/\nConfirmá horario y entradas
+  con el organizador antes de salir.
+URL:https://enonda.app/e/idm-arboretum-son-de-sierra-2027-01-09/
+STATUS:CONFIRMED
+END:VEVENT
+END:VCALENDAR

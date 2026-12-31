@@ -1,0 +1,23 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//ONDA//Agenda del Este//ES
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:redtickets-ha-duo-fattoruso-barrocas-narakan-2027-01-26@enonda.app
+DTSTAMP:20261224T120000Z
+DTSTART:20270127T010000Z
+DTEND:20270127T030000Z
+SUMMARY:«Ha Duo» · Hugo Fattoruso y Albana Barrocas
+LOCATION:Juan Díaz de Solís 678\, Pueblo Narakan\, Punta del Este\, Maldo
+ nado\, Uruguay
+DESCRIPTION:Hugo Fattoruso y Albana Barrocas con canciones propias y versio
+ nes\, entre lo acústico y lo electrónico.\nPrecio: Precio a confirmar\nF
+ icha en ONDA: https://enonda.app/e/redtickets-ha-duo-fattoruso-barrocas-na
+ rakan-2027-01-26/\nConfirmá horario y entradas con el organizador antes d
+ e salir.
+URL:https://enonda.app/e/redtickets-ha-duo-fattoruso-barrocas-narakan-2027-
+ 01-26/
+STATUS:CONFIRMED
+END:VEVENT
+END:VCALENDAR

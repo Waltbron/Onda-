@@ -1,0 +1,22 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//ONDA//Agenda del Este//ES
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:redtickets-nu-roque-bellini-big-bang-2027-01-09@enonda.app
+DTSTAMP:20261224T120000Z
+DTSTART:20270109T223000Z
+DTEND:20270110T003000Z
+SUMMARY:Ñu y Roque Bellini en Big Bang
+LOCATION:Calle de los Eucaliptus\, Big Bang Nature Stays\, Sauce de Portezu
+ elo\, Maldonado\, Uruguay
+DESCRIPTION:Sesión en vivo de percusión\, ritmo con señas\, loops y groo
+ ve de Ñu con Roque Bellini\, en un bosque junto al mar. Mayores de 18.\nP
+ recio: Precio a confirmar\nFicha en ONDA: https://enonda.app/e/redtickets-
+ nu-roque-bellini-big-bang-2027-01-09/\nConfirmá horario y entradas con el
+  organizador antes de salir.
+URL:https://enonda.app/e/redtickets-nu-roque-bellini-big-bang-2027-01-09/
+STATUS:CONFIRMED
+END:VEVENT
+END:VCALENDAR

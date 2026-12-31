@@ -1,0 +1,177 @@
+/* ONDA · «Sintonía editorial» (dirección elegida por Javier el 29/12/2026). Pensado para el celular.
+   Un gabinete bajo con la O como perilla, barras con los datos reales y la onda que las recorre, tres teclas y la agenda.
+   Los colores de día y de noche están en radio-temas.css; acá van los de día como valores de base. */
+:root{--paper:#faf7ef;--paper2:#f4f0e7;--gabinete:#f3efe4;--gab-borde:#dfdbd1;--boton:#fffdf8;--barra:#9aa6b6;--tecla:#fffdf8;--tecla-borde:#dfdbd1;--tecla-base:#d2cec2}
+
+/* Cabecera */
+.site-header{gap:10px}
+.site-header .location{font-size:11px;letter-spacing:.2px;gap:0;white-space:nowrap}
+.site-header .location-pulse,.site-header .loc-corto{display:none}
+.site-header .lang-switch{margin-left:auto;font-size:12px;gap:0}
+.site-header .lang-switch a{padding:9px 6px}
+.site-header .lang-switch a[aria-current]{background:none;color:var(--cobalt)}
+.modo{position:relative;flex:none;width:36px;height:36px;display:grid;place-items:center;padding:0;border:1px solid var(--gab-borde);border-radius:50%;background:transparent;color:var(--ink)}
+.modo::after{content:'';position:absolute;inset:-4px}
+.modo .luna{fill:currentColor}
+.modo .sol{color:var(--accent)}
+.modo .sol circle{fill:var(--accent)}
+.modo .sol{display:none}
+
+/* Titular */
+.sintonia{padding-top:14px}
+.sintonia-intro h1{margin:0;font:800 11.5px/1.4 var(--sans);letter-spacing:.3px;text-transform:uppercase;color:var(--cobalt)}
+.sintonia-intro h2{margin:2px 0 8px;font:400 clamp(36px,10.2vw,64px)/1.08 var(--serif);letter-spacing:-.8px}
+.sintonia-intro h2 em{font-style:italic;color:inherit}
+
+/* Sintonizador: queda arriba mientras se recorre la agenda y se achica para dejar lugar */
+.tuner{position:sticky;top:0;z-index:10;background:var(--paper);padding:6px 0 8px;overflow-anchor:none}
+.tuner.compacto{border-bottom:1px solid var(--line)}
+.gabinete{background:var(--gabinete);border:1px solid var(--gab-borde);border-radius:15px;overflow:hidden}
+.tuner-head{display:flex;align-items:center;gap:8px;padding:10px 8px 0 10px}
+.dial{flex:none;width:56px;height:56px;border-radius:50%;cursor:grab;touch-action:none;-webkit-user-select:none;user-select:none}
+.dial.held{cursor:grabbing}
+.dial:focus-visible{outline:3px solid var(--cobalt);outline-offset:1px}
+.dial svg{display:block;width:100%;height:100%;overflow:visible}
+.dial-ring{transform-origin:40px 40px;transition:transform .42s cubic-bezier(.3,1.5,.5,1)}
+.dial-ticks{fill:none;stroke:var(--quiet);stroke-width:5;stroke-dasharray:1.5 8.19}
+.dial-o{fill:var(--ink)}
+.dial-face{fill:var(--gabinete)}
+.dial-wave{fill:var(--cobalt);transition:transform .42s ease}
+.dial-needle{fill:var(--accent)}
+.dial.held svg{transform:scale(1.06)}
+.tuner-date{flex:1;min-width:0;display:flex;align-items:center;gap:10px;line-height:1}
+.tuner-date b{flex:none;font:400 54px/1.04 var(--serif);letter-spacing:-1.5px;font-variant-numeric:lining-nums tabular-nums}
+.tuner-date b:empty{display:none}
+.tuner-date>div{min-width:0}
+.tuner-date strong{display:block;font:700 clamp(14px,4.1vw,17px)/1.15 var(--sans);letter-spacing:-.2px}
+.tuner-date span{display:block;margin-top:4px;font:500 11.5px/1.2 var(--sans);letter-spacing:.6px;font-variant-numeric:tabular-nums;color:var(--quiet);white-space:nowrap}
+.tuner-today{flex:none;min-height:44px;border:0;background:none;padding:0 2px;font:800 12px var(--sans);color:var(--cobalt)}
+.tuner-today[hidden]{display:none}
+.tuner-filter{position:relative;flex:none;width:44px;height:44px;display:grid;place-items:center;border:1px solid var(--gab-borde);border-radius:50%;background:var(--boton);color:var(--ink);padding:0}
+.filter-count{position:absolute;top:-3px;right:-3px;min-width:17px;height:17px;border-radius:9px;background:var(--accent);color:#131b2c;font:800 10px/17px var(--sans);text-align:center}
+.filter-count:empty{display:none}
+
+/* Espectro: una barra por día (más alta, más planes) y la onda coral por encima */
+.spectrum{position:relative;display:flex;align-items:flex-end;overflow:auto hidden;scrollbar-width:none;overscroll-behavior-x:contain;padding:8px 0 8px;min-height:104px}
+.spectrum::-webkit-scrollbar{display:none}
+.sp-day{flex:none;width:45px;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;border:0;background:none;padding:0;color:var(--ink)}
+.sp-day i{display:block;width:6px;height:var(--h);border-radius:3px;background:var(--barra)}
+.sp-day b{margin-top:5px;font:700 13px/22px var(--sans);min-width:22px;height:22px;border-radius:11px}
+.sp-day small{font:700 10px/1.2 var(--sans);text-transform:uppercase;color:var(--quiet)}
+.sp-mes{display:flex;align-items:center;gap:6px;width:100%;height:18px;margin-top:4px;font:500 10px var(--sans);letter-spacing:.8px;text-transform:uppercase;font-style:normal;color:var(--quiet)}
+.sp-mes::after{content:'';flex:1;height:1px;background:var(--gab-borde)}
+.sp-mes:not(:empty){padding-left:12px}
+.sp-day.fin .sp-mes::after{margin-right:10px}
+.sp-day.is-weekend i{filter:saturate(1.5) brightness(.9)}
+.sp-day.is-quiet{cursor:default}
+.sp-day.is-quiet :is(i,b,small){opacity:.45}
+.sp-day.on i{background:var(--cobalt)}
+.sp-day.on b{background:var(--cobalt);color:var(--paper)}
+.sp-day:focus-visible{outline:3px solid var(--cobalt);outline-offset:-3px;border-radius:8px}
+.sp-wave{position:absolute;left:0;top:0;pointer-events:none;overflow:visible}
+.sp-wave path{fill:none;stroke:var(--accent);stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.sp-wave circle{fill:var(--accent);stroke:var(--gabinete);stroke-width:1.5}
+.sp-gap{flex:none;align-self:stretch;display:flex;align-items:flex-end;padding:0 4px 26px;font:700 10px var(--sans);color:var(--quiet)}
+
+/* Teclas fijas, como las estaciones guardadas de una radio: siempre a un toque */
+.teclas{display:flex;gap:5px;margin-top:7px;padding-bottom:3px}
+.teclas a{position:relative;flex:1 1 0;min-width:0;display:grid;place-items:center;min-height:44px;padding:8px 4px 2px;border:1px solid var(--tecla-borde);border-radius:10px;background:var(--tecla);color:var(--ink);box-shadow:0 3px 0 var(--tecla-base);font:700 13px/1.1 var(--sans);text-align:center;text-decoration:none}
+.teclas a::before{content:'';position:absolute;top:7px;left:calc(50% - 11px);width:22px;height:3px;border-radius:2px;background:var(--accent)}
+/* Cada destino con su color: Candlelight ámbar, la playa verde, las radios azul. */
+.teclas a.t-candle::before{background:#eeb02f}.teclas a.t-playa::before{background:#12917f}.teclas a.tecla-radio::before{background:var(--cobalt)}
+.teclas a:is(:active,.hundida){transform:translateY(3px);box-shadow:none}
+.teclas a[hidden]{display:none}
+.teclas a.hundida:not(.tecla-radio)::before{animation:tecla-carga .5s ease-in-out infinite alternate}
+@keyframes tecla-carga{from{transform:scaleX(.45);opacity:.5}to{transform:scaleX(1.5)}}
+@media(prefers-reduced-motion:reduce){.teclas a.hundida:not(.tecla-radio)::before{animation:none}}
+@media(prefers-reduced-motion:no-preference){.teclas a{transition:transform .09s ease-in,box-shadow .09s ease-in}}
+
+/* Sintonizador compacto, al bajar */
+.compacto .tuner-head{padding-top:6px}
+.compacto .dial{width:42px;height:42px}
+.compacto .tuner-date b{font-size:34px}
+.compacto .tuner-date strong{font-size:14px}
+.compacto .tuner-date span{margin-top:2px;font-size:11px}
+.compacto .spectrum{min-height:0;padding:4px 0 3px}
+.compacto .sp-day i{height:calc(var(--h) * .42)}
+.compacto .sp-day b{margin-top:2px;line-height:19px;height:19px;min-width:19px}
+.compacto .sp-day small{font-size:9px;line-height:1.1}
+.compacto .sp-mes{display:none}
+.compacto .sp-gap{padding-bottom:8px}
+.compacto .teclas{margin-top:5px}
+
+/* Agenda */
+.plan-list{display:block}
+.plan-list.jumping .plan-row,.plan-list.jumping .running{overflow-anchor:none}
+.plan-list .day-head{display:flex;align-items:baseline;justify-content:space-between;gap:10px;margin:0;padding:18px 0 10px;border-bottom:1.5px solid var(--ink);font:400 clamp(24px,6.4vw,28px)/1.1 var(--serif);letter-spacing:-.3px;text-transform:none;color:var(--ink)}
+.plan-list .day-head small{flex:none;font:700 12px var(--sans);color:var(--quiet)}
+.plan-row{position:relative;display:grid;grid-template-columns:56px minmax(0,1fr);padding:16px 0;border-bottom:1px solid var(--line)}
+.plan-row::after{content:'';position:absolute;right:3px;top:25px;width:7px;height:7px;border:solid var(--quiet);border-width:1.8px 1.8px 0 0;transform:rotate(45deg)}
+.plan-time{font:700 15px/1.6 var(--sans);font-variant-numeric:tabular-nums;color:var(--cobalt)}
+.plan-until{display:block;font:700 10.5px/1.3 var(--sans);color:var(--quiet);text-transform:uppercase;letter-spacing:.3px;padding-top:5px}
+.plan-main{min-width:0}
+.plan-main h4{margin:0;padding-right:22px;font:400 22px/1.18 var(--serif);letter-spacing:-.2px}
+.plan-link{display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;border:0;background:none;padding:0;text-align:left;font:inherit;color:inherit;overflow-wrap:anywhere}
+.plan-link::after{content:'';position:absolute;inset:0;z-index:1}
+.plan-link:focus-visible{outline:none}
+.plan-link:focus-visible::after{outline:3px solid var(--cobalt);outline-offset:-3px}
+.plan-where{margin:5px 0 0;font:500 14px/1.4 var(--sans);color:var(--quiet);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.plan-facts{display:flex;flex-wrap:wrap;align-items:center;gap:5px 13px;margin:8px 0 0;font:700 13.5px/1.35 var(--sans)}
+.plan-cat{display:inline-flex;align-items:center;gap:8px;font-weight:500;color:var(--quiet)}
+.plan-cat span{width:7px;height:7px;border-radius:50%;background:var(--accent);font-size:0}
+.plan-price{font-weight:800;color:var(--ink)}
+.plan-price.is-detail{color:var(--cobalt)}
+.plan-price.is-detail span{display:none}
+.plan-price.is-free{background:var(--accent);color:#131b2c;border-radius:99px;padding:1px 9px}
+.plan-saved{color:var(--accent);font-size:15px}
+.plan-row .soon-badge{font-size:11px;font-weight:700;padding:1px 8px;border:1px solid var(--line);background:transparent;color:var(--quiet)}
+.plan-row .soon-badge.is-today{display:none}
+/* La foto o el afiche, entero y con su propia proporción; 4:3 reserva el lugar mientras carga */
+.plan-thumb{max-width:240px;margin-top:12px}
+.plan-thumb .editorial-art{position:static;display:block;width:100%;height:auto;max-height:260px;aspect-ratio:auto 4/3;object-fit:contain;object-position:left center}
+.plan-thumb .editorial-cover{display:none}
+.plan-thumb .card-credit{position:static;display:block;margin-top:4px;padding:0;background:none;color:var(--quiet);font:500 10.5px/1.3 var(--sans);text-align:left}
+.running{border-bottom:1px solid var(--line)}
+.running summary{cursor:pointer;padding:14px 0;font:800 13px var(--sans);color:var(--cobalt)}
+.running .plan-row:last-child{border-bottom:0}
+
+.filter-line{display:flex;align-items:center;justify-content:space-between;gap:10px;font:800 12px var(--sans)}
+.filter-line p{margin:8px 0 0}
+.filter-line p:empty,.filter-line p[hidden]{display:none}
+.filter-line button{margin-top:8px;border:0;background:none;padding:8px 0;font:800 12px var(--sans);color:var(--cobalt)}
+.filter-line button[hidden]{display:none}
+
+/* Hoja de filtros: todo lo que antes estaba a la vista, junto y a un toque */
+.filter-sheet{width:min(100%,620px);max-width:100%;max-height:86vh;margin:auto auto 0;padding:0;border:0;border-top:1.5px solid var(--ink);border-radius:18px 18px 0 0;background:var(--paper);color:var(--ink);overflow-y:auto}
+.filter-sheet::backdrop{background:#111827a6}
+.filter-sheet-body{padding:20px 16px calc(16px + env(safe-area-inset-bottom));outline:none}
+.filter-sheet .agenda-toolbar{border:0;padding:0}
+.filter-sheet .map-panel{margin-top:14px}
+.filter-done{position:sticky;bottom:10px;display:block;width:100%;margin-top:18px;min-height:50px;border:0;border-radius:50px;background:var(--ink);color:var(--paper);font:800 14px var(--sans)}
+
+.sintonia .load-more{margin-bottom:10px}
+.sintonia~.especiales{margin-top:10px}
+
+@media(min-width:721px){
+ .sintonia{max-width:860px;margin-inline:auto}
+}
+@media(max-width:720px){
+ .site-header{height:58px}
+ .site-header .location{display:flex}
+ .site-header .loc-largo{display:none}
+ .site-header .loc-corto{display:inline}
+ .site-header .wordmark{font-size:33px}
+ .plan-list .day-head small{display:none}
+}
+@media(max-width:370px){
+ .site-header{gap:7px}
+ .site-header .location{display:none}
+ .tuner-head{gap:6px;padding-inline:8px 6px}
+ .dial{width:50px;height:50px}
+ .tuner-date{gap:7px}
+ .tuner-date b{font-size:46px}
+ .tuner-date span{font-size:10.5px;letter-spacing:.2px}
+ .tuner-filter{width:40px;height:40px}
+ .teclas a{font-size:12.5px}
+}
+@media(prefers-reduced-motion:reduce){.dial-ring,.dial-wave{transition:none}.dial.held svg{transform:none}.spectrum{scroll-behavior:auto}}

@@ -1,0 +1,20 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//ONDA//Agenda del Este//ES
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:musica-en-el-faro-escalandrum-2027-02-04@enonda.app
+DTSTAMP:20261211T120000Z
+DTSTART:20270204T223000Z
+DTEND:20270205T003000Z
+SUMMARY:Música en el Faro: Escalandrum
+LOCATION:Parador La Huella\, José Ignacio\, Maldonado\, Uruguay
+DESCRIPTION:Escalandrum\, con Pipi Piazzolla\, junto al mar.\nPrecio: Entra
+ da libre\nFicha en ONDA: https://enonda.app/e/musica-en-el-faro-escalandru
+ m-2027-02-04/\nConfirmá horario y entradas con el organizador antes de sa
+ lir.
+URL:https://enonda.app/e/musica-en-el-faro-escalandrum-2027-02-04/
+STATUS:CONFIRMED
+END:VEVENT
+END:VCALENDAR

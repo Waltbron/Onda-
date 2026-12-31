@@ -1,0 +1,20 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//ONDA//Agenda del Este//ES
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:entraste-beat-house-session-5-soho-2027-01-05@enonda.app
+DTSTAMP:20261228T120000Z
+DTSTART:20270106T025900Z
+DTEND:20270106T045900Z
+SUMMARY:Beat House Session 5 en la terraza de Soho
+LOCATION:Terraza de Soho\, Soho\, Punta del Este\, Maldonado\, Uruguay
+DESCRIPTION:Beat House Session con Maite Zubieta\, Alana Ley y Giovn en la 
+ terraza de Soho.\nPrecio: UYU 1.000 (segunda tanda)\nFicha en ONDA: https:
+ //enonda.app/e/entraste-beat-house-session-5-soho-2027-01-05/\nConfirmá h
+ orario y entradas con el organizador antes de salir.
+URL:https://enonda.app/e/entraste-beat-house-session-5-soho-2027-01-05/
+STATUS:CONFIRMED
+END:VEVENT
+END:VCALENDAR

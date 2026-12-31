@@ -1,0 +1,22 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//ONDA//Agenda del Este//ES
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:maca-perla-2027-01-22@enonda.app
+DTSTAMP:20261229T120000Z
+DTSTART:20270122T230000Z
+DTEND:20270123T000000Z
+SUMMARY:Perla
+LOCATION:Teatro MACA\, MACA\, Ruta 104 km 4\,5\, Manantiales\, Maldonado\, 
+ Uruguay
+DESCRIPTION:Entrada libre y gratuita\, con reserva previa. Un evento del MA
+ CA · Museo de Arte Contemporáneo Atchugarry\, en Manantiales\, Maldonado
+ .\nPrecio: Gratis · requiere reserva\nFicha en ONDA: https://enonda.app/e
+ /maca-perla-2027-01-22/\nConfirmá horario y entradas con el organizador a
+ ntes de salir.
+URL:https://enonda.app/e/maca-perla-2027-01-22/
+STATUS:CONFIRMED
+END:VEVENT
+END:VCALENDAR

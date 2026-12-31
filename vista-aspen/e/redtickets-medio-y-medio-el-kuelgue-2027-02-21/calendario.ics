@@ -1,0 +1,20 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//ONDA//Agenda del Este//ES
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:redtickets-medio-y-medio-el-kuelgue-2027-02-21@enonda.app
+DTSTAMP:20261213T120000Z
+DTSTART:20270222T003000Z
+DTEND:20270222T023000Z
+SUMMARY:Medio y Medio: El Kuelgue
+LOCATION:Medio y Medio\, Punta Ballena\, Maldonado\, Uruguay
+DESCRIPTION:Show del Festival Medio y Medio 2027 (31 años) en Punta Ballen
+ a. Entradas en RedTickets.\nPrecio: Precio en la ticketera\nFicha en ONDA:
+  https://enonda.app/e/redtickets-medio-y-medio-el-kuelgue-2027-02-21/\nCon
+ firmá horario y entradas con el organizador antes de salir.
+URL:https://enonda.app/e/redtickets-medio-y-medio-el-kuelgue-2027-02-21/
+STATUS:CONFIRMED
+END:VEVENT
+END:VCALENDAR

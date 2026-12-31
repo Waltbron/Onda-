@@ -1,0 +1,20 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//ONDA//Agenda del Este//ES
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:punta-verano-hedkandi-y-albarino-y-mar-2026-12-30@enonda.app
+DTSTAMP:20261211T120000Z
+DTSTART:20261230T190000Z
+DTEND:20261230T210000Z
+SUMMARY:Punta Verano: Hedkandi y Albariño y Mar
+LOCATION:Narbona\, La Barra\, Maldonado\, Uruguay
+DESCRIPTION:Fiesta de tarde en Narbona. Mayores de 18.\nPrecio: Consultar p
+ recio en la fuente\nFicha en ONDA: https://enonda.app/e/punta-verano-hedka
+ ndi-y-albarino-y-mar-2026-12-30/\nConfirmá horario y entradas con el orga
+ nizador antes de salir.
+URL:https://enonda.app/e/punta-verano-hedkandi-y-albarino-y-mar-2026-12-30/
+STATUS:CONFIRMED
+END:VEVENT
+END:VCALENDAR

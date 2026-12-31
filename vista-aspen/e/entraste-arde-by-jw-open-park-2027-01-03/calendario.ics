@@ -1,0 +1,19 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//ONDA//Agenda del Este//ES
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:entraste-arde-by-jw-open-park-2027-01-03@enonda.app
+DTSTAMP:20261224T120000Z
+DTSTART:20270104T025900Z
+DTEND:20270104T045900Z
+SUMMARY:Arde by JW en Open Park
+LOCATION:Open Park\, Punta del Este\, Maldonado\, Uruguay
+DESCRIPTION:Fiesta Arde by JW en Open Park.\nPrecio: Precio a confirmar\nFi
+ cha en ONDA: https://enonda.app/e/entraste-arde-by-jw-open-park-2027-01-03
+ /\nConfirmá horario y entradas con el organizador antes de salir.
+URL:https://enonda.app/e/entraste-arde-by-jw-open-park-2027-01-03/
+STATUS:CONFIRMED
+END:VEVENT
+END:VCALENDAR

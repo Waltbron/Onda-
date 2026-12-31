@@ -1,0 +1,21 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//ONDA//Agenda del Este//ES
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:redtickets-oversize-xxl-2027-01-09@enonda.app
+DTSTAMP:20261211T120000Z
+DTSTART:20270110T025500Z
+DTEND:20270110T045500Z
+SUMMARY:Oversize XXL
+LOCATION:Centro de Convenciones de Punta del Este\, Punta del Este\, Maldon
+ ado\, Uruguay
+DESCRIPTION:Fiesta de la temporada con entradas a la venta en RedTickets.\n
+ Precio: Precio en la ticketera\nFicha en ONDA: https://enonda.app/e/redtic
+ kets-oversize-xxl-2027-01-09/\nConfirmá horario y entradas con el organiz
+ ador antes de salir.
+URL:https://enonda.app/e/redtickets-oversize-xxl-2027-01-09/
+STATUS:CONFIRMED
+END:VEVENT
+END:VCALENDAR

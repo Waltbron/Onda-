@@ -1,0 +1,20 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//ONDA//Agenda del Este//ES
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:el-templo-nye-el-bosque-2026-12-31@enonda.app
+DTSTAMP:20261212T120000Z
+DTSTART;VALUE=DATE:20261231
+DTEND;VALUE=DATE:20270101
+SUMMARY:El Templo · NYE 2027
+LOCATION:El Bosque\, Punta del Este\, Maldonado\, Uruguay
+DESCRIPTION:Fiesta de Año Nuevo de El Templo en El Bosque. Para mayores de
+  30.\nHorario a confirmar\nPrecio: De USD 130 a 350\nFicha en ONDA: https:
+ //enonda.app/e/el-templo-nye-el-bosque-2026-12-31/\nConfirmá horario y en
+ tradas con el organizador antes de salir.
+URL:https://enonda.app/e/el-templo-nye-el-bosque-2026-12-31/
+STATUS:CONFIRMED
+END:VEVENT
+END:VCALENDAR

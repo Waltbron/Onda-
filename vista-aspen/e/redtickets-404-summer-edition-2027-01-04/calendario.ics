@@ -1,0 +1,20 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//ONDA//Agenda del Este//ES
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:redtickets-404-summer-edition-2027-01-04@enonda.app
+DTSTAMP:20261211T120000Z
+DTSTART:20270105T025500Z
+DTEND:20270105T045500Z
+SUMMARY:404 Summer Edition
+LOCATION:Club Puerto\, Punta del Este\, Maldonado\, Uruguay
+DESCRIPTION:Fiesta de la temporada con entradas a la venta en RedTickets.\n
+ Precio: Precio en la ticketera\nFicha en ONDA: https://enonda.app/e/redtic
+ kets-404-summer-edition-2027-01-04/\nConfirmá horario y entradas con el o
+ rganizador antes de salir.
+URL:https://enonda.app/e/redtickets-404-summer-edition-2027-01-04/
+STATUS:CONFIRMED
+END:VEVENT
+END:VCALENDAR

@@ -1,0 +1,20 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//ONDA//Agenda del Este//ES
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:musica-en-el-faro-karin-lechner-2027-02-18@enonda.app
+DTSTAMP:20261211T120000Z
+DTSTART:20270218T230000Z
+DTEND:20270219T010000Z
+SUMMARY:Música en el Faro: Karin Lechner
+LOCATION:Fundación Cervieri Monsuarez\, José Ignacio\, Maldonado\, Urugua
+ y
+DESCRIPTION:Recital de piano de Karin Lechner.\nPrecio: Entrada libre\nFich
+ a en ONDA: https://enonda.app/e/musica-en-el-faro-karin-lechner-2027-02-18
+ /\nConfirmá horario y entradas con el organizador antes de salir.
+URL:https://enonda.app/e/musica-en-el-faro-karin-lechner-2027-02-18/
+STATUS:CONFIRMED
+END:VEVENT
+END:VCALENDAR

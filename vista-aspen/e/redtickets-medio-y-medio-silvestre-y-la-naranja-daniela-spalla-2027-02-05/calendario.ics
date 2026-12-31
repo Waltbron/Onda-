@@ -1,0 +1,23 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//ONDA//Agenda del Este//ES
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:redtickets-medio-y-medio-silvestre-y-la-naranja-daniela-spalla-2027-02-
+ 05@enonda.app
+DTSTAMP:20261211T120000Z
+DTSTART:20270206T003000Z
+DTEND:20270206T023000Z
+SUMMARY:Medio y Medio: Silvestre y La Naranja + Daniela Spalla
+LOCATION:Medio y Medio\, Punta Ballena\, Maldonado\, Uruguay
+DESCRIPTION:Show del Festival Medio y Medio 2027 (31 años) en Punta Ballen
+ a. Entradas en RedTickets.\nPrecio: Precio en la ticketera\nFicha en ONDA:
+  https://enonda.app/e/redtickets-medio-y-medio-silvestre-y-la-naranja-dani
+ ela-spalla-2027-02-05/\nConfirmá horario y entradas con el organizador an
+ tes de salir.
+URL:https://enonda.app/e/redtickets-medio-y-medio-silvestre-y-la-naranja-da
+ niela-spalla-2027-02-05/
+STATUS:CONFIRMED
+END:VEVENT
+END:VCALENDAR

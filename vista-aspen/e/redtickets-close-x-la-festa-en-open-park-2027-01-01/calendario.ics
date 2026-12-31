@@ -1,0 +1,21 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//ONDA//Agenda del Este//ES
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:redtickets-close-x-la-festa-en-open-park-2027-01-01@enonda.app
+DTSTAMP:20261211T120000Z
+DTSTART:20270102T025900Z
+DTEND:20270102T045900Z
+SUMMARY:Close x La Festa en Open Park
+LOCATION:Open Park\, Punta del Este\, Maldonado\, Uruguay
+DESCRIPTION:Fiesta de la temporada con entradas a la venta en RedTickets.\n
+ Precio: Precio en la ticketera\nFicha en ONDA: https://enonda.app/e/redtic
+ kets-close-x-la-festa-en-open-park-2027-01-01/\nConfirmá horario y entrad
+ as con el organizador antes de salir.
+URL:https://enonda.app/e/redtickets-close-x-la-festa-en-open-park-2027-01-0
+ 1/
+STATUS:CONFIRMED
+END:VEVENT
+END:VCALENDAR

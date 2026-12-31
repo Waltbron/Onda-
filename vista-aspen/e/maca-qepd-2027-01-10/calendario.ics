@@ -1,0 +1,20 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//ONDA//Agenda del Este//ES
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:maca-qepd-2027-01-10@enonda.app
+DTSTAMP:20261228T120000Z
+DTSTART:20270110T210000Z
+DTEND:20270110T230000Z
+SUMMARY:QEPD
+LOCATION:Teatro MACA\, MACA\, Ruta 104 km 4\,5\, Manantiales\, Maldonado\, 
+ Uruguay
+DESCRIPTION:Obra de teatro en el Teatro MACA.\nPrecio: Gratis · requiere r
+ eserva\nFicha en ONDA: https://enonda.app/e/maca-qepd-2027-01-10/\nConfirm
+ á horario y entradas con el organizador antes de salir.
+URL:https://enonda.app/e/maca-qepd-2027-01-10/
+STATUS:CONFIRMED
+END:VEVENT
+END:VCALENDAR

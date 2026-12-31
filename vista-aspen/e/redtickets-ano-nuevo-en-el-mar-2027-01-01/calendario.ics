@@ -1,0 +1,22 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//ONDA//Agenda del Este//ES
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:redtickets-ano-nuevo-en-el-mar-2027-01-01@enonda.app
+DTSTAMP:20261223T120000Z
+DTSTART:20270101T190000Z
+DTEND:20270101T230000Z
+SUMMARY:Año Nuevo en el Mar · salida del 1 de enero
+LOCATION:Puerto de Punta del Este\, Punta del Este\, Maldonado\, Uruguay
+DESCRIPTION:Fiesta en barco: el Oceanía sale del puerto de Punta del Este 
+ el 1 de enero\, con Pam Mac Allister. Abre a las 16:00\, zarpa 16:30\, ata
+ rdecer en la isla y vuelta a las 20:00. Hay otra salida el 31 de diciembre
+ \, con entrada aparte. Mayores de 18.\nPrecio: Desde USD 80 (primer lote)\
+ nFicha en ONDA: https://enonda.app/e/redtickets-ano-nuevo-en-el-mar-2027-0
+ 1-01/\nConfirmá horario y entradas con el organizador antes de salir.
+URL:https://enonda.app/e/redtickets-ano-nuevo-en-el-mar-2027-01-01/
+STATUS:CONFIRMED
+END:VEVENT
+END:VCALENDAR

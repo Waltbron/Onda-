@@ -1,0 +1,20 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//ONDA//Agenda del Este//ES
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:redtickets-dominic-miller-en-narakan-2027-01-12@enonda.app
+DTSTAMP:20261211T120000Z
+DTSTART;VALUE=DATE:20270112
+DTEND;VALUE=DATE:20270114
+SUMMARY:Dominic Miller en Narakan
+LOCATION:Pueblo Narakan\, Punta del Este\, Maldonado\, Uruguay
+DESCRIPTION:Show en vivo con entradas a la venta en RedTickets.\nHorario: 2
+ 3:00 h\nPrecio: Precio en la ticketera\nFicha en ONDA: https://enonda.app/
+ e/redtickets-dominic-miller-en-narakan-2027-01-12/\nConfirmá horario y en
+ tradas con el organizador antes de salir.
+URL:https://enonda.app/e/redtickets-dominic-miller-en-narakan-2027-01-12/
+STATUS:CONFIRMED
+END:VEVENT
+END:VCALENDAR
