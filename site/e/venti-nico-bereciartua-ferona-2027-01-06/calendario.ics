@@ -1,0 +1,20 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//ONDA//Agenda del Este//ES
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:venti-nico-bereciartua-ferona-2027-01-06@enonda.app
+DTSTAMP:20261231T120000Z
+DTSTART:20270107T000000Z
+DTEND:20270107T020000Z
+SUMMARY:Nico Bereciartua en Ferona
+LOCATION:Ferona\, Albatros\, La Juanita\, José Ignacio\, Maldonado\, Urugu
+ ay
+DESCRIPTION:Nico Bereciartua en vivo en Ferona.\nPrecio: Desde USD 35\nFich
+ a en ONDA: https://enonda.app/e/venti-nico-bereciartua-ferona-2027-01-06/\
+ nConfirmá horario y entradas con el organizador antes de salir.
+URL:https://enonda.app/e/venti-nico-bereciartua-ferona-2027-01-06/
+STATUS:CONFIRMED
+END:VEVENT
+END:VCALENDAR

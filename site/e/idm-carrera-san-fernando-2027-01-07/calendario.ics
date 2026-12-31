@@ -5,16 +5,15 @@ CALSCALE:GREGORIAN
 METHOD:PUBLISH
 BEGIN:VEVENT
 UID:idm-carrera-san-fernando-2027-01-07@enonda.app
-DTSTAMP:20261230T120000Z
+DTSTAMP:20261231T120000Z
 DTSTART:20270107T223000Z
 DTEND:20270108T003000Z
 SUMMARY:Carrera San Fernando
-LOCATION:Punta del Este\, Maldonado\, Uruguay
-DESCRIPTION:Corrida San Fernando desde la parada 17 de la Rambla Claudio Wi
- lliman: 5K participativa a las 19:30 y 10K competitiva a las 21:00. Cupos 
- agotados.\nPrecio: Precio a confirmar\nFicha en ONDA: https://enonda.app/e
- /idm-carrera-san-fernando-2027-01-07/\nConfirmá horario y entradas con el
-  organizador antes de salir.
+LOCATION:Parada 17\, Playa Mansa\, Maldonado\, Uruguay
+DESCRIPTION:53.ª Corrida de San Fernando: 5K a las 19:30 y 10K a las 21:00
+ .\nPrecio: Precio a confirmar\nFicha en ONDA: https://enonda.app/e/idm-car
+ rera-san-fernando-2027-01-07/\nConfirmá horario y entradas con el organiz
+ ador antes de salir.
 URL:https://enonda.app/e/idm-carrera-san-fernando-2027-01-07/
 STATUS:CONFIRMED
 END:VEVENT

@@ -1,0 +1,22 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//ONDA//Agenda del Este//ES
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:otro-lugar-a-quien-le-habla-el-bosque-2026-12-20@enonda.app
+DTSTAMP:20261231T120000Z
+DTSTART;VALUE=DATE:20261220
+DTEND;VALUE=DATE:20270105
+SUMMARY:¿A quién le habla el bosque?
+LOCATION:Otro Lugar\, galería de arte\, Camino Saiz Martínez y Los Biguá
+ \, José Ignacio\, Maldonado\, Uruguay
+DESCRIPTION:Muestra colectiva con curaduría de Mamu Camacho en la galería
+  Otro Lugar. Abre todos los días de 11 a 22.\nHorario: 11:00 a 22:00 h\nP
+ recio: Precio a confirmar\nFicha en ONDA: https://enonda.app/e/otro-lugar-
+ a-quien-le-habla-el-bosque-2026-12-20/\nConfirmá horario y entradas con e
+ l organizador antes de salir.
+URL:https://enonda.app/e/otro-lugar-a-quien-le-habla-el-bosque-2026-12-20/
+STATUS:CONFIRMED
+END:VEVENT
+END:VCALENDAR

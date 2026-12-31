@@ -1,0 +1,21 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//ONDA//Agenda del Este//ES
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:venti-zorrito-von-ferona-2027-01-02@enonda.app
+DTSTAMP:20261231T120000Z
+DTSTART:20270103T000000Z
+DTEND:20270103T020000Z
+SUMMARY:Zorrito Von y los Gustocks en Ferona
+LOCATION:Ferona\, Albatros\, La Juanita\, José Ignacio\, Maldonado\, Urugu
+ ay
+DESCRIPTION:El Zorro y los Gustocks con los clásicos del rock\, un clásic
+ o del verano en Ferona.\nPrecio: Desde USD 40\nFicha en ONDA: https://enon
+ da.app/e/venti-zorrito-von-ferona-2027-01-02/\nConfirmá horario y entrada
+ s con el organizador antes de salir.
+URL:https://enonda.app/e/venti-zorrito-von-ferona-2027-01-02/
+STATUS:CONFIRMED
+END:VEVENT
+END:VCALENDAR

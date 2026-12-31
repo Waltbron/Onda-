@@ -1,0 +1,22 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//ONDA//Agenda del Este//ES
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:venti-anita-alvarez-de-toledo-ferona-2027-01-13@enonda.app
+DTSTAMP:20261231T120000Z
+DTSTART:20270114T000000Z
+DTEND:20270114T020000Z
+SUMMARY:Anita Álvarez de Toledo Septeto en Ferona
+LOCATION:Ferona\, Albatros\, La Juanita\, José Ignacio\, Maldonado\, Urugu
+ ay
+DESCRIPTION:Anita Álvarez de Toledo con Urbano Moraes\, Nicolás Ibarburu\
+ , Juan Pablo Chapital\, Gustavo Montemurro\, Martín Ibarburu y Coby Acost
+ a.\nPrecio: Desde USD 30\nFicha en ONDA: https://enonda.app/e/venti-anita-
+ alvarez-de-toledo-ferona-2027-01-13/\nConfirmá horario y entradas con el 
+ organizador antes de salir.
+URL:https://enonda.app/e/venti-anita-alvarez-de-toledo-ferona-2027-01-13/
+STATUS:CONFIRMED
+END:VEVENT
+END:VCALENDAR

@@ -1,0 +1,20 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//ONDA//Agenda del Este//ES
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:sunsetstrip-hernan-cattaneo-punta-polo-2027-01-05@enonda.app
+DTSTAMP:20261231T120000Z
+DTSTART;VALUE=DATE:20270105
+DTEND;VALUE=DATE:20270106
+SUMMARY:Sunsetstrip con Hernán Cattaneo
+LOCATION:Punta Polo\, Edén Rock\, Ruta 10\, Maldonado\, Uruguay
+DESCRIPTION:Sunsetstrip\, el ciclo al atardecer de Hernán Cattaneo\, en Pu
+ nta Polo.\nHorario a confirmar\nPrecio: Precio a confirmar\nFicha en ONDA:
+  https://enonda.app/e/sunsetstrip-hernan-cattaneo-punta-polo-2027-01-05/\n
+ Confirmá horario y entradas con el organizador antes de salir.
+URL:https://enonda.app/e/sunsetstrip-hernan-cattaneo-punta-polo-2027-01-05/
+STATUS:CONFIRMED
+END:VEVENT
+END:VCALENDAR

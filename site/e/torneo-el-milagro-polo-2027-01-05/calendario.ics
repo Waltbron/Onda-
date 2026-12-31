@@ -1,0 +1,21 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//ONDA//Agenda del Este//ES
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:torneo-el-milagro-polo-2027-01-05@enonda.app
+DTSTAMP:20261231T120000Z
+DTSTART;VALUE=DATE:20270105
+DTEND;VALUE=DATE:20270111
+SUMMARY:Torneo de polo El Milagro
+LOCATION:El Milagro\, Ruta 10 km 171\, Ruta 10 km 171\, entre Manantiales y
+  José Ignacio\, Maldonado\, Uruguay
+DESCRIPTION:Torneo de polo de alto hándicap (14 a 16 goles)\, el más alto
+  de enero junto al Abierto Uruguayo.\nHorario a confirmar\nPrecio: Precio 
+ a confirmar\nFicha en ONDA: https://enonda.app/e/torneo-el-milagro-polo-20
+ 27-01-05/\nConfirmá horario y entradas con el organizador antes de salir.
+URL:https://enonda.app/e/torneo-el-milagro-polo-2027-01-05/
+STATUS:CONFIRMED
+END:VEVENT
+END:VCALENDAR
