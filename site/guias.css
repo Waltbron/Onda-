@@ -566,7 +566,7 @@ html[data-radio="noche"] .ci-sol{fill:#ff7869}html[data-radio="noche"] .ci-rayo{
 .tide-texto{margin:0 0 12px;font-size:14.5px;line-height:1.45;color:var(--quiet,#526070)}
 .tide-acciones{margin:0 0 8px}
 .g-main .tide .b-tide,.b-tide{display:inline-flex;align-items:center;gap:6px;padding:10px 16px;border-radius:999px;background:var(--o-azul);color:var(--boton,#fffdf8);font-weight:800;font-size:15px;text-decoration:none;white-space:nowrap}
-.tide-nota{margin:0;font-size:12px;font-weight:600;color:var(--quiet,#526070)}
+.tide-nota{margin:0;font-size:13px;font-weight:600;line-height:1.35;color:var(--o-azul)}
 .tide-dibujo{flex:none;width:92px;height:auto}
 .td-tabla,.td-remo,.td-ola2{stroke:var(--o-azul)}.td-ola,.td-sol{stroke:var(--o-coral)}
 @media(max-width:420px){.onda-caja{padding:14px 14px 32px}.tide-dibujo{width:72px}.g-main .tide h2,.tide h2{font-size:23px}}
@@ -595,7 +595,7 @@ html[data-radio="noche"] .ci-sol{fill:#ff7869}html[data-radio="noche"] .ci-rayo{
 .cle.onda-caja .cle-tip{color:var(--quiet,#526070)}
 .g-main .cle.onda-caja .b-cleach{background:var(--o-azul);color:var(--boton,#fffdf8);box-shadow:none}
 .g-main .cle.onda-caja .cle-uy,.cle.onda-caja .cle-uy{color:var(--o-azul)}
-.cle-firma{display:flex;align-items:center;gap:6px;margin:12px 0 0;font-size:12px;font-weight:600;color:var(--quiet,#526070)}
+.cle-firma{display:flex;align-items:center;gap:6px;margin:12px 0 0;font-size:13px;font-weight:600;color:var(--quiet,#526070)}
 .cle-firma img{display:block;width:28px;height:26px;border-radius:7px}
 .estacion .g-main .cle.onda-caja a.b-cleach{color:var(--boton,#fffdf8)}
 /* Cleach se reconoce: raya fina en su verde, chips y una línea de la onda en su color */
@@ -606,3 +606,9 @@ html[data-radio="noche"] .cle.onda-caja{--cle-verde:#8FE4D2}
 .cle.onda-caja .o-ola-c{stroke:var(--cle-menta)}
 .cle.onda-caja .cle-firma{color:var(--cle-verde)}
 .cle-firma img{width:34px;height:31px}
+/* Flechas que ondulan, suave (cajas de la playa); quietas si el teléfono pide menos movimiento */
+@keyframes o-ondula{0%,100%{transform:translate(0,0)}25%{transform:translate(1.5px,-1.5px)}50%{transform:translate(3px,0)}75%{transform:translate(1.5px,1.5px)}}
+.b-tide span[aria-hidden],.cle-acciones a span[aria-hidden],.noct-acciones a span[aria-hidden],.ver-pasos b{display:inline-block;animation:o-ondula 2.6s ease-in-out infinite}
+.ver-pasos li:nth-child(2) b{animation-delay:.2s}.ver-pasos li:nth-child(3) b{animation-delay:.4s}.ver-pasos li:nth-child(4) b{animation-delay:.6s}.ver-pasos li:nth-child(5) b{animation-delay:.8s}
+.cle-firma{flex-wrap:wrap}
+@media(prefers-reduced-motion:reduce){.b-tide span[aria-hidden],.cle-acciones a span[aria-hidden],.noct-acciones a span[aria-hidden],.ver-pasos b{animation:none}}
