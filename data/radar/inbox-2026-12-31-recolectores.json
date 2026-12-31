@@ -1,0 +1,70 @@
+{
+  "schemaVersion": "1.0",
+  "project": "ONDA",
+  "generatedAt": "2026-12-31T17:49:50.863Z",
+  "generatedFrom": "recolectores-onda",
+  "ingestionStatus": "review-only",
+  "published": false,
+  "candidates": [
+    {
+      "key": "entraste-mitic-2027-01-06",
+      "title": "Mitic",
+      "date": "2027-01-06",
+      "venue": "",
+      "city": "Punta del Este",
+      "category": "Cultura",
+      "sourceUrl": "https://app.entraste.com/events/mitic",
+      "verificationStatus": "descubierto",
+      "publicationAllowed": false,
+      "notes": "23:59; recolector entraste; consulta 2026-12-31 14:49 UYT"
+    },
+    {
+      "key": "entraste-trilogy-2027-01-08",
+      "title": "Trilogy",
+      "date": "2027-01-08",
+      "venue": "",
+      "city": "Punta del Este",
+      "category": "Cultura",
+      "sourceUrl": "https://app.entraste.com/events/trilogy",
+      "verificationStatus": "descubierto",
+      "publicationAllowed": false,
+      "notes": "23:59; recolector entraste; consulta 2026-12-31 14:49 UYT"
+    },
+    {
+      "key": "entraste-trilogy-15-1-2027-01-15",
+      "title": "Trilogy 15.1",
+      "date": "2027-01-15",
+      "venue": "",
+      "city": "Punta del Este",
+      "category": "Cultura",
+      "sourceUrl": "https://app.entraste.com/events/trilogy-151",
+      "verificationStatus": "descubierto",
+      "publicationAllowed": false,
+      "notes": "23:59; recolector entraste; consulta 2026-12-31 14:49 UYT"
+    },
+    {
+      "key": "agenda-del-este-arde-by-jw-2027-2027-01-03",
+      "title": "Arde By JW 2027",
+      "date": "2027-01-03",
+      "venue": "Open Park",
+      "city": "Punta del Este",
+      "category": "Cultura",
+      "sourceUrl": "https://agendadeleste.com/evento/arde-by-jw-2027-20270103-2359",
+      "verificationStatus": "descubierto",
+      "publicationAllowed": false,
+      "notes": "23:59; recolector agenda-del-este; consulta 2026-12-31 14:49 UYT"
+    },
+    {
+      "key": "agenda-del-este-miss-monique-pde-2027-2027-01-04",
+      "title": "Miss Monique PDE 2027",
+      "date": "2027-01-04",
+      "venue": "Open Park",
+      "city": "Punta del Este",
+      "category": "Cultura",
+      "sourceUrl": "https://agendadeleste.com/evento/miss-monique-pde-2027-20270104-2300",
+      "verificationStatus": "descubierto",
+      "publicationAllowed": false,
+      "notes": "23:00; hasta 2027-01-05; recolector agenda-del-este; consulta 2026-12-31 14:49 UYT"
+    }
+  ]
+}

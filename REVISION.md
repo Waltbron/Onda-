@@ -1,6 +1,6 @@
 # ONDA · Tablero de revisión
 
-Actualizado: 30/12/2026, 23:31 (hora de Uruguay). Se rehace solo cada vez que corren los buscadores (07:10 y 19:10).
+Actualizado: 31/12/2026, 14:53 (hora de Uruguay). Se rehace solo cada vez que corren los buscadores (07:10 y 19:10).
 
 Nada de esta lista está publicado en enonda.app. Para cargar algo, decile a Claude cuál (por ejemplo: «cargá del tablero el 27/12 de Colyn»).
 
@@ -10,11 +10,10 @@ Son del MACA, que se carga solo, pero algo no cerró (fecha rara, posible duplic
 
 Nada con dudas por ahora.
 
-## Para revisar (42)
+## Para revisar (41)
 
 Planes que encontraron los buscadores y el radar en otras fuentes. Esperan tu visto bueno.
 
-- **30/12 · Corona Sunset** · 104 · [ver fuente](https://app.entraste.com/events/corona-sunset)
 - **31/12 · 2 Fiestas En Una Sola Noche** · Punta del Este · [ver fuente](https://app.entraste.com/events/2-fiestas-en-una-sola-noche)
 - **31/12 · Año Nuevo en el Mar · Punta del Este** · Puerto de Punta del Este · [ver fuente](https://agendadeleste.com/evento/ano-nuevo-en-el-mar-punta-del-este-20261231-1600)
 - **31/12 · Hot Since 82 NYE · La Finca & Fragment** · Medellín Polo Club & Cabalgatas · [ver fuente](https://agendadeleste.com/evento/hot-since-82-nye-20261231-2359)
@@ -25,11 +24,11 @@ Planes que encontraron los buscadores y el radar en otras fuentes. Esperan tu vi
 - **01/01 · Año Nuevo en el Mar · Punta del Este** · Puerto de Punta del Este · [ver fuente](https://agendadeleste.com/evento/ano-nuevo-en-el-mar-punta-del-este-20261231-1600)
 - **02/01 · Music On PDE 2027** · Open Park · [ver fuente](https://app.entraste.com/events/music-on-pde-2027)
 - **02/01 · Reggaeton & Hits** · Soho Punta del Este · [ver fuente](https://app.entraste.com/events/soho-pde)
-- **03/01 · PUNTA VERANO 2027 HUGEL CLOSING SEASON** · Manantiales Beach · [ver fuente](https://puntaverano.uy/)
-- **03/01 · PUNTA VERANO 2027 HUGEL CLOSING SEASON** · Narbona · [ver fuente](https://agendadeleste.com/evento/punta-verano-2027-hugel-closing-season-20270103-1900)
-- **03/01 · WELCOME PUNTA VERANO · PAQUETE DE EVENTOS** · Punta del Este · [ver fuente](https://agendadeleste.com/evento/welcome-punta-verano-package-20261228-0000)
 - **06/01 · ESTE ARTE 2027** · Pavilion VIK · [ver fuente](https://es.estearte.com/info)
+- **06/01 · Mitic** · Punta del Este · [ver fuente](https://app.entraste.com/events/mitic)
+- **08/01 · Trilogy** · Punta del Este · [ver fuente](https://app.entraste.com/events/trilogy)
 - **15/01 · Key Presenta Argy** · Open Park · [ver fuente](https://app.entraste.com/events/key-presenta-argy)
+- **15/01 · Trilogy 15.1** · Punta del Este · [ver fuente](https://app.entraste.com/events/trilogy-151)
 - **16/01 · Chamuyo Criollo / Pedido de Mano** · Parque Temático Pueblo Gaucho · [ver fuente](https://maldonado.gub.uy/sites/default/files/2026-12/Programa%20Pueblo%20Gaucho.pdf)
 - **16/01 · Santiago Castillo** · Arboretum Lussich · [ver fuente](https://maldonado.gub.uy/sites/default/files/2026-12/Programa%20Arboretum%20Verano%202027.pdf)
 - **17/01 · Dúo Qaramta / Entre Bombos y Guitarras / Dúo Coames** · Parque Temático Pueblo Gaucho · [ver fuente](https://maldonado.gub.uy/sites/default/files/2026-12/Programa%20Pueblo%20Gaucho.pdf)
