@@ -10,6 +10,7 @@ import {LANGS} from './idiomas-textos.mjs';
 import {CLEACH, CLEACH_LOGO, ETIQUETAS, FUENTES, PLAYAS, PLANES, CUIDADO, GUARDAVIDAS, HISTORIAS, FOTOS, FOTO_ZONA, FOTO_PLAYA, FOTO_PLAN} from './playas.mjs';
 import {PLAYAS_TX} from './playas-textos.mjs';
 import {estacionDe, estacionHead, estacionHeader} from './estaciones.mjs';
+import {FUEGOS_SLUGS} from './fuegos.mjs';
 
 const ROOT = path.resolve(path.dirname(new URL(import.meta.url).pathname), '..');
 const SITE = path.join(ROOT, 'site');
@@ -290,6 +291,8 @@ function newYearGuide(y) {
     title: `Año Nuevo ${y} en Punta del Este: fiestas del 31 y planes · ONDA`,
     lead: `Fiestas, réveillons y planes para despedir el año y recibir el ${y} en Punta del Este, La Barra, Manantiales, José Ignacio, Punta Ballena y Piriápolis, del 30 de diciembre al 2 de enero, con precio, edad y fuente.`,
     empty: 'Todavía no hay planes cargados para Año Nuevo. Mirá la agenda completa.',
+    // La guía de fuegos es de la noche del 31/12/2026: el enlace se va solo al otro día.
+    ...(TODAY <= '2026-12-31' ? {links: [['Fuegos de medianoche: dónde mirarlos →', '/fuegos-fin-de-ano-punta-del-este/']]} : {}),
     // Portada con la foto de la península (Wikimedia Commons, con su crédito).
     hero: {theme: 'ny', kicker: 'Guía ONDA · Del 30 de diciembre al 2 de enero', h1: `Fin de Año ${y} en el Este`,
       sub: 'Fiestas, sunsets y el primer finde del año, con lo que hay que saber antes de comprar.', go: 'Ver los planes',
@@ -301,7 +304,7 @@ function newYearGuide(y) {
       const usd = items.map(e => [...String(e.cost || '').matchAll(/USD\s?([\d.]+)/g)].map(m => +m[1].replace(/\./g, ''))).flat().filter(n => n > 0);
       return [
         [`¿Dónde recibir el ${y} en Punta del Este sin pagar entrada?`,
-          'La rambla de Playa Mansa es el lugar más concurrido para el brindis de las 12; la Brava y la zona del Puerto también se llenan. En el último Año Nuevo la Intendencia de Maldonado cambió los fuegos artificiales por un show de drones sobre la rambla. Si hay un festejo público este año, lo sumamos a la lista.'],
+          'La rambla de Playa Mansa es el lugar más concurrido para el brindis de las 12; la Brava y la zona del Puerto también se llenan. La Intendencia de Maldonado ya no organiza fuegos artificiales: los que se ven son de privados. En la guía de fuegos de ONDA está dónde mirarlos.'],
         ...(usd.length ? [[`¿Cuánto sale una fiesta de Año Nuevo en Punta del Este?`,
           `En las fiestas de esta lista con precio publicado, las entradas van de USD ${Math.min(...usd)} a USD ${Math.max(...usd)}. Muchas venden por lotes y suben de precio a medida que se agotan; varias incluyen barra libre.`]] : []),
         ['¿Hay ómnibus el 31 y el 1 de enero?',
@@ -598,6 +601,9 @@ if (import.meta.url === `file://${process.argv[1]}`) {
   const playaAlts = n => Object.keys(LANGS).map(k => ({hreflang: LANGS[k].hreflang, url: `${ORIGIN}/${guiaPlaya(k)}/${slugPlaya(n)}/`}));
   const urls = [...homeAlternates.map(a => ({loc: a.url, lastmod: TODAY, freq: 'daily', alternates: homeAlternates})),
     ...GUIDES.flatMap(g => guideAlternates(g.kind).map(a => ({loc: a.url, lastmod: TODAY, freq: 'daily', alternates: guideAlternates(g.kind)}))),
+    // Guía de fuegos de fin de año: páginas sueltas de scripts/fuegos.mjs; entran si existen.
+    ...Object.values(FUEGOS_SLUGS).filter(sl => TODAY <= '2027-01-02' && fs.existsSync(path.join(SITE, sl, 'index.html')))
+      .map(sl => ({loc: `${ORIGIN}/${sl}/`, lastmod: '2026-12-31', freq: 'daily'})),
     ...playasConPagina().flatMap(([, p]) => playaAlts(p[0]).map(a => ({loc: a.url, lastmod: TODAY, freq: 'daily', alternates: playaAlts(p[0])}))),
     ...fichas.map(e => ({loc: `${ORIGIN}/e/${e.id}/`, lastmod: /^\d{4}-\d{2}-\d{2}$/.test(e.checkedAt || '') ? e.checkedAt : TODAY, freq: 'weekly'}))];
   fs.writeFileSync(path.join(SITE, 'sitemap.xml'), `<?xml version="1.0" encoding="UTF-8"?>
