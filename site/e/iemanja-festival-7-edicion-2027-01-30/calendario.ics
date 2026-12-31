@@ -1,0 +1,25 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//ONDA//Agenda del Este//ES
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:iemanja-festival-7-edicion-2027-01-30@enonda.app
+DTSTAMP:20261230T120000Z
+DTSTART;VALUE=DATE:20270130
+DTEND;VALUE=DATE:20270204
+SUMMARY:Iemanjá Festival · 7ª edición
+LOCATION:La Vieja Escuela\, Ruta 10 km 260\, Oceanía del Polonio\, Rocha\,
+  Uruguay
+DESCRIPTION:Festival independiente de Portal Sandía: cinco días con elect
+ rónica orgánica\, bandas en vivo\, ritmos afro y tribales\, yoga\, ecsta
+ tic dance y temazcal. Con camping (llevá tu carpa)\, sin alcohol y apto p
+ ara familias. Cupo de unas 400 personas.\nHorario: 08:00 h\nPrecio: Full P
+ ass desde UYU 4.000 · Weekend Pass UYU 2.300 · Day Pass desde UYU 1.200 
+ · menores de 14 gratis\nFicha en ONDA: https://enonda.app/e/iemanja-festi
+ val-7-edicion-2027-01-30/\nConfirmá horario y entradas con el organizador
+  antes de salir.
+URL:https://enonda.app/e/iemanja-festival-7-edicion-2027-01-30/
+STATUS:CONFIRMED
+END:VEVENT
+END:VCALENDAR
