@@ -513,7 +513,7 @@ if(typeof document!=='undefined'){
  }
  // Playa: la hora del atardecer se calcula en el teléfono con la fecha del día.
  const sol=document.getElementById('sol-hoy');
- if(sol){const x=sun();sol.textContent=sunset(today());const r=document.getElementById('sol-sale');if(r)r.textContent=sunrise(today());const cer=document.getElementById('sol-ceremonia');if(cer){const t=sunset(today()),m=+t.slice(0,2)*60+ +t.slice(3)-15;cer.textContent=String(Math.floor(m/60)).padStart(2,'0')+':'+String(m%60).padStart(2,'0')}const l=document.getElementById('sol-dias');if(l)l.innerHTML=x.html}
+ if(sol){const x=sun();sol.textContent=sunset(today());const r=document.getElementById('sol-sale');if(r)r.textContent=sunrise(today());const cer=document.getElementById('sol-ceremonia');if(cer){const t=sunset(today()),m=+t.slice(0,2)*60+ +t.slice(3)-15;cer.textContent=String(Math.floor(m/60)).padStart(2,'0')+':'+String(m%60).padStart(2,'0')}const l=document.getElementById('sol-dias');if(l)l.innerHTML=x.html;const t=today(),mn=document.getElementById('sol-manana');if(mn)mn.textContent=sunset(new Date(Date.parse(t+'T12:00:00Z')+864e5).toISOString().slice(0,10));const lf=document.getElementById('luz-fecha');if(lf){const f=new Intl.DateTimeFormat(document.documentElement.lang||'es',{weekday:'short',day:'numeric',month:'short',timeZone:'UTC'}).format(new Date(t+'T12:00:00Z')).replace(/,/g,'');lf.textContent=f.charAt(0).toUpperCase()+f.slice(1)}}
  // Playa: los botones de perfil dejan a la vista solo las playas con esa etiqueta.
  const pf=document.getElementById('pl-filtro');
  if(pf){pf.hidden=false;pf.addEventListener('click',ev=>{const b=ev.target.closest('button');if(!b)return;const t=b.dataset.t;

@@ -175,3 +175,11 @@
  .teclas a{font-size:12.5px}
 }
 @media(prefers-reduced-motion:reduce){.dial-ring,.dial-wave{transition:none}.dial.held svg{transform:none}.spectrum{scroll-behavior:auto}}
+/* Clima sutil: microseñal junto al día sintonizado (pronóstico de MET Norway, ver clima.js). */
+.tuner-date .clima-micro{display:flex;align-items:center;gap:4px;margin-top:4px;font:600 11.5px/1.2 var(--sans);letter-spacing:.1px;color:var(--ink);white-space:nowrap;overflow:hidden}
+.tuner-date .clima-micro[hidden]{display:none}
+.tuner-date .clima-micro span{display:block;margin:0;font:inherit;letter-spacing:inherit;color:inherit;overflow:hidden;text-overflow:ellipsis}
+.clima-micro .clima-svg{flex:none;width:15px;height:15px}
+.compacto .tuner-date .clima-micro{display:none}
+.ci-sol{fill:#E47861}.ci-rayo{fill:none;stroke:#E47861;stroke-width:1.8;stroke-linecap:round}.ci-nube{fill:var(--boton,#fffdf8);stroke:var(--cobalt,#2559d9);stroke-width:1.7;stroke-linejoin:round}.ci-linea{fill:none;stroke:var(--cobalt,#2559d9);stroke-width:1.8;stroke-linecap:round}
+html[data-radio="noche"] .ci-sol{fill:#ff7869}html[data-radio="noche"] .ci-rayo{stroke:#ff7869}

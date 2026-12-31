@@ -130,6 +130,7 @@
       const far = selected && selected > addDays(today(), 300);
       meta.textContent = selected ? fmt(selected, far ? {month: 'short', year: 'numeric'} : {month: 'short'}).toLocaleUpperCase(locale) + ' · ' + plans(n) : T('con estos filtros');
       back.hidden = !selected || selected === days[0];
+      document.dispatchEvent(new CustomEvent('onda:dia', {detail: selected}));
       const index = Math.max(0, days.indexOf(selected));
       dial.setAttribute('aria-valuemin', '1');
       dial.setAttribute('aria-valuemax', String(Math.max(1, days.length)));

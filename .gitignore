@@ -6,3 +6,4 @@ node_modules/
 /tmp/
 engine/snapshots/
 output/
+site/data/clima.json

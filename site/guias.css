@@ -517,3 +517,40 @@ h2{font-size:20px;margin:28px 0 10px;padding-bottom:6px;border-bottom:2px solid 
 .g-main .cle .cle-uy,.cle .cle-uy{color:#BFF0E5;font-weight:700;font-size:14.5px;text-decoration:underline;text-underline-offset:3px}
 .cle-ola{position:absolute!important;left:0;right:0;bottom:0;width:100%;height:28px}
 @media(max-width:620px){.g-main .cle .cle-t,.cle .cle-t{font-size:23px}}
+/* Playa: clima sutil (banda de MET Norway) y «La última luz» */
+.clima-banda{display:flex;align-items:center;gap:12px;min-height:78px;box-sizing:border-box;margin:4px 0 10px;padding:10px 16px;border:1px solid var(--line,#dfdbd1);border-radius:16px;background:var(--boton,#fffdf8);color:var(--ink,#131b2c)}
+.clima-banda[hidden]{display:none}
+.clima-ico .clima-svg{display:block;width:42px;height:42px}
+.clima-temp{flex:none;font:400 38px/1 "DM Serif Display",Georgia,serif;letter-spacing:-1px}
+.clima-txt{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}
+.clima-lugar{font-size:13px;font-weight:700;color:var(--quiet,#526070)}
+.clima-cond{font-size:15.5px;line-height:1.2}
+.clima-fuente{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:2px 10px;font-size:12px;color:var(--quiet,#526070)}
+.g-main .clima-banda a{color:var(--cobalt,#2559d9);font-weight:700;text-decoration:none}
+.g-main .clima-banda .clima-inumet{margin-left:auto;font-size:12.5px;letter-spacing:.5px;white-space:nowrap}
+.luz{display:flex;flex-direction:column;background:var(--boton,#fffdf8);color:var(--ink,#131b2c);border:1px solid var(--line,#dfdbd1);--luz-cielo:#f6e8dc;--luz-sol:#e47861;--luz-azul:var(--cobalt,#2559d9)}
+html[data-radio="noche"] .luz{--luz-cielo:#26385c;--luz-sol:#ff7869}
+.luz-cab{display:flex;justify-content:space-between;align-items:baseline;gap:8px;margin:0 0 10px;font-size:13.5px}
+.luz-cab span:first-child{font-weight:800;letter-spacing:1.8px;text-transform:uppercase;color:var(--luz-azul)}
+.luz-cab span:last-child{color:var(--quiet,#526070)}
+.luz-arco{display:block;width:100%;height:auto;border-radius:12px;background:var(--luz-cielo)}
+.la-arco{fill:none;stroke:var(--luz-azul);stroke-width:1.6;stroke-dasharray:4 5;stroke-linecap:round}
+.la-sale{fill:none;stroke:var(--luz-sol);stroke-width:1.8}
+.la-sol{fill:var(--luz-sol)}
+.la-horizonte{fill:none;stroke:var(--luz-azul);stroke-width:1.8}
+.la-ola{fill:none;stroke:var(--luz-azul);stroke-width:1.4;opacity:.55}
+.luz-horas{display:flex;justify-content:space-between;gap:12px;margin:12px 4px 2px}
+.luz-horas span{display:flex;flex-direction:column}
+.luz-horas span:last-child{text-align:right}
+.luz-horas small{font-size:12px;font-weight:800;letter-spacing:1.4px;text-transform:uppercase;color:var(--quiet,#526070)}
+.luz-horas b{font:400 42px/1.05 "DM Serif Display",Georgia,serif;letter-spacing:-.5px}
+.luz-dias summary{display:flex;justify-content:space-between;gap:8px;padding:8px 0 4px;list-style:none;cursor:pointer;font-size:14px;color:var(--quiet,#526070)}
+.luz-dias summary::-webkit-details-marker{display:none}
+.luz-dias summary b{font-weight:700;color:var(--ink,#131b2c)}
+.luz-mas{color:var(--luz-azul);font-weight:700}
+.luz-dias[open] .luz-mas span{display:inline-block;transform:rotate(90deg)}
+.luz .ph-dias{margin:6px 0 2px}
+.luz .ph-nota{margin:10px 0 0;font-size:13.5px;color:var(--quiet,#526070)}
+@media(max-width:620px){.luz-horas b{font-size:38px}.clima-banda{gap:10px;padding:10px 14px}.clima-temp{font-size:34px}.clima-ico .clima-svg{width:36px;height:36px}}
+.ci-sol{fill:#E47861}.ci-rayo{fill:none;stroke:#E47861;stroke-width:1.8;stroke-linecap:round}.ci-nube{fill:var(--boton,#fffdf8);stroke:var(--cobalt,#2559d9);stroke-width:1.7;stroke-linejoin:round}.ci-linea{fill:none;stroke:var(--cobalt,#2559d9);stroke-width:1.8;stroke-linecap:round}
+html[data-radio="noche"] .ci-sol{fill:#ff7869}html[data-radio="noche"] .ci-rayo{stroke:#ff7869}

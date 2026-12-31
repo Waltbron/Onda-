@@ -91,6 +91,7 @@ const PLAYA_ES = {kicker: 'Guía ONDA · Verano en el Este', fotosTexto: 'Las fo
   sugeridas: 'Para eso, te sugerimos', verTodas: 'Ver todas las playas con eso', cuidado: 'Cuidemos la playa',
   cuidadoAyuda: 'La playa es de todos y la vamos a seguir usando. Cinco cosas simples que hacen la diferencia.',
   noct: 'Esta noche, el mar se prende', noctCon: 'Con', noctTexto: 'Algunas olas brillan azul en la oscuridad. Mirá dónde vieron noctilucas en el mapa colaborativo de NoctilucasUY. Gratis.',
+  luz: 'La última luz', luzSale: 'Amanecer', luzPuesta: 'Puesta del sol', luzManana: 'Mañana', luzDias: 'Próximos días',
   cleachT: '¿Bandera roja o mar planchado?', cleachTexto: 'Vos elegís el plan; Cleach te cuenta cómo está el mar antes de salir, playa por playa.',
   cleachDatos: ['Olas', 'Viento', 'Temperatura', 'Índice UV', 'Avisos de la gente'], cleachTip: 'En su mapa aparecen los avisos recientes de la gente, como bandera roja o mucho viento.',
   cleachMapa: 'Ver el mapa de playas', cleachUy: 'Playas de Uruguay',
@@ -100,6 +101,7 @@ const PLAYA_EXTRA = {
     sugeridas: 'For that, we suggest', verTodas: 'See every beach with that', cuidado: 'Take care of the beach',
     cuidadoAyuda: 'The beach belongs to everyone and we will keep using it. Five simple things that make a difference.',
     noct: 'Tonight, the sea lights up', noctCon: 'With', noctTexto: 'Some waves glow blue in the dark. See where people spotted noctilucas on the NoctilucasUY community map. Free.',
+    luz: 'The last light', luzSale: 'Sunrise', luzPuesta: 'Sunset', luzManana: 'Tomorrow', luzDias: 'Next days',
     cleachT: 'Red flag or glassy sea?', cleachTexto: 'You pick the plan; Cleach tells you what the sea is like before you go, beach by beach.',
     cleachDatos: ['Waves', 'Wind', 'Temperature', 'UV index', "People's reports"], cleachTip: "Its map shows people's recent reports, like a red flag or strong wind.",
     cleachMapa: 'See the beach map', cleachUy: 'Uruguay beaches',
@@ -108,6 +110,7 @@ const PLAYA_EXTRA = {
     sugeridas: 'Para isso, sugerimos', verTodas: 'Ver todas as praias com isso', cuidado: 'Cuidemos da praia',
     cuidadoAyuda: 'A praia é de todos e vamos continuar usando. Cinco coisas simples que fazem a diferença.',
     noct: 'Esta noite, o mar acende', noctCon: 'Com', noctTexto: 'Algumas ondas brilham azul no escuro. Veja onde viram noctilucas no mapa colaborativo do NoctilucasUY. Grátis.',
+    luz: 'A última luz', luzSale: 'Nascer do sol', luzPuesta: 'Pôr do sol', luzManana: 'Amanhã', luzDias: 'Próximos dias',
     cleachT: 'Bandeira vermelha ou mar liso?', cleachTexto: 'Você escolhe o programa; o Cleach conta como está o mar antes de sair, praia por praia.',
     cleachDatos: ['Ondas', 'Vento', 'Temperatura', 'Índice UV', 'Avisos das pessoas'], cleachTip: 'No mapa aparecem os avisos recentes das pessoas, como bandeira vermelha ou muito vento.',
     cleachMapa: 'Ver o mapa de praias', cleachUy: 'Praias do Uruguai',
@@ -143,6 +146,12 @@ ${foto('puerto', lang, 'pl-hero-foto', {eager: true, sizes: '100vw'})}
 </section>
 `;
 }
+// «La última luz»: fecha corta del día de referencia («Mié 30 dic.») y el día siguiente.
+const diaSiguiente = ymd => new Date(Date.parse(ymd + 'T12:00:00Z') + 864e5).toISOString().slice(0, 10);
+function fechaCorta(ymd, lang) {
+  const f = new Intl.DateTimeFormat({es: 'es-UY', en: 'en-US', pt: 'pt-BR'}[lang] || 'es-UY', {weekday: 'short', day: 'numeric', month: 'short', timeZone: 'UTC'}).format(new Date(ymd + 'T12:00:00Z')).replace(/,/g, '');
+  return f.charAt(0).toUpperCase() + f.slice(1);
+}
 function beachIntro(ref, lang = 'es') {
   const X = lang === 'es' ? null : PLAYAS_TX[lang];
   const U = {...PLAYA_ES, ...(X ? X.ui : {}), ...(PLAYA_EXTRA[lang] || {})};
@@ -163,7 +172,8 @@ ${tags(t).length ? `<p class="pl-tags">${tags(t).map(k => `<span class="t-${k}">
   const fuentesDe = PLAYAS.flatMap(([, l]) => l).filter(p => p[4].length || HISTORIAS[p[0]])
     .map(p => `<li><b>${esc(tx('nombres', p[0]))}:</b> ${[...p[4].map(f => [fl(f, X), FUENTES[f][1]]), ...(HISTORIAS[p[0]]?.fuentes || [])].map(([t, u]) => `<a href="${esc(u)}" rel="nofollow noopener">${esc(t)}</a>`).join(', ')}</li>`).join('');
   const planesTx = X ? X.planes : PLANES;
-  return `<section class="ph">
+  return `<div class="clima-banda" id="clima-banda" aria-live="polite" hidden></div>
+<section class="ph">
 <div class="ph-cleach cle"><p class="ph-credito">${credito}</p>
 <h2 class="cle-t">${esc(U.cleachT)}</h2>
 <p class="ph-texto">${esc(U.cleachTexto)}</p>
@@ -171,8 +181,11 @@ ${tags(t).length ? `<p class="pl-tags">${tags(t).map(k => `<span class="t-${k}">
 <p class="cle-tip">${esc(U.cleachTip)}</p>
 <p class="cle-acciones"><a class="b-cleach" href="${CLEACH}/mapa" target="_blank" rel="noopener">${esc(U.cleachMapa)} <span aria-hidden="true">↗</span></a> <a class="cle-uy" href="${CLEACH}/destino/uruguay/" target="_blank" rel="noopener">${esc(U.cleachUy)} <span aria-hidden="true">↗</span></a></p>
 <svg class="cle-ola" viewBox="0 0 400 40" preserveAspectRatio="none" aria-hidden="true"><path fill="#8FE4D2" fill-opacity=".18" d="M0 22 C50 8 90 8 140 20 S230 34 280 20 S360 6 400 16 L400 40 L0 40Z"/><path fill="none" stroke="#8FE4D2" stroke-opacity=".55" stroke-width="2" d="M0 22 C50 8 90 8 140 20 S230 34 280 20 S360 6 400 16"/></svg></div>
-<div class="ph-sol"><p class="ph-sol-hoy"><span><small>${esc(U.amanece)}</small><b id="sol-sale">${esc(GL.sunrise(ref))}</b></span><span><small>${esc(U.sePone)}</small><b id="sol-hoy">${esc(GL.sunset(ref))}</b></span></p>
-<ol class="ph-dias" id="sol-dias">${sun.html}</ol>
+<div class="luz"><p class="luz-cab"><span>${esc(U.luz)}</span> <span id="luz-fecha">${esc(fechaCorta(ref, lang))}</span></p>
+<svg class="luz-arco" viewBox="0 0 320 100" aria-hidden="true"><path class="la-arco" fill="none" stroke="#2559d9" stroke-width="1.6" stroke-dasharray="4 5" d="M29 74Q160-38 279 74"/><path class="la-sale" fill="none" stroke="#e47861" stroke-width="1.8" d="M22 74a7 7 0 0 1 14 0"/><path class="la-sol" fill="#e47861" d="M262 74a17 17 0 0 1 34 0z"/><path class="la-horizonte" fill="none" stroke="#2559d9" stroke-width="1.8" d="M14 74h292"/><path class="la-ola" fill="none" stroke="#2559d9" stroke-width="1.4" opacity=".55" d="M0 84c40-5 80 5 120 0s80-5 120 0 60 4 80 1"/><path class="la-ola" fill="none" stroke="#2559d9" stroke-width="1.4" opacity=".55" d="M0 94c40-5 80 5 120 0s80-5 120 0 60 4 80 1"/></svg>
+<p class="luz-horas"><span><small>${esc(U.luzSale)}</small><b id="sol-sale">${esc(GL.sunrise(ref))}</b></span><span><small>${esc(U.luzPuesta)}</small><b id="sol-hoy">${esc(GL.sunset(ref))}</b></span></p>
+<details class="luz-dias"><summary><span>${esc(U.luzManana)} · <b id="sol-manana">${esc(GL.sunset(diaSiguiente(ref)))}</b></span><span class="luz-mas">${esc(U.luzDias)} <span aria-hidden="true">›</span></span></summary>
+<ol class="ph-dias" id="sol-dias">${sun.html}</ol></details>
 <p class="ph-nota">${esc(U.nota)}</p></div>
 </section>
 <aside class="noct" aria-labelledby="noct-t"><p class="noct-con">${esc(U.noctCon)} <img src="/assets/noctilucasuy-logo.webp" alt="" width="40" height="40" loading="lazy" decoding="async"> <b>NoctilucasUY</b></p>
@@ -439,10 +452,10 @@ ${g.kind === 'playa' || g.hero?.theme === 'ny' ? '<link rel="preload" as="image"
 <link rel="icon" type="image/svg+xml" href="/favicon.svg">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&display=swap">
-<link rel="stylesheet" href="/guias.css?v=pl5c">
+<link rel="stylesheet" href="/guias.css?v=pl6a">
 ${estacionDe(g.kind) ? estacionHead() : ''}<script type="application/ld+json">${JSON.stringify(ld).replace(/</g, '\\u003c')}</script>
 ${faqLd ? `<script type="application/ld+json">${JSON.stringify(faqLd).replace(/</g, '\\u003c')}</script>\n` : ''}
-${pack ? `<script>${pack}</script>\n` : ''}${g.hero ? '<script src="/share.js" defer></script>\n' : ''}<script src="/guias.js" defer></script>
+${pack ? `<script>${pack}</script>\n` : ''}${g.hero ? '<script src="/share.js" defer></script>\n' : ''}${g.kind === 'playa' ? '<script src="/clima.js" defer></script>\n' : ''}<script src="/guias.js" defer></script>
 <script src="/sw-register.js" defer></script>
 </head>
 <body${g.hero ? ` class="${g.hero.theme === 'ny' ? 'g-ny' : 'g-fest estacion'}"` : g.kind === 'agenda' ? ' class="g-agenda"' : g.kind === 'playa' ? ' class="g-playa estacion"' : g.kind === 'candlelight' ? ' class="g-candle estacion"' : ''}>
@@ -524,7 +537,7 @@ ${alts.map(a => `<link rel="alternate" hreflang="${a.hreflang}" href="${a.url}">
 <link rel="icon" type="image/svg+xml" href="/favicon.svg">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&display=swap">
-<link rel="stylesheet" href="/guias.css?v=pl5c">
+<link rel="stylesheet" href="/guias.css?v=pl6a">
 ${estacionHead()}<script type="application/ld+json">${JSON.stringify(ld).replace(/</g, '\\u003c')}</script>
 <script src="/sw-register.js" defer></script>
 </head>
