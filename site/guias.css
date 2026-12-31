@@ -611,3 +611,6 @@ html[data-radio="noche"] .cle.onda-caja{--cle-verde:#8FE4D2}
 .g-main .cle.onda-caja .b-cleach,.estacion .g-main .cle.onda-caja a.b-cleach{background:#E3F6F1;color:#0B5F57;border:1.5px solid #6FD8C3}
 html[data-radio="noche"] .g-main .cle.onda-caja .b-cleach,html[data-radio="noche"] .estacion .g-main .cle.onda-caja a.b-cleach{background:rgba(143,228,210,.14);color:#BFF0E5;border-color:#8FE4D2}
 .ver-pasos b{font-family:"ONDA Flechas",system-ui,sans-serif}
+/* Regla de botones: lo de ONDA en azul lleno; el que lleva a la web de un aliado, en su color suave. Tidespots usa azul (su acento) */
+.g-main .tide:not(.sail) .b-tide{background:#E8EEFC;color:#1A3FA8;border:1.5px solid var(--o-azul)}
+html[data-radio="noche"] .g-main .tide:not(.sail) .b-tide{background:rgba(146,180,255,.14);color:#DCE6FF}
