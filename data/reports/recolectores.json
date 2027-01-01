@@ -1,8 +1,8 @@
 {
-  "generadoEn": "2027-01-01T02:38:35.474Z",
-  "hoy": "2026-12-31",
+  "generadoEn": "2027-01-01T18:06:21.618Z",
+  "hoy": "2027-01-01",
   "modo": "recoleccion",
-  "nuevas": 2,
+  "nuevas": 12,
   "publicadas": [],
   "conDudas": [],
   "recolectores": [
@@ -10,18 +10,18 @@
       "id": "entraste",
       "nombre": "Entraste",
       "robots": "allow: /",
-      "encontradas": 21,
-      "fueraDeZona": 15,
+      "encontradas": 18,
+      "fueraDeZona": 12,
       "rechazadas": 0,
       "errores": [],
-      "paginas": 39
+      "paginas": 32
     },
     {
       "id": "mientrada",
       "nombre": "MiEntrada",
       "robots": "no blocking rule",
-      "encontradas": 1,
-      "fueraDeZona": 9,
+      "encontradas": 3,
+      "fueraDeZona": 7,
       "rechazadas": 0,
       "errores": [],
       "paginas": 11
@@ -50,7 +50,7 @@
       "id": "agenda-del-este",
       "nombre": "Agenda del Este",
       "robots": "allow: /",
-      "encontradas": 25,
+      "encontradas": 26,
       "fueraDeZona": 0,
       "rechazadas": 0,
       "errores": [],

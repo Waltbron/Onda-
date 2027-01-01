@@ -1,6 +1,6 @@
 # ONDA · Tablero de revisión
 
-Actualizado: 31/12/2026, 23:41 (hora de Uruguay). Se rehace solo cada vez que corren los buscadores (07:10 y 19:10).
+Actualizado: 01/01/2027, 15:09 (hora de Uruguay). Se rehace solo cada vez que corren los buscadores (07:10 y 19:10).
 
 Nada de esta lista está publicado en enonda.app. Para cargar algo, decile a Claude cuál (por ejemplo: «cargá del tablero el 27/12 de Colyn»).
 
@@ -10,17 +10,10 @@ Son del MACA, que se carga solo, pero algo no cerró (fecha rara, posible duplic
 
 Nada con dudas por ahora.
 
-## Para revisar (43)
+## Para revisar (41)
 
 Planes que encontraron los buscadores y el radar en otras fuentes. Esperan tu visto bueno.
 
-- **31/12 · 2 Fiestas En Una Sola Noche** · Punta del Este · [ver fuente](https://app.entraste.com/events/2-fiestas-en-una-sola-noche)
-- **31/12 · Año Nuevo en el Mar · Punta del Este** · Puerto de Punta del Este · [ver fuente](https://agendadeleste.com/evento/ano-nuevo-en-el-mar-punta-del-este-20261231-1600)
-- **31/12 · Hot Since 82 NYE · La Finca & Fragment** · Medellín Polo Club & Cabalgatas · [ver fuente](https://agendadeleste.com/evento/hot-since-82-nye-20261231-2359)
-- **31/12 · LA TM - NEW YEARS EVE - PDE NARBONA 31.12** · Narbona PDE · [ver fuente](https://www.passline.com/eventos/la-tm-new-years-eve-pde-narbona-3112)
-- **31/12 · Montoya NYE · Año Nuevo 2027** · Montoya Beach · Playa Montoya · [ver fuente](https://agendadeleste.com/evento/montoya-nye-ano-nuevo-2027-20261231-2359)
-- **31/12 · Sensation New Years Eve · #GetTheKey** · 104 · [ver fuente](https://agendadeleste.com/evento/sensation-new-years-eve-20261231-2359)
-- **31/12 · Torneos semanales de poker** · Poker Room · [ver fuente](https://agendadeleste.com/evento/torneos-semanales-de-poker-20261231-2000)
 - **01/01 · Año Nuevo en el Mar · Punta del Este** · Puerto de Punta del Este · [ver fuente](https://agendadeleste.com/evento/ano-nuevo-en-el-mar-punta-del-este-20261231-1600)
 - **02/01 · FRONTEO YACHT PARTY OPEN SUMMER** · Isla Gorriti · [ver fuente](https://www.mientrada.com.uy/evento/fronteo-yacht-party-open-summer-31026)
 - **02/01 · Music On PDE 2027** · Open Park · [ver fuente](https://app.entraste.com/events/music-on-pde-2027)
@@ -28,7 +21,12 @@ Planes que encontraron los buscadores y el radar en otras fuentes. Esperan tu vi
 - **05/01 · Torneos semanales de poker** · Poker Room · [ver fuente](https://agendadeleste.com/evento/torneos-semanales-de-poker-20270105-2000)
 - **06/01 · ESTE ARTE 2027** · Pavilion VIK · [ver fuente](https://es.estearte.com/info)
 - **06/01 · Mitic** · Punta del Este · [ver fuente](https://app.entraste.com/events/mitic)
+- **07/01 · SOMOS Phonetec** · Ruta 104 · [ver fuente](https://agendadeleste.com/evento/somos-phonetec-20270107-2359)
+- **07/01 · Torneos semanales de poker** · Poker Room · [ver fuente](https://agendadeleste.com/evento/torneos-semanales-de-poker-20270107-2000)
+- **08/01 · MART 2027 – Feria Internacional de Arte Contemporáneo** · Centro de Convenciones de Punta del Este · [ver fuente](https://agendadeleste.com/evento/mart-2027-feria-internacional-de-arte-contemporaneo-20270107-0000)
 - **08/01 · Trilogy** · Punta del Este · [ver fuente](https://app.entraste.com/events/trilogy)
+- **09/01 · MART 2027 – Feria Internacional de Arte Contemporáneo** · Centro de Convenciones de Punta del Este · [ver fuente](https://agendadeleste.com/evento/mart-2027-feria-internacional-de-arte-contemporaneo-20270107-0000)
+- **10/01 · GLOW PUNTA · SUNSET SESIÓN 10.01** · Puerto Punta del Este · [ver fuente](https://www.mientrada.com.uy/evento/glow-punta-middot-sunset-sesion-1001-30930)
 - **15/01 · Key Presenta Argy** · Open Park · [ver fuente](https://app.entraste.com/events/key-presenta-argy)
 - **15/01 · Trilogy 15.1** · Punta del Este · [ver fuente](https://app.entraste.com/events/trilogy-151)
 - **16/01 · Chamuyo Criollo / Pedido de Mano** · Parque Temático Pueblo Gaucho · [ver fuente](https://maldonado.gub.uy/sites/default/files/2026-12/Programa%20Pueblo%20Gaucho.pdf)
