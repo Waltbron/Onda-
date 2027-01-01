@@ -1,13 +1,13 @@
 {
-  "fecha": "2026-12-31",
-  "revisadas": 129,
-  "ok": 129,
+  "fecha": "2027-01-01",
+  "revisadas": 121,
+  "ok": 121,
   "quitadas": [],
   "fallasSeguidas": {},
   "redCaida": false,
   "urlsRotas": [],
-  "tarjetasVigentes": 239,
-  "conFotoPropia": 129,
-  "conGenerica": 110,
+  "tarjetasVigentes": 233,
+  "conFotoPropia": 121,
+  "conGenerica": 112,
   "aviso": null
 }
