@@ -1,7 +1,7 @@
 {
   "schemaVersion": "1.0",
   "project": "ONDA",
-  "generatedAt": "2026-12-31T17:49:50.863Z",
+  "generatedAt": "2027-01-01T02:38:35.474Z",
   "generatedFrom": "recolectores-onda",
   "ingestionStatus": "review-only",
   "published": false,
@@ -65,6 +65,30 @@
       "verificationStatus": "descubierto",
       "publicationAllowed": false,
       "notes": "23:00; hasta 2027-01-05; recolector agenda-del-este; consulta 2026-12-31 14:49 UYT"
+    },
+    {
+      "key": "mientrada-fronteo-yacht-party-open-summer-2027-01-02",
+      "title": "FRONTEO YACHT PARTY OPEN SUMMER",
+      "date": "2027-01-02",
+      "venue": "Isla Gorriti",
+      "city": "Punta del Este",
+      "category": "Cultura",
+      "sourceUrl": "https://www.mientrada.com.uy/evento/fronteo-yacht-party-open-summer-31026",
+      "verificationStatus": "descubierto",
+      "publicationAllowed": false,
+      "notes": "16:00; hasta 2027-01-09; recolector mientrada; consulta 2026-12-31 23:38 UYT"
+    },
+    {
+      "key": "agenda-del-este-torneos-semanales-de-poker-2027-01-05",
+      "title": "Torneos semanales de poker",
+      "date": "2027-01-05",
+      "venue": "Poker Room",
+      "city": "Punta del Este",
+      "category": "Cultura",
+      "sourceUrl": "https://agendadeleste.com/evento/torneos-semanales-de-poker-20270105-2000",
+      "verificationStatus": "descubierto",
+      "publicationAllowed": false,
+      "notes": "20:00; recolector agenda-del-este; consulta 2026-12-31 23:38 UYT"
     }
   ]
 }
