@@ -1,6 +1,6 @@
 {
   "version": "3.0",
-  "at": "2026-12-31T18:55:46.683Z",
+  "at": "2027-01-01T03:54:49.298Z",
   "mode": "live",
   "status": "ok",
   "activeConnectors": 2,
@@ -58,13 +58,13 @@
     {
       "type": "pending-review",
       "sourceId": "idm-actividades",
-      "id": "travesia-a-nado-a-isla-gorriti-2027-01-09",
+      "id": "son-de-sierra-2027-01-09",
       "why": "publicación no autorizada"
     },
     {
       "type": "pending-review",
       "sourceId": "idm-actividades",
-      "id": "son-de-sierra-2027-01-09",
+      "id": "travesia-a-nado-a-isla-gorriti-2027-01-09",
       "why": "publicación no autorizada"
     },
     {

@@ -3,6 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="tdm-reservation" content="1">
+<!-- © ONDA · enonda.app. Prohibido copiar, extraer con bots (scraping), republicar o usar para entrenar IA sin autorización escrita. Google puede indexarlo. https://enonda.app/condiciones/ -->
 <meta name="theme-color" content="#FAF7EF">
 <title>Tócame, con amor · Ballet Nacional del Sodre · mar 22 dic · Manantiales · ONDA</title>
 <meta name="description" content="mar 22 dic · 20:30 h · Parque MACA, Manantiales · Gratis · requiere reserva. El BNS al aire libre en el parque del MACA. Entrada gratuita con reserva.">
@@ -26,36 +28,46 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=DM+Serif+Display&display=swap">
 <link rel="stylesheet" href="/guias.css">
+<script>window.ondaModoHora=function(){var h=+new Intl.DateTimeFormat('en-US',{timeZone:'America/Montevideo',hour:'2-digit',hourCycle:'h23'}).format(new Date());return h>=7&&h<20?'dia':'noche'};(function(){var r=document.documentElement;function guardado(){var m;try{m=localStorage.getItem('onda-modo')}catch(e){}return m==='dia'||m==='noche'?m:ondaModoHora()}r.dataset.radio=guardado();document.addEventListener('DOMContentLoaded',function(){var b=document.getElementById('modoBtn'),t=document.querySelector('meta[name="theme-color"]');function p(){var n=r.dataset.radio==='noche',l=b.getAttribute(n?'data-dia':'data-noche');b.setAttribute('aria-label',l);b.title=l;if(t)t.content=n?'#101a2d':'#FAF7EF'}if(!b)return;b.addEventListener('click',function(){var n=r.dataset.radio==='noche'?'dia':'noche';r.dataset.radio=n;try{n===ondaModoHora()?localStorage.removeItem('onda-modo'):localStorage.setItem('onda-modo',n)}catch(e){}p()});document.addEventListener('visibilitychange',function(){if(!document.hidden){r.dataset.radio=guardado();p()}});p()})})()</script>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700;9..40,800&display=swap">
+<link rel="stylesheet" href="/radio-temas.css?v=se1">
+<link rel="stylesheet" href="/estaciones.css?v=se1">
+<link rel="stylesheet" href="/ficha.css?v=fl1">
 </head>
-<body>
+<body class="estacion g-plan">
 <header class="g-header">
 <a class="wordmark" href="/" aria-label="ONDA, inicio"><img src="/favicon.svg" alt="" width="34" height="34"><span aria-hidden="true">NDA</span></a>
-<nav aria-label="Guías"><a href="/que-hacer-hoy-punta-del-este/">Hoy</a><a href="/que-hacer-este-finde-maldonado-punta-del-este/">Este finde</a><a href="/planes-gratis-maldonado/">Gratis</a><a href="/agenda-punta-del-este-maldonado/">Agenda</a></nav>
+<a class="est-agenda" href="/#agenda"><span aria-hidden="true">‹</span> Agenda</a>
+<nav class="lang-switch" aria-label="Idioma"></nav>
+<button type="button" class="modo" id="modoBtn" aria-label="Modo noche" data-dia="Modo día" data-noche="Modo noche"><svg class="luna" viewBox="0 0 24 24" width="17" height="17" fill="currentColor" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5Z"/></svg><svg class="sol" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M19.1 4.9l-1.8 1.8M6.7 17.3l-1.8 1.8"/></svg></button>
 </header>
+<nav class="est-teclas" aria-label="Accesos"><a href="/playas-punta-del-este/" data-est="pl">La playa hoy</a><a href="/festival-medio-y-medio-punta-ballena/" data-est="mm">Medio y Medio</a><a href="/candlelight-punta-del-este/" data-est="cl">Candlelight</a></nav>
 <main class="g-main g-ficha">
 <figure class="f-visual poster"><img class="onda-photo" src="https://rpkaoge9ezlmn1ek.public.blob.vercel-storage.com/flyers/ballet-nacional-sodre-330-4x5-instagram-Lbr7OJ7w5uKlCCcK39DFnGjASGa7mn.png" alt="Afiche de «Tócame, con amor · Ballet Nacional del Sodre»" onerror="this.parentNode.remove()"><figcaption><a href="https://entradas.macamuseo.org/evento/ballet-nacional-sodre" rel="nofollow noopener" target="_blank">Imagen: MACA · agenda oficial</a></figcaption></figure>
 <p class="f-kicker">Cultura · Manantiales</p>
 <h1>Tócame, con amor · Ballet Nacional del Sodre</h1>
 <p class="lead">El BNS al aire libre en el parque del MACA. Entrada gratuita con reserva.</p>
-<div class="f-grid">
-<div><strong>Fecha</strong>mar 22 dic</div>
-<div><strong>Hora</strong>20:30 h</div>
-<div><strong>Lugar</strong>Parque MACA, Manantiales</div>
-<div><strong>Precio</strong>Gratis · requiere reserva</div>
-</div>
+<section class="fl" aria-label="El plan">
+<svg class="fl-dibujo" viewBox="0 0 72 48" aria-hidden="true"><g fill="none" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"><path class="fl-coral" d="M24 30a12 12 0 0 1 24 0M36 10v-5M20 16l-3-3M52 16l3-3"/><path class="fl-azul" d="M4 36c8-4 16 4 24 0s16-4 24 0 12 2 16 0M14 43c7-3 14 3 22 0s14-3 22 0"/></g></svg><dl>
+<div class="fl-fecha"><dt>Fecha</dt><dd class="fl-dato"><b>22</b> <span>mar · dic</span></dd></div>
+<div><dt>Hora</dt><dd class="fl-dato">20:30 h</dd></div>
+<div><dt>Lugar</dt><dd class="fl-dato">Parque MACA, Manantiales</dd><dd class="fl-accion"><a href="https://www.google.com/maps/search/?api=1&amp;query=Parque%20MACA%2C%20Manantiales%2C%20Maldonado%2C%20Uruguay" rel="nofollow noopener" target="_blank">Cómo llegar ↗</a></dd></div>
+<div><dt>Precio</dt><dd class="fl-dato">Gratis · requiere reserva</dd></div>
+</dl>
+<svg class="fl-olas" viewBox="0 0 400 20" preserveAspectRatio="none" aria-hidden="true"><path class="fl-coral" fill="none" stroke-width="1.2" vector-effect="non-scaling-stroke" d="M0 9c40-6 80 6 120 0s80-6 120 0 80 6 120 0 30-3 40-3"/><path class="fl-azul" fill="none" stroke-width="1" vector-effect="non-scaling-stroke" d="M0 14c40-5 80 5 120 0s80-5 120 0 80 5 120 0 30-3 40-3"/></svg>
+</section>
 <p class="empty">Este plan ya pasó. Mirá qué hay en la agenda.</p>
-<p class="f-note"><strong>Antes de salir:</strong> Agenda oficial del MACA: al aire libre, en el parque. La reserva no es la entrada: el código QR llega por correo al confirmar la asistencia. La obra «Tócame, con amor» figura en Estilo Punta. · Si es al aire libre, consultá el pronóstico.</p>
 <div class="f-links">
 
 
-<a href="https://www.google.com/maps/search/?api=1&amp;query=Parque%20MACA%2C%20Manantiales%2C%20Maldonado%2C%20Uruguay" rel="nofollow noopener" target="_blank">Cómo llegar ↗</a>
 <a href="https://entradas.macamuseo.org/evento/ballet-nacional-sodre" rel="nofollow noopener" target="_blank">Fuente original ↗</a>
+<a class="more" href="/?plan=tocame-con-amor-ballet-nacional-del-sodre-2026-12-22">Ver en la agenda de ONDA</a>
 </div>
-<details class="seguir"><summary>Seguir MACA</summary><p>Sus planes próximos y los nuevos te aparecen solos en el calendario del celular.</p><p class="seguir-acciones"><a href="webcal://enonda.app/lugar/maca.ics" rel="nofollow">iPhone, Mac u Outlook</a><a href="https://calendar.google.com/calendar/render?cid=webcal%3A%2F%2Fenonda.app%2Flugar%2Fmaca.ics" rel="nofollow noopener" target="_blank">Google Calendar ↗</a></p><p class="seguir-ayuda">En Google los planes nuevos pueden tardar hasta un día en aparecer. Para dejar de seguirlo, borrás el calendario «ONDA · MACA».</p></details>
-<p class="f-source">Fuente: MACA · reservas oficiales. La publicación original es la referencia para reprogramaciones, suspensión o cambios de precio. ONDA no vende entradas.</p>
-<div class="f-links"><a class="more" href="/?plan=tocame-con-amor-ballet-nacional-del-sodre-2026-12-22">Ver en la agenda de ONDA</a></div>
+<p class="f-note"><strong>Antes de salir:</strong> Agenda oficial del MACA: al aire libre, en el parque. La reserva no es la entrada: el código QR llega por correo al confirmar la asistencia. La obra «Tócame, con amor» figura en Estilo Punta. · Si es al aire libre, consultá el pronóstico.</p>
+<p class="f-source">Fuente: MACA · reservas oficiales. ONDA no vende entradas.</p>
 
 </main>
-<footer class="g-footer"><p><a href="/">ONDA</a>, la agenda de Punta del Este, Maldonado y alrededores. Confirmá horario y precio en la fuente antes de salir.</p></footer>
+<script src="/clima.js" defer></script>
+<footer class="g-footer"><nav class="f-guias" aria-label="Guías"><a href="/que-hacer-hoy-punta-del-este/">Hoy</a><a href="/que-hacer-este-finde-maldonado-punta-del-este/">Este finde</a><a href="/planes-gratis-maldonado/">Gratis</a><a href="/agenda-punta-del-este-maldonado/">Agenda completa</a></nav><p><a href="/">ONDA</a>, la agenda de Punta del Este, Maldonado y alrededores. Confirmá horario y precio en la fuente antes de salir.</p><p>© ONDA. <a href="/condiciones/">Condiciones de uso</a></p></footer>
 </body>
 </html>
