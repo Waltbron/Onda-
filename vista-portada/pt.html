@@ -1,0 +1,313 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <base href="https://raw.githack.com/Waltbron/Onda-/chore/instalar-motor-v3-1/site/">
+  <meta name="robots" content="noindex, nofollow">
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1,viewport-fit=cover" />
+  <meta name="theme-color" content="#FAF7EF" />
+  <meta name="description" content="ONDA · Lá fora tem coisa acontecendo. Descubra o que fazer em Punta del Este, Maldonado e arredores. Três boas ideias, perto e sem complicação." />
+  <title>ONDA · O que fazer em Punta del Este e Maldonado: agenda de eventos</title>
+  <link rel="canonical" href="https://enonda.app/pt/" />
+  <link rel="alternate" hreflang="es" href="https://enonda.app/" />
+  <link rel="alternate" hreflang="en" href="https://enonda.app/en/" />
+  <link rel="alternate" hreflang="pt" href="https://enonda.app/pt/" />
+  <link rel="alternate" hreflang="x-default" href="https://enonda.app/" />
+  <meta name="robots" content="index, follow" />
+  <meta name="tdm-reservation" content="1" />
+  <!-- © ONDA · enonda.app. Prohibido copiar, extraer con bots (scraping), republicar o usar para entrenar IA sin autorización escrita. Google puede indexarlo. https://enonda.app/condiciones/ -->
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="ONDA" />
+  <meta property="og:locale" content="pt_BR" />
+  <meta property="og:url" content="https://enonda.app/pt/" />
+  <meta property="og:title" content="ONDA · Lá fora tem coisa acontecendo" />
+  <meta property="og:description" content="Descubra o que fazer em Punta del Este, Maldonado e arredores. Programas reais, com a fonte a um toque e sem cadastro." />
+  <meta property="og:image" content="https://enonda.app/assets/og-onda.jpg" />
+  <meta property="og:image:type" content="image/jpeg" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="ONDA, a agenda de programas do Leste uruguaio" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="ONDA · Lá fora tem coisa acontecendo" />
+  <meta name="twitter:description" content="Descubra o que fazer em Punta del Este, Maldonado e arredores." />
+  <meta name="twitter:image" content="https://enonda.app/assets/og-onda.jpg" />
+  <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"ONDA","url":"https://enonda.app/","inLanguage":"pt-BR","description":"Agenda de programas e eventos de Punta del Este, Maldonado e arredores."}</script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=DM+Serif+Display&family=Manrope:wght@800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./styles.css" />
+  <link rel="stylesheet" href="./identidad.css" />
+  <link rel="stylesheet" href="./sintonia.css" />
+  <link rel="stylesheet" href="./radios.css">
+  <link rel="stylesheet" href="./radio-temas.css" />
+  <link rel="stylesheet" href="./ficha.css?v=fl1" />
+  <script>window.ondaModoHora=function(){var h=+new Intl.DateTimeFormat('en-US',{timeZone:'America/Montevideo',hour:'2-digit',hourCycle:'h23'}).format(new Date());return h>=7&&h<20?'dia':'noche'};(function(){var m;try{m=localStorage.getItem('onda-modo')}catch(e){}document.documentElement.dataset.radio=m==='dia'||m==='noche'?m:ondaModoHora()})()</script>
+  <!-- Celulares lentos: la agenda empieza a bajar junto con el HTML, sin esperar al CSS ni a los scripts. -->
+  <link rel="preload" href="./data/events.json" as="fetch" crossorigin />
+  <link rel="preload" href="./data/event-images.json" as="fetch" crossorigin />
+  <!-- Google Tag Manager (contenedor GTM-59DDX8RT). La etiqueta de Google Analytics 4 (G-...) se configura dentro de GTM. -->
+  <script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src='https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);})(window,document,'script','dataLayer','GTM-59DDX8RT');</script>
+  <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());</script>
+  <!-- End Google Tag Manager -->
+  <script>globalThis.ONDA_I18N={lang:"pt",locale:"pt-BR",
+t:{
+"El sol se pone {t}":"O sol se põe às {t}",
+"Ese día":"Nesse dia",
+"Fuente: {s} · Entradas: {t}. ONDA no vende entradas.":"Fonte: {s} · Ingressos: {t}. A ONDA não vende ingressos.",
+"Fuente: {s}. ONDA no vende entradas.":"Fonte: {s}. A ONDA não vende ingressos.",
+"reconectando…":"reconectando…",
+"Sintonizada":"Sintonizada","En la onda.":"Na onda.","La playa":"A praia","Otras emisoras":"Outras rádios","Se escucha en su web":"Toca no site da rádio","Suenan directo en ONDA.":"Tocam direto na ONDA.","Radios del Este":"Rádios do Leste","Parar":"Parar","Escuchar":"Ouvir","Abrir web":"Abrir o site","Sonando · tocá para parar":"Tocando · toque para parar","Cada emisora transmite desde su servicio oficial y usa tus datos. ONDA no guarda ni retransmite el audio.":"Cada rádio transmite do seu serviço oficial e usa os seus dados. A ONDA não guarda nem retransmite o áudio.","en el aire":"no ar","sintonizando…":"sintonizando…","tocá para escuchar":"toque para ouvir","se escucha en su web":"toca no site da rádio","no responde, probá en su web":"sem resposta, tente no site","Parar {n}":"Parar {n}","Escuchar {n}":"Ouvir {n}","Abrir la web de {n}":"Abrir o site da {n}","ONDA · Radios del Este":"ONDA · Rádios do Leste","Agenda":"Agenda","Radios del Este, en vivo":"Rádios do Leste, ao vivo","Sintonizá":"Sintonize","el Este.":"o Leste.","Receptor":"Receptor","Emisoras":"Emissoras","Suena acá":"Toca aqui","Se abre en su web":"Abre no site","El audio sale directo de cada radio a tu teléfono y usa tus datos. ONDA no lo guarda ni lo retransmite. Las marcas y la programación son de cada emisora:":"O áudio vai direto de cada rádio para o seu celular e usa os seus dados. A ONDA não grava nem retransmite. As marcas e a programação são de cada emissora:","Parar la radio":"Parar a rádio",
+"Modo día":"Modo dia","Modo noche":"Modo noite",
+"Gratis":"Grátis","Precio a confirmar":"Preço a confirmar","Guardados":"Salvos","Ayer":"Ontem","a conf.":"a conf.","Siguen estos días ({n})":"Continuam nestes dias ({n})","Ver {n}":"Ver {n}","Ver detalle":"Ver detalhes","Desde {p}":"A partir de {p}","Sin planes":"Sem programas","con estos filtros":"com esses filtros",
+"Mañana":"Amanhã","Varios días":"Vários dias","En curso":"Acontecendo agora","Empieza en {n} min":"Começa em {n} min","Empieza en {n} h":"Começa em {n} h","Hoy":"Hoje","Sacar {t} de guardados":"Tirar {t} dos salvos","Guardar {t}":"Salvar {t}","Guardado":"Salvo","Guardar":"Salvar","Todavía no guardaste planes. Tocá el ♡ de un plan para tenerlo acá.":"Você ainda não salvou programas. Toque no ♡ de um programa para guardá-lo aqui.","{n} plan":"{n} programa","{n} planes":"{n} programas","Cargando el mapa…":"Carregando o mapa…","No pudimos cargar el mapa. Revisá la conexión y probá de nuevo.":"Não conseguimos carregar o mapa. Verifique a conexão e tente de novo.","Planes en {z}":"Programas em {z}","Quitar la zona {z}":"Tirar a região {z}","Ver todas las zonas":"Ver todas as regiões",
+"Cultura":"Cultura","Música":"Música","Fiestas":"Festas","Deporte":"Esportes","Encuentros":"Encontros","Gastronomía":"Gastronomia","Bienestar":"Bem-estar","Aire libre":"Ao ar livre",
+"verificado":"verificado","a confirmar":"a confirmar","no informada":"não informada",
+"Aguas abiertas":"Águas abertas","Beach vóley":"Vôlei de praia","Charla":"Palestra","Ciclismo":"Ciclismo","Cine":"Cinema","Clase de danza":"Aula de dança","Concierto":"Show","Electrónica":"Eletrônica","Exposición":"Exposição","Feria gastronómica":"Feira gastronômica","Feria rural":"Feira rural","Guitarra clásica":"Violão clássico","Jam session":"Jam session","Jazz":"Jazz","Literatura":"Literatura","Música de cámara":"Música de câmara","Presentación de libro":"Lançamento de livro","Rock / pop":"Rock / pop","Running":"Corrida","Surf":"Surfe","Taller artístico":"Oficina de arte","Teatro":"Teatro","Tenis":"Tênis","Trail running":"Trail running","Triatlón":"Triatlo","Yoga":"Ioga",
+"Una pausa cultural para salir de lo de siempre.":"Uma pausa cultural para fugir da rotina.",
+"Para salir a escuchar algo, en vez de seguir buscando qué hacer.":"Para sair e ouvir música, em vez de continuar procurando o que fazer.",
+"Si el plan empieza por algo rico, mirá esta propuesta.":"Se o programa começa por algo gostoso, olha esta opção.",
+"Para cuando te pinta una salida con más movimiento.":"Para quando bate vontade de um rolê mais agitado.",
+"Si preferís una actividad para moverte y hacer algo distinto.":"Se você prefere se mexer e fazer algo diferente.",
+"Una alternativa para cambiar de ritmo.":"Uma alternativa para mudar o ritmo.",
+"Una buena excusa para encontrarte con algo nuevo.":"Uma boa desculpa para descobrir algo novo.",
+"Si querés cambiar pantallas por aire libre.":"Se você quer trocar as telas pelo ar livre.",
+"Una idea distinta para salir.":"Uma ideia diferente para sair.",
+"Hasta":"Até","Hasta el {d}":"Até {d}","{a} al {b}":"{a} a {b}",
+"Gratis / con reserva si corresponde":"Grátis / pode pedir reserva","Precio a consultar":"Preço sob consulta",
+"Sin revisión fechada · confirmar en fuente":"Sem revisão datada · confirme na fonte",
+"Revisión anterior a 7 días · confirmar en fuente":"Revisado há mais de 7 dias · confirme na fonte",
+"Confirmá en la fuente":"Confirme na fonte","Fuente: {s} · Entradas: {t}. Confirmá en la fuente.":"Fonte: {s} · Ingressos: {t}. Confirme na fonte.","Fuente: {s}. Confirmá en la fuente.":"Fonte: {s}. Confirme na fonte.","del {a} al {b}":"de {a} a {b}","1 show":"1 show","{n} shows":"{n} shows","1 función":"1 sessão","{n} funciones":"{n} sessões","desde UYU {p}":"a partir de UYU {p}","Revisado {d}":"Revisado em {d}","Fuente original":"Fonte original",
+"Afiche completo del organizador":"Cartaz completo do organizador","Imagen de referencia":"Imagem de referência","Imagen del evento":"Imagem do evento",
+"Portada ONDA · no es el afiche oficial":"Capa ONDA · não é o cartaz oficial",
+"Imagen ilustrativa · no es fotografía del evento":"Ilustração · não é foto do evento",
+"Portada gráfica ONDA; no representa al evento":"Capa gráfica ONDA; não mostra o evento",
+"Portada tipográfica editorial del evento: {t}":"Capa editorial do evento: {t}",
+"Portada editorial · no es el afiche oficial":"Capa editorial · não é o cartaz oficial",
+"Identidad ONDA; no representa el evento":"Identidade ONDA; não mostra o evento",
+"Identidad ONDA; no representa el evento.":"Identidade ONDA; não mostra o evento.",
+"Imagen ilustrativa, no fotografía del evento.":"Ilustração, não é foto do evento.",
+"SELECCIÓN {n}":"SELEÇÃO {n}","LA MIRADA DE ONDA":"O OLHAR DA ONDA","Ver el plan →":"Ver o programa →","Ver detalles →":"Ver detalhes →",
+"Compartir {t} por WhatsApp":"Compartilhar {t} no WhatsApp","Fuente ↗":"Fonte ↗",
+"Gratis · confirmá si requiere reserva":"Grátis · confirme se precisa de reserva",
+"Mandá tres al grupo ↗":"Mande três pro grupo ↗","Mandá al grupo ↗":"Mande pro grupo ↗",
+"Elegí una opción y respondé con su número en el chat.":"Escolha uma opção e responda com o número no chat.",
+"Podés responder en el chat si te prendés.":"Responda no chat se topar.",
+"Plan no disponible":"Programa indisponível","Este plan ya no está disponible en la agenda.":"Este programa não está mais na agenda.",
+"{n} idea real para tu búsqueda. Elegida por fecha, zona y categoría.":"{n} ideia real para a sua busca. Escolhida por data, região e categoria.",
+"{n} ideas reales para tu búsqueda. Elegidas por fecha, zona y categoría.":"{n} ideias reais para a sua busca. Escolhidas por data, região e categoria.",
+"No encontramos propuestas confirmadas con estos filtros.":"Não encontramos programas confirmados com esses filtros.",
+"No encontramos una opción adecuada ahora.":"Não encontramos uma boa opção agora.",
+"Buscando tu onda…":"Procurando sua onda…","Probá «Próximos días» o «Tirame una onda». Nunca inventamos eventos para completar las tres recomendaciones.":"Tente «Próximos dias» ou «Me mostra uma onda». Nunca inventamos eventos para completar as três sugestões.",
+"{n} propuesta próxima":"{n} programa próximo","{n} propuestas próximas":"{n} programas próximos",
+"Foto: {c}":"Foto: {c}",
+"Foto ilustrativa de uso libre · {c}":"Foto ilustrativa de uso livre · {c}",
+"Imagen: {c}":"Imagem: {c}",
+"FECHA":"DATA","HORA":"HORÁRIO","LUGAR":"LUGAR","PRECIO":"PREÇO","Horario a confirmar":"Horário a confirmar",
+"Horario:":"Horário:","Antes de salir:":"Antes de sair:",
+"Comprobá posibles cambios de horario y disponibilidad en la fuente.":"Confira na fonte possíveis mudanças de horário e disponibilidade.",
+" · Si es al aire libre, consultá el pronóstico.":" · Se for ao ar livre, veja a previsão do tempo.",
+"Compartir por WhatsApp ↗":"Compartilhar no WhatsApp ↗","iPhone, Mac u Outlook":"iPhone, Mac ou Outlook","Seguir {x}":"Seguir {x}","Sus planes próximos y los nuevos te aparecen solos en el calendario del celular.":"Os próximos eventos e os novos aparecem sozinhos na agenda do celular.","En Google los planes nuevos pueden tardar hasta un día en aparecer.":"No Google, os eventos novos podem levar até um dia para aparecer.","Agregar al calendario":"Adicionar à agenda","Cómo llegar ↗":"Como chegar ↗","En ómnibus con AhiVoy ↗":"De ônibus com AhiVoy ↗","Fuente original ↗":"Fonte original ↗",
+"Fuente: {s} · Ticketera: {t} · {f} · Estado: {e}.":"Fonte: {s} · Ingressos: {t} · {f} · Status: {e}.",
+"La publicación original es la referencia para reprogramaciones, suspensión o cambios de precio. ONDA no vende entradas.":"A publicação original é a referência para remarcações, cancelamentos ou mudanças de preço. A ONDA não vende ingressos. Os dados de cada programa aparecem em espanhol, como foram publicados na fonte.",
+"No pudimos cargar la agenda. Revisá la conexión e intentá de nuevo.":"Não conseguimos carregar a agenda. Verifique a conexão e tente de novo.",
+"Agenda no disponible":"Agenda indisponível",
+"Comenzó a las {t} h. La hora de finalización no está confirmada; consultá la fuente antes de salir.":"Começou às {t}. O horário de término não está confirmado; confira a fonte antes de sair.",
+"Inscribirme a la serie":"Inscrever-me na série","Reservar":"Reservar","Inscribirme":"Inscrever-me","Ver entradas":"Ingressos","Fuente oficial":"Fonte oficial","Sitio oficial":"Site oficial",
+"✨ Mirá este plan en ONDA":"✨ Olha este programa na ONDA","Plan en el Este":"Programa no Leste uruguaio"," a las {t} h":" às {t}",
+"🗺️ Cómo llegar: ":"🗺️ Como chegar: ","Confirmá horarios, entradas y cambios con el organizador.":"Confirme horários, ingressos e mudanças com o organizador.",
+"Un plan para compartir · ONDA":"Um programa para compartilhar · ONDA","Ideas para salir · ONDA":"Ideias para sair · ONDA",
+"¿Te prendés?":"Topa?","Respondan {n} en el grupo.":"Respondam {n} no grupo."," o ":" ou "
+},
+guias:{
+days:["domingo","segunda-feira","terça-feira","quarta-feira","quinta-feira","sexta-feira","sábado"],
+months:["janeiro","fevereiro","março","abril","maio","junho","julho","agosto","setembro","outubro","novembro","dezembro"],
+longDate:"{day}, {d} de {month}",shortDate:"{day} {d} {month}",
+today:"Hoje, {date}",tomorrow:"Amanhã, {date}",
+multi:"Exposições e programas de vários dias",weekend:"Neste fim de semana",nextWeekend:"No fim de semana seguinte",wholeWeekend:"Durante todo o fim de semana",
+range:"{a} a {b}",from:"De {a} a {b}",hour:"{t}",
+free:"Grátis",ticket:"Com ingresso",tbc:"Preço a confirmar",
+source:"Fonte: {s}",checked:" · revisado em {d}",
+plan:["programa","programas"],freePlan:["programa grátis","programas grátis"],currentPlan:["programa","programas"],withFree:" ({n} grátis)",
+zone:"em Maldonado, Punta del Este e arredores",
+hoyYes:"{Date}: {n} hoje {zone}{free}, e {week} nos próximos 7 dias.",
+hoyNo:"{Date}: ainda não há programas para hoje {zone}; nos próximos 7 dias há {week}.",
+findeYes:"Neste fim de semana, de {fri} a {sun}: {n} {zone}{free}.",
+findeNo:"Neste fim de semana, de {fri} a {sun}: ainda não há programas {zone}.",
+gratisYes:"{n} {zone}, a partir de {date}. Alguns pedem reserva antes.",
+lluviaYes:"{Date}: se chover, há {n} em lugares fechados hoje {zone}{free}; nas próximas duas semanas há {week}.",
+lluviaNo:"{Date}: ainda não há programas em lugares fechados para hoje {zone}; nas próximas duas semanas há {week}.",
+gratisNo:"Por enquanto não há programas grátis {zone}.",
+agendaYes:"A agenda tem {n} {zone}{free}, de {date} até {last}{year}.",
+agendaNo:"Por enquanto não há programas {zone}.",year:" de {y}",
+festYes:"O Festival Medio y Medio tem {n} de shows em Punta Ballena {range}{year}.",
+illustration:"Ilustração ONDA",photoBy:"Foto: {c}",
+playaYes:"Há {n} na praia, em paradores ou no pôr do sol {zone}, a partir de {date}.",
+playaNo:"Por enquanto não há programas de praia. A lista se completa conforme saem.",
+sunDay:"{day} {d}",
+festNo:"Por enquanto não há shows do Festival Medio y Medio. A programação se completa conforme saem as datas.",
+night:["noite","noites"],on:"em {a}",fromTo:"de {a} a {b}",
+opens:"Abertura: {x}",tickets:"Ingressos",addCal:"Salvar na agenda",gcal:"Google Agenda",whatsapp:"Compartilhar no WhatsApp",
+addCalLabel:"Salvar {x} na agenda (iPhone, Android, Outlook)",gcalLabel:"Salvar {x} no Google Agenda",
+whatsappLabel:"Mandar {x} pelo WhatsApp",ticketsLabel:"Ingressos para {x} na RedTickets",
+search:"Buscar evento ou lugar",all:"Tudo",allAreas:"Todas as zonas",onlyFree:"Só grátis",months_nav:"Ir para",
+area_este:"Punta del Este e Maldonado",area_barra:"La Barra e Manantiales",area_ignacio:"José Ignacio",area_piria:"Piriápolis e arredores",area_otros:"Outras zonas",
+showing:["programa na lista","programas na lista"],noMatch:"Nada com essa busca. Tente com menos filtros.",filterBy:"Filtrar por tipo e zona",
+categories:{"Cultura":"Cultura","Música":"Música","Fiestas":"Festas","Deporte":"Esportes","Encuentros":"Encontros","Gastronomía":"Gastronomia","Bienestar":"Bem-estar","Aire libre":"Ao ar livre"}
+}};</script>
+</head>
+<body>
+  <!-- Google Tag Manager (noscript) -->
+  <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-59DDX8RT" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+  <!-- End Google Tag Manager (noscript) -->
+<div class="app-shell">
+  <header class="site-header" id="inicio">
+    <a href="/pt/#inicio" class="wordmark" aria-label="ONDA, início"><img src="./favicon.svg" alt="" width="42" height="42" /><span aria-hidden="true">NDA</span></a>
+    <span class="location"><span class="location-pulse"></span> <span class="loc-largo">LESTE · URUGUAI</span><span class="loc-corto" aria-hidden="true">LESTE · UY</span></span>
+    <nav aria-label="Navegação principal" class="header-nav">
+      <a href="/pt/#descubrir" class="nav-link">Descobrir</a>
+      <a href="/pt/#agenda" class="nav-link">Agenda</a>
+      <a href="/pt/#radios" class="nav-link nav-radios">Rádios</a>
+      <a href="/pt/#nosotros" class="nav-link">A ideia</a>
+    </nav>
+    <nav class="lang-switch" aria-label="Idioma"><a href="/" hreflang="es" lang="es">ES</a><a href="/en/" hreflang="en" lang="en">EN</a><a href="/pt/" hreflang="pt" aria-current="page" lang="pt-BR">PT</a></nav>
+    <button type="button" class="modo" id="modoBtn"><svg class="luna" viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5Z"/></svg><svg class="sol" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M19.1 4.9l-1.8 1.8M6.7 17.3l-1.8 1.8"/></svg></button>
+    <details class="mobile-menu">
+      <summary class="mobile-nav" aria-label="Abrir o menu"><svg viewBox="0 0 24 24" width="25" height="25" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg></summary>
+      <nav class="mobile-menu-list" aria-label="Menu"><a href="/pt/#descubrir">Me dá uma ideia</a><a href="/pt/#agenda">A agenda</a><a href="/ano-nuevo-punta-del-este/" class="mobile-menu-especial" data-hasta="2027-01-02" hreflang="es">Réveillon (em espanhol)</a><a href="/pt/festival-medio-y-medio-punta-ballena/" class="mobile-menu-especial" data-hasta="2027-02-27">Festival Medio y Medio</a><a href="/pt/praias-punta-del-este/" class="mobile-menu-especial" data-hasta="2027-03-31">A praia hoje</a><a href="/candlelight-punta-del-este/" class="mobile-menu-especial" data-hasta="2027-03-06" hreflang="es">Concertos Candlelight (em espanhol)</a><a href="/pt/#radios" class="menu-radios">Rádios</a><a href="/pt/#nosotros">A ideia</a></nav>
+    </details>
+  </header>
+
+  <main>
+    <aside class="fuegos-hoy" id="fuegos-hoy">
+      <style>.fuegos-hoy{max-width:828px;margin:10px 16px 0;border:1.5px solid var(--accent,#f76457);border-radius:16px;background:var(--boton,#fffdf8)}@media(min-width:861px){.fuegos-hoy{margin-inline:auto}}.fuegos-hoy a{display:flex;align-items:center;gap:12px;padding:12px 14px;color:var(--ink,#131b2c);text-decoration:none}.fuegos-hoy svg{flex:none;width:86px;height:72px}.fuegos-hoy .fa{stroke:var(--cobalt,#2559d9)}.fuegos-hoy .fc{stroke:var(--accent,#f76457)}.fuegos-hoy circle.fa-p{stroke:none;fill:var(--cobalt,#2559d9)}.fuegos-hoy circle.fc-p{stroke:none;fill:var(--accent,#f76457)}.fuegos-hoy small{display:block;font-size:11px;font-weight:800;letter-spacing:1.4px;text-transform:uppercase;color:var(--accent,#f76457)}.fuegos-hoy strong{display:block;margin:2px 0;font:400 22px/1.15 "DM Serif Display",Georgia,serif}.fuegos-hoy span span{font-size:13.5px;font-weight:700;color:var(--cobalt,#2559d9)}</style>
+      <a href="/fogos-reveillon-punta-del-este/"><svg viewBox="0 0 96 80" aria-hidden="true"><g fill="none" stroke-linecap="round"><path class="fc" stroke="#f76457" d="M39.4 30.0Q53.4 29.5 61.0 37.0" stroke-width="0.9"/><circle class="fc-p" fill="#f76457" cx="61.0" cy="39.6" r=".9"/><path class="fc" stroke="#f76457" d="M38.9 32.2Q47.9 35.6 53.2 44.0" stroke-width="0.9"/><circle class="fc-p" fill="#f76457" cx="53.2" cy="46.6" r=".9"/><path class="fc" stroke="#f76457" d="M37.6 34.0Q45.7 42.5 50.3 54.4" stroke-width="0.9"/><circle class="fc-p" fill="#f76457" cx="50.3" cy="57.0" r=".9"/><path class="fc" stroke="#f76457" d="M35.7 35.1Q40.0 47.9 42.3 62.7" stroke-width="0.9"/><circle class="fc-p" fill="#f76457" cx="42.3" cy="65.3" r=".9"/><path class="fc" stroke="#f76457" d="M33.4 35.4Q32.4 44.5 31.8 56.4" stroke-width="0.9"/><circle class="fc-p" fill="#f76457" cx="31.8" cy="59.0" r=".9"/><path class="fc" stroke="#f76457" d="M31.3 34.7Q25.3 44.6 21.9 57.4" stroke-width="0.9"/><circle class="fc-p" fill="#f76457" cx="21.9" cy="60.0" r=".9"/><path class="fc" stroke="#f76457" d="M29.6 33.2Q18.3 40.9 12.2 52.9" stroke-width="0.9"/><circle class="fc-p" fill="#f76457" cx="12.2" cy="55.5" r=".9"/><path class="fc" stroke="#f76457" d="M28.7 31.1Q19.2 32.6 13.4 39.9" stroke-width="0.9"/><circle class="fc-p" fill="#f76457" cx="13.4" cy="42.5" r=".9"/><path class="fc" stroke="#f76457" d="M28.7 28.9Q16.9 25.8 10.2 31.3" stroke-width="0.9"/><circle class="fc-p" fill="#f76457" cx="10.2" cy="33.9" r=".9"/><path class="fc" stroke="#f76457" d="M29.6 26.8Q18.3 18.0 12.2 21.1" stroke-width="0.9"/><circle class="fc-p" fill="#f76457" cx="12.2" cy="23.7" r=".9"/><path class="fc" stroke="#f76457" d="M31.3 25.3Q26.4 16.3 23.5 17.2" stroke-width="0.9"/><circle class="fc-p" fill="#f76457" cx="23.5" cy="19.8" r=".9"/><path class="fc" stroke="#f76457" d="M33.4 24.6Q32.2 12.1 31.5 12.2" stroke-width="0.9"/><circle class="fc-p" fill="#f76457" cx="31.5" cy="14.8" r=".9"/><path class="fc" stroke="#f76457" d="M35.7 24.9Q40.0 11.0 42.3 11.3" stroke-width="0.9"/><circle class="fc-p" fill="#f76457" cx="42.3" cy="13.9" r=".9"/><path class="fc" stroke="#f76457" d="M37.6 26.0Q44.1 18.2 48.1 19.8" stroke-width="0.9"/><circle class="fc-p" fill="#f76457" cx="48.1" cy="22.4" r=".9"/><path class="fc" stroke="#f76457" d="M38.9 27.8Q50.0 22.3 56.2 26.4" stroke-width="0.9"/><circle class="fc-p" fill="#f76457" cx="56.2" cy="29.0" r=".9"/><path class="fa" stroke="#2559d9" d="M75.5 25.0Q84.4 27.3 89.3 33.8" stroke-width="0.9"/><circle class="fa-p" fill="#2559d9" cx="89.3" cy="36.4" r=".9"/><path class="fa" stroke="#2559d9" d="M74.4 26.7Q78.6 31.3 81.2 38.3" stroke-width="0.9"/><circle class="fa-p" fill="#2559d9" cx="81.2" cy="40.9" r=".9"/><path class="fa" stroke="#2559d9" d="M72.5 27.6Q73.7 35.2 74.3 44.2" stroke-width="0.9"/><circle class="fa-p" fill="#2559d9" cx="74.3" cy="46.8" r=".9"/><path class="fa" stroke="#2559d9" d="M70.5 27.3Q66.6 35.4 64.5 45.1" stroke-width="0.9"/><circle class="fa-p" fill="#2559d9" cx="64.5" cy="47.7" r=".9"/><path class="fa" stroke="#2559d9" d="M69.0 25.9Q63.5 29.1 60.2 35.2" stroke-width="0.9"/><circle class="fa-p" fill="#2559d9" cx="60.2" cy="37.8" r=".9"/><path class="fa" stroke="#2559d9" d="M68.4 24.0Q60.3 23.6 55.8 28.2" stroke-width="0.9"/><circle class="fa-p" fill="#2559d9" cx="55.8" cy="30.8" r=".9"/><path class="fa" stroke="#2559d9" d="M69.0 22.1Q61.1 16.6 56.9 18.9" stroke-width="0.9"/><circle class="fa-p" fill="#2559d9" cx="56.9" cy="21.5" r=".9"/><path class="fa" stroke="#2559d9" d="M70.5 20.7Q67.8 14.4 66.2 14.9" stroke-width="0.9"/><circle class="fa-p" fill="#2559d9" cx="66.2" cy="17.5" r=".9"/><path class="fa" stroke="#2559d9" d="M72.5 20.4Q73.7 12.1 74.3 12.2" stroke-width="0.9"/><circle class="fa-p" fill="#2559d9" cx="74.3" cy="14.8" r=".9"/><path class="fa" stroke="#2559d9" d="M74.4 21.3Q80.5 13.8 83.8 15.1" stroke-width="0.9"/><circle class="fa-p" fill="#2559d9" cx="83.8" cy="17.7" r=".9"/><path class="fa" stroke="#2559d9" d="M75.5 23.0Q81.7 20.8 85.5 23.7" stroke-width="0.9"/><circle class="fa-p" fill="#2559d9" cx="85.5" cy="26.3" r=".9"/><path class="fa" stroke="#2559d9" d="M4 70c11-4 22 4 33 0s22-4 33 0 15 3 22 0" stroke-width="1"/><path class="fc" stroke="#f76457" d="M4 76c11-4 22 4 33 0s22-4 33 0 15 3 22 0" stroke-width="1"/></g></svg><span><small>Hoje à meia-noite</small><strong>Fogos da meia-noite</strong><span>Onde assistir →</span></span></a>
+    </aside>
+    <script>(function(){var f=document.getElementById('fuegos-hoy');function q(){if(Date.now()>=Date.UTC(2027,0,1,4))f.remove()}q();setInterval(q,60000)})()</script>
+    <section class="agenda sintonia" id="agenda" aria-labelledby="agenda-title">
+      <div class="sintonia-intro">
+        <h1>Agenda de eventos do Leste</h1>
+        <h2 id="agenda-title">Escolha <em>sua onda.</em></h2>
+      </div>
+      <div class="tuner-mark" id="tunerMark" aria-hidden="true"></div>
+      <div class="tuner" id="tuner">
+        <div class="gabinete">
+        <div class="tuner-head">
+          <div class="dial" id="dial" role="slider" tabindex="0" aria-label="Seletor de data">
+            <svg viewBox="0 0 80 80" aria-hidden="true">
+              <defs><clipPath id="dial-face"><circle cx="40" cy="40" r="19"/></clipPath></defs>
+              <g id="dialRing" class="dial-ring"><circle class="dial-ticks" cx="40" cy="40" r="37"/><circle class="dial-o" cx="40" cy="40" r="29"/></g>
+              <circle class="dial-face" cx="40" cy="40" r="19"/>
+              <g clip-path="url(#dial-face)"><g id="dialWave" class="dial-wave"><path transform="translate(0 -4)" d="M-9 41c10-10 18-9 29-2 7 5 14 5 19-2 10-10 18-9 29-2 7 5 14 5 19-2v9c-6 6-14 7-24 1-8-5-15-7-24 1-6 6-14 7-24 1-8-5-15-7-24 1z"/></g></g>
+              <rect class="dial-needle" x="39" y="-1" width="2.4" height="8" rx="1.2"/>
+            </svg>
+          </div>
+          <div class="tuner-date" aria-live="polite"><b id="tunerNum"></b><div><strong id="tunerDay">ONDA</strong><span id="tunerMeta">Carregando programas…</span><span class="clima-micro" id="climaMicro" hidden></span></div></div>
+          <button type="button" class="tuner-today" id="todayBtn" aria-label="Voltar para hoje" hidden>Hoje</button>
+          <button type="button" class="tuner-filter" id="filterBtn" aria-haspopup="dialog" aria-label="Filtrar e buscar"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 21 21"/></svg><span class="filter-count" id="filterCount"></span></button>
+        </div>
+        <div class="spectrum" id="spectrum" role="group" aria-label="Programas por dia"></div>
+        </div>
+        <p class="teclas-titulo">Estações favoritas</p>
+        <nav class="teclas con-iconos" aria-label="Atalhos"><a href="/pt/praias-punta-del-este/" class="mobile-menu-especial t-playa" data-hasta="2027-03-31">A praia hoje</a><a href="/pt/#radios" id="radioAbrir" class="tecla-radio" aria-haspopup="dialog" hidden>Rádios</a><a href="/pt/festival-medio-y-medio-punta-ballena/" class="mobile-menu-especial" data-hasta="2027-02-27">Medio y Medio</a><a href="/candlelight-punta-del-este/" class="mobile-menu-especial t-candle" data-hasta="2027-03-06">Candlelight</a></nav>
+      </div>
+      <dialog class="filter-sheet" id="filterSheet" aria-label="Filtrar e buscar">
+        <div class="filter-sheet-body" tabindex="-1" autofocus>
+          <div class="agenda-toolbar"><label class="agenda-search"><span aria-hidden="true">⌕</span><input id="searchInput" type="search" placeholder="Evento, lugar, tag ou site de ingressos…" aria-label="Buscar eventos" /></label><div class="agenda-types" id="categoryChoices" role="group" aria-label="Tipo de programa"><button type="button" class="type-chip active" data-cat="todos" aria-pressed="true">Todos os programas</button></div><label class="agenda-free"><input type="checkbox" id="freeOnly"/> Grátis</label><button type="button" class="agenda-saved" id="savedOnly" aria-pressed="false"><span aria-hidden="true">♥</span> Salvos <span class="saved-count" id="savedCount"></span></button><button type="button" class="agenda-map" id="mapToggle" aria-expanded="false" aria-controls="mapPanel"><span aria-hidden="true">⌖</span> Mapa</button></div>
+          <div class="map-panel" id="mapPanel" hidden><div class="map-canvas" id="mapCanvas" role="region" aria-label="Mapa dos programas por região"></div><p class="map-note" id="mapNote" hidden></p><p class="map-hint">Toque numa região para ver os programas.</p><div class="map-zones" id="mapZones"></div></div>
+          <button type="button" class="filter-done" id="filterDone">Pronto</button>
+        </div>
+      </dialog>
+      <div class="zone-active" id="zoneActive" hidden></div>
+      <div class="filter-line"><p id="resultCount" role="status"></p><button type="button" id="filterClear" hidden>Limpar filtros ✕</button></div>
+      <div id="eventGrid" class="plan-list"></div>
+      <div class="empty hidden" id="empty"><h3>Nada por aqui com esses filtros.</h3><p>Tente ampliar a busca ou mudar os filtros.</p><button type="button" id="resetFilters" class="button-secondary">Ver todos os próximos →</button></div>
+      <button class="load-more hidden" id="loadMore" type="button">Ver mais atividades ↓</button>
+    </section>
+
+    <section class="especiales" id="especiales" aria-labelledby="especiales-title">
+      <h2 class="overline" id="especiales-title">ESPECIAIS DA TEMPORADA</h2>
+      <div class="especiales-grid">
+        <a class="especial especial-foto-card especial-ny" href="/ano-nuevo-punta-del-este/" data-hasta="2027-01-02"><img class="especial-foto" src="./assets/playa/puerto-480.webp" srcset="./assets/playa/puerto-480.webp 480w, ./assets/playa/puerto.webp 958w" sizes="(max-width:720px) 100vw, 620px" width="958" height="718" alt="A península de Punta del Este vista do alto, com o porto cheio de veleiros" loading="lazy" decoding="async"><span class="especial-fecha">30 dez a 2 jan</span><strong>Réveillon em Punta del Este</strong><span class="especial-texto">Festas, o brinde e o que fazer (em espanhol).</span><span class="especial-cta">Ver os planos</span><span class="especial-credito">Foto: Jimmy Baikovicius · CC BY-SA 2.0</span></a>
+        <a class="especial especial-foto-card especial-medio" href="/pt/festival-medio-y-medio-punta-ballena/" data-hasta="2027-02-27"><img class="especial-foto" src="./assets/festival/medio-y-medio-escenario-720.webp" srcset="./assets/festival/medio-y-medio-escenario-720.webp 720w, ./assets/festival/medio-y-medio-escenario.webp 1296w" sizes="(max-width:720px) 100vw, 620px" width="1296" height="864" alt="Uma banda tocando no palco do Medio y Medio, com o público na frente" loading="lazy" decoding="async"><span class="especial-fecha">27 dez a 27 fev</span><strong>Festival Medio y Medio</strong><span class="especial-texto">Os shows noite a noite em Punta Ballena.</span><span class="especial-datos" data-datos="^Medio y Medio$" data-campo="place" data-unidad="shows"></span><span class="especial-cta">Ver a programação</span><span class="especial-credito">Foto: Medio y Medio</span></a>
+        <a class="especial especial-foto-card especial-playa" href="/pt/praias-punta-del-este/" data-hasta="2027-03-31"><img class="especial-foto" src="./assets/playa/ignacio-480.webp" srcset="./assets/playa/ignacio-480.webp 480w, ./assets/playa/ignacio.webp 958w" sizes="(max-width:720px) 100vw, 620px" width="958" height="718" alt="O farol de José Ignacio visto do alto, entre as pedras e a praia" loading="lazy" decoding="async"><span class="especial-fecha">Todo o verão</span><strong>A praia hoje</strong><span class="especial-texto">Como está o mar, o pôr do sol e programas em paradores.</span><span class="especial-cta">Ver a praia</span><span class="especial-credito">Foto: Jimmy Baikovicius · CC BY-SA 2.0</span></a>
+        <a class="especial especial-foto-card especial-candle" href="/candlelight-punta-del-este/" data-hasta="2027-03-06"><img class="especial-foto" src="./assets/candlelight/fever-publico-480.webp" srcset="./assets/candlelight/fever-publico-480.webp 480w, ./assets/candlelight/fever-publico.webp 720w" sizes="(max-width:720px) 100vw, 1180px" width="720" height="720" alt="Público aplaudindo diante de uma parede de velas em um concerto Candlelight" loading="lazy" decoding="async"><span class="especial-fecha">9 jan a 6 mar</span><strong>Concertos Candlelight</strong><span class="especial-texto">Vivaldi, Queen, Serrat e mais, com quarteto de cordas (em espanhol).</span><span class="especial-datos" data-datos="^Candlelight\b" data-unidad="funciones" data-lugar></span><span class="especial-cta">Datas e ingressos</span><span class="especial-credito">Foto: Fever</span></a>
+      </div>
+    </section>
+
+    <section class="shared-plans" id="plan-del-grupo" aria-labelledby="shared-plans-title" hidden>
+      <div class="overline">PARA DECIDIR EM GRUPO</div>
+      <h2 id="shared-plans-title">Qual a gente faz?</h2>
+      <p id="shared-plans-hint">Escolha uma opção e responda com o número no chat.</p>
+      <ol id="shared-plan-items" class="shared-plan-items"></ol>
+      <a href="/pt/#descubrir" class="card-action">Busque outras ideias na ONDA →</a>
+    </section>
+    <section class="decision" id="descubrir" aria-labelledby="decision-title">
+      <div class="section-intro"><div><div class="overline">MENOS SCROLL, MAIS ROLÊ</div><h2 id="decision-title">Qual é a boa <em>pra hoje?</em></h2></div><p>Duas ou três dicas. A gente faz o resto.</p></div>
+      <div class="decision-panel">
+        <div class="field-head"><span class="field-index">01</span><h3>Quando?</h3></div>
+        <div id="whenChoices" class="choice-list" role="group" aria-label="Escolha quando"><button class="choice" type="button" data-time="finde" aria-pressed="false">Fim de semana</button><button class="choice" type="button" data-time="hoy" aria-pressed="false">Hoje</button><button class="choice" type="button" data-time="manana" aria-pressed="false">Amanhã</button><button class="choice active" type="button" data-time="todos" aria-pressed="true">Próximos dias</button></div>
+        <div class="decision-divider"></div>
+        <div class="field-head"><span class="field-index">02</span><h3>Do que você está a fim?</h3></div>
+        <div id="moodChoices" class="choice-list mood-list" role="group" aria-label="Escolha um interesse"><button class="choice active" type="button" data-mood="todos" aria-pressed="true">Me mostra uma onda <span class="onda-ico" aria-hidden="true">✳</span></button><button class="choice" type="button" data-mood="cultura" aria-pressed="false">Arte & cultura</button><button class="choice" type="button" data-mood="musica" aria-pressed="false">Música</button><button class="choice" type="button" data-mood="gastro" aria-pressed="false">Comer algo</button><button class="choice" type="button" data-mood="aire" aria-pressed="false">Ao ar livre</button><button class="choice" type="button" data-mood="noche" aria-pressed="false">Sair à noite</button><button class="choice" type="button" data-mood="gratis" aria-pressed="false">Grátis</button><button class="choice" type="button" data-mood="techo" aria-pressed="false">Se chover ☔</button></div>
+        <div class="decision-bottom"><label class="zone-label" for="zoneSelect"><span>03</span> Onde? <select id="zoneSelect"><option value="todos">Todo o Leste</option></select></label><button class="decision-submit" id="recommendBtn" type="button">Achar meu programa <span>→</span></button></div>
+      </div>
+    </section>
+
+    <section class="recs" id="recomendaciones" aria-labelledby="recs-title">
+      <div class="section-intro recs-head"><div><div class="overline">ENCONTRE SEU PRÓXIMO PROGRAMA</div><h2 id="recs-title">Três pra <em>você.</em></h2></div><p id="recs-summary" aria-live="polite">Com base em quando e no que você curte. Sempre com fontes.</p></div>
+      <div id="recommendations" class="recs-grid" aria-live="polite"><div class="loading">Buscando boas ideias…</div></div>
+      <div class="share-recommendations" id="share-recommendations" hidden>
+        <p>Vão sair em grupo? Compartilhe estas opções para decidir.</p>
+        <div class="share-recommendations-actions">
+          <button class="card-action" type="button" id="another-recommendations" hidden>Ver outras ideias ↻</button>
+          <a class="card-action wa-cta" id="share-group-whatsapp" target="_blank" rel="noopener noreferrer">Mande três pro grupo ↗</a>
+        </div>
+      </div>
+      <div class="recs-footer"><span>Confirme horários e ingressos no link de cada programa.</span><a href="/pt/#agenda">Prefiro explorar tudo <span aria-hidden="true">→</span></a></div>
+    </section>
+
+
+    <section class="manifesto" id="nosotros" aria-labelledby="nosotros-title">
+      <div>
+        <div class="overline">UMA IDEIA DA HORMIGA</div>
+        <h2 id="nosotros-title">Escolha o que fazer, <em>sem mil voltas.</em></h2>
+      </div>
+      <div class="manifesto-copy">
+        <p>Diga quando você quer sair e do que está a fim. A gente mostra opções com o que você precisa para decidir. Os dados de cada programa ficam em espanhol, como a fonte publicou.</p>
+        <a href="https://www.inumet.gub.uy/" target="_blank" rel="noopener noreferrer">Previsão oficial do INUMET ↗</a>
+      </div>
+    </section>
+  </main>
+  <footer class="site-footer">
+    <div class="site-footer-identity">
+      <a href="/pt/#inicio" class="wordmark" aria-label="ONDA, início"><img src="./favicon.svg" alt="" width="42" height="42" /><span aria-hidden="true">NDA</span></a>
+      <span>Uma ideia da <a href="https://hormiga.fyi">Hormiga</a>.</span>
+      <span class="site-footer-legal">© ONDA. Não é permitido copiar nem extrair esta agenda sem autorização. <a href="/condiciones/#pt">Condições de uso</a></span>
+    </div>
+    <nav class="site-footer-guides" aria-label="Guias"><a href="/pt/o-que-fazer-hoje-punta-del-este/">O que fazer hoje</a> · <a href="/pt/o-que-fazer-no-fim-de-semana-punta-del-este/">Fim de semana</a> · <a href="/pt/programas-gratis-maldonado-punta-del-este/">Programas grátis</a> · <a href="/pt/o-que-fazer-quando-chove-punta-del-este/">Se chover</a> · <a href="/pt/agenda-de-eventos-punta-del-este-maldonado/">Agenda completa</a> · <a href="/ano-nuevo-punta-del-este/" hreflang="es">Réveillon (em espanhol)</a> · <a href="/pt/festival-medio-y-medio-punta-ballena/">Festival Medio y Medio</a> · <a href="/pt/praias-punta-del-este/">A praia</a></nav>
+    <details class="site-footer-notes">
+      <summary>Privacidade e créditos</summary>
+      <p>Usamos o Google Analytics para medir o uso do site. <a href="https://policies.google.com/technologies/partner-sites?hl=pt-BR">Como o Google usa dados de sites parceiros ↗</a></p>
+      <p>Ilustração do farol: adaptação de <a href="https://commons.wikimedia.org/wiki/File:El_faro_y_la_playa.JPG">El faro y la playa</a>, de FlorenciaGomez (<a href="https://creativecommons.org/licenses/by-sa/3.0/">CC BY-SA 3.0</a>).</p>
+      <p>Foto do Candlelight: Fever, da página pública do evento.</p>
+      <p>Foto do Medio y Medio: <a href="https://www.medioymedio.com/shows">site do festival</a>.</p>
+    </details>
+    <a class="site-footer-top" href="/pt/#inicio">Voltar ao topo ↑</a>
+    <span id="dataStatus" hidden></span>
+  </footer>
+</div>
+<div class="overlay hidden" id="overlay" aria-hidden="true"><div class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle"><button class="close" type="button" id="closeModal" aria-label="Fechar detalhe">×</button><div id="modalBody"></div></div></div>
+<script src="./event-time.js" defer></script>
+<script src="./share.js" defer></script>
+<script src="./ticket-actions.js" defer></script>
+<script src="./format-registry.js" defer></script>
+<script src="./visual-selector.js" defer></script>
+<script src="./visuals.js" defer></script>
+<script src="./image-layout.js" defer></script>
+<script src="./clima.js" defer></script>
+<script src="./tuner.js" defer></script>
+<script src="./radios.js" defer></script>
+<script src="./app.js" defer></script>
+</body>
+</html>
