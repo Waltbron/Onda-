@@ -1,8 +1,8 @@
 {
-  "generadoEn": "2027-01-01T18:06:21.618Z",
+  "generadoEn": "2027-01-02T02:37:37.760Z",
   "hoy": "2027-01-01",
   "modo": "recoleccion",
-  "nuevas": 12,
+  "nuevas": 2,
   "publicadas": [],
   "conDudas": [],
   "recolectores": [
@@ -10,18 +10,18 @@
       "id": "entraste",
       "nombre": "Entraste",
       "robots": "allow: /",
-      "encontradas": 18,
-      "fueraDeZona": 12,
+      "encontradas": 17,
+      "fueraDeZona": 11,
       "rechazadas": 0,
       "errores": [],
-      "paginas": 32
+      "paginas": 29
     },
     {
       "id": "mientrada",
       "nombre": "MiEntrada",
       "robots": "no blocking rule",
-      "encontradas": 3,
-      "fueraDeZona": 7,
+      "encontradas": 4,
+      "fueraDeZona": 6,
       "rechazadas": 0,
       "errores": [],
       "paginas": 11

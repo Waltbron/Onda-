@@ -1,7 +1,7 @@
 {
   "schemaVersion": "1.0",
   "project": "ONDA",
-  "generatedAt": "2027-01-01T18:06:21.618Z",
+  "generatedAt": "2027-01-02T02:37:37.760Z",
   "generatedFrom": "recolectores-onda",
   "ingestionStatus": "review-only",
   "published": false,
@@ -149,6 +149,30 @@
       "verificationStatus": "descubierto",
       "publicationAllowed": false,
       "notes": "23:59; hasta 2027-01-08; recolector agenda-del-este; consulta 2027-01-01 15:06 UYT"
+    },
+    {
+      "key": "mientrada-la-penita-la-fiesta-del-verano-2027-01-16",
+      "title": "LA PEñITA | LA FIESTA DEL VERANO",
+      "date": "2027-01-16",
+      "venue": "Cabaña Sierra Serena | Ruta Interbalnearia km 104",
+      "city": "Piriápolis",
+      "category": "Cultura",
+      "sourceUrl": "https://www.mientrada.com.uy/evento/la-penita-la-fiesta-del-verano-31050",
+      "verificationStatus": "descubierto",
+      "publicationAllowed": false,
+      "notes": "21:00; hasta 2027-01-23; recolector mientrada; consulta 2027-01-01 23:37 UYT"
+    },
+    {
+      "key": "agenda-del-este-my-tribe-closing-you-are-my-tribe-2027-01-08",
+      "title": "My Tribe Closing · You Are My Tribe",
+      "date": "2027-01-08",
+      "venue": "Narbona PDE",
+      "city": "Manantiales",
+      "category": "Cultura",
+      "sourceUrl": "https://agendadeleste.com/evento/my-tribe-closing-20270108-1900",
+      "verificationStatus": "descubierto",
+      "publicationAllowed": false,
+      "notes": "19:00; recolector agenda-del-este; consulta 2027-01-01 23:37 UYT"
     }
   ]
 }
