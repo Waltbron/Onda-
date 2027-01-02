@@ -1,6 +1,6 @@
 # ONDA · Tablero de revisión
 
-Actualizado: 01/01/2027, 23:40 (hora de Uruguay). Se rehace solo cada vez que corren los buscadores (07:10 y 19:10).
+Actualizado: 02/01/2027, 13:54 (hora de Uruguay). Se rehace solo cada vez que corren los buscadores (07:10 y 19:10).
 
 Nada de esta lista está publicado en enonda.app. Para cargar algo, decile a Claude cuál (por ejemplo: «cargá del tablero el 27/12 de Colyn»).
 
@@ -10,11 +10,10 @@ Son del MACA, que se carga solo, pero algo no cerró (fecha rara, posible duplic
 
 Nada con dudas por ahora.
 
-## Para revisar (42)
+## Para revisar (41)
 
 Planes que encontraron los buscadores y el radar en otras fuentes. Esperan tu visto bueno.
 
-- **01/01 · Año Nuevo en el Mar · Punta del Este** · Puerto de Punta del Este · [ver fuente](https://agendadeleste.com/evento/ano-nuevo-en-el-mar-punta-del-este-20261231-1600)
 - **02/01 · FRONTEO YACHT PARTY OPEN SUMMER** · Isla Gorriti · [ver fuente](https://www.mientrada.com.uy/evento/fronteo-yacht-party-open-summer-31026)
 - **02/01 · Music On PDE 2027** · Open Park · [ver fuente](https://app.entraste.com/events/music-on-pde-2027)
 - **02/01 · Reggaeton & Hits** · Soho Punta del Este · [ver fuente](https://app.entraste.com/events/soho-pde)

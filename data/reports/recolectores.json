@@ -1,8 +1,8 @@
 {
-  "generadoEn": "2027-01-02T02:37:37.760Z",
-  "hoy": "2027-01-01",
+  "generadoEn": "2027-01-02T16:52:16.269Z",
+  "hoy": "2027-01-02",
   "modo": "recoleccion",
-  "nuevas": 2,
+  "nuevas": 0,
   "publicadas": [],
   "conDudas": [],
   "recolectores": [
@@ -10,11 +10,11 @@
       "id": "entraste",
       "nombre": "Entraste",
       "robots": "allow: /",
-      "encontradas": 17,
+      "encontradas": 22,
       "fueraDeZona": 11,
       "rechazadas": 0,
       "errores": [],
-      "paginas": 29
+      "paginas": 35
     },
     {
       "id": "mientrada",
