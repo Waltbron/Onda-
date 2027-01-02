@@ -1,20 +1,20 @@
 // Radios del Este: el receptor se arma recién al tocarlo y el audio va directo de la radio al teléfono.
 // Sigue sonando mientras se recorre la agenda y la playa (misma página); no hay servidor ni copia del audio.
 // Si la señal se corta o no arranca, reintenta dos veces antes de avisar. Recuerda la última emisora en el teléfono.
-// Lista revisada a mano el 30/12/2026: «s» (suena acá) solo si el reproductor es de la radio y sus condiciones no lo
-// prohíben; las demás se abren en su web. Las que suenan acá van en «En la onda» con tecla grande; «o» marca solo a la
-// que nos autorizó por escrito: va primera. Es un dato interno, no se muestra al oyente.
+// Lista revisada a mano el 2/1/2027: «s» (suena acá) solo si el reproductor es de la radio y sus condiciones no lo
+// prohíben; las demás se abren en su web. Las que suenan acá van en «En la onda» con tecla grande, en el orden «o»;
+// el resto va en «Otras emisoras».
 (function () {
   var R = [
     {id: 'sol', f: 91.7, n: 'Cadena del Sol', l: 'Rocha', w: 'https://cadenadelsolfm.com/'}, // su señal no arrancó en la prueba del 30/12
     {id: 'concierto', f: 95.1, n: 'Concierto Punta', l: 'Punta del Este', w: 'https://conciertofm.com/'},
-    {id: 'bohemia', f: 98.9, n: 'Bohemia', l: 'Punta del Este', w: 'https://bohemiafm.com/'},
+    {id: 'bohemia', f: 98.9, n: 'Bohemia', l: 'Punta del Este', w: 'https://bohemiafm.com/', s: 'https://stream.radiopro.uy:8000/bohemia', o: 1},
     {id: 'cero', f: 101.5, n: 'Radiocero', l: 'Punta del Este', w: 'https://www.radiocero.uy/'},
-    {id: 'estena', f: 103.1, n: 'Esteña', l: 'Castillos, Rocha', w: 'https://estena.uy/en-vivo/', s: 'https://stream.radiopro.uy/listen/estena/estena'},
+    {id: 'estena', f: 103.1, n: 'Esteña', l: 'Castillos, Rocha', w: 'https://estena.uy/en-vivo/'},
     {id: 'aspen', f: 103.5, n: 'Aspen Punta', l: 'Punta del Este', w: 'https://www.aspenpunta.com/'},
     {id: 'voces', f: 104.5, n: 'FM Voces', l: 'Maldonado', w: 'https://fmvoces.com/'},
-    {id: 'mar', f: 106.5, n: 'Cadena del Mar', l: 'Maldonado', w: 'https://cadenadelmar.uy/', s: 'https://radios.solumedia.com/6454/stream'},
-    {id: 'gente', f: 107.1, n: 'FM Gente', l: 'Maldonado', w: 'https://www.fmgente.com.uy/online', s: 'https://cast1.asurahosting.com/proxy/btsasalv/stream', o: true} // autorizada por la radio por mail el 30/12
+    {id: 'mar', f: 106.5, n: 'Cadena del Mar', l: 'Maldonado', w: 'https://cadenadelmar.uy/', s: 'https://radios.solumedia.com/6454/stream', o: 2},
+    {id: 'gente', f: 107.1, n: 'FM Gente', l: 'Maldonado', w: 'https://www.fmgente.com.uy/online', s: 'https://cast1.asurahosting.com/proxy/btsasalv/stream', o: 3}
   ];
   // Idiomas: /en/ y /pt/ traen los textos en ONDA_I18N (site/i18n/); sin paquete queda en español.
   var T = function (s, v) {
@@ -24,7 +24,7 @@
   var AIRE = T('en el aire'), SINTONIZANDO = T('sintonizando…'), RECONECTANDO = T('reconectando…');
   var entrada = document.getElementById('radioAbrir');
   if (!entrada || !window.HTMLDialogElement) return;
-  var g = porId(guardada()), actual = g && g.s ? g : R.filter(function (r) { return r.o; })[0] || porId('mar'), intentos = 0, espera = 0, reconecta = false, audio = null, estado = '', caida = false, hoja = null, barra = null, visto = actual.f, giro = 0, rodando = 0;
+  var g = porId(guardada()), actual = g && g.s ? g : porId('bohemia'), intentos = 0, espera = 0, reconecta = false, audio = null, estado = '', caida = false, hoja = null, barra = null, visto = actual.f, giro = 0, rodando = 0;
   var quieto = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
   function guardada() { try { return localStorage.getItem('onda-radio'); } catch (e) { return null; } }
   function porId(id) { return R.filter(function (r) { return r.id === id; })[0]; }
@@ -213,7 +213,7 @@
     [88, 92, 96, 100, 104, 108].forEach(function (f) { marcas += '<b style="left:' + x(f) + '">' + f + '</b>'; });
     R.forEach(function (r) { marcas += '<u style="left:' + x(r.f) + '"></u>'; });
     var logo = document.querySelector('.site-header .wordmark img');
-    var suenan = R.filter(function (r) { return r.o; }).concat(R.filter(function (r) { return r.s && !r.o; }));
+    var suenan = R.filter(function (r) { return r.s; }).sort(function (a, b) { return a.o - b.o; });
     var otras = R.filter(function (r) { return !r.s; });
     hoja = document.createElement('dialog');
     hoja.className = 'rd-hoja';
